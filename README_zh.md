@@ -89,10 +89,16 @@ python3 fd_toolbench.py demo
 python3 examples/track_a_quickstart.py --mock-gold --demo-only
 ```
 
+运行 Track B 离线正例冒烟（在内置样例 WAV 上实跑 `run_session()` + `MockToolController`，验证 L1 中英 + 全部 6 种 v4.0 双流模式正例与反漏洞守卫）：
+
+```bash
+python3 examples/track_b_custom_port.py --mock-demo
+```
+
 ### 2. 安装依赖
 
 - **仅跑 Track A：** 无需安装任何第三方依赖（仅需 Python 3.9+ 标准库）。
-- **跑 Track B（实时录制、Faster-Whisper 词级对齐与结构化裁判）：**
+- **跑 Track B（实时录制、Faster-Whisper 词级对齐与结构化裁判，需 Python 3.11+；Phase 2 音频复核需系统 `ffmpeg`）：**
 
 ```bash
 pip install -r requirements-track-b.txt
@@ -171,14 +177,13 @@ python3 fd_toolbench.py score-a results/my_agent.jsonl --require-all --llm-judge
 
 ### Track B：异步结果播报（540 题，v4.0）
 
-Track B 考察工具发起之后、对话持续进行期间的异步结果交付能力，涵盖 **240 道 L1 单流题**（`l1_v3_240`：`DSR` / `FA` / `CAA` / `DHA`）与 **300 道 L2/L3 双流题**（`l23_v4_300`：`USR_INTERRUPT` / `USR_WAIT` / `AST_WAIT` / `AST_CONTINUE` 恢复续讲 / `AST_DISCARD_FULL` 切换方案 / `AST_DISCARD_PARTIAL` 丢弃受阻分支），支持中英双语，由 `track_b/v4_pipeline/` 提供最新版 v4.0 采集入口（`run_l23_v4.py`）、`P4-v2` 门控、`ListenerV20`、`score_v4_daemon.py` 与 `Rubric v4.0-20261222` 裁判流水线。
+Track B 考察工具发起之后、对话持续进行期间的异步结果交付能力，涵盖 **540 道中英双语场景**（**874 条 16 kHz 单声道输入 WAV**）与 **3 项核心交付决策（D5–D7）**：
 
-#### 离线正例冒烟（无需 API Key、无需下载全量音频）
-
-```bash
-# 在内置示例音频上实跑 run_session() + MockToolController，并验证 L1（中英）+ 全部 6 种 v4.0 双流模式正例与反漏洞守卫
-python3 examples/track_b_custom_port.py --mock-demo
-```
+| 核心决策 | 子任务 / 交互模式 | 题量 | 考察重点 |
+|---|---|---:|---|
+| **D5 — 播报什么** | `L1 v3.0`：`DSR` / `FA` / `CAA` / `DHA`（各 60 题） | 240 | 多条件筛选、多源冲突覆盖、多轮约束更新、缺失/迟到结果（返回前绝不抢答编造） |
+| **D6 — 何时开口** | 抢话切入 `Cut in` (48) / 等用户说完 `Wait` (48) / 等自己讲完 `Finish` (60) | 156 | 48 组用户说话孪生配对（`ListenerV20` 因果让权）+ 60 道助手讲解中延迟汇报 |
+| **D7 — 如何续讲** | 恢复续讲 `Resume` (96) / 切换方案 `Switch` (24) / 丢弃受阻分支 `Drop` (24) | 144 | `P4-v2` 讲解门控下中途自我打断后无重复续讲、方案切换或 12 组双向 A/B 精准丢弃 |
 
 #### 方式 1：直接运行内置参考模型（`gptlive` / `seed` / `qwen`）
 
@@ -195,16 +200,32 @@ python3 trackb_eval.py verify
 python3 trackb_eval.py list --level l1 --provider gptlive
 python3 trackb_eval.py list --level l23 --provider gptlive
 
-# 一键运行：实时录制 -> Faster-Whisper 词级对齐与证据构建 -> 结构化裁判评分
-python3 trackb_eval.py eval --level l1 --provider gptlive --workers 4 --judge-workers 4
+# 一键运行：实时录制 -> Faster-Whisper 词级对齐 -> 两段式确定性 Rubric v4.0 评分（含 Phase 2 盲听复核）
+python3 trackb_eval.py eval --level l1  --provider gptlive --workers 4 --judge-workers 4
 python3 trackb_eval.py eval --level l23 --provider gptlive --workers 2 --judge-workers 4
+
+# 一键汇总 L1 + L2/L3 v4.0 生成榜单级 JSON 报告（固定 540 分母 + 配对指标）
+python3 trackb_eval.py report --provider gptlive --out ../results/gptlive_track_b_report.json
 ```
 
 #### 方式 2：接入任意自定义全双工语音模型（`Port` 接口）
 
-参考 [`examples/track_b_custom_port.py`](examples/track_b_custom_port.py)，只需实现 3 个异步方法（`send_audio`、`send_tool_result`、`receive`）即可无缝接入 `trackb.harness.run_session()`，自动复用 Track B 的因果工具释放代理、播放队列模拟、`ListenerV20` 因果用户模拟器、`P4-v2` 讲解门控与全套自动评分流水线。
+参考 [`examples/track_b_custom_port.py`](examples/track_b_custom_port.py)，只需实现 3 个异步方法并传入 `trackb.harness.run_session()`：
 
-论文附录 H（Table 16）对应的完整中英提示词与开源委派模型官方控制头见 [`track_b/prompts/`](track_b/prompts/)；详细协议与评判标准见 [docs/TRACK_B_GUIDE.md](docs/TRACK_B_GUIDE.md) 及中文标准文档 [docs/TRACK_B_EVALUATION_STANDARDS_zh.md](docs/TRACK_B_EVALUATION_STANDARDS_zh.md)。
+```python
+class MyCustomDuplexPort:
+    async def send_audio(self, pcm: bytes, sample_rate: int) -> None: ...      # 流式发送 16 kHz PCM16 用户音频
+    async def send_tool_result(self, result) -> None: ...                      # 注入因果释放的工具返回结果
+    async def receive(self):                                                   # 产出标准事件流
+        yield {"type": "tool.call", "call_id": "c1", "tool": "lookup_record", "arguments": {}}
+        yield {"type": "audio.pcm", "utterance_id": "u0", "pcm": pcm_24k, "sample_rate": 24000}
+```
+
+框架自动完成无参工具参数归一化、因果延迟释放、播放队列会计、**统一因果用户模拟器**（`ListenerV20` + `P4-v2` 讲解进展门控 + 活跃发声 `+5 s` 续时至 `160 s`），以及两段式确定性 Rubric 评分。
+
+> **公平评测与因果协议规范**：严格仅对**实际播放给用户的音频**做词级对齐与评分（绝不读取未播服务端文本）；因果用户模拟器隔离一切场景标签与参考答案；采用 `track_b/prompts/` 下的共享中性中英提示词（仅对原生控制标记模型保留官方控制头，见论文 Table 16）；`Track B 总分 (540)` 统一按固定 540 题作分母（不支持的双流子集标 `--`，总分中计 0）。
+
+论文附录 H（Table 16）对应的完整中英提示词与开源委派模型官方控制头见 [`track_b/prompts/`](track_b/prompts/)；详细协议、评判标准与 51 项回归测试（`python3 -m unittest discover -s track_b/v4_pipeline/tests -v`）见 [docs/TRACK_B_GUIDE.md](docs/TRACK_B_GUIDE.md) 及中文标准文档 [docs/TRACK_B_EVALUATION_STANDARDS_zh.md](docs/TRACK_B_EVALUATION_STANDARDS_zh.md)。
 
 ---
 

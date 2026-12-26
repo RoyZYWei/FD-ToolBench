@@ -789,6 +789,64 @@ class TestQuickstartTrackBE2E(unittest.TestCase):
             self.assertIn(ast_b["id"], observed_gates[ast_b["id"]])
             self.assertNotEqual(observed_gates[ast_a["id"]], observed_gates[ast_b["id"]])
 
+    def test_11_trackb_eval_report_aggregates_fixed_540_and_pairs(self):
+        import trackb_eval as tbe
+
+        l1_cases = json.loads((TRACKB_ROOT / "l1_v3_240" / "cases_l1_240.json").read_text(encoding="utf-8"))
+        l23_cases = json.loads((TRACKB_ROOT / "l23_v4_300" / "cases_300_v4.json").read_text(encoding="utf-8"))
+        usr_pair_seed = next(c["seed_id"] for c in l23_cases if c["case_mode"] == "USR_INTERRUPT")
+        usr_pair_cases = [c for c in l23_cases if c.get("seed_id") == usr_pair_seed]
+        self.assertEqual(len(usr_pair_cases), 2)
+
+        with tempfile.TemporaryDirectory() as td:
+            l1_dir = Path(td) / "l1"
+            l23_dir = Path(td) / "l23"
+            out_json = Path(td) / "report.json"
+
+            # Mark 120 L1 cases passed (50.0% of 240)
+            for idx, c in enumerate(l1_cases):
+                sp = l1_dir / "judge_calls" / c["id"] / "scored.json"
+                sp.parent.mkdir(parents=True, exist_ok=True)
+                sp.write_text(json.dumps({"joint_pass": idx < 120, "fail_bucket": "PASS" if idx < 120 else "TASK_FAIL"}), encoding="utf-8")
+
+            # Mark both sides of one USR pair passed (2/540 extra, 1/48 USR pair solved), leave AST unrun (-> None)
+            for c in usr_pair_cases:
+                sp = l23_dir / "v4_score" / c["id"] / "scored.json"
+                sp.parent.mkdir(parents=True, exist_ok=True)
+                sp.write_text(json.dumps({"verified_pass": True, "joint_pass": True}), encoding="utf-8")
+
+            res = subprocess.run(
+                [
+                    sys.executable,
+                    str(TRACKB_ROOT / "trackb_eval.py"),
+                    "report",
+                    "--provider",
+                    "my_custom_agent",
+                    "--agent-name",
+                    "MyVoiceAgent-v1",
+                    "--l1-dir",
+                    str(l1_dir),
+                    "--l23-dir",
+                    str(l23_dir),
+                    "--out",
+                    str(out_json),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res.returncode, 0, res.stderr + res.stdout)
+            rep = json.loads(out_json.read_text(encoding="utf-8"))
+            lb = rep["leaderboard_entry"]
+            self.assertEqual(lb["agent"], "MyVoiceAgent-v1")
+            self.assertEqual(lb["D5_L1"], 50.0)
+            self.assertEqual(lb["overall"], round(100.0 * 122 / 540, 1))
+            self.assertIsNone(lb["D6_finish"])
+            self.assertIsNone(lb["D7_resume"])
+            self.assertEqual(rep["l23_dual_stream"]["matched_pairs"]["usr_pairs_solved"], 1)
+            self.assertEqual(rep["l1_single_stream"]["scored"], 240)
+            self.assertEqual(rep["l23_dual_stream"]["scored"], 2)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

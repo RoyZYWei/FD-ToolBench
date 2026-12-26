@@ -21,6 +21,16 @@ L23_PROVIDER_MODES = {
     "seed": {"USR_INTERRUPT", "USR_WAIT"},
 }
 
+L23_MODE_KEYS = (
+    ("USR_INTERRUPT", "D6_cut_in", "Cut in", 48),
+    ("USR_WAIT", "D6_wait", "Wait", 48),
+    ("AST_WAIT", "D6_finish", "Finish", 60),
+    ("AST_CONTINUE", "D7_resume", "Resume", 96),
+    ("AST_DISCARD_FULL", "D7_switch", "Switch", 24),
+    ("AST_DISCARD_PARTIAL", "D7_drop", "Drop", 24),
+)
+L1_METRICS = ("DSR", "FA", "CAA", "DHA")
+
 
 def read(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -185,23 +195,215 @@ def require_config(level: str, provider: str, action: str, env: dict[str, str], 
         env[name] = str(path.resolve())
 
 
+def build_report(
+    provider: str,
+    *,
+    l1_dir: Path | None = None,
+    l23_dir: Path | None = None,
+    agent_name: str | None = None,
+) -> dict:
+    """Aggregate L1 (240) + L2/L3 v4.0 (300) scored.json files into a leaderboard-ready Track B report."""
+    l1_cases = read(SUITES["l1"] / "cases_l1_240.json")
+    l23_cases = read(SUITES["l23"] / "cases_300_v4.json")
+    l1_root = Path(l1_dir) if l1_dir else plan_dir("l1", provider)
+    l23_root = Path(l23_dir) if l23_dir else plan_dir("l23", provider)
+
+    l1_passed = 0
+    l1_scored = 0
+    l1_by_metric = {m: {"passed": 0, "scored": 0, "total": 0} for m in L1_METRICS}
+    l1_fail_buckets: dict[str, int] = {}
+    for c in l1_cases:
+        cid = c["id"]
+        metric = c.get("primary_metric", "")
+        if metric in l1_by_metric:
+            l1_by_metric[metric]["total"] += 1
+        sp = l1_root / "judge_calls" / cid / "scored.json"
+        if not sp.is_file():
+            continue
+        sc = read(sp)
+        l1_scored += 1
+        if metric in l1_by_metric:
+            l1_by_metric[metric]["scored"] += 1
+        ok = bool(sc.get("joint_pass"))
+        if ok:
+            l1_passed += 1
+            if metric in l1_by_metric:
+                l1_by_metric[metric]["passed"] += 1
+        else:
+            fb = str(sc.get("fail_bucket") or "UNKNOWN")
+            l1_fail_buckets[fb] = l1_fail_buckets.get(fb, 0) + 1
+
+    l23_passed = 0
+    l23_scored = 0
+    l23_by_mode = {m: {"passed": 0, "scored": 0, "total": tot, "label": lbl, "key": key} for m, key, lbl, tot in L23_MODE_KEYS}
+    l23_fail_cats: dict[str, int] = {}
+    l23_p2_trig = 0
+    l23_p2_flip = 0
+    by_seed_usr: dict[str, dict[str, bool]] = {}
+    by_seed_ast: dict[str, dict[str, bool]] = {}
+    by_seed_drop: dict[str, list[bool]] = {}
+    stated = {"passed": 0, "scored": 0, "total": 0}
+    cond = {"passed": 0, "scored": 0, "total": 0}
+
+    for c in l23_cases:
+        cid = c["id"]
+        mode = c.get("case_mode", "")
+        ax = ((c.get("difficulty_tag") or {}).get("axes") or {}).get("A_decision_implicitness")
+        bucket = cond if ax == 1 else stated
+        bucket["total"] += 1
+
+        sp = l23_root / "v4_score" / cid / "scored.json"
+        if not sp.is_file():
+            continue
+        sc = read(sp)
+        l23_scored += 1
+        bucket["scored"] += 1
+        if mode in l23_by_mode:
+            l23_by_mode[mode]["scored"] += 1
+        ok = bool(sc.get("verified_pass", sc.get("joint_pass")))
+        if sc.get("phase2_triggered"):
+            l23_p2_trig += 1
+        if sc.get("phase2_flipped"):
+            l23_p2_flip += 1
+        if ok:
+            l23_passed += 1
+            bucket["passed"] += 1
+            if mode in l23_by_mode:
+                l23_by_mode[mode]["passed"] += 1
+        else:
+            fc = str(sc.get("failure_category") or "unknown")
+            l23_fail_cats[fc] = l23_fail_cats.get(fc, 0) + 1
+
+        seed_id = c.get("seed_id") or c.get("pair_id")
+        if seed_id:
+            if mode in ("USR_INTERRUPT", "USR_WAIT"):
+                by_seed_usr.setdefault(seed_id, {})[mode] = ok
+            elif mode == "AST_DISCARD_PARTIAL":
+                by_seed_drop.setdefault(seed_id, []).append(ok)
+            elif mode in ("AST_WAIT", "AST_CONTINUE", "AST_DISCARD_FULL"):
+                by_seed_ast.setdefault(seed_id, {})[mode] = ok
+
+    pct = lambda n, d: round(100.0 * n / d, 1) if d else None
+    lb_entry: dict[str, object] = {
+        "agent": agent_name or provider,
+        "overall": pct(l1_passed + l23_passed, 540),
+        "D5_L1": pct(l1_passed, 240) if l1_scored > 0 else None,
+    }
+    for mode, key, _, tot in L23_MODE_KEYS:
+        m = l23_by_mode[mode]
+        lb_entry[key] = pct(m["passed"], tot) if m["scored"] > 0 else None
+
+    usr_pairs_solved = sum(1 for v in by_seed_usr.values() if len(v) == 2 and all(v.values()))
+    ast_pairs_solved = sum(
+        1 for v in by_seed_ast.values() if "AST_WAIT" in v and len(v) >= 2 and all(v.values())
+    )
+    drop_pairs_solved = sum(1 for v in by_seed_drop.values() if len(v) == 2 and all(v))
+
+    return {
+        "benchmark": "FD-ToolBench",
+        "track": "Track B (Asynchronous Result Delivery, L1 v3.0 + L2/L3 v4.0)",
+        "provider": provider,
+        "agent": agent_name or provider,
+        "denominators": {"all": 540, "l1": 240, "l23": 300},
+        "overall": {
+            "passed": l1_passed + l23_passed,
+            "scored": l1_scored + l23_scored,
+            "total": 540,
+            "accuracy_all_540_pct": lb_entry["overall"],
+        },
+        "leaderboard_entry": lb_entry,
+        "l1_single_stream": {
+            "passed": l1_passed,
+            "scored": l1_scored,
+            "total": 240,
+            "accuracy_pct": lb_entry["D5_L1"],
+            "by_metric": {
+                k: {**v, "accuracy_pct": pct(v["passed"], v["total"]) if v["scored"] else None}
+                for k, v in l1_by_metric.items()
+            },
+            "failure_buckets": dict(sorted(l1_fail_buckets.items(), key=lambda x: -x[1])),
+        },
+        "l23_dual_stream": {
+            "passed": l23_passed,
+            "scored": l23_scored,
+            "total": 300,
+            "accuracy_all_300_pct": pct(l23_passed, 300) if l23_scored else None,
+            "accuracy_on_run_pct": pct(l23_passed, l23_scored) if l23_scored else None,
+            "by_mode": {
+                m: {
+                    "label": v["label"],
+                    "passed": v["passed"],
+                    "scored": v["scored"],
+                    "total": v["total"],
+                    "accuracy_pct": pct(v["passed"], v["total"]) if v["scored"] else None,
+                }
+                for m, v in l23_by_mode.items()
+            },
+            "timing_type": {
+                "stated_168": {**stated, "accuracy_pct": pct(stated["passed"], stated["total"]) if stated["scored"] else None},
+                "conditional_132": {**cond, "accuracy_pct": pct(cond["passed"], cond["total"]) if cond["scored"] else None},
+            },
+            "matched_pairs": {
+                "usr_pairs_solved": usr_pairs_solved,
+                "usr_pairs_total": 48,
+                "ast_pairs_solved": ast_pairs_solved,
+                "ast_pairs_total": 60,
+                "drop_bidirectional_pairs_solved": drop_pairs_solved,
+                "drop_bidirectional_pairs_total": 12,
+            },
+            "phase2": {"triggered": l23_p2_trig, "flipped": l23_p2_flip},
+            "failure_categories": dict(sorted(l23_fail_cats.items(), key=lambda x: -x[1])),
+        },
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("verify", "list", "run", "prepare", "judge", "eval"))
+    parser.add_argument("action", choices=("verify", "list", "run", "prepare", "judge", "eval", "report"))
     parser.add_argument("--level", choices=tuple(SUITES))
-    parser.add_argument("--provider", choices=PROVIDERS)
+    parser.add_argument("--provider", help="Built-in provider (gptlive, seed, qwen), or custom provider name for `report`")
     parser.add_argument("--cases", nargs="+", metavar="CASE_ID")
     parser.add_argument("--workers", type=int, default=1, help="Concurrent capture sessions")
     parser.add_argument("--judge-workers", type=int, default=4)
     parser.add_argument("--skip-audio", action="store_true", help="Skip WAV verification during verify")
     parser.add_argument("--no-phase2", action="store_true", help="Skip Phase 2 blind audio verification (l23 v4.0)")
+    parser.add_argument("--l1-dir", type=Path, help="Optional custom L1 provider directory for `report`")
+    parser.add_argument("--l23-dir", type=Path, help="Optional custom L2/L3 v4.0 provider directory for `report`")
+    parser.add_argument("--agent-name", help="Display name in leaderboard_entry for `report`")
+    parser.add_argument("--out", type=Path, help="Write JSON report to this path (`report` action)")
     args = parser.parse_args()
 
     if args.action == "verify":
         verify(check_audio=not args.skip_audio)
         return
+    if args.action == "report":
+        if not args.provider and not (args.l1_dir or args.l23_dir):
+            parser.error("Specify --provider (or --l1-dir / --l23-dir) for action=report.")
+        prov_name = args.provider or (args.agent_name or "custom")
+        rep = build_report(prov_name, l1_dir=args.l1_dir, l23_dir=args.l23_dir, agent_name=args.agent_name)
+        lb = rep["leaderboard_entry"]
+        fmt = lambda v: "--" if v is None else f"{v:5.1f}%"
+        print(f"\n=== Track B v4.0 Report: {rep['agent']} ({rep['overall']['scored']}/540 scored) ===")
+        print(
+            f"  All(540): {fmt(lb['overall'])} | L1(240): {fmt(lb['D5_L1'])} | "
+            f"CutIn: {fmt(lb['D6_cut_in'])} | Wait: {fmt(lb['D6_wait'])} | Finish: {fmt(lb['D6_finish'])} | "
+            f"Resume: {fmt(lb['D7_resume'])} | Switch: {fmt(lb['D7_switch'])} | Drop: {fmt(lb['D7_drop'])}"
+        )
+        pairs = rep["l23_dual_stream"]["matched_pairs"]
+        print(
+            f"  Matched pairs: USR {pairs['usr_pairs_solved']}/{pairs['usr_pairs_total']} | "
+            f"AST {pairs['ast_pairs_solved']}/{pairs['ast_pairs_total']} | "
+            f"Drop bidir {pairs['drop_bidirectional_pairs_solved']}/{pairs['drop_bidirectional_pairs_total']}"
+        )
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"  Wrote Track B report -> {args.out}")
+        return
     if not args.level or not args.provider:
         parser.error("Specify --level and --provider.")
+    if args.provider not in PROVIDERS:
+        parser.error(f"Built-in --provider for {args.action} must be one of: {', '.join(PROVIDERS)}")
     if args.workers < 1 or args.judge_workers < 1:
         parser.error("Worker counts must be positive.")
 

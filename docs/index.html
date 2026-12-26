@@ -549,7 +549,11 @@ python3 fd_toolbench.py demo
 python3 fd_toolbench.py download-audio --track all --source github --repo &lt;OWNER&gt;/FD-ToolBench --tag v1.0.0
 
 # 3. Score your Track A JSONL traces deterministically (Rule v2.9.2 + 0.5s pause gate; add --llm-judge for optional slot-v5)
-python3 fd_toolbench.py score-a results/my_agent.jsonl --require-all --out results/my_agent_report.json</pre>
+python3 fd_toolbench.py score-a results/my_agent.jsonl --require-all --out results/my_agent_report.json
+
+# 4. Run Track B offline positive demo, v4.0 evaluation, and leaderboard-ready report (fixed-540 denominator)
+python3 examples/track_b_custom_port.py --mock-demo
+python3 fd_toolbench.py track-b report --provider gptlive --out results/gptlive_track_b_report.json</pre>
     </div>
 
     <div class="code-card">
