@@ -44,7 +44,7 @@ HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
 DEFAULT_ROOT = BASE / "l23_v4_300"
 MECH_WORK = BASE / "runtime_core" / "mechanism" / "workspace"
-L23_HELPER_DIR = BASE / "l23_v3_300"
+L23_HELPER_DIR = HERE
 L23_PIPE_DIR = BASE / "pipelines" / "l23_v3"
 
 if str(HERE) not in sys.path:
@@ -608,32 +608,22 @@ def _ensure_asr_modules(gpu: int = 0):
     import assess_provider as a_l23
     _pin_v4_first()
     if getattr(a_l23.asr, "_model", None) is None:
+        dev = os.environ.get("TRACKB_ASR_DEVICE", "cuda")
+        ct = os.environ.get("TRACKB_ASR_COMPUTE", "float16" if dev == "cuda" else "int8")
         try:
-            from faster_whisper import WhisperModel as _WM
-            dev = os.environ.get("TRACKB_ASR_DEVICE", "cuda")
-            ct = os.environ.get("TRACKB_ASR_COMPUTE", "float16" if dev == "cuda" else "int8")
-            local_only = (
-                a_l23.asr.use_local_files_only(a_l23.asr.MODEL_PATH)
-                if hasattr(a_l23.asr, "use_local_files_only")
-                else Path(a_l23.asr.MODEL_PATH).exists()
+            wm, actual_dev, actual_ct = a_l23.asr.load_whisper_model(
+                a_l23.asr.MODEL_PATH,
+                device=dev,
+                compute_type=ct,
+                device_index=0,
+                smoke_test_cuda=True,
             )
-            kwargs = {"device": dev, "compute_type": ct, "local_files_only": local_only}
-            if dev == "cuda":
-                kwargs["device_index"] = 0
-            a_l23.asr._model = _WM(a_l23.asr.MODEL_PATH, **kwargs)
-            print(f"[score_v4_daemon] Loaded faster-whisper ({a_l23.asr.MODEL_PATH}) on {dev}", flush=True)
+            a_l23.asr._model = wm
+            a_l23.asr._model_device = actual_dev
+            a_l23.asr._model_compute = actual_ct
+            print(f"[score_v4_daemon] Loaded faster-whisper ({a_l23.asr.MODEL_PATH}) on {actual_dev} ({actual_ct})", flush=True)
         except Exception as exc:
-            print(f"[score_v4_daemon] Whisper init fallback to CPU ({type(exc).__name__}: {str(exc)[:120]})", flush=True)
-            try:
-                from faster_whisper import WhisperModel as _WM
-                local_only = (
-                    a_l23.asr.use_local_files_only(a_l23.asr.MODEL_PATH)
-                    if hasattr(a_l23.asr, "use_local_files_only")
-                    else Path(a_l23.asr.MODEL_PATH).exists()
-                )
-                a_l23.asr._model = _WM(a_l23.asr.MODEL_PATH, device="cpu", compute_type="int8", local_files_only=local_only)
-            except Exception:
-                pass
+            print(f"[score_v4_daemon] Whisper init warning ({type(exc).__name__}: {str(exc)[:140]})", flush=True)
     _A_L23 = a_l23
     _V19_RUN = None
     _ASR_ENV_READY = True
@@ -705,6 +695,7 @@ def evidence_is_stale(prov_dir: Path, cid: str) -> bool:
 
 def prepare_evidence_one(prov_dir: Path, prov: str, cid: str, *, gpu: int = 0, force: bool = False) -> Path:
     """Step A: Prepare word-aligned `evidence/<cid>/judge-input.json` with ASRPaddingBoundaryError fallback & Two-Tier availability."""
+    prov_dir = Path(prov_dir).resolve()
     ev_p = prov_dir / "evidence" / cid / "judge-input.json"
     tr_p = prov_dir / "live" / cid / "recording" / "trace.json"
     if ev_p.exists() and not force and not evidence_is_stale(prov_dir, cid):
@@ -1320,7 +1311,7 @@ def judge_one_v4(
 
 def discover_provider_dirs(root: Path, requested_providers: list[str] | None = None) -> dict[str, Path]:
     """Discover `providers/<prov>` directories (handling optional nested `l23/` layout cleanly)."""
-    provs_root = root / "providers"
+    provs_root = Path(root).resolve() / "providers"
     found: dict[str, Path] = {}
     if not provs_root.exists():
         return found
@@ -1430,7 +1421,7 @@ def main():
     ap.add_argument("--no-phase2", action="store_true", help="Disable Phase 2 blind audio verification")
     args = ap.parse_args()
 
-    root = Path(args.root)
+    root = Path(args.root).resolve()
     cases_path = Path(args.cases_json) if args.cases_json else (
         (root / "cases_300_v4.json") if (root / "cases_300_v4.json").exists() else (root / "cases_300.json")
     )

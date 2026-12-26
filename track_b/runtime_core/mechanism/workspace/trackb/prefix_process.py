@@ -3,10 +3,26 @@ import asyncio
 import base64
 import json
 import os
+import tempfile
 import time
 from pathlib import Path
 
 from .reactive_inputs_v12 import ASR_PYTHON
+
+DEFAULT_START_TIMEOUT_S = 180.0
+
+
+def _read_stderr_tail(fh, limit: int = 600) -> str:
+    if fh is None:
+        return ""
+    try:
+        fh.flush()
+        fh.seek(0)
+        raw = fh.read()
+        text = raw.decode("utf-8", errors="replace").strip() if isinstance(raw, (bytes, bytearray)) else str(raw).strip()
+        return text[-limit:] if len(text) > limit else text
+    except Exception:
+        return ""
 
 
 class PrefixProcess:
@@ -26,14 +42,42 @@ class PrefixProcess:
     async def _spawn(self):
         workspace = Path(__file__).resolve().parents[1]
         spawned=time.monotonic()
+        start_timeout = float(os.environ.get("TRACKB_PREFIX_START_TIMEOUT_S", str(DEFAULT_START_TIMEOUT_S)))
+        stderr_fh = tempfile.TemporaryFile()
         process = await asyncio.create_subprocess_exec(
             *self.command, cwd=workspace,
             env=dict(os.environ,TRACKB_LISTENER_LANGUAGE=self.language,PYTHONPATH=str(workspace)),
             stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
-            stderr=asyncio.subprocess.DEVNULL)
+            stderr=stderr_fh)
+        process._stderr_fh = stderr_fh
         try:
-            line = await asyncio.wait_for(process.stdout.readline(), 45)
-            ready = json.loads(line)
+            try:
+                line = await asyncio.wait_for(process.stdout.readline(), start_timeout)
+            except asyncio.TimeoutError as exc:
+                tail = _read_stderr_tail(stderr_fh)
+                raise TimeoutError(
+                    f"Prefix ASR worker ({self.language}) timed out after {start_timeout:.0f}s "
+                    "(first-time Whisper model downloads can be slow; pre-cache faster-whisper-small/.en "
+                    f"or raise TRACKB_PREFIX_START_TIMEOUT_S). stderr={tail!r}"
+                ) from exc
+            if not line:
+                try:
+                    await asyncio.wait_for(process.wait(), 2)
+                except asyncio.TimeoutError:
+                    pass
+                tail = _read_stderr_tail(stderr_fh)
+                raise RuntimeError(
+                    f"Prefix ASR worker ({self.language}) exited before reporting readiness "
+                    f"(rc={process.returncode}). stderr={tail!r}"
+                )
+            try:
+                ready = json.loads(line)
+            except json.JSONDecodeError as exc:
+                tail = _read_stderr_tail(stderr_fh)
+                raise RuntimeError(
+                    f"Prefix ASR worker ({self.language}) emitted invalid readiness JSON: "
+                    f"{line[:120]!r}; stderr={tail!r}"
+                ) from exc
             if ready.get('ready') is not True:
                 raise ValueError('Prefix ASR worker did not report readiness')
             ready.update(worker_pid=process.pid,spawn_to_ready_ms=(time.monotonic()-spawned)*1000)
@@ -85,6 +129,13 @@ class PrefixProcess:
             except ProcessLookupError:
                 pass
         await process.wait()
+        fh = getattr(process, "_stderr_fh", None)
+        if fh is not None:
+            try:
+                fh.close()
+            except Exception:
+                pass
+            process._stderr_fh = None
 
     async def recognize(self, pcm, *, timeout, audit, stamp):
         if self.busy or self.closed:

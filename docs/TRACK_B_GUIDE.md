@@ -10,7 +10,6 @@ Track B evaluates full-duplex voice agents **after** a tool call is dispatched o
 |---|---|---:|---:|---|---|
 | **L1 (Single-stream, v3.0)** | `track_b/l1_v3_240/` | 240 | 340 | EN (160) + zh-CN (80) | `DSR` (60), `FA` (60), `CAA` (60), `DHA` (60) |
 | **L2/L3 (Dual-stream, v4.0 Official)** | `track_b/l23_v4_300/` | 300 | 534 | EN + zh-CN | `USR_INTERRUPT` (48), `USR_WAIT` (48), `AST_WAIT` (60), `AST_CONTINUE` (96), `AST_DISCARD_FULL` / Switch (24), `AST_DISCARD_PARTIAL` / Drop (24) |
-| *L2/L3 (v3.0 Legacy)* | `track_b/l23_v3_300/` | 300 | — | EN + zh-CN | Legacy pre-v4 archive kept for backward compatibility |
 
 ### D5 — What to Report (L1 Single-Stream, 240 Scenarios)
 
@@ -50,7 +49,7 @@ python3 fd_toolbench.py verify --track b --demo-only
 # Live run_session() + MockToolController + v20 hooks on bundled demo WAVs + all 6 v4.0 modes + negative guards
 python3 examples/track_b_custom_port.py --mock-demo
 
-# 52 unit & offline end-to-end tests (rubric invariants, concurrency isolation, grace extension, mocked L1/L2-L3/E2E & report)
+# 55 unit & offline end-to-end tests (rubric invariants, concurrency isolation, CUDA fallback, custom Port CLI & report)
 python3 -m unittest discover -s track_b/v4_pipeline/tests -v
 ```
 
@@ -142,10 +141,10 @@ chmod 600 track_b/config/*.private.*
 
 Edit `track_b/config/local.env` and set:
 1. **Judge LLM:** `TRACKB_LLM_BASE_URL`, `TRACKB_LLM_API_KEY`, and optionally `TRACKB_LLM_MODEL` (default `gemini-4-neon`). Trailing `/v1` and gateway-prefixed returned model IDs are handled automatically.
-2. **ASR Model & Audio Tools:** Defaults to Faster-Whisper `large-v3` (and `small.en` / `small` for the causal prefix listener). Local CTranslate2 directories under `track_b/models/` (or `TRACKB_ASR_MODEL`, `TRACKB_PREFIX_EN_MODEL`, `TRACKB_PREFIX_ZH_MODEL`) load offline; otherwise Faster-Whisper downloads from Hugging Face automatically. Set `TRACKB_ASR_DEVICE=cuda` (default, with automatic CPU fallback) or `cpu`. Install system `ffmpeg` for optional Phase 2 blind audio verification (or pass `--no-phase2`).
-3. **Provider Credentials:** Fill in the matching `track_b/config/*.private.*` template copied above (`chmod 600`).
-   - For `l23` (`v4.0`), configure `track_b/config/listener.private.json` (DeepSeek API key, or any OpenAI-compatible `base_url` / `model`; `DEEPSEEK_API_KEY` env var is also accepted).
-   - Built-in `gptlive` targets Azure OpenAI Realtime (`*.openai.azure.com`); for standard OpenAI Realtime or local/custom models, implement a `Port` subclass (Section 7).
+2. **ASR Model & Audio Tools:** Defaults to Faster-Whisper `large-v3` (and `small.en` / `small` for the causal prefix listener). Local CTranslate2 directories under `track_b/models/` (or `TRACKB_ASR_MODEL`, `TRACKB_PREFIX_EN_MODEL`, `TRACKB_PREFIX_ZH_MODEL`) load offline; otherwise Faster-Whisper downloads from Hugging Face automatically (first-time download timeout defaults to `TRACKB_PREFIX_START_TIMEOUT_S=180` s). Set `TRACKB_ASR_DEVICE=cuda` (default; auto-preloads pip-installed `nvidia-cublas-cu12` / `nvidia-cudnn-cu12` if present and automatically falls back to CPU `int8` if CUDA 12 runtime libraries are missing) or `cpu`. Install system `ffmpeg` for optional Phase 2 blind audio verification (or pass `--no-phase2`).
+3. **Provider & Causal Simulator Credentials:** Fill in the matching `track_b/config/*.private.*` template copied above (`chmod 600`).
+   - For `l23` (`v4.0`), configure `track_b/config/listener.private.json` (`base_url`, `model`, `api_key`; defaults to DeepSeek `deepseek-chat`, or override via `TRACKB_LISTENER_BASE_URL` / `TRACKB_LISTENER_MODEL` / `DEEPSEEK_API_KEY`).
+   - Built-in `gptlive` targets Azure OpenAI Realtime (`*.openai.azure.com`); for standard OpenAI Realtime or local/custom models, implement a `Port` subclass (Section 7) and score directly with `assess_l1_provider.py all --provider <my_agent>` and `score_v4_daemon.py --root track_b/l23_v4_300 --providers <my_agent> --once`.
 
 `fd_toolbench.py track-b` (forwarding to `track_b/trackb_eval.py`) dispatches `--level l1` to `l1_v3_240` (240 cases) and `--level l23` to official **`l23_v4_300` + `v4_pipeline`** (`gptlive`: 300, `qwen`: 156, `seed`: 96):
 

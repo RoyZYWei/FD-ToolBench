@@ -12,7 +12,7 @@ ASR_SOCKET = ROOT / "asr.sock"
 
 def integrity(provider, scenario, source, trace):
     source = Path(source)
-    physical = verify_input(source)
+    physical = verify_input(source, require_wire=provider in ("gptlive", "seed", "qwen"))
     capture = read(source / "input-capture.json")
     expected = {t["utterance_id"]: t["audio"]["sample_count"]
                 for t in [scenario["initial_user"], *scenario["followups"]]}

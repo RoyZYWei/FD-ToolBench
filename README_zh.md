@@ -234,7 +234,7 @@ class MyCustomDuplexPort:
 
 > **公平评测与因果协议规范**：严格仅对**实际播放给用户的音频**做词级对齐与评分（绝不读取未播服务端文本）；因果用户模拟器隔离一切场景标签与参考答案；采用 `track_b/prompts/` 下的共享中性中英提示词（仅对原生控制标记模型保留官方控制头，见论文 Table 16）；`Track B 总分 (540)` 统一按固定 540 题作分母（不支持的双流子集标 `--`，总分中计 0）。
 
-论文附录 H（Table 16）对应的完整中英提示词与开源委派模型官方控制头见 [`track_b/prompts/`](track_b/prompts/)；详细协议、评判标准与 52 项回归测试（`python3 -m unittest discover -s track_b/v4_pipeline/tests -v`）见 [docs/TRACK_B_GUIDE.md](docs/TRACK_B_GUIDE.md) 及中文标准文档 [docs/TRACK_B_EVALUATION_STANDARDS_zh.md](docs/TRACK_B_EVALUATION_STANDARDS_zh.md)。
+论文附录 H（Table 16）对应的完整中英提示词与开源委派模型官方控制头见 [`track_b/prompts/`](track_b/prompts/)；详细协议、评判标准与 55 项回归测试（`python3 -m unittest discover -s track_b/v4_pipeline/tests -v`）见 [docs/TRACK_B_GUIDE.md](docs/TRACK_B_GUIDE.md) 及中文标准文档 [docs/TRACK_B_EVALUATION_STANDARDS_zh.md](docs/TRACK_B_EVALUATION_STANDARDS_zh.md)。
 
 ---
 

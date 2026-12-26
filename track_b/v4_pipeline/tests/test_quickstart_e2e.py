@@ -403,8 +403,6 @@ class TestQuickstartTrackBE2E(unittest.TestCase):
                     requested_model="faster-whisper-large-v3", model="faster-whisper-large-v3", endpoint="mock://asr",
                 ) for c in payload["clips"]]}
 
-            if str(TRACKB_ROOT / "l23_v3_300") not in sys.path:
-                sys.path.append(str(TRACKB_ROOT / "l23_v3_300"))
             if str(TRACKB_ROOT / "pipelines/l23_v3") not in sys.path:
                 sys.path.append(str(TRACKB_ROOT / "pipelines/l23_v3"))
             import assess_provider as a_l23
@@ -846,6 +844,119 @@ class TestQuickstartTrackBE2E(unittest.TestCase):
             self.assertEqual(rep["l23_dual_stream"]["matched_pairs"]["usr_pairs_solved"], 1)
             self.assertEqual(rep["l1_single_stream"]["scored"], 240)
             self.assertEqual(rep["l23_dual_stream"]["scored"], 2)
+
+    def test_12_whisper_lazy_cublas_fallback_and_prefix_stderr_diagnostics(self):
+        from benchmark_measurement import local_asr_pool as asr
+        from trackb import prefix_process as pp_mod
+
+        calls = []
+        transcribe_called = []
+
+        class FakeWhisperModel:
+            def __init__(self, model_path, *, device, compute_type, **kwargs):
+                self.device = device
+                self.compute_type = compute_type
+                calls.append((device, compute_type))
+
+            def transcribe(self, audio, **kwargs):
+                transcribe_called.append(self.device)
+                if self.device == "cuda":
+                    raise RuntimeError("Library libcublas.so.12 is not found or cannot be loaded")
+                return iter([]), {}
+
+        fake_fw = type("FakeFW", (), {"WhisperModel": FakeWhisperModel})
+        with patch.dict(sys.modules, {"faster_whisper": fake_fw}):
+            wm, dev, ct = asr.load_whisper_model("large-v3", device="cuda", compute_type="float16", local_files_only=True)
+        self.assertEqual((dev, ct), ("cpu", "int8"))
+        self.assertEqual(calls, [("cuda", "float16"), ("cpu", "int8")])
+        self.assertEqual(transcribe_called, ["cuda"])
+        self.assertEqual(wm.device, "cpu")
+
+        # PrefixProcess must surface child stderr cleanly instead of raising bare JSONDecodeError
+        orig_cls = getattr(pp_mod, "_orig_v4_PrefixProcess", pp_mod.PrefixProcess)
+
+        async def _check_prefix_err():
+            cmd = (sys.executable, "-c", "import sys; sys.stderr.write('simulated_libcublas_boom\\n'); sys.exit(1)")
+            pp = orig_cls("en", command=cmd)
+            with self.assertRaises(RuntimeError) as ctx:
+                await pp.start()
+            self.assertIn("simulated_libcublas_boom", str(ctx.exception))
+            self.assertIn("rc=1", str(ctx.exception))
+
+        asyncio.run(_check_prefix_err())
+
+    def test_13_relative_root_and_custom_port_l1_cli_and_integrity(self):
+        import score_v4_daemon as sv4
+        from benchmark_measurement import local_asr_pool as asr
+        import stages
+
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            # 1) Relative --root discovery resolves to absolute paths cleanly
+            pdir = td_p / "providers" / "custom_agent"
+            (pdir / "live" / "c1").mkdir(parents=True)
+            rel_root = Path(os.path.relpath(td_p, Path.cwd()))
+            discovered = sv4.discover_provider_dirs(rel_root, ["custom_agent"])
+            self.assertTrue(discovered["custom_agent"].is_absolute())
+            self.assertEqual(discovered["custom_agent"], pdir.resolve())
+
+            # 2) local_asr_pool compares against resolved RUN even if RUN was set relative
+            wav_p = pdir / "clip.wav"
+            _write_tone_wav(wav_p, sample_count=8000, rate=16000)
+            old_run = asr.RUN
+            try:
+                asr.RUN = Path(os.path.relpath(pdir, Path.cwd()))
+                self.assertTrue(wav_p.resolve().is_relative_to(Path(asr.RUN).resolve()))
+            finally:
+                asr.RUN = old_run
+
+            # 3) Custom Port integrity passes without native-events.jsonl when input-sent.wav matches
+            rec = td_p / "rec"
+            rec.mkdir()
+            src_wav = td_p / "u0.wav"
+            raw_sha = _write_tone_wav(src_wav, sample_count=3200, rate=16000)
+            sc = {
+                "delivery_deadline_ms": 200,
+                "initial_user": {"utterance_id": "user-0", "audio": {"path": str(src_wav), "sha256": raw_sha, "sample_count": 3200}},
+                "followups": [],
+                "input_capture": {"reactive_utterance_ids": []},
+            }
+            (rec / "scenario.json").write_text(json.dumps(sc), encoding="utf-8")
+            (rec / "input-capture.json").write_text(json.dumps({
+                "sent_samples": {"user-0": 3200},
+                "frames": [{"capture_start_ms": 0, "capture_end_ms": 200, "source_spans": [
+                    {"utterance_id": "user-0", "source_sample_start": 0, "source_sample_end": 3200, "frame_sample_start": 0}
+                ]}],
+            }), encoding="utf-8")
+            import shutil
+            shutil.copyfile(src_wav, rec / "input-sent.wav")
+            trace = {"events": [{"type": "trace.closed", "t_ms": 200.0, "reason": "deadline",
+                                 "input_capture_complete": True, "tool_capture_complete": True, "playback_capture_complete": True}]}
+            res_custom = stages.integrity("my_custom_port", sc, rec, trace)
+            self.assertEqual(res_custom["state"], "CAPTURED")
+            with self.assertRaises(FileNotFoundError):
+                stages.integrity("gptlive", sc, rec, trace)
+
+        # 4) assess_l1_provider.py accepts custom provider names without choices restriction
+        res_cli = subprocess.run(
+            [sys.executable, str(TRACKB_ROOT / "l1_v3_240" / "assess_l1_provider.py"), "prepare", "--provider", "my_custom_port"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(res_cli.returncode, 0, res_cli.stderr + res_cli.stdout)
+        self.assertIn("[my_custom_port] PREPARE Whisper alignment: 0 cases", res_cli.stdout)
+
+    def test_14_legacy_v3_removed_and_v4_defaults_clean(self):
+        self.assertFalse((TRACKB_ROOT / "l23_v3_300").exists())
+        self.assertFalse((TRACKB_ROOT / "audio_manifest_540.json").exists())
+        self.assertTrue((TRACKB_ROOT / "v4_pipeline" / "assess_provider.py").is_file())
+        import assess_provider
+        self.assertEqual(Path(assess_provider.__file__).resolve(), (TRACKB_ROOT / "v4_pipeline" / "assess_provider.py").resolve())
+        import entry
+        from benchmark_measurement import io as bm_io
+        self.assertTrue(str(entry.CATALOGUE).endswith("l23_v4_300/scenarios_300_v4.json"))
+        self.assertTrue(str(bm_io.CATALOGUE).endswith("l23_v4_300/scenarios_300_v4.json"))
 
 
 if __name__ == "__main__":

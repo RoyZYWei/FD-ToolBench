@@ -7,8 +7,8 @@ from pathlib import Path
 if prefix_devices := os.environ.get("TRACKB_PREFIX_CUDA_VISIBLE_DEVICES"):
     os.environ["CUDA_VISIBLE_DEVICES"] = prefix_devices
 
+from benchmark_measurement.local_asr_pool import load_whisper_model
 from trackb import cpu_prefix_worker as worker
-from faster_whisper import WhisperModel
 
 root = Path(__file__).resolve().parents[2]
 worker.SLOTS = root / ".runtime/prefix-slots"
@@ -24,23 +24,13 @@ _local_flag = os.environ.get("TRACKB_ASR_LOCAL_ONLY", "").strip().lower()
 _local_only = (_local_flag in ("1", "true", "yes")) if _local_flag else Path(model_path).exists()
 _dev = os.environ.get("TRACKB_PREFIX_DEVICE", os.environ.get("TRACKB_ASR_DEVICE", "cuda"))
 _ct = os.environ.get("TRACKB_PREFIX_COMPUTE", "float16" if _dev == "cuda" else "int8")
-try:
-    worker.MODEL = WhisperModel(
-        model_path,
-        device=_dev,
-        compute_type=_ct,
-        local_files_only=_local_only,
-    )
-except Exception:
-    if _dev == "cuda":
-        worker.MODEL = WhisperModel(
-            model_path,
-            device="cpu",
-            compute_type="int8",
-            local_files_only=_local_only,
-        )
-    else:
-        raise
+worker.MODEL, _actual_dev, _actual_ct = load_whisper_model(
+    model_path,
+    device=_dev,
+    compute_type=_ct,
+    local_files_only=_local_only,
+    smoke_test_cuda=True,
+)
 
 
 def _transcribe_v19(pcm):

@@ -17,6 +17,15 @@ For Track B v4.0 dual-stream evaluation (`l23_v4_300`), pair `run_session` with:
   - `track_b/v4_pipeline/p4_v2_gate.py` (`P4V2GateController` + `make_patched_run_session`)
   - `track_b/v4_pipeline/score_v4_daemon.py` (`joint_rubric_v4` + `gemini-4-neon`)
 
+Recording layout for scoring a custom provider (`<my_agent>`) with built-in Track B scorers:
+  - Write `live/<CASE_ID>/receipt.json` (`{"state": "CAPTURED", ...}`) and
+    `live/<CASE_ID>/recording/{scenario.json, trace.json, audio.json, input-capture.json, input-sent.wav, output-*.wav}`
+    under `track_b/l1_v3_240/providers/<my_agent>/` (L1) and `track_b/l23_v4_300/providers/<my_agent>/` (L2/L3).
+  - Then score & aggregate directly:
+      python3 track_b/l1_v3_240/assess_l1_provider.py all --provider <my_agent> --judge-workers 4
+      python3 track_b/v4_pipeline/score_v4_daemon.py --root track_b/l23_v4_300 --providers <my_agent> --workers 4 --once
+      python3 fd_toolbench.py track-b report --provider <my_agent> --out results/<my_agent>_track_b_report.json
+
 Usage:
     # Verify imports and show Port integration summary
     python3 examples/track_b_custom_port.py

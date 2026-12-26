@@ -62,17 +62,17 @@ def _uncovered_audible_seconds(wav_path: Path, asr_val: dict, rms_thresh: float 
 
 def _ensure_gpu_whisper():
     if asr._model is None:
-        from faster_whisper import WhisperModel
         device = os.environ.get("TRACKB_ASR_DEVICE", "cuda")
         compute = os.environ.get("TRACKB_ASR_COMPUTE", "float16" if device == "cuda" else "int8")
-        local_only = asr.use_local_files_only(asr.MODEL_PATH) if hasattr(asr, "use_local_files_only") else Path(asr.MODEL_PATH).exists()
-        try:
-            asr._model = WhisperModel(asr.MODEL_PATH, device=device, compute_type=compute, local_files_only=local_only)
-        except Exception:
-            if device == "cuda":
-                asr._model = WhisperModel(asr.MODEL_PATH, device="cpu", compute_type="int8", local_files_only=local_only)
-            else:
-                raise
+        wm, actual_dev, actual_ct = asr.load_whisper_model(
+            asr.MODEL_PATH,
+            device=device,
+            compute_type=compute,
+            smoke_test_cuda=True,
+        )
+        asr._model = wm
+        asr._model_device = actual_dev
+        asr._model_compute = actual_ct
         asr._loaded_at = time.time()
 
 
@@ -131,9 +131,9 @@ def _transcribe_no_vad_fallback(clip: dict) -> dict:
                 silence_without_words=not text,
                 requested_model=asr.MODEL,
                 model=asr.MODEL,
-                endpoint="local://gpu-whisper-novad-fallback",
-                device="cuda",
-                compute_type="float16",
+                endpoint=f"local://{getattr(asr, '_model_device', 'cuda')}-whisper-novad-fallback",
+                device=getattr(asr, "_model_device", "cuda"),
+                compute_type=getattr(asr, "_model_compute", "float16"),
                 beam_size=3,
                 vad_filter=False,
                 word_timestamps_restored_to_source=True,
@@ -174,7 +174,7 @@ def _maybe_recover_vad_dropout(clip: dict, value: dict) -> dict:
 
 
 def prov_root(provider: str) -> Path:
-    return ROOT / "providers" / provider
+    return (ROOT / "providers" / provider).resolve()
 
 
 def prepare_one(provider: str, key: str, force: bool = False):
@@ -380,7 +380,7 @@ def judge_one(provider: str, key: str, case_row: dict, force: bool = False):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("action", choices=["prepare", "judge", "all"])
-    ap.add_argument("--provider", required=True, choices=["gptlive", "qwen", "seed"])
+    ap.add_argument("--provider", required=True, help="Provider directory under track_b/l1_v3_240/providers/ (built-in or custom Port)")
     ap.add_argument("--cases", nargs="*")
     ap.add_argument("--shard-idx", type=int, default=0)
     ap.add_argument("--shard-total", type=int, default=1)
@@ -391,7 +391,13 @@ def main():
     proot = prov_root(args.provider)
     cases_list = llm_client.read_json(ROOT / "cases_l1_240.json")
     cases_map = {c["id"]: c for c in cases_list}
-    ids = list(llm_client.read_json(proot / "freeze.json")["cases"])
+    freeze_path = proot / "freeze.json"
+    if freeze_path.is_file():
+        ids = list(llm_client.read_json(freeze_path)["cases"])
+    elif args.cases:
+        ids = [k for k in args.cases if k in cases_map]
+    else:
+        ids = [c["id"] for c in cases_list if (proot / "live" / c["id"] / "receipt.json").is_file()]
     if args.cases:
         wanted = set(args.cases)
         ids = [k for k in ids if k in wanted]

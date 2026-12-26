@@ -51,8 +51,6 @@ def available_case_ids(level: str, provider: str) -> list[str]:
 def verify(check_audio: bool = True):
     """Verify Track B scenario files (240 L1 v3.0 + 300 L2/L3 v4.0) and optionally all 874 input WAVs."""
     manifest_path = ROOT / "audio_manifest_540_v4.json"
-    if not manifest_path.is_file():
-        manifest_path = ROOT / "audio_manifest_540.json"
     manifest = read(manifest_path)
     for rel in (
         "l1_v3_240/cases_l1_240.json",

@@ -19,7 +19,6 @@ DEFAULT_V41_SUITE = REPO_ROOT / "coupled_e2e_50" / "e2e_suite_50_v42.json"
 sys.path[:0] = [
     str(HERE),
     str(BASE / "runtime_core" / "mechanism" / "workspace"),
-    str(BASE / "l23_v3_300"),
     str(BASE / "pipelines" / "l23_v3"),
     str(BASE / "pipelines" / "l1_v3"),
 ]

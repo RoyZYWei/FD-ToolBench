@@ -345,7 +345,6 @@ FD-ToolBench/
 │   ├── l23_v4_300/                     # 300 L2/L3 dual-stream scenarios (official v4.0 paper suite)
 │   ├── v4_pipeline/                    # Official v4.0 runner (run_l23_v4.py), P4-v2 gate, ListenerV20, Phase-2 verify & scorer
 │   ├── prompts/                        # Complete Stage 2 (EN/ZH), E2E-50 & open-model official control headers (Paper Table 16)
-│   ├── l23_v3_300/                     # Legacy v3.0 L2/L3 archive (backward compatibility)
 │   ├── pipelines/                      # L1 rubric, prompt builders & prefix ASR worker
 │   ├── runtime_core/                   # Causal MockToolController, Playback sink, provider adapters
 │   └── config/                         # Credential & env templates (*.example*)

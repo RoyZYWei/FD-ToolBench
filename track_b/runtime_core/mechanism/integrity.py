@@ -8,7 +8,7 @@ def pcm(path):
         assert (f.getnchannels(),f.getsampwidth())==(1,2)
         return f.readframes(f.getnframes()),f.getframerate()
 
-def verify_input(d):
+def verify_input(d, *, require_wire=True):
     d=Path(d);s=read(d/'scenario.json');capture=read(d/'input-capture.json');sources={}
     for u in [s['initial_user'],*s['followups']]:
         p=Path(u['audio']['path']);assert digest(p)==u['audio']['sha256']
@@ -37,11 +37,15 @@ def verify_input(d):
         if rate==16000:assert wire==sent
         else:assert all('source_sha256' in f for f in frames),'RESAMPLED_WIRE_WITHOUT_SOURCE_BINDING'
         wire_scope='Persisted wire PCM and per-frame source binding verified'
-    else:
+    elif (d/'native-events.jsonl').exists():
         # Qwen stores the exact PCM hash in each outgoing native append receipt.
         frames=[__import__('json').loads(line) for line in (d/'native-events.jsonl').read_text().splitlines()]
         frames=[f for f in frames if f.get('direction')=='client' and f.get('type')=='input_audio_buffer.append']
         assert len(frames)==len(blocks)
         assert all(f['pcm_sha256']==h(b) and f['pcm_bytes']==len(b) for f,b in zip(frames,blocks))
         wire_scope='Every submitted native append hash verified; no separate wire WAV'
+    elif not require_wire:
+        wire_scope='Persisted input-sent.wav source spans verified (custom Port; no separate wire log)'
+    else:
+        raise FileNotFoundError(f"Missing wire-input.wav or native-events.jsonl in {d}")
     return dict(valid=True,source_spans_exact=True,frames=len(blocks),sent_pcm_sha256=h(sent),wire_evidence=wire_scope)
