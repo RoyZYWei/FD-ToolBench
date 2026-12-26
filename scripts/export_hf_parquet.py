@@ -81,17 +81,30 @@ def build_track_b_l1_rows(demo_only: bool = False) -> List[Dict[str, Any]]:
     rows: List[Dict[str, Any]] = []
     for c in cases:
         cid = c["id"]
+        sc = sc_by_id.get(cid, {})
         if demo_only:
             wav = demo_map[cid]
+            fu_wavs = [None, None]
         else:
-            sc = sc_by_id.get(cid, {})
             rel_wav = ((sc.get("initial_user") or {}).get("audio") or {}).get("path", "")
             wav = tb_root / rel_wav if rel_wav else Path("")
             if not wav.is_file():
-                # Fallback via manifest search
                 raise FileNotFoundError(
-                    f"Missing Track B L1 WAV for {cid} ({wav}). Run `python3 fd_toolbench.py download-audio --track b`."
+                    f"Missing Track B L1 WAV for {cid} ({wav}). "
+                    "Run `python3 fd_toolbench.py download-audio --track b --source github --repo <OWNER>/FD-ToolBench --tag v1.0.0`."
                 )
+            fu_wavs = []
+            for fu in (sc.get("followups") or [])[:2]:
+                p_fu = (fu.get("audio") or {}).get("path", "")
+                w_fu = tb_root / p_fu if p_fu else Path("")
+                if not w_fu.is_file():
+                    raise FileNotFoundError(
+                        f"Missing Track B L1 followup WAV for {cid} ({w_fu}). "
+                        "Run `python3 fd_toolbench.py download-audio --track b --source github --repo <OWNER>/FD-ToolBench --tag v1.0.0`."
+                    )
+                fu_wavs.append(w_fu)
+            while len(fu_wavs) < 2:
+                fu_wavs.append(None)
         rows.append(
             {
                 "id": cid,
@@ -102,6 +115,8 @@ def build_track_b_l1_rows(demo_only: bool = False) -> List[Dict[str, Any]]:
                 "difficulty_tag": json.dumps(c.get("difficulty_tag", ""), ensure_ascii=False),
                 "scenario_title": c.get("scenario_title", ""),
                 "audio": _read_audio_struct(wav),
+                "audio_turn2": _read_audio_struct(fu_wavs[0]) if fu_wavs[0] is not None else None,
+                "audio_turn3": _read_audio_struct(fu_wavs[1]) if fu_wavs[1] is not None else None,
                 "user_turns": json.dumps(c.get("user_turns", []), ensure_ascii=False),
                 "tools": json.dumps(c.get("tools", []), ensure_ascii=False),
                 "ground_truth": json.dumps(c.get("ground_truth", {}), ensure_ascii=False),
@@ -193,7 +208,7 @@ def build_e2e50_rows(demo_only: bool = False) -> List[Dict[str, Any]]:
 
 BUILDERS = {
     "track_a": (build_track_a_rows, ["audio"]),
-    "track_b_l1": (build_track_b_l1_rows, ["audio"]),
+    "track_b_l1": (build_track_b_l1_rows, ["audio", "audio_turn2", "audio_turn3"]),
     "track_b_l23": (build_track_b_l23_rows, ["audio_turn1", "audio_turn2"]),
     "coupled_e2e_50": (build_e2e50_rows, ["audio"]),
 }
@@ -211,7 +226,7 @@ def write_hf_parquet(rows: List[Dict[str, Any]], audio_cols: List[str], out_path
 
     ds = Dataset.from_list(rows)
     for col in audio_cols:
-        if col in ds.column_names:
+        if col in ds.column_names and any(r.get(col) is not None for r in rows):
             ds = ds.cast_column(col, Audio(decode=False))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     ds.to_parquet(str(out_path))

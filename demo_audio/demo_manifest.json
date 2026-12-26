@@ -93,7 +93,7 @@
       "language": "en",
       "primary_metric": "USR_INTERRUPT",
       "rel_path": "track_b/travel-usr-05-int_user0.wav",
-      "original_rel_path": "l23_v3_300/inputs/79abb04ddb028e63b529268aac3b89c895dd32a8d8bdd710614fa4f69597b0f8.wav",
+      "original_rel_path": "l23_v4_300/inputs/b62055eeaafe675da002b4f0aab4496ca0d1c529216e348376c3ad309d8e3b5c.wav",
       "sha256": "fda4e00c321c8394188c826de7380ddb563e7728d594483bfc7e7efef36fe921",
       "duration_ms": 7360.0
     },
@@ -103,7 +103,7 @@
       "language": "zh-CN",
       "primary_metric": "USR_INTERRUPT",
       "rel_path": "track_b/travel-usr-01-int_user0.wav",
-      "original_rel_path": "l23_v3_300/inputs/f21991b0aa776640c34318ee6123382c31938d29b9e0a50740ec99b870063cc2.wav",
+      "original_rel_path": "l23_v4_300/inputs/f913c15631718533a1fdac5498f88693bafe06b7b4896bd6ea666f19225937ad.wav",
       "sha256": "8e82e87ce920b5b3fb4e3b82a98e8697ebee51fb41adff083b79b5f43c49bc29",
       "duration_ms": 4480.0
     }
