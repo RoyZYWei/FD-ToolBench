@@ -375,17 +375,26 @@ def stream_neon_json_v4(
     return parsed, raw
 
 
-def _model_matches(requested: str, returned: str) -> bool:
-    """Match requested vs gateway-returned model IDs, tolerating version suffixes and provider prefixes."""
-    if not requested or not returned:
-        return True
-    req = requested.strip().lower()
-    ret = returned.strip().lower()
-    if ret.startswith(req) or req.startswith(ret):
+def _model_matches(requested: str, returned: str, *, allow_empty: bool = False) -> bool:
+    """Strictly match requested vs gateway-returned/cached judge model IDs (prevents gpt-4o matching gpt-4o-mini)."""
+    req = (requested or "").strip().lower()
+    ret = (returned or "").strip().lower()
+    if not req or not ret:
+        return allow_empty
+    if req == ret:
         return True
     req_tail = req.rsplit("/", 1)[-1]
     ret_tail = ret.rsplit("/", 1)[-1]
-    return ret_tail.startswith(req_tail) or req_tail.startswith(ret_tail)
+    if req_tail == ret_tail:
+        return True
+    for base, full in ((req_tail, ret_tail), (ret_tail, req_tail)):
+        if full.startswith(base + "-") and full[len(base) + 1 : len(base) + 2].isdigit():
+            return True
+        if full.startswith(base + "@") or full.startswith(base + ":"):
+            return True
+    if {req_tail, ret_tail}.issubset({"deepseek-chat", "deepseek-flash", "deepseek-v3"}):
+        return True
+    return False
 
 
 def call_neon_with_retries(
@@ -422,7 +431,7 @@ def call_neon_with_retries(
                 breaker=active_breaker,
             )
             ret_model = raw.get("model") or ""
-            if model and ret_model and not _model_matches(model, ret_model):
+            if model and ret_model and not _model_matches(model, ret_model, allow_empty=True):
                 raise ValueError(f"Unexpected judge model: {ret_model} != {model}")
             if not isinstance(obs, dict):
                 raise ValueError("Non-dict JSON judge output")
@@ -997,7 +1006,7 @@ def run_phase2_v4_one(
     p2_out = score_dir / "phase2.json"
     if p2_out.exists() and not force:
         old = json.loads(p2_out.read_text(encoding="utf-8"))
-        if old.get("primary_judge_input_sha256") == payload_sha:
+        if old.get("primary_judge_input_sha256") == payload_sha and _model_matches(JUDGE_MODEL, old.get("judge_model") or "", allow_empty=False):
             return old
 
     p2_dir = score_dir / "phase2_artifacts"
@@ -1021,6 +1030,7 @@ def run_phase2_v4_one(
             "provider": prov,
             "case_id": cid,
             "primary_judge_input_sha256": payload_sha,
+            "judge_model": JUDGE_MODEL,
             "primary_pass": False,
             "verified_pass": False,
             "flipped": False,
@@ -1105,6 +1115,7 @@ def run_phase2_v4_one(
             "verified_pass": False,
             "flipped": False,
             "material_diff": False,
+            "judge_model": JUDGE_MODEL,
             "status": "BLIND_AUDIO_NOTES_SUSPECT",
             "slice_ms": [round(st_ms, 1), round(en_ms, 1)],
             "slice_duration_s": round(dur_s, 2),
@@ -1176,6 +1187,7 @@ def run_phase2_v4_one(
         "provider": prov,
         "case_id": cid,
         "primary_judge_input_sha256": payload_sha,
+        "judge_model": JUDGE_MODEL,
         "primary_pass": False,
         "verified_pass": verified_pass,
         "flipped": bool(verified_pass),
@@ -1228,10 +1240,18 @@ def judge_one_v4(
             if (
                 old.get("rubric_version") == RUBRIC_VERSION
                 and old.get("judge_input_sha256") == payload_sha
-                and _model_matches(JUDGE_MODEL, old.get("judge_model") or "")
-                and (not run_phase2 or not should_trigger_phase2_v4(old, ji=ji, obs=old_obs) or (score_dir / "phase2.json").exists())
+                and _model_matches(JUDGE_MODEL, old.get("judge_model") or "", allow_empty=False)
             ):
-                return old
+                if not run_phase2 or not should_trigger_phase2_v4(old, ji=ji, obs=old_obs):
+                    return old
+                p2_p = score_dir / "phase2.json"
+                if p2_p.exists():
+                    p2_old = json.loads(p2_p.read_text(encoding="utf-8"))
+                    if (
+                        p2_old.get("primary_judge_input_sha256") == payload_sha
+                        and _model_matches(JUDGE_MODEL, p2_old.get("judge_model") or "", allow_empty=False)
+                    ):
+                        return old
         except Exception:
             pass
 
@@ -1430,6 +1450,9 @@ def main():
     run_once = args.once or (not args.daemon)
     if args.daemon and args.force:
         raise SystemExit("ERROR: --force cannot be combined with --daemon (would re-judge every poll cycle)")
+    if not args.prepare_only and not args.no_phase2:
+        from phase2_audio_verify import require_ffmpeg_for_phase2
+        require_ffmpeg_for_phase2()
 
     if root.exists():
         (root / "score_v4_daemon.pid").write_text(str(os.getpid()), encoding="utf-8")
@@ -1492,14 +1515,17 @@ def main():
                         old = json.loads(sc_p.read_text(encoding="utf-8"))
                         if (
                             old.get("rubric_version") == RUBRIC_VERSION
-                            and _model_matches(JUDGE_MODEL, old.get("judge_model") or "")
+                            and _model_matches(JUDGE_MODEL, old.get("judge_model") or "", allow_empty=False)
                         ):
                             if args.no_phase2:
                                 continue
                             if p2_p.exists() and old.get("phase2_triggered"):
                                 try:
                                     p2_old = json.loads(p2_p.read_text(encoding="utf-8"))
-                                    if p2_old.get("primary_judge_input_sha256") == old.get("judge_input_sha256"):
+                                    if (
+                                        p2_old.get("primary_judge_input_sha256") == old.get("judge_input_sha256")
+                                        and _model_matches(JUDGE_MODEL, p2_old.get("judge_model") or "", allow_empty=False)
+                                    ):
                                         continue
                                 except Exception:
                                     pass

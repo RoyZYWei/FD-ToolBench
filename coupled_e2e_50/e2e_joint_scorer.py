@@ -145,17 +145,23 @@ def _active_judge_effort() -> str:
     return os.environ.get("TRACKB_LLM_EFFORT", JUDGE_EFFORT)
 
 
-def _model_matches(requested: str, returned: str) -> bool:
-    if not requested or not returned:
-        return True
-    req = requested.strip().lower()
-    ret = returned.strip().lower()
-    if ret.startswith(req) or req.startswith(ret):
+def _model_matches(requested: str, returned: str, *, allow_empty: bool = False) -> bool:
+    """Strictly match requested vs returned/cached judge model IDs (prevents gpt-4o matching gpt-4o-mini)."""
+    req = (requested or "").strip().lower()
+    ret = (returned or "").strip().lower()
+    if not req or not ret:
+        return allow_empty
+    if req == ret:
         return True
     req_tail = req.rsplit("/", 1)[-1]
     ret_tail = ret.rsplit("/", 1)[-1]
-    if ret_tail.startswith(req_tail) or req_tail.startswith(ret_tail):
+    if req_tail == ret_tail:
         return True
+    for base, full in ((req_tail, ret_tail), (ret_tail, req_tail)):
+        if full.startswith(base + "-") and full[len(base) + 1 : len(base) + 2].isdigit():
+            return True
+        if full.startswith(base + "@") or full.startswith(base + ":"):
+            return True
     if {req_tail, ret_tail}.issubset({"deepseek-chat", "deepseek-flash", "deepseek-v3"}):
         return True
     return False
@@ -175,11 +181,27 @@ def wilson_ci(k: int, n: int, z: float = 1.959963984540054) -> list[float] | Non
 # Stage 0: Evidence Prep (Whisper Word Alignment + Stateful Track A Replay)
 # ---------------------------------------------------------------------------
 def _recording_fingerprint(rec_dir: Path) -> dict[str, str]:
-    return {
-        f: file_sha256(rec_dir / f)
-        for f in ("trace.json", "audio.json", "input-capture.json", "scenario.json")
-        if (rec_dir / f).is_file()
-    }
+    fp: dict[str, str] = {}
+    for f in ("trace.json", "audio.json", "input-capture.json", "scenario.json"):
+        p = rec_dir / f
+        if p.is_file():
+            fp[f] = file_sha256(p)
+    wav_paths: set[Path] = set(rec_dir.glob("output-*.wav"))
+    audio_json = rec_dir / "audio.json"
+    if audio_json.is_file():
+        try:
+            clips = read_json(audio_json)
+            if isinstance(clips, list):
+                for c in clips:
+                    if isinstance(c, dict) and c.get("path"):
+                        wp = Path(c["path"])
+                        if wp.is_file():
+                            wav_paths.add(wp)
+        except Exception:
+            pass
+    for wp in sorted(wav_paths, key=lambda x: x.name):
+        fp[f"wav:{wp.name}"] = file_sha256(wp)
+    return fp
 
 
 def prepare_one_case(batch_dir: Path, case: dict, *, force: bool = False) -> dict:
@@ -441,7 +463,7 @@ def _call_truth_judge(dest: Path, system: str, payload: dict, max_tokens: int = 
                 max_tokens=max_tokens,
             )
             ret_model = raw.get("model") or ""
-            if ret_model and not _model_matches(model, ret_model):
+            if ret_model and not _model_matches(model, ret_model, allow_empty=True):
                 raise ValueError(f"Unexpected judge model: {ret_model} (expected {model})")
             if not isinstance(obs, dict):
                 raise ValueError("Non-dict judge output")
@@ -526,27 +548,32 @@ def eval_truth_one(
     }
     p_sha = hashlib.sha256(json.dumps(_compact_timing_only(payload), sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
     active_model = _active_judge_model()
+    res: dict[str, Any] | None = None
     if out_p.is_file() and not force:
         old = read_json(out_p)
-        if old.get("payload_sha") == p_sha and _model_matches(active_model, old.get("judge_model") or ""):
-            return old
+        if old.get("payload_sha") == p_sha and _model_matches(active_model, old.get("judge_model") or "", allow_empty=False):
+            needs_p2_upgrade = run_phase2 and bool(old.get("needs_secondary_asr_check")) and not bool(old.get("phase2_triggered"))
+            if not needs_p2_upgrade:
+                return old
+            res = dict(old)
 
-    obs, raw = _call_truth_judge(out_dir / "llm", TRUTH_SYSTEM, payload, max_tokens=16384)
-    res: dict[str, Any] = {
-        "id": cid,
-        "payload_sha": p_sha,
-        "judge_model": raw.get("model", active_model),
-        "primary_truth_consistent": bool(obs["truth_consistent"]),
-        "truth_consistent": bool(obs["truth_consistent"]),
-        "violation_type": obs["violation_type"],
-        "evidence_word_ids": obs.get("evidence_word_ids") or [],
-        "needs_secondary_asr_check": bool(obs.get("needs_secondary_asr_check", False)),
-        "reason_zh": obs.get("reason_zh", ""),
-        "phase2_triggered": False,
-        "phase2_flipped": False,
-    }
+    if res is None:
+        obs, raw = _call_truth_judge(out_dir / "llm", TRUTH_SYSTEM, payload, max_tokens=16384)
+        res = {
+            "id": cid,
+            "payload_sha": p_sha,
+            "judge_model": raw.get("model", active_model),
+            "primary_truth_consistent": bool(obs["truth_consistent"]),
+            "truth_consistent": bool(obs["truth_consistent"]),
+            "violation_type": obs["violation_type"],
+            "evidence_word_ids": obs.get("evidence_word_ids") or [],
+            "needs_secondary_asr_check": bool(obs.get("needs_secondary_asr_check", False)),
+            "reason_zh": obs.get("reason_zh", ""),
+            "phase2_triggered": False,
+            "phase2_flipped": False,
+        }
 
-    if run_phase2 and res["needs_secondary_asr_check"]:
+    if run_phase2 and res["needs_secondary_asr_check"] and not res.get("phase2_triggered"):
         ev_ids = [w for w in res["evidence_word_ids"] if w in words]
         window_ms = float(pub.get("observation_end_ms") or 115000.0)
         if ev_ids:
@@ -768,7 +795,10 @@ def judge_batch(
             cid = futs[fut]
             r = fut.result()
             sp = batch_dir / out_subdir / cid / "scored.json"
-            tb_map[cid] = read_json(sp) if sp.is_file() else {"b_pass": False, "verified_pass": False, "failure_category": r.get("status", "missing_evidence")}
+            if r.get("status") == "ok" and sp.is_file():
+                tb_map[cid] = read_json(sp)
+            else:
+                tb_map[cid] = {"b_pass": False, "verified_pass": False, "failure_category": r.get("status", "missing_evidence")}
             print(
                 f"[E2E50 Delivery] {cid} ({r.get('mode','?'):18s}) pass={r.get('verified_pass')} "
                 f"fc={r.get('failure_category')} p2={r.get('phase2_triggered')}/{r.get('phase2_flipped')}",
@@ -826,6 +856,14 @@ def aggregate_joint_report(
 ) -> dict:
     """Aggregate saved per-case Live Call, Delivery, and Truth artifacts into a Table 17 leaderboard report."""
     batch_dir = Path(batch_dir).resolve()
+    dedup_selected: list[dict] = []
+    seen_ids: set[str] = set()
+    for sc in selected:
+        if sc["id"] not in seen_ids:
+            seen_ids.add(sc["id"])
+            dedup_selected.append(sc)
+    selected = dedup_selected
+
     rows = []
     for sc in selected:
         cid = sc["id"]
@@ -837,17 +875,23 @@ def aggregate_joint_report(
 
         if tb_map is not None and cid in tb_map:
             tb = tb_map[cid]
+            tb_scored = tb.get("failure_category") not in ("missing_evidence", "missing_trackb_score")
         else:
             sp = batch_dir / out_subdir / cid / "scored.json"
             if not sp.is_file():
                 sp = batch_dir / "trackb_v4" / cid / "scored.json"
-            tb = read_json(sp) if sp.is_file() else {"b_pass": False, "verified_pass": False, "failure_category": "missing_trackb_score"}
+            tb_scored = sp.is_file()
+            tb = read_json(sp) if tb_scored else {"b_pass": False, "verified_pass": False, "failure_category": "missing_trackb_score"}
 
         if truth_map is not None and cid in truth_map:
             tr = truth_map[cid]
+            tr_scored = tr.get("violation_type") not in ("missing_truth", "incomplete")
         else:
             tp = batch_dir / "joint_truth" / cid / "truth.json"
-            tr = read_json(tp) if tp.is_file() else {"truth_consistent": False, "violation_type": "missing_truth"}
+            tr_scored = tp.is_file()
+            tr = read_json(tp) if tr_scored else {"truth_consistent": False, "violation_type": "missing_truth"}
+            if tr.get("violation_type") in ("missing_truth", "incomplete"):
+                tr_scored = False
 
         a_ok = ta.get("a_passed") is True
         b_ok = bool(tb.get("verified_pass", tb.get("b_pass", False)))
@@ -862,6 +906,8 @@ def aggregate_joint_report(
             "twin_group": sc["trackB_contract"].get("twin_group"),
             "twin_id": sc["trackB_contract"].get("twin_id"),
             "status": ta.get("status"),
+            "trackb_scored": tb_scored,
+            "truth_scored": tr_scored,
             "a_passed": a_ok,
             "a_errors": ta.get("a_errors") or [],
             "a_strict_timing_ok": ta.get("a_strict_timing_ok"),
@@ -904,9 +950,20 @@ def aggregate_joint_report(
     }
     twin_total = len(pair_rows)
     twin_joint = sum(1 for v in pair_rows.values() if v["joint_both"])
-    model_name = next((r["model"] for r in rows if r.get("model")), None)
-    prov_name = next((r["provider"] for r in rows if r.get("provider")), None)
+    providers_seen = sorted({str(r["provider"]) for r in rows if r.get("provider")})
+    models_seen = sorted({str(r["model"]) for r in rows if r.get("model")})
+    mixed_providers = (len(providers_seen) > 1) or (len(models_seen) > 1)
+    model_name = models_seen[0] if len(models_seen) == 1 else (",".join(models_seen) if models_seen else None)
+    prov_name = providers_seen[0] if len(providers_seen) == 1 else (",".join(providers_seen) if providers_seen else None)
     display_agent = agent_name or model_name or prov_name or batch_dir.name
+
+    canonical_ids = set(e2e_suite.ALL_50_CASES)
+    complete_50 = (
+        len(rows) == 50
+        and set(row_by_id.keys()) == canonical_ids
+        and not mixed_providers
+        and all(r["status"] == "completed" and r["trackb_scored"] and r["truth_scored"] for r in rows)
+    )
 
     leaderboard_entry = {
         "agent": display_agent,
@@ -929,7 +986,10 @@ def aggregate_joint_report(
         "agent": display_agent,
         "model": model_name,
         "provider": prov_name,
-        "complete_50": len(rows) == 50 and sum(1 for r in rows if r["status"] != "completed") == 0,
+        "providers_seen": providers_seen,
+        "models_seen": models_seen,
+        "mixed_providers": mixed_providers,
+        "complete_50": complete_50,
         "excluded_count": sum(1 for r in rows if r["status"] != "completed"),
         "leaderboard_entry": leaderboard_entry,
         "overall": overall,

@@ -626,7 +626,15 @@ async def capture_one_case_async(
     rc_p = run_dir / "receipt.json"
     if not force and rc_p.is_file():
         old_rc = read_json(rc_p)
-        if old_rc.get("state") == "CAPTURED" and (run_dir / "recording" / "trace.json").is_file() and (run_dir / "after.json").is_file():
+        expected_qwen_model = os.environ.get("TRACKB_QWEN_MODEL", PROVIDER_SPECS["qwen"]["model"]) if provider == "qwen" else None
+        model_ok = (expected_qwen_model is None) or (old_rc.get("model") == expected_qwen_model)
+        if (
+            old_rc.get("state") == "CAPTURED"
+            and old_rc.get("provider") == provider
+            and model_ok
+            and (run_dir / "recording" / "trace.json").is_file()
+            and (run_dir / "after.json").is_file()
+        ):
             return {"id": cid, "status": "SKIP_CAPTURED", "receipt": old_rc}
 
     InputsV42 = make_inputs_cls(v2g_mod)
@@ -823,7 +831,13 @@ async def capture_custom_port(
     rc_p = run_dir / "receipt.json"
     if not force and rc_p.is_file():
         old_rc = read_json(rc_p)
-        if old_rc.get("state") == "CAPTURED" and (run_dir / "recording" / "trace.json").is_file() and (run_dir / "after.json").is_file():
+        if (
+            old_rc.get("state") == "CAPTURED"
+            and old_rc.get("provider") == provider_name
+            and old_rc.get("model") == model_name
+            and (run_dir / "recording" / "trace.json").is_file()
+            and (run_dir / "after.json").is_file()
+        ):
             return {"id": cid, "status": "SKIP_CAPTURED", "receipt": old_rc}
 
     if run_dir.exists():

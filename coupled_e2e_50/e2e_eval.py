@@ -257,6 +257,9 @@ def main() -> None:
 
     if args.action in ("judge", "eval"):
         import e2e_joint_scorer
+        if not args.no_phase2:
+            from phase2_audio_verify import require_ffmpeg_for_phase2
+            require_ffmpeg_for_phase2()
 
         rep = e2e_joint_scorer.judge_batch(
             batch_dir,

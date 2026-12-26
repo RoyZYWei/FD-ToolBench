@@ -281,24 +281,34 @@ def prepare_one(provider: str, key: str, force: bool = False):
     return "prepared"
 
 
-def _model_matches(requested: str, returned: str) -> bool:
-    if not requested or not returned:
-        return True
-    req = requested.strip().lower()
-    ret = returned.strip().lower()
-    if ret.startswith(req) or req.startswith(ret):
+def _model_matches(requested: str, returned: str, *, allow_empty: bool = False) -> bool:
+    req = (requested or "").strip().lower()
+    ret = (returned or "").strip().lower()
+    if not req or not ret:
+        return allow_empty
+    if req == ret:
         return True
     req_tail = req.rsplit("/", 1)[-1]
     ret_tail = ret.rsplit("/", 1)[-1]
-    return ret_tail.startswith(req_tail) or req_tail.startswith(ret_tail)
+    if req_tail == ret_tail:
+        return True
+    for base, full in ((req_tail, ret_tail), (ret_tail, req_tail)):
+        if full.startswith(base + "-") and full[len(base) + 1 : len(base) + 2].isdigit():
+            return True
+        if full.startswith(base + "@") or full.startswith(base + ":"):
+            return True
+    if {req_tail, ret_tail}.issubset({"deepseek-chat", "deepseek-flash", "deepseek-v3"}):
+        return True
+    return False
 
 
 def judge_one(provider: str, key: str, case_row: dict, force: bool = False):
     proot = prov_root(provider)
     scored_p = proot / "judge_calls" / key / "scored.json"
+    active_model = llm_client._resolve_model() if hasattr(llm_client, "_resolve_model") else llm_client.MODEL
     if scored_p.exists() and not force:
         old = llm_client.read_json(scored_p)
-        if _model_matches(llm_client.MODEL, old.get("judge_model") or ""):
+        if _model_matches(active_model, old.get("judge_model") or "", allow_empty=False):
             return old
 
     ji_p = proot / "evidence" / key / "judge-input.json"

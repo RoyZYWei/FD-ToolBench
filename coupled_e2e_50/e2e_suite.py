@@ -77,10 +77,14 @@ def load_suite_by_id(suite_path: Path | None = None) -> dict[str, dict]:
 def normalize_case_ids(cases_arg: list[str] | None, default_ids: tuple[str, ...] = ALL_50_CASES) -> list[str]:
     if not cases_arg:
         return list(default_ids)
-    out = []
+    out: list[str] = []
+    seen: set[str] = set()
     for x in cases_arg:
         s = str(x).strip()
-        out.append(f"E2E50-{int(s):02d}" if s.isdigit() else s)
+        cid = f"E2E50-{int(s):02d}" if s.isdigit() else s
+        if cid not in seen:
+            seen.add(cid)
+            out.append(cid)
     return out
 
 

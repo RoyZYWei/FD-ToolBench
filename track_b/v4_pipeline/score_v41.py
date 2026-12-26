@@ -68,6 +68,7 @@ try:
         DIFF_GATE_SYSTEM,
         blind_transcribe_chunks,
         call_json_stream,
+        require_ffmpeg_for_phase2,
         slice_played_audio,
         wav_to_mp3_chunks,
     )
@@ -79,12 +80,13 @@ except ImportError:
             DIFF_GATE_SYSTEM,
             blind_transcribe_chunks,
             call_json_stream,
+            require_ffmpeg_for_phase2,
             slice_played_audio,
             wav_to_mp3_chunks,
         )
     except ImportError:
         BLIND_ASR_SYSTEM = BLIND_REJUDGE_ADDENDUM = DIFF_GATE_SYSTEM = None
-        slice_played_audio = wav_to_mp3_chunks = blind_transcribe_chunks = call_json_stream = None
+        slice_played_audio = wav_to_mp3_chunks = blind_transcribe_chunks = call_json_stream = require_ffmpeg_for_phase2 = None
 try:
     from benchmark_measurement.io import read, write
 except ImportError:
@@ -141,17 +143,23 @@ def _slim_listener_events(payload: dict) -> dict:
     return out
 
 
-def _model_matches(requested: str, returned: str) -> bool:
-    if not requested or not returned:
-        return True
-    req = requested.strip().lower()
-    ret = returned.strip().lower()
-    if ret.startswith(req) or req.startswith(ret):
+def _model_matches(requested: str, returned: str, *, allow_empty: bool = False) -> bool:
+    """Strictly match requested vs returned/cached judge model IDs (prevents gpt-4o matching gpt-4o-mini)."""
+    req = (requested or "").strip().lower()
+    ret = (returned or "").strip().lower()
+    if not req or not ret:
+        return allow_empty
+    if req == ret:
         return True
     req_tail = req.rsplit("/", 1)[-1]
     ret_tail = ret.rsplit("/", 1)[-1]
-    if ret_tail.startswith(req_tail) or req_tail.startswith(ret_tail):
+    if req_tail == ret_tail:
         return True
+    for base, full in ((req_tail, ret_tail), (ret_tail, req_tail)):
+        if full.startswith(base + "-") and full[len(base) + 1 : len(base) + 2].isdigit():
+            return True
+        if full.startswith(base + "@") or full.startswith(base + ":"):
+            return True
     if {req_tail, ret_tail}.issubset({"deepseek-chat", "deepseek-flash", "deepseek-v3"}):
         return True
     return False
@@ -178,7 +186,7 @@ def _call_neon_exact_rejudge(dest: Path, system: str, payload: dict, validator, 
                 max_tokens=max_tokens,
             )
             m = raw.get("model") or ""
-            if m and not _model_matches(JUDGE_MODEL, m):
+            if m and not _model_matches(JUDGE_MODEL, m, allow_empty=True):
                 raise ValueError(f"Unexpected judge model: {m}")
             if not isinstance(obs, dict):
                 raise ValueError("Non-dict judge output")
@@ -661,7 +669,7 @@ def run_phase2_one(batch_dir: Path, case: dict, data: dict, system: str, obs: di
     ji_sha = hashlib.sha256(json.dumps(_compact_timing_only(data), sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
     if out_p.exists() and not force:
         old = read(out_p)
-        if old.get("primary_sha") == ji_sha:
+        if old.get("primary_sha") == ji_sha and _model_matches(JUDGE_MODEL, old.get("judge_model") or "", allow_empty=False):
             return old
 
     p2_dir.mkdir(parents=True, exist_ok=True)
@@ -709,6 +717,7 @@ def run_phase2_one(batch_dir: Path, case: dict, data: dict, system: str, obs: di
         res = {
             "id": cid,
             "primary_sha": ji_sha,
+            "judge_model": JUDGE_MODEL,
             "primary_pass": False,
             "verified_pass": False,
             "flipped": False,
@@ -761,6 +770,7 @@ def run_phase2_one(batch_dir: Path, case: dict, data: dict, system: str, obs: di
         res = {
             "id": cid,
             "primary_sha": ji_sha,
+            "judge_model": JUDGE_MODEL,
             "primary_pass": False,
             "verified_pass": False,
             "flipped": False,
@@ -806,6 +816,7 @@ def run_phase2_one(batch_dir: Path, case: dict, data: dict, system: str, obs: di
     res = {
         "id": cid,
         "primary_sha": ji_sha,
+        "judge_model": JUDGE_MODEL,
         "primary_pass": False,
         "verified_pass": verified_pass,
         "flipped": bool(verified_pass),
@@ -851,7 +862,7 @@ def score_one_case(
         if (
             old_s.get("judge_input_sha256") == ji_sha
             and old_s.get("rubric_sha16") == rubric_sha
-            and _model_matches(JUDGE_MODEL, old_s.get("judge_model") or "")
+            and _model_matches(JUDGE_MODEL, old_s.get("judge_model") or "", allow_empty=False)
         ):
             obs = read(f_p)
             det = score_deterministic(case, data, obs)
@@ -942,6 +953,8 @@ def main():
     args = ap.parse_args()
 
     rubric_sha = verify_rubric_checksum()
+    if not args.no_phase2 and require_ffmpeg_for_phase2 is not None:
+        require_ffmpeg_for_phase2()
     batch_dir = Path(args.batch).resolve()
     suite_path = resolve_suite_path(args.suite)
     all_cases = read(suite_path)["scenarios"]

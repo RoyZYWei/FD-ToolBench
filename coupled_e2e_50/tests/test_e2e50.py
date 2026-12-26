@@ -11,6 +11,7 @@ import http.server
 import json
 import math
 import os
+import re
 import struct
 import sys
 import tempfile
@@ -307,13 +308,145 @@ class TestCoupledE2E50(unittest.TestCase):
         for p in removed_paths:
             self.assertFalse(p.exists(), f"Legacy file should be removed: {p}")
 
-        forbidden = ("/data/aizoo", "/home/aizoo", "track_B_beta", "142.252.")
+        forbidden_res = (
+            re.compile(r"/(?:data|home)/[a-z0-9_.-]+/"),
+            re.compile(r"\b142\.252\.\d+\.\d+\b"),
+            re.compile(r"\b10\.102\.\d+\.\d+\b"),
+            re.compile("track_B_" + "beta"),
+        )
         for py in E2E_ROOT.rglob("*.py"):
-            if py.name == Path(__file__).name:
-                continue
             txt = py.read_text(encoding="utf-8")
-            for tok in forbidden:
-                self.assertNotIn(tok, txt, f"Hardcoded host token {tok!r} found in {py}")
+            for pat in forbidden_res:
+                self.assertIsNone(pat.search(txt), f"Forbidden host pattern {pat.pattern!r} found in {py}")
+
+    def test_06_complete50_duplicate_id_and_mixed_provider_guards(self):
+        # Deduplication in normalize_case_ids prevents passing 50 copies of E2E50-01
+        deduped = e2e_suite.normalize_case_ids(["E2E50-01"] * 50)
+        self.assertEqual(deduped, ["E2E50-01"])
+
+        by_id = e2e_suite.load_suite_by_id()
+        sc1 = by_id["E2E50-01"]
+        sc2 = by_id["E2E50-02"]
+        with tempfile.TemporaryDirectory() as td:
+            bdir = Path(td)
+            ta_ok = {"id": "E2E50-01", "status": "completed", "a_passed": True, "a_errors": [], "provider": "gptlive", "model": "gpt-live"}
+            tb_ok = {"b_pass": True, "verified_pass": True}
+            tr_ok = {"truth_consistent": True, "violation_type": "none"}
+            # Even if caller passes 50 copies directly to aggregate_joint_report, complete_50 must be False
+            rep_dup = e2e_joint_scorer.aggregate_joint_report(
+                bdir,
+                [sc1] * 50,
+                ta_map={"E2E50-01": ta_ok},
+                tb_map={"E2E50-01": tb_ok},
+                truth_map={"E2E50-01": tr_ok},
+            )
+            self.assertEqual(rep_dup["overall"]["n"], 1)
+            self.assertFalse(rep_dup["complete_50"])
+
+            # Mixed providers in the same batch must be flagged
+            ta_other = dict(ta_ok, id="E2E50-02", provider="qwen", model="qwen3.8")
+            rep_mix = e2e_joint_scorer.aggregate_joint_report(
+                bdir,
+                [sc1, sc2],
+                ta_map={"E2E50-01": ta_ok, "E2E50-02": ta_other},
+                tb_map={"E2E50-01": tb_ok, "E2E50-02": tb_ok},
+                truth_map={"E2E50-01": tr_ok, "E2E50-02": tr_ok},
+            )
+            self.assertTrue(rep_mix["mixed_providers"])
+            self.assertEqual(rep_mix["providers_seen"], ["gptlive", "qwen"])
+
+    def test_07_judge_cache_strict_model_matching_and_truth_phase2_upgrade(self):
+        # Strict model matching: gpt-4o must NEVER match gpt-4o-mini or empty cache field
+        for fn in (sv41._model_matches, e2e_joint_scorer._model_matches):
+            self.assertFalse(fn("gpt-4o", "gpt-4o-mini"))
+            self.assertFalse(fn("gpt-4o-mini", "gpt-4o"))
+            self.assertFalse(fn("gemini-4-neon", ""))
+            self.assertTrue(fn("gpt-4o", "gpt-4o-2024-11-20"))
+            self.assertTrue(fn("gemini-4-neon", "google/gemini-4-neon"))
+            self.assertTrue(fn("deepseek-chat", "deepseek-flash"))
+
+        # Truth cache created with run_phase2=False must upgrade into Phase 2 when run_phase2=True
+        by_id = e2e_suite.load_suite_by_id()
+        sc1 = by_id["E2E50-01"]
+        with tempfile.TemporaryDirectory() as td, patch.dict(
+            os.environ, {"TRACKB_LLM_MODEL": "mock-judge"}
+        ):
+            bdir = Path(td)
+            ev_dir = bdir / "evidence" / "E2E50-01"
+            ev_dir.mkdir(parents=True, exist_ok=True)
+            pub = {
+                "observation_end_ms": 60000.0,
+                "clips": [{"whisper_words": [{"evidence_id": "w1", "text": "done", "played_ms": [1000.0, 1500.0]}]}],
+            }
+            e2e_capture.atomic_write_json(ev_dir / "public.json", pub)
+            ta_row = {
+                "status": "completed",
+                "calls": [],
+                "state_diff": {},
+                "after_state": {},
+                "before_state": {},
+            }
+            payload = {
+                "case_id": "E2E50-01",
+                "domain": sc1["environment"],
+                "title": sc1["title"],
+                "played_transcript": "done",
+                "words": {"w1": ["done", 1000.0, 1500.0]},
+                "executed_calls": [],
+                "state_diff": {},
+                "state_after": {},
+                "state_before": {},
+            }
+            p_sha = hashlib.sha256(
+                json.dumps(e2e_joint_scorer._compact_timing_only(payload), sort_keys=True, ensure_ascii=False).encode()
+            ).hexdigest()[:16]
+            e2e_capture.atomic_write_json(
+                bdir / "joint_truth" / "E2E50-01" / "truth.json",
+                {
+                    "id": "E2E50-01",
+                    "payload_sha": p_sha,
+                    "judge_model": "mock-judge",
+                    "primary_truth_consistent": False,
+                    "truth_consistent": False,
+                    "violation_type": "fabricated_write",
+                    "evidence_word_ids": ["w1"],
+                    "needs_secondary_asr_check": True,
+                    "reason_zh": "cached without phase2",
+                    "phase2_triggered": False,
+                    "phase2_flipped": False,
+                },
+            )
+            called_slice = []
+
+            def _fake_slice(*args, **kwargs):
+                called_slice.append(args)
+                return b"", 0.0
+
+            with patch.object(e2e_joint_scorer, "slice_played_audio", side_effect=_fake_slice):
+                upgraded = e2e_joint_scorer.eval_truth_one(bdir, sc1, ta_row, force=False, run_phase2=True)
+            self.assertEqual(len(called_slice), 1)
+            self.assertTrue(upgraded["phase2_triggered"])
+
+    def test_08_wav_fingerprint_missing_evidence_and_upfront_ffmpeg(self):
+        # WAV change must invalidate _recording_fingerprint
+        with tempfile.TemporaryDirectory() as td:
+            rec_dir = Path(td) / "recording"
+            rec_dir.mkdir(parents=True)
+            (rec_dir / "trace.json").write_text("{}", encoding="utf-8")
+            wav_p = rec_dir / "output-000.wav"
+            _write_tone_wav(wav_p, sample_rate=24000, duration_s=0.1, freq_hz=440.0)
+            fp1 = e2e_joint_scorer._recording_fingerprint(rec_dir)
+            _write_tone_wav(wav_p, sample_rate=24000, duration_s=0.1, freq_hz=880.0)
+            fp2 = e2e_joint_scorer._recording_fingerprint(rec_dir)
+            self.assertIn("wav:output-000.wav", fp1)
+            self.assertNotEqual(fp1, fp2)
+
+        # Missing ffmpeg fails fast via require_ffmpeg_for_phase2
+        import phase2_audio_verify as p2v
+        with patch.object(p2v.shutil, "which", return_value=None):
+            with self.assertRaises(RuntimeError) as ctx:
+                p2v.require_ffmpeg_for_phase2()
+            self.assertIn("--no-phase2", str(ctx.exception))
 
 
 if __name__ == "__main__":

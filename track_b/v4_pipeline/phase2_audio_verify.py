@@ -18,6 +18,7 @@ import io
 import json
 import pathlib
 import random
+import shutil
 import subprocess
 import time
 import urllib.error
@@ -57,6 +58,15 @@ BLIND_REJUDGE_ADDENDUM = (
     "但所有时间戳边界（`notice_start`/`notice_end`/`first_substantive_claim_ms`）仍必须严格引用原词级时间轴，"
     "且绝不得将音频截断处之后未播出的内容视为已说出。\n"
 )
+
+
+def require_ffmpeg_for_phase2() -> None:
+    """Fail fast before judging if Phase 2 blind audio verification is enabled without `ffmpeg`."""
+    if not shutil.which("ffmpeg"):
+        raise RuntimeError(
+            "Phase 2 blind audio verification requires `ffmpeg` in PATH. "
+            "Install `ffmpeg` or re-run with `--no-phase2`."
+        )
 
 
 def find_source_json(ev_dir: pathlib.Path, tier: str = "", cid: str = "") -> pathlib.Path:
