@@ -11,6 +11,7 @@
     much: "#D85519", tool: "#1D2142", stage1: "#3169D6", stage2: "#C5458C", ink: "#1D2142"
   };
   var STAGE_NAME = { 1: "Live tool calling", 2: "Result delivery", 0: "Both stages" };
+  var FONT = "Inter, system-ui, sans-serif", TNUM = "font-variant-numeric: tabular-nums";
   var ICON = { user: "assets/icons/user.svg", other: "assets/icons/other.svg", radio: "assets/icons/radio.svg",
                agent: "assets/icons/agent.svg", tool: "assets/icons/tool.svg" };
 
@@ -35,9 +36,15 @@
   }
 
   /* ---------------------------------------------------------------- navigation */
+  /* the bar stays clear over the dark hero and turns white just before it reaches the stats card */
   var nav = document.querySelector(".nav");
-  function onScroll() { nav.classList.toggle("scrolled", window.scrollY > 8); }
+  var hero = document.getElementById("hero");
+  function onScroll() {
+    var edge = hero ? hero.offsetHeight - 160 : 8;
+    nav.classList.toggle("solid", window.scrollY > edge);
+  }
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
   onScroll();
   var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
   if ("IntersectionObserver" in window) {
@@ -48,6 +55,36 @@
       });
     }, { rootMargin: "-40% 0px -55% 0px" });
     links.forEach(function (a) { var s = document.querySelector(a.getAttribute("href")); if (s) io.observe(s); });
+  }
+
+  /* ---------------------------------------------------------------- names that never break at their hyphen */
+  var NAME_RE = /FD-ToolBench|GPT-Live|MOSS-Live|Qwen3\.8-Omni-Flash/g;
+  function keepNames(root) {
+    if (!root || !document.createTreeWalker) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentNode;
+        if (!p || (p.closest && p.closest("pre, code, svg, script, .nw, .chip"))) return NodeFilter.FILTER_REJECT;
+        /* a span inside a flex or grid box would become its own column, so those boxes keep their text as it is */
+        var d = window.getComputedStyle(p).display;
+        if (d.indexOf("flex") >= 0 || d.indexOf("grid") >= 0) return NodeFilter.FILTER_REJECT;
+        NAME_RE.lastIndex = 0;
+        return NAME_RE.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+      }
+    });
+    var found = [];
+    while (walker.nextNode()) found.push(walker.currentNode);
+    found.forEach(function (n) {
+      var s = n.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+      NAME_RE.lastIndex = 0;
+      while ((m = NAME_RE.exec(s))) {
+        if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+        frag.appendChild(el("span", "nw", m[0]));
+        last = m.index + m[0].length;
+      }
+      if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+      n.parentNode.replaceChild(frag, n);
+    });
   }
 
   /* ---------------------------------------------------------------- copy buttons */
@@ -69,6 +106,65 @@
       }, function () {});
     });
   });
+
+  /* ---------------------------------------------------------------- enlarged figures */
+  var layer = document.getElementById("zoom-layer");
+  var zBody = document.getElementById("zoom-body");
+  var zTitle = document.getElementById("zoom-title");
+  var zClose = document.getElementById("zoom-close");
+  var zHint = document.getElementById("zoom-hint");
+  var zReturn = null;
+  /* the copy gets its own ids, so its clip paths and gradients never point back into the page */
+  function reid(svg) {
+    var map = {};
+    Array.prototype.forEach.call(svg.querySelectorAll("[id]"), function (n) { map[n.id] = "z-" + n.id; n.id = map[n.id]; });
+    Array.prototype.forEach.call(svg.querySelectorAll("*"), function (n) {
+      Array.prototype.forEach.call(n.attributes, function (a) {
+        var v = a.value;
+        if (v.indexOf("url(#") >= 0) v = v.replace(/url\(#([^)]+)\)/g, function (m, id) { return map[id] ? "url(#" + map[id] + ")" : m; });
+        if ((a.name === "href" || a.name === "xlink:href") && v.charAt(0) === "#" && map[v.slice(1)]) v = "#" + map[v.slice(1)];
+        if (v !== a.value) n.setAttribute(a.name, v);
+      });
+    });
+    return svg;
+  }
+  function openZoom(fig) {
+    var svg = fig.querySelector(".frame svg");
+    if (!svg || !layer) return;
+    var sheet = el("div", "sheet");
+    sheet.appendChild(reid(svg.cloneNode(true)));
+    while (zBody.firstChild) zBody.removeChild(zBody.firstChild);
+    zBody.appendChild(sheet);
+    var cap = fig.querySelector("figcaption b");
+    zTitle.textContent = cap ? cap.textContent.replace(/\.$/, "") : "Figure";
+    zReturn = document.activeElement;
+    layer.hidden = false;
+    document.body.classList.add("zooming");
+    zBody.scrollLeft = 0;
+    if (zHint) zHint.hidden = zBody.scrollWidth <= zBody.clientWidth + 1;  /* only when the figure is wider than the screen */
+    zClose.focus();
+  }
+  function closeZoom() {
+    if (!layer || layer.hidden) return;
+    layer.hidden = true;
+    while (zBody.firstChild) zBody.removeChild(zBody.firstChild);
+    document.body.classList.remove("zooming");
+    if (zReturn && zReturn.focus) zReturn.focus();
+  }
+  if (layer) {
+    Array.prototype.forEach.call(document.querySelectorAll(".figure"), function (fig) {
+      var b = fig.querySelector(".zoom"), f = fig.querySelector(".frame");
+      if (b) b.addEventListener("click", function () { openZoom(fig); });
+      if (f) f.addEventListener("click", function () { openZoom(fig); });
+    });
+    zClose.addEventListener("click", closeZoom);
+    layer.addEventListener("click", function (ev) { if (ev.target === layer || ev.target === zBody) closeZoom(); });
+    document.addEventListener("keydown", function (ev) {
+      if (layer.hidden) return;
+      if (ev.key === "Escape") { ev.preventDefault(); closeZoom(); }
+      else if (ev.key === "Tab") { ev.preventDefault(); zClose.focus(); }
+    });
+  }
 
   /* ---------------------------------------------------------------- audio player with waveform */
   var ALPH = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
@@ -205,7 +301,7 @@
 
     (clip.pauses || []).forEach(function (p) {
       svg.appendChild(sv("rect", { x: X(p[0]), y: 2, width: Math.max(2, X(p[1]) - X(p[0])), height: BOT + 4, rx: 4, fill: "#E3E6EF" }));
-      var tx = sv("text", { x: (X(p[0]) + X(p[1])) / 2, y: 17, "text-anchor": "middle", "font-family": "DM Mono, monospace", "font-size": "11.5", fill: "#5F6687" });
+      var tx = sv("text", { x: (X(p[0]) + X(p[1])) / 2, y: 17, "text-anchor": "middle", "font-family": FONT, "font-size": "12", "font-weight": "600", fill: "#4D5375", style: TNUM });
       tx.textContent = p[2];
       svg.appendChild(tx);
     });
@@ -240,7 +336,7 @@
     for (var tt = 0; tt <= dur + 0.001; tt += tickEvery) {
       var tx2 = X(tt);
       var anchor = tt === 0 ? "start" : (tx2 > W - 18 ? "end" : "middle");
-      var lab = sv("text", { x: tx2, y: H - 3, "text-anchor": anchor, "font-family": "DM Mono, monospace", "font-size": "11", fill: "#757C9B" });
+      var lab = sv("text", { x: tx2, y: H - 3, "text-anchor": anchor, "font-family": FONT, "font-size": "11.5", fill: "#636988", style: TNUM });
       lab.textContent = fmt(tt);
       svg.appendChild(lab);
     }
@@ -541,6 +637,7 @@
     demoEl.appendChild(body);
     demoEl.appendChild(renderOutcomes(v.outcomes));
     player.mount(playerHost);
+    keepNames(demoEl);
   }
 
   /* a link such as index.html#demo=speak&v=2 opens that demo and version */
@@ -561,7 +658,7 @@
     buildNav();
     select(state.id, false);
     if (linked) {
-      var sec = document.getElementById("listen");
+      var sec = document.getElementById("examples");
       if (sec) setTimeout(function () { sec.scrollIntoView(); }, 0);
     }
     navEl.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest(".tab")) toHash(); });
@@ -686,7 +783,7 @@
     renderGap.W = W;
     while (chartEl.firstChild) chartEl.removeChild(chartEl.firstChild);
     var narrow = W < 560;
-    var LEFT = narrow ? 128 : 168, RIGHT = 14, TOPPAD = 30, ROW = 34, GH = 34;
+    var LEFT = narrow ? 142 : 168, RIGHT = 14, TOPPAD = 30, ROW = 34, GH = 34;
     var live = B.live.rows, del = B.delivery.rows;
     var groups = [["direct", "Direct agents"], ["delegated", "Delegated agents"]].map(function (g) {
       return { label: g[1], agents: D.agents.filter(function (a) { return a.type === g[0]; })
@@ -698,16 +795,17 @@
     var X = function (v) { return LEFT + v / 100 * (W - LEFT - RIGHT); };
     [0, 25, 50, 75, 100].forEach(function (v) {
       svg.appendChild(sv("line", { x1: X(v), x2: X(v), y1: TOPPAD - 8, y2: H - 6, stroke: "#EDEFF6", "stroke-width": 1 }));
+      if (narrow && v % 50) return;  /* on a phone only 0, 50 and 100% are labelled, so the labels never touch */
       var t = sv("text", { x: X(v), y: 14, "text-anchor": v === 100 ? "end" : v === 0 ? "start" : "middle",
-        "font-family": "DM Mono, monospace", "font-size": "11.5", fill: "#757C9B" });
+        "font-family": FONT, "font-size": "12", fill: "#636988", style: TNUM });
       t.textContent = v === 100 ? "100%" : String(v);
       svg.appendChild(t);
     });
     var tip = el("div", "tip");
     var y = TOPPAD;
     groups.forEach(function (g) {
-      var gl = sv("text", { x: 0, y: y + 22, "font-family": "DM Mono, monospace", "font-size": "12", fill: "#5F6687" });
-      gl.textContent = g.label;
+      var gl = sv("text", { x: 0, y: y + 22, "font-family": FONT, "font-size": narrow ? "10.5" : "11.5", "font-weight": "700", "letter-spacing": narrow ? ".6" : "1", fill: "#636988" });
+      gl.textContent = g.label.toUpperCase();
       svg.appendChild(gl);
       y += GH;
       g.agents.forEach(function (a) {
@@ -716,7 +814,7 @@
         gEl.style.outline = "none";
         var hit = sv("rect", { x: 0, y: y, width: W, height: ROW, fill: "transparent" });
         gEl.appendChild(hit);
-        var name = sv("text", { x: 0, y: cy + 5, "font-family": "Figtree, sans-serif", "font-size": narrow ? "13.5" : "14.5", fill: "#1D2142" });
+        var name = sv("text", { x: 0, y: cy + 5, "font-family": FONT, "font-size": narrow ? "13" : "14.5", "font-weight": "500", fill: "#1D2142" });
         name.textContent = a.name;
         gEl.appendChild(name);
         gEl.appendChild(sv("line", { x1: X(Math.min(l, d)), x2: X(Math.max(l, d)), y1: cy, y2: cy, stroke: "#D3D7E4", "stroke-width": 2, "stroke-linecap": "round" }));
@@ -750,4 +848,6 @@
     if ("ResizeObserver" in window) new ResizeObserver(function () { renderGap(); }).observe(chartEl);
     else window.addEventListener("resize", renderGap);
   }
+
+  keepNames(document.querySelector("main"));
 })();
