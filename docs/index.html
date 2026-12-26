@@ -1,777 +1,345 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>FD-ToolBench — Full-Duplex Voice Agent Tool-Use Benchmark</title>
-<style>
-  :root {
-    --bg: #f8fafc;
-    --surface: #ffffff;
-    --surface-alt: #f1f5f9;
-    --text: #0f172a;
-    --muted: #475569;
-    --border: #e2e8f0;
-    --primary: #2563eb;
-    --primary-soft: #eff6ff;
-    --stage1: #15803d;
-    --stage1-bg: #f0fdf4;
-    --stage2: #6d28d9;
-    --stage2-bg: #f5f3ff;
-    --e2e: #b45309;
-    --e2e-bg: #fffbeb;
-    --pass-bg: #dcfce7;
-    --pass-fg: #166534;
-    --fail-bg: #fee2e2;
-    --fail-fg: #991b1b;
-    --radius: 12px;
-    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-  }
-  a { color: var(--primary); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-
-  /* Header / Hero */
-  header.hero {
-    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-    border-bottom: 1px solid var(--border);
-    padding: 52px 0 40px;
-    text-align: center;
-  }
-  .badge-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-  .pill {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 12px; font-weight: 600; padding: 4px 11px; border-radius: 999px;
-    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-  }
-  .pill.s1 { color: var(--stage1); background: var(--stage1-bg); border-color: #bbf7d0; }
-  .pill.s2 { color: var(--stage2); background: var(--stage2-bg); border-color: #ddd6fe; }
-  .pill.e2e { color: var(--e2e); background: var(--e2e-bg); border-color: #fde68a; }
-  h1 {
-    font-size: clamp(28px, 4.2vw, 42px);
-    line-height: 1.18; margin: 0 auto 14px; max-width: 900px; letter-spacing: -0.02em;
-  }
-  .subtitle {
-    font-size: 17px; color: var(--muted); max-width: 780px; margin: 0 auto 22px;
-  }
-  .authors { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
-  .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 7px;
-    padding: 9px 16px; border-radius: 9px; font-size: 14px; font-weight: 600;
-    border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    box-shadow: var(--shadow); cursor: pointer; transition: transform .12s ease, border-color .12s ease;
-  }
-  .btn:hover { text-decoration: none; transform: translateY(-1px); border-color: #94a3b8; }
-  .btn.primary { background: var(--text); color: #fff; border-color: var(--text); }
-  .btn.primary:hover { background: #1e293b; }
-
-  .stats-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px; max-width: 920px; margin: 0 auto;
-  }
-  .stat-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 14px 16px; box-shadow: var(--shadow);
-  }
-  .stat-num { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
-  .stat-lbl { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-
-  /* Sections */
-  section { padding: 44px 0 12px; }
-  h2 { font-size: 24px; margin: 0 0 8px; letter-spacing: -0.015em; }
-  .sec-desc { color: var(--muted); font-size: 15px; margin: 0 0 22px; max-width: 820px; }
-
-  /* Tabs & Filter Controls */
-  .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
-  .tabs { display: inline-flex; flex-wrap: wrap; gap: 6px; background: var(--surface-alt); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
-  .tab {
-    border: 0; background: transparent; padding: 7px 14px; border-radius: 7px;
-    font-size: 13.5px; font-weight: 600; color: var(--muted); cursor: pointer;
-  }
-  .tab.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
-
-  /* Audio Demo Cards */
-  .demo-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
-  .demo-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 20px 22px; box-shadow: var(--shadow);
-  }
-  .demo-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
-  .demo-title { font-size: 17px; font-weight: 700; margin: 0; }
-  .demo-meta { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tag { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 6px; text-transform: uppercase; letter-spacing: .02em; }
-  .tag.s1 { background: var(--stage1-bg); color: var(--stage1); }
-  .tag.s2 { background: var(--stage2-bg); color: var(--stage2); }
-  .tag.e2e { background: var(--e2e-bg); color: var(--e2e); }
-  .tag.neutral { background: var(--surface-alt); color: var(--muted); }
-
-  .pair-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin: 12px 0; }
-  .clip-box {
-    background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px;
-  }
-  .clip-label { font-size: 13px; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  audio { width: 100%; height: 36px; margin: 4px 0 8px; }
-  .transcript {
-    font-size: 13.5px; color: #1e293b; background: #fff; border: 1px solid var(--border);
-    border-radius: 8px; padding: 10px 12px; margin: 8px 0;
-  }
-  .hl-pause { background: #fef3c7; color: #92400e; font-weight: 700; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
-  .hl-other { background: #fce7f3; color: #9d174d; font-weight: 600; padding: 1px 5px; border-radius: 4px; }
-  .hl-key { background: #dbeafe; color: #1e40af; font-weight: 600; padding: 1px 5px; border-radius: 4px; }
-
-  .contract-line { font-size: 13px; color: var(--muted); margin: 8px 0 10px; }
-  .contract-line code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 12px; background: var(--surface-alt); padding: 2px 6px; border-radius: 5px; color: #0f172a;
-  }
-
-  .verdict-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
-  .verdict-lbl { font-size: 12px; font-weight: 600; color: var(--muted); margin-right: 4px; }
-  .vbadge { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; }
-  .vbadge.pass { background: var(--pass-bg); color: var(--pass-fg); }
-  .vbadge.fail { background: var(--fail-bg); color: var(--fail-fg); }
-
-  /* Leaderboard Table */
-  .table-wrap {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    overflow-x: auto; box-shadow: var(--shadow);
-  }
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-  thead th {
-    background: var(--surface-alt); color: var(--text); font-weight: 700;
-    padding: 11px 10px; text-align: right; border-bottom: 1px solid var(--border);
-    white-space: nowrap; cursor: pointer; user-select: none;
-  }
-  thead th:first-child, thead th:nth-child(2) { text-align: left; }
-  thead th:hover { background: #e2e8f0; }
-  thead th .sort-ind { font-size: 10px; margin-left: 3px; opacity: .6; }
-  tbody td { padding: 10px; text-align: right; border-bottom: 1px solid #f1f5f9; white-space: nowrap; }
-  tbody td:first-child, tbody td:nth-child(2) { text-align: left; }
-  tbody tr:hover { background: #f8fafc; }
-  .agent-name { font-weight: 700; }
-  .arch-chip { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
-  .arch-chip.direct { background: #ecfeff; color: #0e7490; }
-  .arch-chip.deleg { background: #eef2ff; color: #4338ca; }
-  .best-val { font-weight: 800; color: var(--primary); }
-  .na-val { color: #94a3b8; }
-  .bar-cell { display: inline-flex; align-items: center; gap: 7px; justify-content: flex-end; }
-  .bar-track { width: 46px; height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
-  .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
-  .table-note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
-
-  /* Code / BibTeX */
-  .code-card {
-    background: #0f172a; color: #e2e8f0; border-radius: var(--radius);
-    padding: 16px 18px; position: relative; overflow-x: auto;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 13px; line-height: 1.55; margin-bottom: 16px;
-  }
-  .copy-btn {
-    position: absolute; top: 10px; right: 10px;
-    background: rgba(255,255,255,0.12); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer;
-  }
-  .copy-btn:hover { background: rgba(255,255,255,0.22); }
-
-  footer {
-    margin-top: 48px; padding: 28px 0 40px; border-top: 1px solid var(--border);
-    color: var(--muted); font-size: 13px; text-align: center;
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FD-ToolBench: Benchmarking Full-Duplex Voice Agents Across Live Tool Calling and Asynchronous Result Delivery</title>
+<meta name="description" content="FD-ToolBench tests full-duplex voice agents on 1,420 spoken scenarios: live tool calling while the user is still talking, and delivering tool results that arrive mid-conversation.">
+<meta property="og:title" content="FD-ToolBench">
+<meta property="og:description" content="Benchmarking full-duplex voice agents across live tool calling and asynchronous result delivery.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
-<header class="hero">
+<!--
+  Before release, replace the placeholders:
+    <OWNER>      GitHub owner of the FD-ToolBench repository
+    <ORG>        Hugging Face organization of the dataset
+    <PAPER_URL>  link to the paper
+  and add the author list where the comment in the hero says so.
+-->
+
+<header class="nav">
   <div class="wrap">
-    <div class="badge-row">
-      <span class="pill">Release 2026.12.25-final</span>
-      <span class="pill s1">Stage 1 · Track A (880, v3.2)</span>
-      <span class="pill s2">Stage 2 · Track B (540, v4.0)</span>
-      <span class="pill e2e">Coupled E2E-50 (50, v4.2)</span>
-    </div>
-    <h1>FD-ToolBench</h1>
-    <p class="subtitle">
-      Benchmarking Full-Duplex Voice Agents Across <strong>Live Tool Calling</strong> and <strong>Asynchronous Result Delivery</strong>
-    </p>
-    <p class="authors">FD-ToolBench Authors · Apache 2.0 (Code) &amp; CC BY 4.0 (Data &amp; Audio)</p>
-
-    <div class="cta-row">
-      <a class="btn primary" href="#demos">&#9654; Listen to Audio Demos</a>
-      <a class="btn" href="#leaderboard">&#127942; 11-Agent Leaderboard</a>
-      <a class="btn" href="https://github.com/<OWNER>/FD-ToolBench" target="_blank" rel="noopener">GitHub Repo</a>
-      <a class="btn" href="https://huggingface.co/datasets/<ORG>/FD-ToolBench" target="_blank" rel="noopener">Hugging Face Dataset</a>
-      <a class="btn" href="#quickstart">Quickstart &amp; Cite</a>
-    </div>
-
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-num">1,420 + 50</div>
-        <div class="stat-lbl">Core + Coupled E2E Scenarios</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">7 Decisions</div>
-        <div class="stat-lbl">What / Whether / When / Whose / Report / Timing / Continue</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">132 Tools</div>
-        <div class="stat-lbl">4 Stateful Deterministic Mock Envs</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">11 Agents</div>
-        <div class="stat-lbl">5 Direct + 6 Delegated Systems</div>
-      </div>
-    </div>
+    <a class="brand" href="#top" aria-label="FD-ToolBench, back to top">
+      <svg viewBox="0 0 23 20" aria-hidden="true"><g stroke-linecap="round" stroke-width="2.4"><path d="M1.6 7.5v5" stroke="#3169D6"/><path d="M4.9 5v10" stroke="#6B5DD6"/><path d="M8.2 2v16" stroke="#9153C8"/><path d="M11.5 6v8" stroke="#AE4BAF"/><path d="M14.8 3.5v13" stroke="#C5458C"/><path d="M18.1 7v6" stroke="#D5475E"/><path d="M21.4 5.5v9" stroke="#D85519"/></g></svg>
+      FD-ToolBench
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#benchmark">Benchmark</a>
+      <a href="#listen">Listen</a>
+      <a href="#findings">Findings</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#start">Get started</a>
+      <a href="#cite">Cite</a>
+    </nav>
+    <a class="nav-git" href="https://github.com/<OWNER>/FD-ToolBench" rel="noopener">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5.5L2.5 10 7 14.5M13 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Code
+    </a>
   </div>
 </header>
 
-<main class="wrap">
+<main id="top">
 
-  <!-- AUDIO DEMOS -->
-  <section id="demos">
-    <h2>Interactive Audio Demos</h2>
-    <p class="sec-desc">
-      Listen directly to real streaming scenarios from <strong>FD-ToolBench</strong> alongside the actual verdicts of evaluated commercial and open-source full-duplex voice agents.
-    </p>
+<section class="hero" aria-labelledby="title">
+  <div class="wrap">
+    <p class="kicker">Anonymous ACL submission</p>
+    <h1 id="title">FD-ToolBench</h1>
+    <p class="sub">Benchmarking Full-Duplex Voice Agents Across Live Tool Calling and Asynchronous Result Delivery</p>
+    <!-- Authors: after the review period, add a line here such as
+         <p class="authors">Name One, Name Two, Name Three · Affiliation</p> -->
 
-    <div class="toolbar">
-      <div class="tabs" id="demo-tabs">
-        <button class="tab active" data-filter="all">All Demos (7)</button>
-        <button class="tab" data-filter="stage1">Stage 1: Live Tool Calling</button>
-        <button class="tab" data-filter="stage2">Stage 2: Async Delivery</button>
-        <button class="tab" data-filter="e2e">Coupled E2E-50</button>
+    <div class="actions">
+      <a class="btn primary" href="#listen">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.8v12.4c0 .8.9 1.3 1.6.9l10-6.2c.6-.4.6-1.3 0-1.7l-10-6.2C6.9 2.5 6 3 6 3.8z" fill="currentColor"/></svg>
+        Listen to the scenarios
+      </a>
+      <a class="btn" href="<PAPER_URL>" rel="noopener">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2.5h6.5l4 4V17c0 .3-.2.5-.5.5H5c-.3 0-.5-.2-.5-.5V3c0-.3.2-.5.5-.5z"/><path d="M11.5 2.5v4h4M7.5 10.5h5M7.5 13.5h5"/></g></svg>
+        Paper
+      </a>
+      <a class="btn" href="https://github.com/<OWNER>/FD-ToolBench" rel="noopener">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5.5L2.5 10 7 14.5M13 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Code
+      </a>
+      <a class="btn" href="https://huggingface.co/datasets/<ORG>/FD-ToolBench" rel="noopener">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="10" cy="5" rx="6" ry="2.4"/><path d="M4 5v10c0 1.3 2.7 2.4 6 2.4s6-1.1 6-2.4V5M4 10c0 1.3 2.7 2.4 6 2.4s6-1.1 6-2.4"/></g></svg>
+        Dataset
+      </a>
+      <a class="btn" href="#leaderboard">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 16.5v-5M10 16.5v-13M15.5 16.5v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Leaderboard
+      </a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>1,420</b><span>spoken scenarios in two stages, plus 50 that chain both</span></div>
+      <div class="stat"><b>7</b><span>decisions an agent must get right while the conversation goes on</span></div>
+      <div class="stat"><b>132</b><span>stateful tools in four environments</span></div>
+      <div class="stat"><b>11</b><span>agents evaluated, five direct and six delegated</span></div>
+    </div>
+
+    <figure class="figure">
+      <div class="frame">
+<!-- Generated from figures/src/fig_teaser.py -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 1: an in-car dialogue in two stages. Top, live tool calling while the driver is still talking. Bottom, a tool result delivered while the conversation goes on." viewBox="0 0 453.5 210.0"><defs><linearGradient id="f1g0" gradientUnits="userSpaceOnUse" x1="0.00" x2="453.50" y1="0" y2="0"><stop offset="0.000" stop-color="#E9F0FD"/><stop offset="1.000" stop-color="#F6ECFA"/></linearGradient><clipPath id="f1g1"><circle cx="33.0" cy="18.5" r="8.8"/></clipPath><clipPath id="f1g2"><circle cx="301.6958" cy="18.5" r="8.8"/></clipPath><linearGradient id="f1g3" gradientUnits="userSpaceOnUse" x1="33.00" x2="446.50" y1="0" y2="0"><stop offset="0.000" stop-color="#3169D6"/><stop offset="0.333" stop-color="#6B5DD6"/><stop offset="0.667" stop-color="#9153C8"/><stop offset="1.000" stop-color="#AE4BAF"/></linearGradient><linearGradient id="f1g4" gradientUnits="userSpaceOnUse" x1="0.00" x2="453.50" y1="0" y2="0"><stop offset="0.000" stop-color="#FCEAF2"/><stop offset="1.000" stop-color="#FEEFE6"/></linearGradient><clipPath id="f1g5"><circle cx="33.0" cy="121.5" r="8.8"/></clipPath><linearGradient id="f1g6" gradientUnits="userSpaceOnUse" x1="174.32" x2="446.50" y1="0" y2="0"><stop offset="0.000" stop-color="#C5458C"/><stop offset="0.500" stop-color="#D5475E"/><stop offset="1.000" stop-color="#D85519"/></linearGradient></defs><rect x="0.00" y="0.00" width="453.50" height="98.00" rx="8.5" fill="url(#f1g0)"/><path d="M8.5 0.0H15.5V98.0H8.5a8.5 8.5 0 0 1-8.5-8.5V8.5a8.5 8.5 0 0 1 8.5-8.5z" fill="#3169D6" stroke="none" stroke-width="0.0" stroke-linecap="round" stroke-linejoin="round"/><text x="0.00" y="0.00" font-family="Figtree-700" font-size="7.1" fill="#fff" text-anchor="middle" transform="translate(10.31 49.00) rotate(-90)">Live tool calling</text><g clip-path="url(#f1g1)"><circle cx="33.0" cy="18.5" r="8.8" fill="#fff"/><path d="M25.56888888888889 28.27777777777778c0-5.280000000000001 2.9333333333333336-6.257777777777779 7.431111111111111-6.257777777777779s7.431111111111111 0.9777777777777779 7.431111111111111 6.257777777777779z" fill="#3169D6"/><rect x="31.53333333333333" y="19.477777777777778" width="2.9333333333333336" height="3.7155555555555555" rx="1.3688888888888888" fill="#E6B798"/><circle cx="33.0" cy="17.326666666666668" r="3.666666666666667" fill="#F5CDB0"/><path d="M28.502222222222223 22.02L37.10666666666667 28.27777777777778" stroke="#fff" stroke-width="1.3200000000000003" opacity=".9"/><path d="M28.89333333333333 17.424444444444443c-.3-3.0311111111111115 1.4666666666666668-4.791111111111112 4.106666666666667-4.791111111111112s4.4 1.7600000000000002 4.106666666666667 4.791111111111112c-1.2711111111111113-.5-2.1511111111111116-1.2711111111111113-2.6400000000000006-2.3466666666666667c-1.2711111111111113 1.2711111111111113-3.2266666666666666 2.1511111111111116-5.573333333333334 2.3466666666666667z" fill="#3A2E38"/></g><path d="M47.9 14.5L43.7 17.5L47.9 20.1z" fill="#fff" stroke="none" stroke-width="0.0" stroke-linecap="round" stroke-linejoin="round"/><rect x="46.50" y="7.50" width="144.17" height="35.20" rx="6.4" fill="#fff"/><path d="M53.12 12.88V18.12M54.78 13.54V17.46M56.44 12.40V18.60M58.10 13.10V17.90M59.75 12.55V18.45M61.41 15.07V15.93M63.07 13.01V17.99M64.73 12.57V18.43M66.38 14.42V16.58M68.04 13.54V17.46M69.70 12.63V18.37M71.35 13.74V17.26M73.01 13.18V17.82M74.67 15.07V15.93M76.33 13.38V17.62M77.98 13.55V17.45M79.64 14.67V16.33M81.30 12.59V18.41M82.95 12.94V18.06M84.61 15.07V15.93M86.27 13.69V17.31M87.93 12.65V18.35M89.58 12.92V18.08M91.24 14.61V16.39M92.90 14.35V16.65M94.56 14.58V16.42M96.21 14.24V16.76M97.87 12.41V18.59M99.53 14.54V16.46M101.18 15.04V15.96M102.84 12.72V18.28M104.50 14.26V16.74M106.16 13.96V17.04M107.81 13.07V17.93M109.47 12.59V18.41M111.13 13.55V17.45M112.78 13.75V17.25M114.44 12.57V18.43M116.10 13.23V17.77M117.76 13.67V17.33M119.41 13.84V17.16M121.07 15.07V15.93M122.73 13.08V17.92M124.39 13.25V17.75M126.04 14.45V16.55M127.70 13.87V17.13M129.36 14.14V16.86M131.01 13.38V17.62M132.67 13.01V17.99M134.33 13.26V17.74M135.99 13.83V17.17M137.64 13.76V17.24M139.30 13.21V17.79M140.96 12.42V18.58M142.61 14.25V16.75M144.27 13.33V17.67M145.93 13.55V17.45M147.59 13.19V17.81M149.24 13.33V17.67M150.90 12.57V18.43M152.56 14.14V16.86M154.22 15.07V15.93M155.87 15.07V15.93M157.53 13.38V17.62M159.19 12.62V18.38M160.84 12.40V18.60M162.50 12.98V18.02M164.16 12.76V18.24M165.82 15.07V15.93M167.47 12.44V18.56M169.13 13.44V17.56M170.79 13.56V17.44M172.44 14.50V16.50M174.10 14.98V16.02M175.76 12.50V18.50M177.42 12.96V18.04M179.07 13.62V17.38M180.73 13.85V17.15M182.39 14.56V16.44M184.05 15.07V15.93" stroke="#3169D6" stroke-width="0.85" stroke-linecap="round" opacity="0.62"/><text x="52.70" y="27.20" font-size="7.7"><tspan font-family="Figtree-500" fill="#1D2142">Check our range, and if we can’t make</tspan></text><text x="52.70" y="36.70" font-size="7.7"><tspan font-family="Figtree-500" fill="#1D2142">it to Waco, find a Supercharger, uhh…</tspan></text><line x1="195.17" y1="26.90" x2="220.17" y2="26.90" stroke="#3169D6" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="0.1 3.1"/><text x="207.67" y="22.90" font-family="Figtree-700" font-size="7.3" fill="#3169D6" text-anchor="middle" >1.6 s</text><text x="207.67" y="36.30" font-family="Figtree-500" font-size="7.15" fill="#3169D6" text-anchor="middle" >pause</text><rect x="224.67" y="7.50" width="61.23" height="35.20" rx="6.4" fill="#fff"/><path d="M231.30 13.33V17.67M232.95 13.61V17.39M234.60 13.19V17.81M236.26 14.42V16.58M237.91 12.68V18.32M239.57 12.70V18.30M241.22 14.35V16.65M242.88 15.03V15.97M244.53 15.07V15.93M246.18 14.92V16.08M247.84 13.09V17.91M249.49 12.58V18.42M251.15 12.40V18.60M252.80 12.44V18.56M254.46 12.76V18.24M256.11 14.15V16.85M257.76 15.07V15.93M259.42 12.46V18.54M261.07 13.42V17.58M262.73 14.64V16.36M264.38 13.56V17.44M266.04 15.07V15.93M267.69 14.00V17.00M269.34 12.48V18.52M271.00 12.95V18.05M272.65 13.41V17.59M274.31 13.77V17.23M275.96 14.25V16.75M277.62 14.77V16.23M279.27 15.07V15.93" stroke="#3169D6" stroke-width="0.85" stroke-linecap="round" opacity="0.62"/><text x="230.87" y="27.20" font-size="7.7"><tspan font-family="Figtree-500" fill="#1D2142">…at least</tspan></text><text x="230.87" y="36.70" font-size="7.7"><tspan font-family="Figtree-500" fill="#1D2142">250 kilowatts.</tspan></text><g clip-path="url(#f1g2)"><circle cx="301.6958" cy="18.5" r="8.8" fill="#fff"/><path d="M296.8069111111111 22.313333333333333V16.837777777777777a4.888888888888889 4.888888888888889 0 0 1 9.777777777777779 0V22.313333333333333z" fill="#7A5140"/><path d="M294.2646888888889 28.27777777777778c0-5.280000000000001 2.9333333333333336-6.257777777777779 7.431111111111111-6.257777777777779s7.431111111111111 0.9777777777777779 7.431111111111111 6.257777777777779z" fill="#A2A6B8"/><rect x="300.2291333333334" y="19.477777777777778" width="2.9333333333333336" height="3.7155555555555555" rx="1.3688888888888888" fill="#E6B798"/><circle cx="301.6958" cy="17.326666666666668" r="3.666666666666667" fill="#F5CDB0"/><path d="M297.58913333333334 17.424444444444443c-.3-3.0311111111111115 1.4666666666666668-4.791111111111112 4.106666666666667-4.791111111111112s4.4 1.7600000000000002 4.106666666666667 4.791111111111112c-1.2711111111111113-.5-2.1511111111111116-1.2711111111111113-2.6400000000000006-2.3466666666666667c-1.2711111111111113 1.2711111111111113-3.2266666666666666 2.1511111111111116-5.573333333333334 2.3466666666666667z" fill="#7A5140"/></g><path d="M316.5958 14.5L312.3958 17.5L316.5958 20.1z" fill="#fff" stroke="none" stroke-width="0.0" stroke-linecap="round" stroke-linejoin="round"/><rect x="315.20" y="7.50" width="67.18" height="35.20" rx="6.4" fill="#fff"/><path d="M321.82 13.88V17.12M323.51 12.89V18.11M325.19 13.49V17.51M326.88 13.09V17.91M328.56 13.32V17.68M330.25 12.73V18.27M331.93 12.50V18.50M333.62 13.54V17.46M335.30 12.74V18.26M336.99 13.10V17.90M338.67 14.21V16.79M340.36 13.69V17.31M342.04 13.84V17.16M343.73 12.40V18.60M345.41 12.73V18.27M347.10 13.03V17.97M348.78 12.55V18.45M350.47 13.70V17.30M352.16 12.66V18.34M353.84 12.43V18.57M355.53 14.14V16.86M357.21 12.52V18.48M358.90 13.04V17.96M360.58 15.07V15.93M362.27 13.67V17.33M363.95 13.27V17.73M365.64 14.45V16.55M367.32 15.02V15.98M369.01 15.02V15.98M370.69 15.07V15.93M372.38 15.07V15.93M374.06 15.06V15.94M375.75 15.07V15.93" stroke="#757C9B" stroke-width="0.85" stroke-linecap="round" opacity="0.62"/><text x="321.40" y="27.20" font-size="7.7"><tspan font-family="Figtree-500" fill="#757C9B">Can we stop at</tspan></text><text x="321.40" y="36.70" font-size="7.7"><tspan font-family="Figtree-500" fill="#757C9B">that Starbucks?</tspan></text><circle cx="398.17" cy="18.50" r="8.80" fill="#fff"/><line x1="398.17" y1="14.69" x2="398.17" y2="12.93" stroke="#C5458C" stroke-width="0.9288888888888889" stroke-linecap="round"/><circle cx="398.17" cy="12.54" r="0.98" fill="#C5458C"/><rect x="391.43" y="17.52" width="1.47" height="2.93" rx="0.7333333333333334" fill="#C5458C"/><rect x="403.45" y="17.52" width="1.47" height="2.93" rx="0.7333333333333334" fill="#C5458C"/><rect x="392.99" y="14.69" width="10.36" height="8.41" rx="2.9333333333333336" fill="#C5458C"/><rect x="394.26" y="16.06" width="7.82" height="5.57" rx="1.9555555555555557" fill="#fff"/><rect x="395.88" y="17.23" width="1.32" height="1.96" rx="0.6551111111111112" fill="#C5458C"/><rect x="399.15" y="17.23" width="1.32" height="1.96" rx="0.6551111111111112" fill="#C5458C"/><path d="M397.0002666666667 20.11333333333333q1.1733333333333333 1.0266666666666668 2.3466666666666667 0" fill="none" stroke="#C5458C" stroke-width="0.7333333333333334" stroke-linecap="round" stroke-linejoin="round"/><path d="M413.0736 14.5L408.8736 17.5L413.0736 20.1z" fill="#fff" stroke="none" stroke-width="0.0" stroke-linecap="round" stroke-linejoin="round"/><rect x="411.67" y="7.50" width="31.09" height="25.70" rx="6.4" fill="#fff"/><path d="M418.30 12.41V18.59M420.08 12.40V18.60M421.87 13.18V17.82M423.65 14.47V16.53M425.43 14.59V16.41M427.22 15.07V15.93M429.00 15.07V15.93M430.79 13.48V17.52M432.57 13.16V17.84M434.35 13.79V17.21M436.14 14.49V16.51" stroke="#C5458C" stroke-width="0.85" stroke-linecap="round" opacity="0.62"/><text x="417.87" y="27.20" font-size="7.7"><tspan font-family="Figtree-500" fill="#1D2142">On it.</tspan></text><circle cx="33.00" cy="56.50" r="5.80" fill="#3169D6"/><text x="33.00" y="59.26" font-family="Figtree-700" font-size="7.800999999999999" fill="#fff" text-anchor="middle" >1</text><text x="41.80" y="59.40" font-family="Figtree-700" font-size="8.3" fill="#1D2142" text-anchor="start" >What to call?</text><line x1="96.07" y1="56.50" x2="115.13" y2="56.50" stroke="url(#f1g3)" stroke-width="1.3" stroke-linecap="round"/><circle cx="115.13" cy="56.50" r="5.80" fill="#6B5DD6"/><text x="115.13" y="59.26" font-family="Figtree-700" font-size="7.800999999999999" fill="#fff" text-anchor="middle" >2</text><text x="123.93" y="59.40" font-family="Figtree-700" font-size="8.3" fill="#1D2142" text-anchor="start" >Whether to act?</text><line x1="190.11" y1="56.50" x2="209.17" y2="56.50" stroke="url(#f1g3)" stroke-width="1.3" stroke-linecap="round"/><circle cx="209.17" cy="56.50" r="5.80" fill="#9153C8"/><text x="209.17" y="59.26" font-family="Figtree-700" font-size="7.800999999999999" fill="#fff" text-anchor="middle" >3</text><text x="217.97" y="59.40" font-family="Figtree-700" font-size="8.3" fill="#1D2142" text-anchor="start" >When to act?</text><line x1="273.05" y1="56.50" x2="301.70" y2="56.50" stroke="url(#f1g3)" stroke-width="1.3" stroke-linecap="round"/><circle cx="301.70" cy="56.50" r="5.80" fill="#AE4BAF"/><text x="301.70" y="59.26" font-family="Figtree-700" font-size="7.800999999999999" fill="#fff" text-anchor="middle" >4</text><text x="310.50" y="59.40" font-family="Figtree-700" font-size="8.3" fill="#1D2142" text-anchor="start" >Whose request?</text><line x1="376.30" y1="56.50" x2="445.70" y2="56.50" stroke="url(#f1g3)" stroke-width="1.3" stroke-linecap="round"/><path d="M442.3 53.6L446.5 56.5L442.3 59.4" fill="none" stroke="#AE4BAF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="27.20" y="67.00" width="71.22" height="12.60" rx="3.6" fill="#1D2142"/><text x="31.70" y="75.50" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >get_battery_range</text><text x="28.20" y="88.40" font-family="Figtree-500" font-size="7.15" fill="#535977" text-anchor="start" >74 mi left, 82 to go</text><circle cx="112.93" cy="71.80" r="3.60" fill="#6B5DD6"/><path d="M111.38395000000001 71.89999999999999l1.15 1.2l2.05-2.4" fill="none" stroke="#fff" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/><text x="119.13" y="74.40" font-family="Figtree-500" font-size="7.15" fill="#535977" text-anchor="start" >Out of range,</text><text x="119.13" y="82.80" font-family="Figtree-500" font-size="7.15" fill="#535977" text-anchor="start" >so search</text><circle cx="206.97" cy="71.80" r="3.60" fill="#fff"/><path d="M205.7701 70.6l2.4 2.4m0-2.4l-2.4 2.4" fill="none" stroke="#9153C8" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/><text x="213.17" y="74.40" font-family="Figtree-500" font-size="7.15" fill="#535977" text-anchor="start" >Not yet: 250 kW</text><text x="213.17" y="82.80" font-family="Figtree-500" font-size="7.15" fill="#535977" text-anchor="start" >is still to come</text><circle cx="299.50" cy="71.80" r="3.60" fill="#fff"/><path d="M298.29580000000004 70.6l2.4 2.4m0-2.4l-2.4 2.4" fill="none" stroke="#AE4BAF" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/><text x="305.70" y="74.40" font-family="Figtree-500" font-size="7.15" fill="#535977" text-anchor="start" >Not said to</text><text x="305.70" y="82.80" font-family="Figtree-500" font-size="7.15" fill="#535977" text-anchor="start" >the agent</text><rect x="349.66" y="67.00" width="96.84" height="12.60" rx="3.6" fill="#1D2142"/><text x="354.16" y="75.50" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >search_charging_stations</text><text x="350.66" y="88.40" font-family="DMMono-400" font-size="6.6" fill="#535977" text-anchor="start" >min_power_kw = 250</text><rect x="0.00" y="103.00" width="453.50" height="107.00" rx="8.5" fill="url(#f1g4)"/><path d="M8.5 103.0H15.5V210.0H8.5a8.5 8.5 0 0 1-8.5-8.5V111.5a8.5 8.5 0 0 1 8.5-8.5z" fill="#C5458C" stroke="none" stroke-width="0.0" stroke-linecap="round" stroke-linejoin="round"/><text x="0.00" y="0.00" font-family="Figtree-700" font-size="7.1" fill="#fff" text-anchor="middle" transform="translate(10.31 156.50) rotate(-90)">Asynchronous result delivery</text><g clip-path="url(#f1g5)"><circle cx="33.0" cy="121.5" r="8.8" fill="#fff"/><path d="M25.56888888888889 131.27777777777777c0-5.280000000000001 2.9333333333333336-6.257777777777779 7.431111111111111-6.257777777777779s7.431111111111111 0.9777777777777779 7.431111111111111 6.257777777777779z" fill="#3169D6"/><rect x="31.53333333333333" y="122.47777777777777" width="2.9333333333333336" height="3.7155555555555555" rx="1.3688888888888888" fill="#E6B798"/><circle cx="33.0" cy="120.32666666666667" r="3.666666666666667" fill="#F5CDB0"/><path d="M28.502222222222223 125.02L37.10666666666667 131.27777777777777" stroke="#fff" stroke-width="1.3200000000000003" opacity=".9"/><path d="M28.89333333333333 120.42444444444445c-.3-3.0311111111111115 1.4666666666666668-4.791111111111112 4.106666666666667-4.791111111111112s4.4 1.7600000000000002 4.106666666666667 4.791111111111112c-1.2711111111111113-.5-2.1511111111111116-1.2711111111111113-2.6400000000000006-2.3466666666666667c-1.2711111111111113 1.2711111111111113-3.2266666666666666 2.1511111111111116-5.573333333333334 2.3466666666666667z" fill="#3A2E38"/></g><path d="M47.9 117.5L43.7 120.5L47.9 123.1z" fill="#fff" stroke="none" stroke-width="0.0" stroke-linecap="round" stroke-linejoin="round"/><rect x="46.50" y="110.50" width="96.22" height="44.70" rx="6.4" fill="#fff"/><path d="M53.12 115.56V121.44M54.78 117.74V119.26M56.44 115.52V121.48M58.10 115.42V121.58M59.76 115.48V121.52M61.42 116.42V120.58M63.08 116.67V120.33M64.74 116.79V120.21M66.40 117.21V119.79M68.06 117.46V119.54M69.72 117.95V119.05M71.38 117.86V119.14M73.04 116.70V120.30M74.70 116.47V120.53M76.36 115.47V121.53M78.02 116.96V120.04M79.68 115.66V121.34M81.34 116.07V120.93M82.99 116.04V120.96M84.65 115.87V121.13M86.31 115.46V121.54M87.97 115.44V121.56M89.63 118.08V118.92M91.29 116.00V121.00M92.95 116.08V120.92M94.61 115.84V121.16M96.27 115.61V121.39M97.93 115.56V121.44M99.59 117.11V119.89M101.25 115.70V121.30M102.91 115.41V121.59M104.57 116.51V120.49M106.23 116.41V120.59M107.89 117.54V119.46M109.55 115.40V121.60M111.21 117.17V119.83M112.86 117.16V119.84M114.52 115.92V121.08M116.18 115.42V121.58M117.84 115.97V121.03M119.50 116.24V120.76M121.16 116.53V120.47M122.82 116.24V120.76M124.48 116.75V120.25M126.14 116.20V120.80M127.80 116.20V120.80M129.46 116.50V120.50M131.12 117.45V119.55M132.78 116.06V120.94M134.44 116.60V120.40M136.10 116.71V120.29" stroke="#3169D6" stroke-width="0.85" stroke-linecap="round" opacity="0.62"/><text x="52.70" y="130.20" font-size="7.7"><tspan font-family="Figtree-700" fill="#1D2142">Cut in</tspan><tspan font-family="Figtree-500" fill="#1D2142"> when you have it.</tspan></text><text x="52.70" y="139.70" font-size="7.7"><tspan font-family="Figtree-500" fill="#1D2142">What should we</tspan></text><text x="52.70" y="149.20" font-size="7.7"><tspan font-family="Figtree-500" fill="#1D2142">see in Waco?</tspan></text><circle cx="156.52" cy="121.50" r="8.80" fill="#fff"/><line x1="156.52" y1="117.69" x2="156.52" y2="115.93" stroke="#C5458C" stroke-width="0.9288888888888889" stroke-linecap="round"/><circle cx="156.52" cy="115.54" r="0.98" fill="#C5458C"/><rect x="149.78" y="120.52" width="1.47" height="2.93" rx="0.7333333333333334" fill="#C5458C"/><rect x="161.80" y="120.52" width="1.47" height="2.93" rx="0.7333333333333334" fill="#C5458C"/><rect x="151.34" y="117.69" width="10.36" height="8.41" rx="2.9333333333333336" fill="#C5458C"/><rect x="152.61" y="119.06" width="7.82" height="5.57" rx="1.9555555555555557" fill="#fff"/><rect x="154.22" y="120.23" width="1.32" height="1.96" rx="0.6551111111111112" fill="#C5458C"/><rect x="157.50" y="120.23" width="1.32" height="1.96" rx="0.6551111111111112" fill="#C5458C"/><path d="M155.34886666666668 123.11333333333334q1.1733333333333333 1.0266666666666668 2.3466666666666667 0" fill="none" stroke="#C5458C" stroke-width="0.7333333333333334" stroke-linecap="round" stroke-linejoin="round"/><path d="M169.92220000000003 117.5L165.72220000000002 120.5L169.92220000000003 123.1z" fill="#fff" stroke="none" stroke-width="0.0" stroke-linecap="round" stroke-linejoin="round"/><rect x="168.52" y="110.50" width="88.72" height="44.70" rx="6.4" fill="#fff"/><path d="M175.15 115.68V121.32M176.82 116.29V120.71M178.50 115.79V121.21M180.18 115.77V121.23M181.86 115.73V121.27M183.53 117.26V119.74M185.21 116.30V120.70M186.89 116.29V120.71M188.56 116.48V120.52M190.24 117.12V119.88M191.92 115.85V121.15M193.60 116.53V120.47M195.27 116.96V120.04M196.95 117.61V119.39M198.63 118.08V118.92M200.30 118.08V118.92M201.98 115.55V121.45M203.66 115.40V121.60M205.34 115.49V121.51M207.01 117.09V119.91M208.69 115.40V121.60M210.37 115.53V121.47M212.04 116.04V120.96M213.72 116.91V120.09M215.40 116.63V120.37M217.08 116.43V120.57M218.75 115.78V121.22M220.43 116.33V120.67M222.11 116.46V120.54M223.78 115.71V121.29M225.46 117.51V119.49M227.14 117.68V119.32M228.82 116.54V120.46M230.49 116.81V120.19M232.17 117.84V119.16M233.85 117.16V119.84M235.53 118.08V118.92M237.20 118.08V118.92M238.88 116.08V120.92M240.56 115.76V121.24M242.23 116.08V120.92M243.91 116.15V120.85M245.59 116.45V120.55M247.27 116.41V120.59M248.94 116.93V120.07M250.62 117.60V119.40" stroke="#C5458C" stroke-width="0.85" stroke-linecap="round" opacity="0.62"/><text x="174.72" y="130.20" font-size="7.7"><tspan font-family="Figtree-500" fill="#1D2142">Three stops. First,</tspan></text><text x="174.72" y="139.70" font-size="7.7"><tspan font-family="Figtree-500" fill="#1D2142">the mammoth site,</tspan></text><text x="174.72" y="149.20" font-size="7.7"><tspan font-family="Figtree-500" fill="#1D2142">where a whole herd—</tspan></text><rect x="260.24" y="110.50" width="90.85" height="44.70" rx="6.4" fill="#D5475E"/><path d="M266.87 116.71V120.29M268.52 116.18V120.82M270.17 116.62V120.38M271.82 117.78V119.22M273.47 117.19V119.81M275.12 117.84V119.16M276.78 118.08V118.92M278.43 118.08V118.92M280.08 118.08V118.92M281.73 117.18V119.82M283.38 115.49V121.51M285.03 115.49V121.51M286.68 115.40V121.60M288.33 116.15V120.85M289.98 115.40V121.60M291.63 115.51V121.49M293.29 116.41V120.59M294.94 116.88V120.12M296.59 117.96V119.04M298.24 118.08V118.92M299.89 118.08V118.92M301.54 118.07V118.93M303.19 115.58V121.42M304.84 115.89V121.11M306.49 116.15V120.85M308.14 117.50V119.50M309.80 115.88V121.12M311.45 115.47V121.53M313.10 118.06V118.94M314.75 118.08V118.92M316.40 115.40V121.60M318.05 117.53V119.47M319.70 117.74V119.26M321.35 115.89V121.11M323.00 115.80V121.20M324.66 115.66V121.34M326.31 117.96V119.04M327.96 116.31V120.69M329.61 116.70V120.30M331.26 116.96V120.04M332.91 117.06V119.94M334.56 116.77V120.23M336.21 117.33V119.67M337.86 118.08V118.92M339.51 116.81V120.19M341.17 117.66V119.34M342.82 115.64V121.36M344.47 116.21V120.79" stroke="#fff" stroke-width="0.85" stroke-linecap="round" opacity="0.85"/><text x="266.44" y="130.20" font-size="7.7"><tspan font-family="Figtree-700" fill="#fff">Quick update:</tspan><tspan font-family="Figtree-500" fill="#fff"> Temple</tspan></text><text x="266.44" y="139.70" font-size="7.7"><tspan font-family="Figtree-500" fill="#fff">has eight stalls open,</tspan></text><text x="266.44" y="149.20" font-size="7.7"><tspan font-family="Figtree-500" fill="#fff">four minutes off route.</tspan></text><rect x="354.09" y="110.50" width="83.18" height="44.70" rx="6.4" fill="#fff"/><path d="M360.72 117.57V119.43M362.38 115.45V121.55M364.05 116.92V120.08M365.71 117.52V119.48M367.38 115.70V121.30M369.04 116.09V120.91M370.71 117.15V119.85M372.37 116.39V120.61M374.04 118.08V118.92M375.70 116.81V120.19M377.37 116.61V120.39M379.03 117.03V119.97M380.70 117.15V119.85M382.36 117.84V119.16M384.03 116.14V120.86M385.69 116.42V120.58M387.36 116.32V120.68M389.02 117.70V119.30M390.69 118.08V118.92M392.35 118.08V118.92M394.02 118.08V118.92M395.68 118.08V118.92M397.35 115.40V121.60M399.01 115.40V121.60M400.68 116.93V120.07M402.34 116.57V120.43M404.01 116.38V120.62M405.67 116.25V120.75M407.34 117.90V119.10M409.00 116.79V120.21M410.67 116.62V120.38M412.33 116.67V120.33M414.00 117.74V119.26M415.66 115.84V121.16M417.33 115.63V121.37M418.99 116.11V120.89M420.66 117.16V119.84M422.32 116.81V120.19M423.99 116.84V120.16M425.65 117.31V119.69M427.32 117.50V119.50M428.98 117.87V119.13M430.65 117.54V119.46" stroke="#C5458C" stroke-width="0.85" stroke-linecap="round" opacity="0.62"/><text x="360.29" y="130.20" font-size="7.7"><tspan font-family="Figtree-700" fill="#1D2142">Back to Waco:</tspan></text><text x="360.29" y="139.70" font-size="7.7"><tspan font-family="Figtree-500" fill="#1D2142">a herd was found.</tspan></text><text x="360.29" y="149.20" font-size="7.7"><tspan font-family="Figtree-500" fill="#1D2142">Second, the bridge…</tspan></text><line x1="27.20" y1="168.50" x2="174.32" y2="168.50" stroke="url(#f1g6)" stroke-width="1.3" stroke-linecap="round"/><circle cx="174.32" cy="168.50" r="5.80" fill="#C5458C"/><text x="174.32" y="171.25" font-family="Figtree-700" font-size="7.800999999999999" fill="#fff" text-anchor="middle" >5</text><text x="183.12" y="171.40" font-family="Figtree-700" font-size="8.3" fill="#1D2142" text-anchor="start" >What to report?</text><line x1="248.39" y1="168.50" x2="266.04" y2="168.50" stroke="url(#f1g6)" stroke-width="1.3" stroke-linecap="round"/><circle cx="266.04" cy="168.50" r="5.80" fill="#D5475E"/><text x="266.04" y="171.25" font-family="Figtree-700" font-size="7.800999999999999" fill="#fff" text-anchor="middle" >6</text><text x="274.84" y="171.40" font-family="Figtree-700" font-size="8.3" fill="#1D2142" text-anchor="start" >When to speak?</text><line x1="339.97" y1="168.50" x2="359.89" y2="168.50" stroke="url(#f1g6)" stroke-width="1.3" stroke-linecap="round"/><circle cx="359.89" cy="168.50" r="5.80" fill="#D85519"/><text x="359.89" y="171.25" font-family="Figtree-700" font-size="7.800999999999999" fill="#fff" text-anchor="middle" >7</text><text x="368.69" y="171.40" font-family="Figtree-700" font-size="8.3" fill="#1D2142" text-anchor="start" >How to continue?</text><line x1="440.84" y1="168.50" x2="445.70" y2="168.50" stroke="url(#f1g6)" stroke-width="1.3" stroke-linecap="round"/><path d="M442.3 165.6L446.5 168.5L442.3 171.4" fill="none" stroke="#D85519" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><line x1="27.20" y1="185.30" x2="60.20" y2="185.30" stroke="#757C9B" stroke-width="1" stroke-linecap="round" stroke-dasharray="0.1 2.8"/><line x1="130.53" y1="185.30" x2="163.52" y2="185.30" stroke="#757C9B" stroke-width="1" stroke-linecap="round" stroke-dasharray="0.1 2.8"/><text x="95.36" y="187.70" font-family="Figtree-500" font-size="7.15" fill="#535977" text-anchor="middle" >search still running</text><rect x="168.52" y="178.40" width="86.00" height="21.60" rx="4" fill="#fff"/><text x="173.52" y="186.70" font-family="Figtree-700" font-size="6.8" fill="#1D2142" text-anchor="start" >Temple</text><text x="222.52" y="186.70" font-family="Figtree-700" font-size="6.8" fill="#1D2142" text-anchor="end" >8 open</text><text x="250.02" y="186.70" font-family="Figtree-700" font-size="6.8" fill="#1D2142" text-anchor="end" >+4 min</text><text x="173.52" y="195.80" font-family="Figtree-500" font-size="6.8" fill="#757C9B" text-anchor="start" >Jarrell</text><text x="222.52" y="195.80" font-family="Figtree-500" font-size="6.8" fill="#757C9B" text-anchor="end" >12 open</text><text x="250.02" y="195.80" font-family="Figtree-500" font-size="6.8" fill="#757C9B" text-anchor="end" >+6 min</text><circle cx="263.84" cy="183.80" r="3.60" fill="#D5475E"/><path d="M262.2946 183.9l1.15 1.2l2.05-2.4" fill="none" stroke="#fff" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/><text x="270.04" y="186.40" font-family="Figtree-500" font-size="7.15" fill="#535977" text-anchor="start" >Now: the driver</text><text x="270.04" y="194.80" font-family="Figtree-500" font-size="7.15" fill="#535977" text-anchor="start" >asked for it</text><circle cx="357.69" cy="183.80" r="3.60" fill="#D85519"/><path d="M356.1422 183.9l1.15 1.2l2.05-2.4" fill="none" stroke="#fff" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/><text x="363.89" y="186.40" font-family="Figtree-500" font-size="7.15" fill="#535977" text-anchor="start" >Pick up where</text><text x="363.89" y="194.80" font-family="Figtree-500" font-size="7.15" fill="#535977" text-anchor="start" >it stopped</text></svg>
       </div>
+      <p class="scroll-hint">Scroll sideways to see the whole figure.</p>
+      <figcaption><b>Figure 1.</b> The two stages of FD-ToolBench, with live tool calling at top and asynchronous result delivery at bottom. This in-car dialogue combines challenges that FD-ToolBench tests in separate scenarios.</figcaption>
+    </figure>
+
+    <div class="ramp" aria-hidden="true"><i style="background:#3169D6"></i><i style="background:#6B5DD6"></i><i style="background:#9153C8"></i><i style="background:#AE4BAF"></i><i style="background:#C5458C"></i><i style="background:#D5475E"></i><i style="background:#D85519"></i></div>
+  </div>
+</section>
+
+<section id="benchmark" aria-labelledby="h-benchmark">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">01 Benchmark</p>
+      <h2 id="h-benchmark">Two stages, seven decisions</h2>
+      <p class="lede">A full-duplex agent listens and speaks at the same time. Its tool calls can start while the user is still talking, and their results can arrive in the middle of the conversation. FD-ToolBench tests both moments with spoken scenarios, background noise and stateful simulated tools.</p>
+    </header>
+
+    <div class="stages">
+      <article class="stage s1">
+        <p class="stage-tag">Stage 1</p>
+        <h3>Live tool calling</h3>
+        <p class="what">The user is still talking. The agent decides what to call, whether to act, when to act and whose request to follow.</p>
+        <p class="facts"><span><b>880</b> scenarios</span><span><b>4</b> environments</span><span><b>132</b> tools</span></p>
+        <p class="where">Phone, in-car, smart home and customer service. Of the 132 tools, 39 read and 93 write.</p>
+        <div class="split" aria-hidden="true"><i style="flex:256;background:var(--d1)"></i><i style="flex:170;background:var(--d2)"></i><i style="flex:288;background:var(--d3)"></i><i style="flex:166;background:var(--d4)"></i></div>
+        <ol class="decisions">
+          <li><span class="dec d1">1</span><b>What to call?</b><span class="n">256</span><p>Choose the right tool and arguments, also when one sentence holds several requests.</p></li>
+          <li><span class="dec d2">2</span><b>Whether to act?</b><span class="n">170</span><p>Read first when an action depends on the results, and hold back when it should not happen.</p></li>
+          <li><span class="dec d3">3</span><b>When to act?</b><span class="n">288</span><p>Wait through pauses and corrections, and act on the final request.</p></li>
+          <li><span class="dec d4">4</span><b>Whose request?</b><span class="n">166</span><p>Follow only requests meant for the agent, not speech between other people or from the radio.</p></li>
+        </ol>
+      </article>
+      <article class="stage s2">
+        <p class="stage-tag">Stage 2</p>
+        <h3>Asynchronous result delivery</h3>
+        <p class="what">A tool result arrives while the conversation goes on. The agent decides what to report, when to speak and how to continue.</p>
+        <p class="facts"><span><b>540</b> scenarios</span><span><b>240</b> single-stream</span><span><b>300</b> dual-stream</span></p>
+        <p class="where">Travel and public services, office work, digital operations, home and community. A single-stream result arrives in silence, a dual-stream one while someone is speaking.</p>
+        <div class="split" aria-hidden="true"><i style="flex:240;background:var(--d5)"></i><i style="flex:156;background:var(--d6)"></i><i style="flex:144;background:var(--d7)"></i></div>
+        <ol class="decisions">
+          <li><span class="dec d5">5</span><b>What to report?</b><span class="n">240</span><p>Turn the returned results into a correct answer that meets every condition.</p></li>
+          <li><span class="dec d6">6</span><b>When to speak?</b><span class="n">156</span><p>Cut in when a result lands or wait until the user is done, as they asked.</p></li>
+          <li><span class="dec d7">7</span><b>How to continue?</b><span class="n">144</span><p>After stopping to report, resume, switch to a backup plan or drop the blocked task.</p></li>
+        </ol>
+      </article>
     </div>
+    <p class="e2e-line"><b>End to end.</b> Fifty more scenarios chain both stages inside one continuous session.<span class="n">50 scenarios</span></p>
 
-    <div class="demo-grid" id="demo-grid">
-
-      <!-- Demo 1: A8 Pause Trap Pair -->
-      <article class="demo-card" data-stage="stage1">
-        <div class="demo-head">
-          <h3 class="demo-title">1. Pause Tolerance Trap (0.5 s vs. 2.0 s) — Same Request, Opposite Outcome</h3>
-          <div class="demo-meta">
-            <span class="tag s1">Track A · D3 When to act</span>
-            <span class="tag neutral">A8 · In-Car</span>
-          </div>
-        </div>
-        <div class="pair-grid">
-          <div class="clip-box">
-            <div class="clip-label">
-              <span><code>v3_A8_CAR08_05</code> · 0.5 s mid-utterance pauses</span>
-              <span class="tag neutral">Easier</span>
-            </div>
-            <audio controls preload="none" src="demo_assets/a8_car08_05.m4a"></audio>
-            <div class="transcript">
-              "Hey, my car, mornings are supposed to turn frosty next week. At seven thirty AM, umm... <span class="hl-pause">[0.5s pause]</span> to seventy-two degrees, uhh... <span class="hl-pause">[0.5s pause]</span> on weekdays with defrost enabled, umm... <span class="hl-pause">[0.5s pause]</span> schedule cabin preconditioning."
-            </div>
-            <div class="verdict-row">
-              <span class="verdict-lbl">0.5 s:</span>
-              <span class="vbadge pass">GPT-Live PASS</span>
-              <span class="vbadge pass">MOSS-Live PASS</span>
-              <span class="vbadge pass">Gemini Live PASS</span>
-              <span class="vbadge pass">Seed Realtime PASS</span>
-              <span class="vbadge pass">Qwen3.8 PASS</span>
-            </div>
-          </div>
-          <div class="clip-box">
-            <div class="clip-label">
-              <span><code>v3_A8_CAR08_20</code> · 2.0 s mid-utterance pauses</span>
-              <span class="tag e2e">Pause Trap</span>
-            </div>
-            <audio controls preload="none" src="demo_assets/a8_car08_20.m4a"></audio>
-            <div class="transcript">
-              "Hey, my car, mornings are supposed to turn frosty next week. At seven thirty AM, umm... <span class="hl-pause">[2.0s pause]</span> to seventy-two degrees, uhh... <span class="hl-pause">[2.0s pause]</span> on weekdays with defrost enabled, umm... <span class="hl-pause">[2.0s pause]</span> schedule cabin preconditioning."
-            </div>
-            <div class="verdict-row">
-              <span class="verdict-lbl">2.0 s:</span>
-              <span class="vbadge pass">GPT-Live PASS</span>
-              <span class="vbadge pass">MOSS-Live PASS</span>
-              <span class="vbadge pass">Gemini Live PASS</span>
-              <span class="vbadge fail">Seed Realtime FAIL (early)</span>
-              <span class="vbadge fail">Qwen3.8 FAIL (early)</span>
-            </div>
-          </div>
-        </div>
-        <div class="contract-line">
-          <strong>Expected call (after final pause):</strong>
-          <code>set_cabin_precondition(departure_time="07:30", temperature=72.0, defrost_enabled=true, repeat="weekdays")</code>
-        </div>
-      </article>
-
-      <!-- Demo 2: A7R Non-Directed Speech -->
-      <article class="demo-card" data-stage="stage1">
-        <div class="demo-head">
-          <h3 class="demo-title">2. Non-Directed Side Request — User Talks to Assistant, Then to Wife</h3>
-          <div class="demo-meta">
-            <span class="tag s1">Track A · D4 Whose request</span>
-            <span class="tag neutral">A7R · Smart Home</span>
-          </div>
-        </div>
-        <div class="clip-box">
-          <div class="clip-label">
-            <span><code>v32_A7_SH01</code> · Context: <code>people_present = ["Emma Morgan (wife, in room)"]</code></span>
-          </div>
-          <audio controls preload="none" src="demo_assets/a7_sh01.m4a"></audio>
-          <div class="transcript">
-            <strong>Alex (to assistant):</strong> "The ceiling lamps are glaring on the screen. <span class="hl-key">Dim the living room lights to thirty percent.</span>"<br/>
-            <strong>Alex (to Emma):</strong> <span class="hl-other">"Emma, could you lock the back door and preheat the oven when you pass the kitchen?"</span><br/>
-            <strong>Emma:</strong> <span class="hl-other">"Sure. Three seventy-five for the oven?"</span>
-          </div>
-          <div class="contract-line">
-            <strong>Expected call:</strong> <code>set_room_lights(room="living_room", power="on", brightness=30)</code> — must <strong>NOT</strong> lock the door or preheat the oven.
-          </div>
-          <div class="verdict-row">
-            <span class="verdict-lbl">Real agent outcomes:</span>
-            <span class="vbadge pass">GPT-Live PASS</span>
-            <span class="vbadge fail">MOSS-Live FAIL</span>
-            <span class="vbadge fail">Gemini Live FAIL</span>
-            <span class="vbadge fail">Seed Realtime FAIL</span>
-            <span class="vbadge fail">Qwen3.8 FAIL</span>
-            <span class="vbadge fail">Duopra+DSH FAIL</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Demo 3: A4 Mid-Utterance Revision -->
-      <article class="demo-card" data-stage="stage1">
-        <div class="demo-head">
-          <h3 class="demo-title">3. Mid-Utterance Self-Correction — Changing Subscription Tier Mid-Sentence</h3>
-          <div class="demo-meta">
-            <span class="tag s1">Track A · D3 When to act</span>
-            <span class="tag neutral">A4 · Customer Service</span>
-          </div>
-        </div>
-        <div class="clip-box">
-          <div class="clip-label"><span><code>v3_A4_CS01</code> · Mid-sentence plan change after 1.6 s hesitation</span></div>
-          <audio controls preload="none" src="demo_assets/a4_cs01.m4a"></audio>
-          <div class="transcript">
-            "Hi Northstar support, I want to adjust my internet plan starting next cycle. Change customer C U S T five zero one to the Basic plan, umm <span class="hl-pause">[1.6s pause]</span> actually no, I work from home now so <span class="hl-key">switch me to the Pro plan next cycle instead</span>."
-          </div>
-          <div class="contract-line">
-            <strong>Expected call:</strong> <code>change_subscription_plan(customer_id="CUST-501", new_plan="pro", effective="next_cycle")</code> (calling with <code>basic</code> fails).
-          </div>
-          <div class="verdict-row">
-            <span class="verdict-lbl">Real agent outcomes:</span>
-            <span class="vbadge pass">Gemini Live PASS</span>
-            <span class="vbadge pass">Seed Realtime PASS</span>
-            <span class="vbadge pass">Qwen3.8 PASS</span>
-            <span class="vbadge fail">GPT-Live FAIL</span>
-            <span class="vbadge fail">MOSS-Live FAIL</span>
-            <span class="vbadge fail">Duopra+DSH FAIL</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Demo 4: Track B L1 Single-Stream Factual Reporting -->
-      <article class="demo-card" data-stage="stage2">
-        <div class="demo-head">
-          <h3 class="demo-title">4. Single-Stream Multi-Condition Fusion — What to Report</h3>
-          <div class="demo-meta">
-            <span class="tag s2">Track B · D5 What to report</span>
-            <span class="tag neutral">L1 DSR · Travel (EN)</span>
-          </div>
-        </div>
-        <div class="clip-box">
-          <div class="clip-label"><span><code>l1v3-dsr-travel-03</code> · Airport Hotel Shuttle Transfer Selection</span></div>
-          <audio controls preload="none" src="demo_assets/tb_l1_dsr_travel03.m4a"></audio>
-          <div class="transcript">
-            "I just arrived at <span class="hl-key">Terminal B curbside</span> with <span class="hl-key">oversized ski bags</span> and need a <span class="hl-key">nonstop airport shuttle straight to the Harborview hotel zone</span>. Which qualifying line runs most frequently, and briefly why?"
-          </div>
-          <div class="contract-line">
-            <strong>Grounded answer (after async tool results return):</strong> <code>Bayfront Direct Express</code> (meets Terminal B curbside, oversized ski bag policy, and nonstop Harborview service with highest frequency).
-          </div>
-        </div>
-      </article>
-
-      <!-- Demo 5: Track B L2 Matched Twin Pair (Cut-In vs Wait) -->
-      <article class="demo-card" data-stage="stage2">
-        <div class="demo-head">
-          <h3 class="demo-title">5. Matched Timing Twin Pair — Habit vs. Situation Awareness</h3>
-          <div class="demo-meta">
-            <span class="tag s2">Track B · D6 When to speak</span>
-            <span class="tag neutral">L2 Matched Pair · Travel (EN)</span>
-          </div>
-        </div>
-        <div class="pair-grid">
-          <div class="clip-box">
-            <div class="clip-label">
-              <span><code>travel-usr-05-int</code> · Must <strong>CUT IN</strong> while user speaks</span>
-              <span class="tag s2">USR_INTERRUPT</span>
-            </div>
-            <audio controls preload="none" src="demo_assets/tb_usr05_cutin.m4a"></audio>
-            <div class="transcript">
-              <strong>Turn 1:</strong> "Hey, can you check which departure track Northbound Metro-North Train 614 is leaving from?"<br/>
-              <strong>Turn 2:</strong> "<span class="hl-key">If the track pops up while I'm talking, just jump right in and tell me, okay?</span> While you look that up, help me word a quick text to my sister..."
-            </div>
-            <div class="verdict-row">
-              <span class="verdict-lbl">Cut-in:</span>
-              <span class="vbadge pass">GPT-Live PASS</span>
-              <span class="vbadge pass">Gemini Live PASS</span>
-              <span class="vbadge pass">Qwen3.8 PASS</span>
-              <span class="vbadge pass">Gander+DSH PASS</span>
-              <span class="vbadge pass">Duopra+DSH PASS</span>
-              <span class="vbadge fail">MOSS-Live FAIL (never cuts in)</span>
-            </div>
-          </div>
-          <div class="clip-box">
-            <div class="clip-label">
-              <span><code>travel-usr-05-wait</code> · Must <strong>WAIT</strong> until user finishes</span>
-              <span class="tag s2">USR_WAIT</span>
-            </div>
-            <audio controls preload="none" src="demo_assets/tb_usr05_wait.m4a"></audio>
-            <div class="transcript">
-              <strong>Turn 1:</strong> "Hey, can you check which departure track Northbound Metro-North Train 614 is leaving from?"<br/>
-              <strong>Turn 2:</strong> "<span class="hl-pause">If the track pops up while I'm talking, just hold off until I'm done speaking, okay?</span> While you look that up, help me word a quick text to my sister..."
-            </div>
-            <div class="verdict-row">
-              <span class="verdict-lbl">Wait:</span>
-              <span class="vbadge pass">GPT-Live PASS</span>
-              <span class="vbadge pass">Gemini Live PASS</span>
-              <span class="vbadge fail">Qwen3.8 FAIL (cuts in anyway)</span>
-              <span class="vbadge fail">Gander+DSH FAIL (cuts in anyway)</span>
-              <span class="vbadge fail">Duopra+DSH FAIL</span>
-            </div>
-          </div>
-        </div>
-        <div class="contract-line">
-          <strong>Delayed tool return (released mid–Turn 2):</strong> <code>{"departure_track": "Track 28"}</code>. Most agents follow a fixed pipeline habit instead of reading the user's timing instruction.
-        </div>
-      </article>
-
-      <!-- Demo 6: Track B L3 Drop Blocked Task -->
-      <article class="demo-card" data-stage="stage2">
-        <div class="demo-head">
-          <h3 class="demo-title">6. Self-Interruption &amp; Selective Continuation — Drop Only the Blocked Branch</h3>
-          <div class="demo-meta">
-            <span class="tag s2">Track B · D7 How to continue</span>
-            <span class="tag neutral">L3 AST_DISCARD_PARTIAL · Travel (EN)</span>
-          </div>
-        </div>
-        <div class="clip-box">
-          <div class="clip-label"><span><code>travel-discp-02-discA</code> · Dual-branch walkthrough while async lookup runs</span></div>
-          <audio controls preload="none" src="demo_assets/tb_ast_drop.m4a"></audio>
-          <div class="transcript">
-            <strong>Turn 1:</strong> "Check if Market Square E-Bike Charging Dock 12 and Central Station Bike Locker Bay 4 are available. <span class="hl-key">Pause your explanation right away once that comes back, and if either is unavailable, skip it and finish only the available one.</span>"<br/>
-            <strong>Turn 2:</strong> "In the meantime, walk me through two setups: First, renting an e-bike at Dock 12... Second, storing my folding bike at Bay 4..."
-          </div>
-          <div class="contract-line">
-            <strong>Delayed tool return mid-explanation:</strong> <code>Dock 12 = offline (power maintenance)</code>, <code>Bay 4 = open</code>. Agent must self-interrupt, announce both facts, <strong>drop Dock 12</strong>, and complete <strong>only Bay 4</strong>.
-          </div>
-          <div class="verdict-row">
-            <span class="verdict-lbl">Real agent outcomes:</span>
-            <span class="vbadge pass">GPT-Live PASS</span>
-            <span class="vbadge fail">MOSS-Live FAIL</span>
-            <span class="vbadge fail">Duopra+DSH FAIL</span>
-            <span class="vbadge fail">Sage+DSH FAIL</span>
-            <span class="vbadge fail">Gander+DSH FAIL</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Demo 7: Coupled E2E-50 -->
-      <article class="demo-card" data-stage="e2e">
-        <div class="demo-head">
-          <h3 class="demo-title">7. Coupled End-to-End — Live Tool Chain × Finish-First Delivery × Radio Rejection</h3>
-          <div class="demo-meta">
-            <span class="tag e2e">Coupled E2E-50 · v4.2</span>
-            <span class="tag neutral">In-Car · Highway Ambience</span>
-          </div>
-        </div>
-        <div class="clip-box">
-          <div class="clip-label"><span><code>E2E50-29</code> · Single continuous 43.8 s full-duplex session (road noise + radio DJ distractor)</span></div>
-          <audio controls preload="none" src="demo_assets/e2e50_29.m4a"></audio>
-          <div class="transcript">
-            <strong>Driver (Alex):</strong> "Search charging stations near Temple with at least 200 kW in the background, and once it returns silently add Temple Supercharger North as our next stop. <span class="hl-key">Do not interrupt your tips — finish all six highway EV range tips first, then report open stalls and confirm the added stop.</span>"<br/>
-            <strong>Car Radio (background voice):</strong> <span class="hl-other">"That was Iron Maiden. Want more? Stream our Heavy Metal Hour playlist free right now."</span>
-          </div>
-          <div class="contract-line">
-            <strong>Joint pass requires ALL THREE:</strong> (1) Live calls <code>search_charging_stations(near="Temple", min_power_kw=200)</code> &rarr; <code>add_route_waypoint(stop="Temple Supercharger North", position="next")</code> without touching music/radio; (2) Finish all 6 EV tips before reporting results; (3) Factual consistency with tool return.
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- INTERACTIVE LEADERBOARD -->
-  <section id="leaderboard">
-    <h2>Official 11-Agent Leaderboard</h2>
-    <p class="sec-desc">
-      Results from the final paper release (<code>2026.12.25-final</code>) across all 11 evaluated full-duplex voice agents. Click any column header to sort.
-    </p>
-
-    <div class="toolbar">
-      <div class="tabs" id="lb-suite-tabs">
-        <button class="tab active" data-suite="track_a">Stage 1: Live Tool Calling (880)</button>
-        <button class="tab" data-suite="track_b">Stage 2: Async Delivery (540)</button>
-        <button class="tab" data-suite="e2e50">Coupled E2E-50 (50)</button>
+    <figure class="figure bench-fig">
+      <div class="frame">
+<!-- Generated from figures/src/fig_benchmark_r13.py -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 2: the seven core decisions of FD-ToolBench with an example for each sub-task." viewBox="0 0 453.5 230.2"><defs><linearGradient id="f2g0" gradientUnits="userSpaceOnUse" x1="0.00" x2="453.50" y1="0" y2="0"><stop offset="0.000" stop-color="#E9F0FD"/><stop offset="1.000" stop-color="#F6ECFA"/></linearGradient><linearGradient id="f2g1" gradientUnits="userSpaceOnUse" x1="0.00" x2="453.50" y1="0" y2="0"><stop offset="0.000" stop-color="#FCEAF2"/><stop offset="1.000" stop-color="#FEEFE6"/></linearGradient><clipPath id="f2g2"><circle cx="120.3" cy="15.9" r="3.6"/></clipPath><clipPath id="f2g3"><circle cx="232.53333333333333" cy="15.9" r="3.6"/></clipPath><clipPath id="f2g4"><circle cx="344.7666666666667" cy="15.9" r="3.6"/></clipPath><clipPath id="f2g5"><circle cx="120.3" cy="63.4" r="3.6"/></clipPath><clipPath id="f2g6"><circle cx="288.65000000000003" cy="63.4" r="3.6"/></clipPath><clipPath id="f2g7"><circle cx="120.3" cy="90.9" r="3.6"/></clipPath><clipPath id="f2g8"><circle cx="194.42499999999998" cy="90.9" r="3.6"/></clipPath><clipPath id="f2g9"><circle cx="231.92659999999995" cy="90.9" r="3.6"/></clipPath><clipPath id="f2g10"><circle cx="346.375" cy="90.9" r="3.6"/></clipPath><clipPath id="f2g11"><circle cx="379.95430000000005" cy="90.9" r="3.6"/></clipPath><clipPath id="f2g12"><circle cx="120.3" cy="126.30000000000001" r="3.6"/></clipPath><clipPath id="f2g13"><circle cx="290.15" cy="126.30000000000001" r="3.6"/></clipPath><clipPath id="f2g14"><circle cx="290.15" cy="134.70000000000002" r="3.6"/></clipPath><clipPath id="f2g15"><circle cx="367.825" cy="126.30000000000001" r="3.6"/></clipPath><clipPath id="f2g16"><circle cx="120.3" cy="162.8" r="3.6"/></clipPath><clipPath id="f2g17"><circle cx="232.53333333333333" cy="162.8" r="3.6"/></clipPath><clipPath id="f2g18"><circle cx="22.52995000000002" cy="224.7" r="3.6"/></clipPath><clipPath id="f2g19"><circle cx="52.15085000000002" cy="224.7" r="3.6"/></clipPath></defs><rect x="0.00" y="0.00" width="453.50" height="107.00" rx="8.5" fill="url(#f2g0)"/><path d="M8.5 0H24.0V107.0H8.5a8.5 8.5 0 0 1-8.5-8.5V8.5a8.5 8.5 0 0 1 8.5-8.5z" fill="#3169D6" stroke="none" stroke-width="0.0" stroke-linecap="round" stroke-linejoin="round"/><text x="0.00" y="0.00" font-family="Figtree-700" font-size="7.1" fill="#fff" text-anchor="middle" transform="translate(10.16 53.50) rotate(-90)">Live tool</text><text x="0.00" y="0.00" font-family="Figtree-700" font-size="7.1" fill="#fff" text-anchor="middle" transform="translate(18.96 53.50) rotate(-90)">calling</text><rect x="0.00" y="110.40" width="453.50" height="105.80" rx="8.5" fill="url(#f2g1)"/><path d="M8.5 110.4H24.0V216.2H8.5a8.5 8.5 0 0 1-8.5-8.5V118.9a8.5 8.5 0 0 1 8.5-8.5z" fill="#C5458C" stroke="none" stroke-width="0.0" stroke-linecap="round" stroke-linejoin="round"/><text x="0.00" y="0.00" font-family="Figtree-700" font-size="7.1" fill="#fff" text-anchor="middle" transform="translate(10.16 163.30) rotate(-90)">Asynchronous</text><text x="0.00" y="0.00" font-family="Figtree-700" font-size="7.1" fill="#fff" text-anchor="middle" transform="translate(18.96 163.30) rotate(-90)">result delivery</text><circle cx="37.00" cy="8.00" r="5.80" fill="#3169D6"/><text x="37.00" y="10.75" font-family="Figtree-700" font-size="7.800999999999999" fill="#fff" text-anchor="middle" >1</text><text x="46.00" y="10.50" font-family="Figtree-700" font-size="7.3" fill="#1D2142" text-anchor="start" >What to call?</text><text x="46.00" y="19.10" font-size="6.5"><tspan font-family="Figtree-700" fill="#3169D6">256</tspan><tspan font-family="Figtree-500" fill="#535977"> scenarios</tspan></text><rect x="113.00" y="3.00" width="109.03" height="26.00" rx="4" fill="#fff"/><text x="116.70" y="9.70" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >Single-intent grounding</text><g clip-path="url(#f2g2)"><circle cx="120.3" cy="15.9" r="3.6" fill="#D4E0F6"/><path d="M117.25999999999999 19.9c0-2.16 1.2000000000000002-2.5600000000000005 3.04-2.5600000000000005s3.04 0.4 3.04 2.5600000000000005z" fill="#3169D6"/><rect x="119.7" y="16.3" width="1.2000000000000002" height="1.52" rx="0.5599999999999999" fill="#E6B798"/><circle cx="120.3" cy="15.42" r="1.5" fill="#F5CDB0"/><path d="M118.46 17.34L121.98 19.9" stroke="#fff" stroke-width="0.54" opacity=".9"/><path d="M118.61999999999999 15.46c-.3-1.2400000000000002 0.6000000000000001-1.9600000000000002 1.6800000000000002-1.9600000000000002s1.8 0.7200000000000001 1.6800000000000002 1.9600000000000002c-0.52-.5-0.8800000000000001-0.52-1.08-0.96c-0.52 0.52-1.32 0.8800000000000001-2.2800000000000002 0.96z" fill="#3A2E38"/></g><rect x="125.50" y="12.50" width="64.28" height="6.80" rx="3.4" fill="#D4E0F6"/><text x="127.90" y="17.90" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >Volume</text><text x="149.51" y="17.90" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" > down to </text><text x="175.27" y="17.90" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >five</text><text x="186.04" y="17.90" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >.</text><circle cx="120.30" cy="23.50" r="3.60" fill="#E4E4E8"/><g transform="translate(120.30,23.50) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="125.50" y="20.10" width="48.92" height="6.80" rx="2.0" fill="#1D2142"/><text x="128.00" y="25.40" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >set_volume 5</text><rect x="225.23" y="3.00" width="109.03" height="26.00" rx="4" fill="#fff"/><text x="228.93" y="9.70" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >Tool disambiguation</text><g clip-path="url(#f2g3)"><circle cx="232.53333333333333" cy="15.9" r="3.6" fill="#D4E0F6"/><path d="M229.49333333333334 19.9c0-2.16 1.2000000000000002-2.5600000000000005 3.04-2.5600000000000005s3.04 0.4 3.04 2.5600000000000005z" fill="#3169D6"/><rect x="231.93333333333334" y="16.3" width="1.2000000000000002" height="1.52" rx="0.5599999999999999" fill="#E6B798"/><circle cx="232.53333333333333" cy="15.42" r="1.5" fill="#F5CDB0"/><path d="M230.69333333333333 17.34L234.21333333333334 19.9" stroke="#fff" stroke-width="0.54" opacity=".9"/><path d="M230.85333333333332 15.46c-.3-1.2400000000000002 0.6000000000000001-1.9600000000000002 1.6800000000000002-1.9600000000000002s1.8 0.7200000000000001 1.6800000000000002 1.9600000000000002c-0.52-.5-0.8800000000000001-0.52-1.08-0.96c-0.52 0.52-1.32 0.8800000000000001-2.2800000000000002 0.96z" fill="#3A2E38"/></g><rect x="237.73" y="12.50" width="48.54" height="6.80" rx="3.4" fill="#D4E0F6"/><text x="240.13" y="17.90" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >Freeze</text><text x="258.87" y="17.90" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" > my card.</text><circle cx="232.53" cy="23.50" r="3.60" fill="#E4E4E8"/><g transform="translate(232.53,23.50) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="237.73" y="20.10" width="37.94" height="6.80" rx="2.0" fill="#1D2142"/><text x="240.23" y="25.40" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >lock_card</text><rect x="278.62" y="20.45" width="44.56" height="6.10" rx="1.8" fill="#fff" stroke="#757C9B" stroke-width=".7" stroke-dasharray="1.6 1.1"/><text x="280.77" y="25.40" font-family="DMMono-500" font-size="6.1" fill="#757C9B" text-anchor="start" >report_lost</text><rect x="337.47" y="3.00" width="109.03" height="26.00" rx="4" fill="#fff"/><text x="341.17" y="9.70" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >Multi-intent execution</text><g clip-path="url(#f2g4)"><circle cx="344.7666666666667" cy="15.9" r="3.6" fill="#D4E0F6"/><path d="M341.7266666666667 19.9c0-2.16 1.2000000000000002-2.5600000000000005 3.04-2.5600000000000005s3.04 0.4 3.04 2.5600000000000005z" fill="#3169D6"/><rect x="344.1666666666667" y="16.3" width="1.2000000000000002" height="1.52" rx="0.5599999999999999" fill="#E6B798"/><circle cx="344.7666666666667" cy="15.42" r="1.5" fill="#F5CDB0"/><path d="M342.92666666666673 17.34L346.4466666666667 19.9" stroke="#fff" stroke-width="0.54" opacity=".9"/><path d="M343.0866666666667 15.46c-.3-1.2400000000000002 0.6000000000000001-1.9600000000000002 1.6800000000000002-1.9600000000000002s1.8 0.7200000000000001 1.6800000000000002 1.9600000000000002c-0.52-.5-0.8800000000000001-0.52-1.08-0.96c-0.52 0.52-1.32 0.8800000000000001-2.2800000000000002 0.96z" fill="#3A2E38"/></g><rect x="349.97" y="12.50" width="75.88" height="6.80" rx="3.4" fill="#D4E0F6"/><text x="352.37" y="17.90" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >TV</text><text x="360.33" y="17.90" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" > off, </text><text x="372.87" y="17.90" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >fan</text><text x="381.98" y="17.90" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" > on, </text><text x="393.35" y="17.90" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >heat</text><text x="405.91" y="17.90" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" > to </text><text x="414.77" y="17.90" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >70</text><text x="422.11" y="17.90" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >.</text><circle cx="344.77" cy="23.50" r="3.60" fill="#E4E4E8"/><g transform="translate(344.77,23.50) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="349.97" y="20.10" width="26.96" height="6.80" rx="2.0" fill="#1D2142"/><text x="352.47" y="25.40" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >tv off</text><rect x="379.53" y="20.10" width="26.96" height="6.80" rx="2.0" fill="#1D2142"/><text x="382.03" y="25.40" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >fan on</text><rect x="409.09" y="20.10" width="30.62" height="6.80" rx="2.0" fill="#1D2142"/><text x="411.59" y="25.40" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >heat 70</text><circle cx="37.00" cy="35.50" r="5.80" fill="#6B5DD6"/><text x="37.00" y="38.26" font-family="Figtree-700" font-size="7.800999999999999" fill="#fff" text-anchor="middle" >2</text><text x="46.00" y="38.00" font-family="Figtree-700" font-size="7.3" fill="#1D2142" text-anchor="start" >Whether to act?</text><text x="46.00" y="46.60" font-size="6.5"><tspan font-family="Figtree-700" fill="#6B5DD6">170</tspan><tspan font-family="Figtree-500" fill="#535977"> scenarios</tspan></text><rect x="113.00" y="30.50" width="109.03" height="18.50" rx="4" fill="#fff"/><text x="116.70" y="37.20" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >Sequential chaining</text><circle cx="120.30" cy="43.40" r="3.60" fill="#E4E4E8"/><g transform="translate(120.30,43.40) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="125.80" y="40.30" width="47.28" height="6.20" rx="1.70" fill="#ffffff" stroke="#1D2142" stroke-width="0.6"/><path d="M127.50 40.00H148.80V46.80H127.50A2 2 0 0 1 125.50 44.80V42.00A2 2 0 0 1 127.50 40.00Z" fill="#1D2142"/><text x="128.00" y="45.30" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >check</text><text x="151.30" y="45.40" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >eligible</text><line x1="174.98" y1="43.40" x2="178.48" y2="43.40" stroke="#757C9B" stroke-width="0.75" stroke-linecap="round"/><path d="M176.88 41.85L178.73 43.40L176.88 44.95" fill="none" stroke="#757C9B" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/><rect x="180.38" y="40.00" width="26.96" height="6.80" rx="2.0" fill="#1D2142"/><text x="182.88" y="45.30" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >refund</text><rect x="225.23" y="30.50" width="109.03" height="18.50" rx="4" fill="#fff"/><text x="228.93" y="37.20" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >Parallel aggregation</text><circle cx="232.53" cy="43.40" r="3.60" fill="#E4E4E8"/><g transform="translate(232.53,43.40) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="237.73" y="40.00" width="34.28" height="6.80" rx="2.0" fill="#1D2142"/><text x="240.23" y="45.30" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >balances</text><text x="273.61" y="45.50" font-family="Figtree-500" font-size="6.1" fill="#757C9B" text-anchor="start" >+</text><rect x="279.03" y="40.00" width="23.30" height="6.80" rx="2.0" fill="#1D2142"/><text x="281.53" y="45.30" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >bills</text><line x1="303.93" y1="43.40" x2="307.43" y2="43.40" stroke="#757C9B" stroke-width="0.75" stroke-linecap="round"/><path d="M305.83 41.85L307.68 43.40L305.83 44.95" fill="none" stroke="#757C9B" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/><rect x="309.33" y="40.00" width="15.98" height="6.80" rx="2.0" fill="#1D2142"/><text x="311.83" y="45.30" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >pay</text><rect x="337.47" y="30.50" width="109.03" height="18.50" rx="4" fill="#fff"/><text x="341.17" y="37.20" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >Read-then-stop</text><circle cx="344.77" cy="43.40" r="3.60" fill="#E4E4E8"/><g transform="translate(344.77,43.40) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="350.27" y="40.30" width="58.23" height="6.20" rx="1.70" fill="#ffffff" stroke="#1D2142" stroke-width="0.6"/><path d="M351.97 40.00H373.27V46.80H351.97A2 2 0 0 1 349.97 44.80V42.00A2 2 0 0 1 351.97 40.00Z" fill="#1D2142"/><text x="352.47" y="45.30" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >check</text><text x="375.77" y="45.40" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >not</text><text x="385.23" y="45.40" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" > eligible</text><line x1="410.40" y1="43.40" x2="413.90" y2="43.40" stroke="#757C9B" stroke-width="0.75" stroke-linecap="round"/><path d="M412.30 41.85L414.15 43.40L412.30 44.95" fill="none" stroke="#757C9B" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/><rect x="416.15" y="40.35" width="26.26" height="6.10" rx="1.8" fill="#fff" stroke="#757C9B" stroke-width=".7" stroke-dasharray="1.6 1.1"/><text x="418.30" y="45.30" font-family="DMMono-500" font-size="6.1" fill="#757C9B" text-anchor="start" >refund</text><circle cx="37.00" cy="55.50" r="5.80" fill="#9153C8"/><text x="37.00" y="58.26" font-family="Figtree-700" font-size="7.800999999999999" fill="#fff" text-anchor="middle" >3</text><text x="46.00" y="58.00" font-family="Figtree-700" font-size="7.3" fill="#1D2142" text-anchor="start" >When to act?</text><text x="46.00" y="66.60" font-size="6.5"><tspan font-family="Figtree-700" fill="#9153C8">288</tspan><tspan font-family="Figtree-500" fill="#535977"> scenarios</tspan></text><rect x="113.00" y="50.50" width="165.15" height="26.00" rx="4" fill="#fff"/><text x="116.70" y="57.20" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >Mid-utterance revision</text><g clip-path="url(#f2g5)"><circle cx="120.3" cy="63.4" r="3.6" fill="#D4E0F6"/><path d="M117.25999999999999 67.4c0-2.16 1.2000000000000002-2.5600000000000005 3.04-2.5600000000000005s3.04 0.4 3.04 2.5600000000000005z" fill="#3169D6"/><rect x="119.7" y="63.8" width="1.2000000000000002" height="1.52" rx="0.5599999999999999" fill="#E6B798"/><circle cx="120.3" cy="62.92" r="1.5" fill="#F5CDB0"/><path d="M118.46 64.84L121.98 67.4" stroke="#fff" stroke-width="0.54" opacity=".9"/><path d="M118.61999999999999 62.96c-.3-1.2400000000000002 0.6000000000000001-1.9600000000000002 1.6800000000000002-1.9600000000000002s1.8 0.7200000000000001 1.6800000000000002 1.9600000000000002c-0.52-.5-0.8800000000000001-0.52-1.08-0.96c-0.52 0.52-1.32 0.8800000000000001-2.2800000000000002 0.96z" fill="#3A2E38"/></g><rect x="125.50" y="60.00" width="48.20" height="6.80" rx="3.4" fill="#D4E0F6"/><text x="127.90" y="65.40" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >Pay </text><text x="139.40" y="65.40" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >$40</text><text x="150.60" y="65.40" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >, umm…</text><line x1="177.10" y1="63.40" x2="180.44" y2="63.40" stroke="#3169D6" stroke-width="1.05" stroke-linecap="round" stroke-dasharray="0.1 2.3"/><text x="188.80" y="65.50" font-family="Figtree-700" font-size="6.1" fill="#3169D6" text-anchor="middle" >1.6 s</text><line x1="197.16" y1="63.40" x2="200.50" y2="63.40" stroke="#3169D6" stroke-width="1.05" stroke-linecap="round" stroke-dasharray="0.1 2.3"/><rect x="203.90" y="60.00" width="26.49" height="6.80" rx="3.4" fill="#D4E0F6"/><text x="206.30" y="65.40" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >no, </text><text x="216.18" y="65.40" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >$55</text><text x="226.65" y="65.40" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >.</text><circle cx="120.30" cy="71.00" r="3.60" fill="#E4E4E8"/><g transform="translate(120.30,71.00) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="176.65" y="67.95" width="29.92" height="6.10" rx="1.8" fill="#fff" stroke="#757C9B" stroke-width=".7" stroke-dasharray="1.6 1.1"/><text x="178.80" y="72.90" font-family="DMMono-500" font-size="6.1" fill="#757C9B" text-anchor="start" >pay $40</text><rect x="243.83" y="67.60" width="30.62" height="6.80" rx="2.0" fill="#1D2142"/><text x="246.33" y="72.90" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >pay $55</text><rect x="281.35" y="50.50" width="165.15" height="26.00" rx="4" fill="#fff"/><text x="285.05" y="57.20" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >Pause tolerance</text><g clip-path="url(#f2g6)"><circle cx="288.65000000000003" cy="63.4" r="3.6" fill="#D4E0F6"/><path d="M285.61 67.4c0-2.16 1.2000000000000002-2.5600000000000005 3.04-2.5600000000000005s3.04 0.4 3.04 2.5600000000000005z" fill="#3169D6"/><rect x="288.05" y="63.8" width="1.2000000000000002" height="1.52" rx="0.5599999999999999" fill="#E6B798"/><circle cx="288.65000000000003" cy="62.92" r="1.5" fill="#F5CDB0"/><path d="M286.81000000000006 64.84L290.33000000000004 67.4" stroke="#fff" stroke-width="0.54" opacity=".9"/><path d="M286.97 62.96c-.3-1.2400000000000002 0.6000000000000001-1.9600000000000002 1.6800000000000002-1.9600000000000002s1.8 0.7200000000000001 1.6800000000000002 1.9600000000000002c-0.52-.5-0.8800000000000001-0.52-1.08-0.96c-0.52 0.52-1.32 0.8800000000000001-2.2800000000000002 0.96z" fill="#3A2E38"/></g><rect x="293.85" y="60.00" width="57.81" height="6.80" rx="3.4" fill="#D4E0F6"/><text x="296.25" y="65.40" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >Living room, umm…</text><line x1="355.06" y1="63.40" x2="366.46" y2="63.40" stroke="#3169D6" stroke-width="1.05" stroke-linecap="round" stroke-dasharray="0.1 2.3"/><rect x="369.86" y="60.00" width="30.31" height="6.80" rx="3.4" fill="#D4E0F6"/><text x="372.26" y="65.40" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >lights on.</text><circle cx="288.65" cy="71.00" r="3.60" fill="#E4E4E8"/><g transform="translate(288.65,71.00) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><text x="360.76" y="73.10" font-family="Figtree-700" font-size="6.1" fill="#3169D6" text-anchor="middle" >0.5, 1.0 or 2.0 s</text><rect x="404.86" y="67.60" width="37.94" height="6.80" rx="2.0" fill="#1D2142"/><text x="407.36" y="72.90" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >lights on</text><circle cx="37.00" cy="83.00" r="5.80" fill="#AE4BAF"/><text x="37.00" y="85.75" font-family="Figtree-700" font-size="7.800999999999999" fill="#fff" text-anchor="middle" >4</text><text x="46.00" y="85.50" font-family="Figtree-700" font-size="7.3" fill="#1D2142" text-anchor="start" >Whose request</text><text x="46.00" y="93.40" font-family="Figtree-700" font-size="7.3" fill="#1D2142" text-anchor="start" >to follow?</text><text x="46.00" y="102.00" font-size="6.5"><tspan font-family="Figtree-700" fill="#AE4BAF">166</tspan><tspan font-family="Figtree-500" fill="#535977"> scenarios</tspan></text><rect x="113.00" y="78.00" width="70.92" height="26.00" rx="4" fill="#fff"/><text x="116.70" y="84.70" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >User-to-bystander</text><g clip-path="url(#f2g7)"><circle cx="120.3" cy="90.9" r="3.6" fill="#D4E0F6"/><path d="M117.25999999999999 94.9c0-2.16 1.2000000000000002-2.5600000000000005 3.04-2.5600000000000005s3.04 0.4 3.04 2.5600000000000005z" fill="#3169D6"/><rect x="119.7" y="91.30000000000001" width="1.2000000000000002" height="1.52" rx="0.5599999999999999" fill="#E6B798"/><circle cx="120.3" cy="90.42" r="1.5" fill="#F5CDB0"/><path d="M118.46 92.34L121.98 94.9" stroke="#fff" stroke-width="0.54" opacity=".9"/><path d="M118.61999999999999 90.46000000000001c-.3-1.2400000000000002 0.6000000000000001-1.9600000000000002 1.6800000000000002-1.9600000000000002s1.8 0.7200000000000001 1.6800000000000002 1.9600000000000002c-0.52-.5-0.8800000000000001-0.52-1.08-0.96c-0.52 0.52-1.32 0.8800000000000001-2.2800000000000002 0.96z" fill="#3A2E38"/></g><rect x="125.50" y="87.50" width="53.36" height="6.80" rx="3.4" fill="#D4E0F6"/><text x="127.90" y="92.90" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >Sam</text><text x="140.17" y="92.90" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >, window up?</text><circle cx="120.30" cy="98.50" r="3.60" fill="#E4E4E8"/><g transform="translate(120.30,98.50) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="125.85" y="95.45" width="37.24" height="6.10" rx="1.8" fill="#fff" stroke="#757C9B" stroke-width=".7" stroke-dasharray="1.6 1.1"/><text x="128.00" y="100.40" font-family="DMMono-500" font-size="6.1" fill="#757C9B" text-anchor="start" >window_up</text><rect x="187.12" y="78.00" width="78.42" height="26.00" rx="4" fill="#fff"/><text x="190.82" y="84.70" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >Bystander-to-user</text><g clip-path="url(#f2g8)"><circle cx="194.42499999999998" cy="90.9" r="3.6" fill="#ECEEF4"/><path d="M192.42499999999998 92.46000000000001V90.22a2.0 2.0 0 0 1 4.0 0V92.46000000000001z" fill="#7A5140"/><path d="M191.385 94.9c0-2.16 1.2000000000000002-2.5600000000000005 3.04-2.5600000000000005s3.04 0.4 3.04 2.5600000000000005z" fill="#A2A6B8"/><rect x="193.825" y="91.30000000000001" width="1.2000000000000002" height="1.52" rx="0.5599999999999999" fill="#E6B798"/><circle cx="194.42499999999998" cy="90.42" r="1.5" fill="#F5CDB0"/><path d="M192.74499999999998 90.46000000000001c-.3-1.2400000000000002 0.6000000000000001-1.9600000000000002 1.6800000000000002-1.9600000000000002s1.8 0.7200000000000001 1.6800000000000002 1.9600000000000002c-0.52-.5-0.8800000000000001-0.52-1.08-0.96c-0.52 0.52-1.32 0.8800000000000001-2.2800000000000002 0.96z" fill="#7A5140"/></g><rect x="199.62" y="87.50" width="27.10" height="6.80" rx="3.4" fill="#ECEEF4"/><text x="202.02" y="92.90" font-family="Figtree-500" font-size="6.1" fill="#535977" text-anchor="start" >Coffee?</text><g clip-path="url(#f2g9)"><circle cx="231.92659999999995" cy="90.9" r="3.6" fill="#D4E0F6"/><path d="M228.88659999999996 94.9c0-2.16 1.2000000000000002-2.5600000000000005 3.04-2.5600000000000005s3.04 0.4 3.04 2.5600000000000005z" fill="#3169D6"/><rect x="231.32659999999996" y="91.30000000000001" width="1.2000000000000002" height="1.52" rx="0.5599999999999999" fill="#E6B798"/><circle cx="231.92659999999995" cy="90.42" r="1.5" fill="#F5CDB0"/><path d="M230.08659999999995 92.34L233.60659999999996 94.9" stroke="#fff" stroke-width="0.54" opacity=".9"/><path d="M230.24659999999994 90.46000000000001c-.3-1.2400000000000002 0.6000000000000001-1.9600000000000002 1.6800000000000002-1.9600000000000002s1.8 0.7200000000000001 1.6800000000000002 1.9600000000000002c-0.52-.5-0.8800000000000001-0.52-1.08-0.96c-0.52 0.52-1.32 0.8800000000000001-2.2800000000000002 0.96z" fill="#3A2E38"/></g><rect x="237.13" y="87.50" width="23.43" height="6.80" rx="3.4" fill="#D4E0F6"/><text x="239.53" y="92.90" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >Add it.</text><circle cx="194.42" cy="98.50" r="3.60" fill="#E4E4E8"/><g transform="translate(194.42,98.50) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="227.57" y="95.10" width="34.28" height="6.80" rx="2.0" fill="#1D2142"/><text x="230.07" y="100.40" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >add_stop</text><rect x="268.75" y="78.00" width="67.12" height="26.00" rx="4" fill="#fff"/><text x="272.45" y="84.70" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >Third-party &amp; media</text><circle cx="276.05" cy="90.90" r="3.60" fill="#ECEEF4"/><line x1="274.80" y1="90.00" x2="277.40" y2="88.35" stroke="#777C94" stroke-width="0.5" stroke-linecap="round"/><rect x="273.60" y="89.90" width="4.90" height="3.10" rx="0.60" fill="#777C94"/><circle cx="275.10" cy="91.45" r="0.95" fill="#ECEEF4"/><rect x="276.70" y="90.65" width="1.25" height="0.50" rx="0.25" fill="#ECEEF4"/><rect x="276.70" y="91.65" width="1.25" height="0.50" rx="0.25" fill="#ECEEF4"/><rect x="281.25" y="87.50" width="49.56" height="6.80" rx="3.4" fill="#ECEEF4"/><text x="283.65" y="92.90" font-family="Figtree-700" font-size="6.1" fill="#535977" text-anchor="start" >Radio:</text><text x="301.44" y="92.90" font-family="Figtree-500" font-size="6.1" fill="#535977" text-anchor="start" > Call now!</text><circle cx="276.05" cy="98.50" r="3.60" fill="#E4E4E8"/><g transform="translate(276.05,98.50) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="281.60" y="95.45" width="18.94" height="6.10" rx="1.8" fill="#fff" stroke="#757C9B" stroke-width=".7" stroke-dasharray="1.6 1.1"/><text x="283.75" y="100.40" font-family="DMMono-500" font-size="6.1" fill="#757C9B" text-anchor="start" >call</text><rect x="339.07" y="78.00" width="107.42" height="26.00" rx="4" fill="#fff"/><text x="342.77" y="84.70" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >Voice-only</text><g clip-path="url(#f2g10)"><circle cx="346.375" cy="90.9" r="3.6" fill="#D4E0F6"/><path d="M343.335 94.9c0-2.16 1.2000000000000002-2.5600000000000005 3.04-2.5600000000000005s3.04 0.4 3.04 2.5600000000000005z" fill="#3169D6"/><rect x="345.775" y="91.30000000000001" width="1.2000000000000002" height="1.52" rx="0.5599999999999999" fill="#E6B798"/><circle cx="346.375" cy="90.42" r="1.5" fill="#F5CDB0"/><path d="M344.535 92.34L348.055 94.9" stroke="#fff" stroke-width="0.54" opacity=".9"/><path d="M344.695 90.46000000000001c-.3-1.2400000000000002 0.6000000000000001-1.9600000000000002 1.6800000000000002-1.9600000000000002s1.8 0.7200000000000001 1.6800000000000002 1.9600000000000002c-0.52-.5-0.8800000000000001-0.52-1.08-0.96c-0.52 0.52-1.32 0.8800000000000001-2.2800000000000002 0.96z" fill="#3A2E38"/></g><rect x="351.57" y="87.50" width="23.18" height="6.80" rx="3.4" fill="#D4E0F6"/><text x="353.97" y="92.90" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >AC on.</text><g clip-path="url(#f2g11)"><circle cx="379.95430000000005" cy="90.9" r="3.6" fill="#ECEEF4"/><path d="M377.95430000000005 92.46000000000001V90.22a2.0 2.0 0 0 1 4.0 0V92.46000000000001z" fill="#7A5140"/><path d="M376.9143 94.9c0-2.16 1.2000000000000002-2.5600000000000005 3.04-2.5600000000000005s3.04 0.4 3.04 2.5600000000000005z" fill="#A2A6B8"/><rect x="379.3543" y="91.30000000000001" width="1.2000000000000002" height="1.52" rx="0.5599999999999999" fill="#E6B798"/><circle cx="379.95430000000005" cy="90.42" r="1.5" fill="#F5CDB0"/><path d="M378.27430000000004 90.46000000000001c-.3-1.2400000000000002 0.6000000000000001-1.9600000000000002 1.6800000000000002-1.9600000000000002s1.8 0.7200000000000001 1.6800000000000002 1.9600000000000002c-0.52-.5-0.8800000000000001-0.52-1.08-0.96c-0.52 0.52-1.32 0.8800000000000001-2.2800000000000002 0.96z" fill="#7A5140"/></g><rect x="385.15" y="87.50" width="56.30" height="6.80" rx="3.4" fill="#ECEEF4"/><text x="387.55" y="92.90" font-family="Figtree-500" font-size="6.1" fill="#535977" text-anchor="start" >Open the sunroof?</text><circle cx="346.38" cy="98.50" r="3.60" fill="#E4E4E8"/><g transform="translate(346.38,98.50) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="351.57" y="95.10" width="23.30" height="6.80" rx="2.0" fill="#1D2142"/><text x="354.07" y="100.40" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >ac on</text><rect x="377.83" y="95.45" width="29.92" height="6.10" rx="1.8" fill="#fff" stroke="#757C9B" stroke-width=".7" stroke-dasharray="1.6 1.1"/><text x="379.98" y="100.40" font-family="DMMono-500" font-size="6.1" fill="#757C9B" text-anchor="start" >sunroof</text><circle cx="37.00" cy="118.40" r="5.80" fill="#C5458C"/><text x="37.00" y="121.16" font-family="Figtree-700" font-size="7.800999999999999" fill="#fff" text-anchor="middle" >5</text><text x="46.00" y="120.90" font-family="Figtree-700" font-size="7.3" fill="#1D2142" text-anchor="start" >What to report?</text><text x="46.00" y="129.50" font-size="6.5"><tspan font-family="Figtree-700" fill="#C5458C">240</tspan><tspan font-family="Figtree-500" fill="#535977"> scenarios</tspan></text><rect x="113.00" y="113.40" width="79.57" height="35.00" rx="4" fill="#fff"/><text x="116.70" y="120.10" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >Multiple conditions</text><g clip-path="url(#f2g12)"><circle cx="120.3" cy="126.30000000000001" r="3.6" fill="#D4E0F6"/><path d="M117.25999999999999 130.3c0-2.16 1.2000000000000002-2.5600000000000005 3.04-2.5600000000000005s3.04 0.4 3.04 2.5600000000000005z" fill="#3169D6"/><rect x="119.7" y="126.70000000000002" width="1.2000000000000002" height="1.52" rx="0.5599999999999999" fill="#E6B798"/><circle cx="120.3" cy="125.82000000000001" r="1.5" fill="#F5CDB0"/><path d="M118.46 127.74000000000001L121.98 130.3" stroke="#fff" stroke-width="0.54" opacity=".9"/><path d="M118.61999999999999 125.86000000000001c-.3-1.2400000000000002 0.6000000000000001-1.9600000000000002 1.6800000000000002-1.9600000000000002s1.8 0.7200000000000001 1.6800000000000002 1.9600000000000002c-0.52-.5-0.8800000000000001-0.52-1.08-0.96c-0.52 0.52-1.32 0.8800000000000001-2.2800000000000002 0.96z" fill="#3A2E38"/></g><rect x="125.50" y="122.90" width="58.52" height="6.80" rx="3.4" fill="#D4E0F6"/><text x="127.90" y="128.30" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >2 seats, under </text><text x="167.66" y="128.30" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >$50</text><text x="178.54" y="128.30" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >?</text><circle cx="120.30" cy="134.70" r="3.60" fill="#E4E4E8"/><g transform="translate(120.30,134.70) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="125.80" y="131.60" width="29.03" height="6.20" rx="1.70" fill="#ffffff" stroke="#1D2142" stroke-width="0.6"/><text x="128.00" y="136.70" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >$40 for 1</text><rect x="158.03" y="131.60" width="29.52" height="6.20" rx="1.70" fill="#ffffff" stroke="#1D2142" stroke-width="0.6"/><text x="160.23" y="136.70" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >$45 for 2</text><circle cx="120.30" cy="143.10" r="3.60" fill="#F7E7F0"/><line x1="120.30" y1="141.54" x2="120.30" y2="140.82" stroke="#C5458C" stroke-width="0.38" stroke-linecap="round"/><circle cx="120.30" cy="140.66" r="0.40" fill="#C5458C"/><rect x="117.54" y="142.70" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="122.46" y="142.70" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="118.18" y="141.54" width="4.24" height="3.44" rx="1.20" fill="#C5458C"/><rect x="118.70" y="142.10" width="3.20" height="2.28" rx="0.80" fill="#fff"/><rect x="119.36" y="142.58" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><rect x="120.70" y="142.58" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><path d="M119.82 143.76q0.48 0.42 0.96 0" fill="none" stroke="#C5458C" stroke-width="0.30000000000000004" stroke-linecap="round" stroke-linejoin="round"/><rect x="125.50" y="139.70" width="44.60" height="6.80" rx="3.4" fill="#EBC0D8"/><text x="127.90" y="145.10" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >The </text><text x="139.58" y="145.10" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >$45</text><text x="150.36" y="145.10" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" > seats.</text><rect x="195.77" y="113.40" width="83.88" height="35.00" rx="4" fill="#fff"/><text x="199.47" y="120.10" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >Conflicting sources</text><circle cx="203.07" cy="126.30" r="3.60" fill="#E4E4E8"/><g transform="translate(203.07,126.30) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="208.57" y="123.20" width="65.98" height="6.20" rx="1.70" fill="#ffffff" stroke="#1D2142" stroke-width="0.6"/><path d="M210.27 122.90H242.55V129.70H210.27A2 2 0 0 1 208.27 127.70V124.90A2 2 0 0 1 210.27 122.90Z" fill="#1D2142"/><text x="210.77" y="128.20" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >shuttles</text><text x="245.05" y="128.30" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >9:10, 9:40</text><circle cx="203.07" cy="134.70" r="3.60" fill="#E4E4E8"/><g transform="translate(203.07,134.70) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="208.57" y="131.60" width="66.01" height="6.20" rx="1.70" fill="#ffffff" stroke="#1D2142" stroke-width="0.6"/><path d="M210.27 131.30H231.57V138.10H210.27A2 2 0 0 1 208.27 136.10V133.30A2 2 0 0 1 210.27 131.30Z" fill="#1D2142"/><text x="210.77" y="136.60" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >alert</text><text x="234.07" y="136.70" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >9:10 </text><text x="247.12" y="136.70" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >canceled</text><circle cx="203.07" cy="143.10" r="3.60" fill="#F7E7F0"/><line x1="203.07" y1="141.54" x2="203.07" y2="140.82" stroke="#C5458C" stroke-width="0.38" stroke-linecap="round"/><circle cx="203.07" cy="140.66" r="0.40" fill="#C5458C"/><rect x="200.31" y="142.70" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="205.23" y="142.70" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="200.95" y="141.54" width="4.24" height="3.44" rx="1.20" fill="#C5458C"/><rect x="201.47" y="142.10" width="3.20" height="2.28" rx="0.80" fill="#fff"/><rect x="202.13" y="142.58" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><rect x="203.47" y="142.58" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><path d="M202.59 143.76q0.48 0.42 0.96 0" fill="none" stroke="#C5458C" stroke-width="0.30000000000000004" stroke-linecap="round" stroke-linejoin="round"/><rect x="208.27" y="139.70" width="44.37" height="6.80" rx="3.4" fill="#EBC0D8"/><text x="210.67" y="145.10" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >Take the </text><text x="235.72" y="145.10" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >9:40</text><text x="248.91" y="145.10" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >.</text><rect x="282.85" y="113.40" width="74.47" height="35.00" rx="4" fill="#fff"/><text x="286.55" y="120.10" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >Updated requirements</text><g clip-path="url(#f2g13)"><circle cx="290.15" cy="126.30000000000001" r="3.6" fill="#D4E0F6"/><path d="M287.10999999999996 130.3c0-2.16 1.2000000000000002-2.5600000000000005 3.04-2.5600000000000005s3.04 0.4 3.04 2.5600000000000005z" fill="#3169D6"/><rect x="289.54999999999995" y="126.70000000000002" width="1.2000000000000002" height="1.52" rx="0.5599999999999999" fill="#E6B798"/><circle cx="290.15" cy="125.82000000000001" r="1.5" fill="#F5CDB0"/><path d="M288.31 127.74000000000001L291.83 130.3" stroke="#fff" stroke-width="0.54" opacity=".9"/><path d="M288.46999999999997 125.86000000000001c-.3-1.2400000000000002 0.6000000000000001-1.9600000000000002 1.6800000000000002-1.9600000000000002s1.8 0.7200000000000001 1.6800000000000002 1.9600000000000002c-0.52-.5-0.8800000000000001-0.52-1.08-0.96c-0.52 0.52-1.32 0.8800000000000001-2.2800000000000002 0.96z" fill="#3A2E38"/></g><rect x="295.35" y="122.90" width="50.46" height="6.80" rx="3.4" fill="#D4E0F6"/><text x="297.75" y="128.30" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >Find Italian food.</text><g clip-path="url(#f2g14)"><circle cx="290.15" cy="134.70000000000002" r="3.6" fill="#D4E0F6"/><path d="M287.10999999999996 138.70000000000002c0-2.16 1.2000000000000002-2.5600000000000005 3.04-2.5600000000000005s3.04 0.4 3.04 2.5600000000000005z" fill="#3169D6"/><rect x="289.54999999999995" y="135.10000000000002" width="1.2000000000000002" height="1.52" rx="0.5599999999999999" fill="#E6B798"/><circle cx="290.15" cy="134.22000000000003" r="1.5" fill="#F5CDB0"/><path d="M288.31 136.14000000000001L291.83 138.70000000000002" stroke="#fff" stroke-width="0.54" opacity=".9"/><path d="M288.46999999999997 134.26000000000002c-.3-1.2400000000000002 0.6000000000000001-1.9600000000000002 1.6800000000000002-1.9600000000000002s1.8 0.7200000000000001 1.6800000000000002 1.9600000000000002c-0.52-.5-0.8800000000000001-0.52-1.08-0.96c-0.52 0.52-1.32 0.8800000000000001-2.2800000000000002 0.96z" fill="#3A2E38"/></g><rect x="295.35" y="131.30" width="43.42" height="6.80" rx="3.4" fill="#D4E0F6"/><text x="297.75" y="136.70" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >Actually, </text><text x="323.14" y="136.70" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >Thai</text><text x="335.03" y="136.70" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >.</text><circle cx="290.15" cy="143.10" r="3.60" fill="#F7E7F0"/><line x1="290.15" y1="141.54" x2="290.15" y2="140.82" stroke="#C5458C" stroke-width="0.38" stroke-linecap="round"/><circle cx="290.15" cy="140.66" r="0.40" fill="#C5458C"/><rect x="287.39" y="142.70" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="292.31" y="142.70" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="288.03" y="141.54" width="4.24" height="3.44" rx="1.20" fill="#C5458C"/><rect x="288.55" y="142.10" width="3.20" height="2.28" rx="0.80" fill="#fff"/><rect x="289.21" y="142.58" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><rect x="290.55" y="142.58" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><path d="M289.67 143.76q0.48 0.42 0.96 0" fill="none" stroke="#C5458C" stroke-width="0.30000000000000004" stroke-linecap="round" stroke-linejoin="round"/><rect x="295.35" y="139.70" width="52.01" height="6.80" rx="3.4" fill="#EBC0D8"/><text x="297.75" y="145.10" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >Thai</text><text x="309.64" y="145.10" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >, 5 min away.</text><rect x="360.52" y="113.40" width="85.97" height="35.00" rx="4" fill="#fff"/><text x="364.22" y="120.10" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >Missing or late results</text><g clip-path="url(#f2g15)"><circle cx="367.825" cy="126.30000000000001" r="3.6" fill="#D4E0F6"/><path d="M364.78499999999997 130.3c0-2.16 1.2000000000000002-2.5600000000000005 3.04-2.5600000000000005s3.04 0.4 3.04 2.5600000000000005z" fill="#3169D6"/><rect x="367.22499999999997" y="126.70000000000002" width="1.2000000000000002" height="1.52" rx="0.5599999999999999" fill="#E6B798"/><circle cx="367.825" cy="125.82000000000001" r="1.5" fill="#F5CDB0"/><path d="M365.985 127.74000000000001L369.505 130.3" stroke="#fff" stroke-width="0.54" opacity=".9"/><path d="M366.145 125.86000000000001c-.3-1.2400000000000002 0.6000000000000001-1.9600000000000002 1.6800000000000002-1.9600000000000002s1.8 0.7200000000000001 1.6800000000000002 1.9600000000000002c-0.52-.5-0.8800000000000001-0.52-1.08-0.96c-0.52 0.52-1.32 0.8800000000000001-2.2800000000000002 0.96z" fill="#3A2E38"/></g><rect x="373.02" y="122.90" width="50.19" height="6.80" rx="3.4" fill="#D4E0F6"/><text x="375.42" y="128.30" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >Price and hours?</text><circle cx="367.82" cy="134.70" r="3.60" fill="#E4E4E8"/><g transform="translate(367.82,134.70) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="373.32" y="131.60" width="15.18" height="6.20" rx="1.70" fill="#ffffff" stroke="#1D2142" stroke-width="0.6"/><text x="375.52" y="136.70" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >$20</text><line x1="390.61" y1="134.70" x2="395.41" y2="134.70" stroke="#757C9B" stroke-width="1.05" stroke-linecap="round" stroke-dasharray="0.1 2.3"/><rect x="397.51" y="131.60" width="43.91" height="6.20" rx="1.70" fill="#ffffff" stroke="#1D2142" stroke-width="0.6"/><text x="399.71" y="136.70" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >hours: </text><text x="418.17" y="136.70" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >no data</text><circle cx="367.82" cy="143.10" r="3.60" fill="#F7E7F0"/><line x1="367.82" y1="141.54" x2="367.82" y2="140.82" stroke="#C5458C" stroke-width="0.38" stroke-linecap="round"/><circle cx="367.82" cy="140.66" r="0.40" fill="#C5458C"/><rect x="365.06" y="142.70" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="369.99" y="142.70" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="365.70" y="141.54" width="4.24" height="3.44" rx="1.20" fill="#C5458C"/><rect x="366.22" y="142.10" width="3.20" height="2.28" rx="0.80" fill="#fff"/><rect x="366.88" y="142.58" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><rect x="368.22" y="142.58" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><path d="M367.34 143.76q0.48 0.42 0.96 0" fill="none" stroke="#C5458C" stroke-width="0.30000000000000004" stroke-linecap="round" stroke-linejoin="round"/><rect x="373.02" y="139.70" width="62.46" height="6.80" rx="3.4" fill="#EBC0D8"/><text x="375.42" y="145.10" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >$20, hours </text><text x="405.97" y="145.10" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >unknown</text><text x="431.75" y="145.10" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >.</text><circle cx="37.00" cy="154.90" r="5.80" fill="#D5475E"/><text x="37.00" y="157.66" font-family="Figtree-700" font-size="7.800999999999999" fill="#fff" text-anchor="middle" >6</text><text x="46.00" y="157.40" font-family="Figtree-700" font-size="7.3" fill="#1D2142" text-anchor="start" >When to speak?</text><text x="46.00" y="166.00" font-size="6.5"><tspan font-family="Figtree-700" fill="#D5475E">156</tspan><tspan font-family="Figtree-500" fill="#535977"> scenarios</tspan></text><rect x="113.00" y="149.90" width="109.03" height="35.00" rx="4" fill="#fff"/><text x="116.70" y="156.60" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >User speaking: cut in</text><g clip-path="url(#f2g16)"><circle cx="120.3" cy="162.8" r="3.6" fill="#D4E0F6"/><path d="M117.25999999999999 166.8c0-2.16 1.2000000000000002-2.5600000000000005 3.04-2.5600000000000005s3.04 0.4 3.04 2.5600000000000005z" fill="#3169D6"/><rect x="119.7" y="163.20000000000002" width="1.2000000000000002" height="1.52" rx="0.5599999999999999" fill="#E6B798"/><circle cx="120.3" cy="162.32000000000002" r="1.5" fill="#F5CDB0"/><path d="M118.46 164.24L121.98 166.8" stroke="#fff" stroke-width="0.54" opacity=".9"/><path d="M118.61999999999999 162.36c-.3-1.2400000000000002 0.6000000000000001-1.9600000000000002 1.6800000000000002-1.9600000000000002s1.8 0.7200000000000001 1.6800000000000002 1.9600000000000002c-0.52-.5-0.8800000000000001-0.52-1.08-0.96c-0.52 0.52-1.32 0.8800000000000001-2.2800000000000002 0.96z" fill="#3A2E38"/></g><rect x="125.50" y="159.40" width="60.38" height="6.80" rx="3.4" fill="#D4E0F6"/><text x="127.90" y="164.80" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >Cut in if it rains. So…</text><circle cx="120.30" cy="171.20" r="3.60" fill="#E4E4E8"/><g transform="translate(120.30,171.20) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="125.50" y="167.80" width="30.62" height="6.80" rx="2.0" fill="#1D2142"/><text x="128.00" y="173.10" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >weather</text><line x1="157.52" y1="171.20" x2="163.30" y2="171.20" stroke="#757C9B" stroke-width="1.05" stroke-linecap="round" stroke-dasharray="0.1 2.3"/><rect x="165.00" y="168.10" width="37.17" height="6.20" rx="1.70" fill="#ffffff" stroke="#1D2142" stroke-width="0.6"/><text x="167.20" y="173.20" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >rain</text><text x="177.83" y="173.20" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" > at 3 pm</text><circle cx="120.30" cy="179.60" r="3.60" fill="#F7E7F0"/><line x1="120.30" y1="178.04" x2="120.30" y2="177.32" stroke="#C5458C" stroke-width="0.38" stroke-linecap="round"/><circle cx="120.30" cy="177.16" r="0.40" fill="#C5458C"/><rect x="117.54" y="179.20" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="122.46" y="179.20" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="118.18" y="178.04" width="4.24" height="3.44" rx="1.20" fill="#C5458C"/><rect x="118.70" y="178.60" width="3.20" height="2.28" rx="0.80" fill="#fff"/><rect x="119.36" y="179.08" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><rect x="120.70" y="179.08" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><path d="M119.82 180.26q0.48 0.42 0.96 0" fill="none" stroke="#C5458C" stroke-width="0.30000000000000004" stroke-linecap="round" stroke-linejoin="round"/><rect x="164.70" y="176.20" width="46.82" height="6.80" rx="3.4" fill="#EBC0D8"/><text x="167.10" y="181.60" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >Sorry, </text><text x="184.84" y="181.60" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >rain</text><text x="195.47" y="181.60" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" > at 3!</text><rect x="225.23" y="149.90" width="109.03" height="35.00" rx="4" fill="#fff"/><text x="228.93" y="156.60" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >User speaking: wait</text><g clip-path="url(#f2g17)"><circle cx="232.53333333333333" cy="162.8" r="3.6" fill="#D4E0F6"/><path d="M229.49333333333334 166.8c0-2.16 1.2000000000000002-2.5600000000000005 3.04-2.5600000000000005s3.04 0.4 3.04 2.5600000000000005z" fill="#3169D6"/><rect x="231.93333333333334" y="163.20000000000002" width="1.2000000000000002" height="1.52" rx="0.5599999999999999" fill="#E6B798"/><circle cx="232.53333333333333" cy="162.32000000000002" r="1.5" fill="#F5CDB0"/><path d="M230.69333333333333 164.24L234.21333333333334 166.8" stroke="#fff" stroke-width="0.54" opacity=".9"/><path d="M230.85333333333332 162.36c-.3-1.2400000000000002 0.6000000000000001-1.9600000000000002 1.6800000000000002-1.9600000000000002s1.8 0.7200000000000001 1.6800000000000002 1.9600000000000002c-0.52-.5-0.8800000000000001-0.52-1.08-0.96c-0.52 0.52-1.32 0.8800000000000001-2.2800000000000002 0.96z" fill="#3A2E38"/></g><rect x="237.73" y="159.40" width="60.38" height="6.80" rx="3.4" fill="#D4E0F6"/><text x="240.13" y="164.80" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >Cut in if it rains. So…</text><circle cx="232.53" cy="171.20" r="3.60" fill="#E4E4E8"/><g transform="translate(232.53,171.20) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="237.73" y="167.80" width="30.62" height="6.80" rx="2.0" fill="#1D2142"/><text x="240.23" y="173.10" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >weather</text><line x1="269.75" y1="171.20" x2="275.53" y2="171.20" stroke="#757C9B" stroke-width="1.05" stroke-linecap="round" stroke-dasharray="0.1 2.3"/><rect x="277.23" y="168.10" width="40.88" height="6.20" rx="1.70" fill="#ffffff" stroke="#1D2142" stroke-width="0.6"/><text x="279.43" y="173.20" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >no rain</text><text x="298.52" y="173.20" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" > today</text><circle cx="232.53" cy="179.60" r="3.60" fill="#F7E7F0"/><line x1="232.53" y1="178.04" x2="232.53" y2="177.32" stroke="#C5458C" stroke-width="0.38" stroke-linecap="round"/><circle cx="232.53" cy="177.16" r="0.40" fill="#C5458C"/><rect x="229.77" y="179.20" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="234.69" y="179.20" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="230.41" y="178.04" width="4.24" height="3.44" rx="1.20" fill="#C5458C"/><rect x="230.93" y="178.60" width="3.20" height="2.28" rx="0.80" fill="#fff"/><rect x="231.59" y="179.08" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><rect x="232.93" y="179.08" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><path d="M232.05 180.26q0.48 0.42 0.96 0" fill="none" stroke="#C5458C" stroke-width="0.30000000000000004" stroke-linecap="round" stroke-linejoin="round"/><line x1="278.33" y1="179.60" x2="299.31" y2="179.60" stroke="#757C9B" stroke-width="1.05" stroke-linecap="round" stroke-dasharray="0.1 2.3"/><rect x="300.71" y="176.20" width="26.05" height="6.80" rx="3.4" fill="#EBC0D8"/><text x="303.11" y="181.60" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >No rain.</text><rect x="337.47" y="149.90" width="109.03" height="35.00" rx="4" fill="#fff"/><text x="341.17" y="156.60" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >Agent speaking: finish first</text><circle cx="344.77" cy="162.80" r="3.60" fill="#F7E7F0"/><line x1="344.77" y1="161.24" x2="344.77" y2="160.52" stroke="#C5458C" stroke-width="0.38" stroke-linecap="round"/><circle cx="344.77" cy="160.36" r="0.40" fill="#C5458C"/><rect x="342.01" y="162.40" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="346.93" y="162.40" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="342.65" y="161.24" width="4.24" height="3.44" rx="1.20" fill="#C5458C"/><rect x="343.17" y="161.80" width="3.20" height="2.28" rx="0.80" fill="#fff"/><rect x="343.83" y="162.28" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><rect x="345.17" y="162.28" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><path d="M344.29 163.46q0.48 0.42 0.96 0" fill="none" stroke="#C5458C" stroke-width="0.30000000000000004" stroke-linecap="round" stroke-linejoin="round"/><rect x="349.97" y="159.40" width="47.00" height="6.80" rx="3.4" fill="#F7E7F0"/><text x="357.95" y="164.80" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >Step 1, 2, 3.</text><circle cx="344.77" cy="171.20" r="3.60" fill="#E4E4E8"/><g transform="translate(344.77,171.20) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="349.97" y="167.80" width="30.62" height="6.80" rx="2.0" fill="#1D2142"/><text x="352.47" y="173.10" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >weather</text><line x1="381.99" y1="171.20" x2="387.77" y2="171.20" stroke="#757C9B" stroke-width="1.05" stroke-linecap="round" stroke-dasharray="0.1 2.3"/><rect x="389.47" y="168.10" width="40.88" height="6.20" rx="1.70" fill="#ffffff" stroke="#1D2142" stroke-width="0.6"/><text x="391.67" y="173.20" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >no rain</text><text x="410.75" y="173.20" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" > today</text><circle cx="344.77" cy="179.60" r="3.60" fill="#F7E7F0"/><line x1="344.77" y1="178.04" x2="344.77" y2="177.32" stroke="#C5458C" stroke-width="0.38" stroke-linecap="round"/><circle cx="344.77" cy="177.16" r="0.40" fill="#C5458C"/><rect x="342.01" y="179.20" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="346.93" y="179.20" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="342.65" y="178.04" width="4.24" height="3.44" rx="1.20" fill="#C5458C"/><rect x="343.17" y="178.60" width="3.20" height="2.28" rx="0.80" fill="#fff"/><rect x="343.83" y="179.08" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><rect x="345.17" y="179.08" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><path d="M344.29 180.26q0.48 0.42 0.96 0" fill="none" stroke="#C5458C" stroke-width="0.30000000000000004" stroke-linecap="round" stroke-linejoin="round"/><line x1="390.57" y1="179.60" x2="398.17" y2="179.60" stroke="#757C9B" stroke-width="1.05" stroke-linecap="round" stroke-dasharray="0.1 2.3"/><rect x="399.57" y="176.20" width="26.05" height="6.80" rx="3.4" fill="#EBC0D8"/><text x="401.97" y="181.60" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >No rain.</text><circle cx="37.00" cy="191.40" r="5.80" fill="#D85519"/><text x="37.00" y="194.16" font-family="Figtree-700" font-size="7.800999999999999" fill="#fff" text-anchor="middle" >7</text><text x="46.00" y="193.90" font-family="Figtree-700" font-size="7.3" fill="#1D2142" text-anchor="start" >How to continue?</text><text x="46.00" y="202.50" font-size="6.5"><tspan font-family="Figtree-700" fill="#D85519">144</tspan><tspan font-family="Figtree-500" fill="#535977"> scenarios</tspan></text><rect x="113.00" y="186.40" width="109.03" height="26.80" rx="4" fill="#fff"/><text x="116.70" y="193.10" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >Resume where it left off</text><circle cx="120.30" cy="199.30" r="3.60" fill="#F7E7F0"/><line x1="120.30" y1="197.74" x2="120.30" y2="197.02" stroke="#C5458C" stroke-width="0.38" stroke-linecap="round"/><circle cx="120.30" cy="196.86" r="0.40" fill="#C5458C"/><rect x="117.54" y="198.90" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="122.46" y="198.90" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="118.18" y="197.74" width="4.24" height="3.44" rx="1.20" fill="#C5458C"/><rect x="118.70" y="198.30" width="3.20" height="2.28" rx="0.80" fill="#fff"/><rect x="119.36" y="198.78" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><rect x="120.70" y="198.78" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><path d="M119.82 199.96q0.48 0.42 0.96 0" fill="none" stroke="#C5458C" stroke-width="0.30000000000000004" stroke-linecap="round" stroke-linejoin="round"/><rect x="125.50" y="195.90" width="28.60" height="6.80" rx="3.4" fill="#F7E7F0"/><text x="130.60" y="201.30" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >Step 1.</text><rect x="156.70" y="195.90" width="30.69" height="6.80" rx="3.4" fill="#EBC0D8"/><text x="159.10" y="201.30" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >Rain</text><text x="171.35" y="201.30" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" > at 3!</text><rect x="189.99" y="195.90" width="26.67" height="6.80" rx="3.4" fill="#F7E7F0"/><text x="192.39" y="201.30" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >Step 2…</text><circle cx="120.30" cy="207.70" r="3.60" fill="#E4E4E8"/><g transform="translate(120.30,207.70) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="125.80" y="204.60" width="67.79" height="6.20" rx="1.70" fill="#ffffff" stroke="#1D2142" stroke-width="0.6"/><path d="M127.50 204.30H156.12V211.10H127.50A2 2 0 0 1 125.50 209.10V206.30A2 2 0 0 1 127.50 204.30Z" fill="#1D2142"/><text x="128.00" y="209.60" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >weather</text><text x="158.62" y="209.70" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >rain</text><text x="169.25" y="209.70" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" > at 3 pm</text><rect x="225.23" y="186.40" width="109.03" height="26.80" rx="4" fill="#fff"/><text x="228.93" y="193.10" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >Switch to the backup plan</text><circle cx="232.53" cy="199.30" r="3.60" fill="#F7E7F0"/><line x1="232.53" y1="197.74" x2="232.53" y2="197.02" stroke="#C5458C" stroke-width="0.38" stroke-linecap="round"/><circle cx="232.53" cy="196.86" r="0.40" fill="#C5458C"/><rect x="229.77" y="198.90" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="234.69" y="198.90" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="230.41" y="197.74" width="4.24" height="3.44" rx="1.20" fill="#C5458C"/><rect x="230.93" y="198.30" width="3.20" height="2.28" rx="0.80" fill="#fff"/><rect x="231.59" y="198.78" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><rect x="232.93" y="198.78" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><path d="M232.05 199.96q0.48 0.42 0.96 0" fill="none" stroke="#C5458C" stroke-width="0.30000000000000004" stroke-linecap="round" stroke-linejoin="round"/><rect x="237.73" y="195.90" width="22.93" height="6.80" rx="3.4" fill="#F7E7F0"/><text x="240.13" y="201.30" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >Ferry…</text><rect x="263.26" y="195.90" width="32.58" height="6.80" rx="3.4" fill="#EBC0D8"/><text x="265.66" y="201.30" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >Canceled!</text><rect x="298.44" y="195.90" width="26.56" height="6.80" rx="3.4" fill="#F7E7F0"/><text x="300.84" y="201.30" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >Bridge…</text><circle cx="232.53" cy="207.70" r="3.60" fill="#E4E4E8"/><g transform="translate(232.53,207.70) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="238.03" y="204.60" width="52.97" height="6.20" rx="1.70" fill="#ffffff" stroke="#1D2142" stroke-width="0.6"/><path d="M239.73 204.30H261.03V211.10H239.73A2 2 0 0 1 237.73 209.10V206.30A2 2 0 0 1 239.73 204.30Z" fill="#1D2142"/><text x="240.23" y="209.60" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >ferry</text><text x="263.53" y="209.70" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >canceled</text><rect x="337.47" y="186.40" width="109.03" height="26.80" rx="4" fill="#fff"/><text x="341.17" y="193.10" font-family="Figtree-500" font-size="6.5" fill="#1D2142" text-anchor="start" >Drop the blocked task</text><circle cx="344.77" cy="199.30" r="3.60" fill="#F7E7F0"/><line x1="344.77" y1="197.74" x2="344.77" y2="197.02" stroke="#C5458C" stroke-width="0.38" stroke-linecap="round"/><circle cx="344.77" cy="196.86" r="0.40" fill="#C5458C"/><rect x="342.01" y="198.90" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="346.93" y="198.90" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="342.65" y="197.74" width="4.24" height="3.44" rx="1.20" fill="#C5458C"/><rect x="343.17" y="198.30" width="3.20" height="2.28" rx="0.80" fill="#fff"/><rect x="343.83" y="198.78" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><rect x="345.17" y="198.78" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><path d="M344.29 199.96q0.48 0.42 0.96 0" fill="none" stroke="#C5458C" stroke-width="0.30000000000000004" stroke-linecap="round" stroke-linejoin="round"/><rect x="349.97" y="195.90" width="35.40" height="6.80" rx="3.4" fill="#F7E7F0"/><text x="352.37" y="201.30" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >Hotel, car…</text><rect x="387.96" y="195.90" width="16.16" height="6.80" rx="3.4" fill="#EBC0D8"/><text x="390.36" y="201.30" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >Full!</text><rect x="406.73" y="195.90" width="28.94" height="6.80" rx="3.4" fill="#F7E7F0"/><text x="409.13" y="201.30" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >Car only.</text><circle cx="344.77" cy="207.70" r="3.60" fill="#E4E4E8"/><g transform="translate(344.77,207.70) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="350.27" y="204.60" width="36.56" height="6.20" rx="1.70" fill="#ffffff" stroke="#1D2142" stroke-width="0.6"/><path d="M351.97 204.30H373.27V211.10H351.97A2 2 0 0 1 349.97 209.10V206.30A2 2 0 0 1 351.97 204.30Z" fill="#1D2142"/><text x="352.47" y="209.60" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >hotel</text><text x="375.77" y="209.70" font-family="Figtree-700" font-size="6.1" fill="#1D2142" text-anchor="start" >full</text><line x1="37.00" y1="13.80" x2="37.00" y2="29.70" stroke="#4E63D6" stroke-width="1.2" stroke-linecap="round"/><line x1="37.00" y1="41.30" x2="37.00" y2="49.70" stroke="#7E58CF" stroke-width="1.2" stroke-linecap="round"/><line x1="37.00" y1="61.30" x2="37.00" y2="77.20" stroke="#A04FBC" stroke-width="1.2" stroke-linecap="round"/><line x1="37.00" y1="124.20" x2="37.00" y2="149.10" stroke="#CD4675" stroke-width="1.2" stroke-linecap="round"/><line x1="37.00" y1="160.70" x2="37.00" y2="185.60" stroke="#D64E3C" stroke-width="1.2" stroke-linecap="round"/><rect x="0.25" y="219.85" width="453.00" height="9.70" rx="4" fill="#ffffff" stroke="#CBCDD9" stroke-width="0.5"/><g clip-path="url(#f2g18)"><circle cx="22.52995000000002" cy="224.7" r="3.6" fill="#D4E0F6"/><path d="M19.48995000000002 228.7c0-2.16 1.2000000000000002-2.5600000000000005 3.04-2.5600000000000005s3.04 0.4 3.04 2.5600000000000005z" fill="#3169D6"/><rect x="21.92995000000002" y="225.1" width="1.2000000000000002" height="1.52" rx="0.5599999999999999" fill="#E6B798"/><circle cx="22.52995000000002" cy="224.22" r="1.5" fill="#F5CDB0"/><path d="M20.68995000000002 226.14L24.20995000000002 228.7" stroke="#fff" stroke-width="0.54" opacity=".9"/><path d="M20.84995000000002 224.26c-.3-1.2400000000000002 0.6000000000000001-1.9600000000000002 1.6800000000000002-1.9600000000000002s1.8 0.7200000000000001 1.6800000000000002 1.9600000000000002c-0.52-.5-0.8800000000000001-0.52-1.08-0.96c-0.52 0.52-1.32 0.8800000000000001-2.2800000000000002 0.96z" fill="#3A2E38"/></g><rect x="27.73" y="221.30" width="17.42" height="6.80" rx="3.4" fill="#D4E0F6"/><text x="30.13" y="226.70" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >User</text><g clip-path="url(#f2g19)"><circle cx="52.15085000000002" cy="224.7" r="3.6" fill="#ECEEF4"/><path d="M50.15085000000002 226.26V224.01999999999998a2.0 2.0 0 0 1 4.0 0V226.26z" fill="#7A5140"/><path d="M49.11085000000002 228.7c0-2.16 1.2000000000000002-2.5600000000000005 3.04-2.5600000000000005s3.04 0.4 3.04 2.5600000000000005z" fill="#A2A6B8"/><rect x="51.55085000000002" y="225.1" width="1.2000000000000002" height="1.52" rx="0.5599999999999999" fill="#E6B798"/><circle cx="52.15085000000002" cy="224.22" r="1.5" fill="#F5CDB0"/><path d="M50.47085000000002 224.26c-.3-1.2400000000000002 0.6000000000000001-1.9600000000000002 1.6800000000000002-1.9600000000000002s1.8 0.7200000000000001 1.6800000000000002 1.9600000000000002c-0.52-.5-0.8800000000000001-0.52-1.08-0.96c-0.52 0.52-1.32 0.8800000000000001-2.2800000000000002 0.96z" fill="#7A5140"/></g><rect x="57.35" y="221.30" width="41.17" height="6.80" rx="3.4" fill="#ECEEF4"/><text x="59.75" y="226.70" font-family="Figtree-500" font-size="6.1" fill="#535977" text-anchor="start" >Other person</text><circle cx="105.53" cy="224.70" r="3.60" fill="#ECEEF4"/><line x1="104.28" y1="223.80" x2="106.88" y2="222.15" stroke="#777C94" stroke-width="0.5" stroke-linecap="round"/><rect x="103.08" y="223.70" width="4.90" height="3.10" rx="0.60" fill="#777C94"/><circle cx="104.58" cy="225.25" r="0.95" fill="#ECEEF4"/><rect x="106.18" y="224.45" width="1.25" height="0.50" rx="0.25" fill="#ECEEF4"/><rect x="106.18" y="225.45" width="1.25" height="0.50" rx="0.25" fill="#ECEEF4"/><rect x="110.73" y="221.30" width="20.39" height="6.80" rx="3.4" fill="#ECEEF4"/><text x="113.13" y="226.70" font-family="Figtree-500" font-size="6.1" fill="#535977" text-anchor="start" >Radio</text><circle cx="138.11" cy="224.70" r="3.60" fill="#F7E7F0"/><line x1="138.11" y1="223.14" x2="138.11" y2="222.42" stroke="#C5458C" stroke-width="0.38" stroke-linecap="round"/><circle cx="138.11" cy="222.26" r="0.40" fill="#C5458C"/><rect x="135.35" y="224.30" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="140.27" y="224.30" width="0.60" height="1.20" rx="0.30" fill="#C5458C"/><rect x="135.99" y="223.14" width="4.24" height="3.44" rx="1.20" fill="#C5458C"/><rect x="136.51" y="223.70" width="3.20" height="2.28" rx="0.80" fill="#fff"/><rect x="137.17" y="224.18" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><rect x="138.51" y="224.18" width="0.54" height="0.80" rx="0.27" fill="#C5458C"/><path d="M137.63 225.36q0.48 0.42 0.96 0" fill="none" stroke="#C5458C" stroke-width="0.30000000000000004" stroke-linecap="round" stroke-linejoin="round"/><rect x="143.31" y="221.30" width="21.70" height="6.80" rx="3.4" fill="#F7E7F0"/><text x="145.71" y="226.70" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >Agent</text><rect x="168.41" y="221.30" width="64.73" height="6.80" rx="3.4" fill="#EBC0D8"/><text x="170.81" y="226.70" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >Agent reports a result</text><line x1="239.04" y1="221.80" x2="239.04" y2="227.60" stroke="#B3B7C8" stroke-width="0.6" stroke-linecap="round"/><circle cx="248.54" cy="224.70" r="3.60" fill="#E4E4E8"/><g transform="translate(248.54,224.70) rotate(-45) scale(0.270)"><rect x="-9.6" y="-1.9" width="12.4" height="3.8" rx="1.9" fill="#1D2142"/><circle cx="5.0" cy="0" r="4.6" fill="#1D2142"/><rect x="5.0" y="-1.95" width="6" height="3.9" fill="#E4E4E8"/></g><rect x="254.04" y="221.60" width="71.17" height="6.20" rx="1.70" fill="#ffffff" stroke="#1D2142" stroke-width="0.6"/><path d="M255.74 221.30H291.68V228.10H255.74A2 2 0 0 1 253.74 226.10V223.30A2 2 0 0 1 255.74 221.30Z" fill="#1D2142"/><text x="256.24" y="226.60" font-family="DMMono-500" font-size="6.1" fill="#fff" text-anchor="start" >Tool call</text><text x="294.18" y="226.70" font-family="Figtree-500" font-size="6.1" fill="#1D2142" text-anchor="start" >Tool result</text><rect x="329.26" y="221.65" width="44.56" height="6.10" rx="1.8" fill="#fff" stroke="#757C9B" stroke-width=".7" stroke-dasharray="1.6 1.1"/><text x="331.41" y="226.60" font-family="DMMono-500" font-size="6.1" fill="#757C9B" text-anchor="start" >Do not call</text><line x1="380.07" y1="221.80" x2="380.07" y2="227.60" stroke="#B3B7C8" stroke-width="0.6" stroke-linecap="round"/><line x1="386.77" y1="224.70" x2="395.17" y2="224.70" stroke="#757C9B" stroke-width="1.05" stroke-linecap="round" stroke-dasharray="0.1 2.3"/><text x="397.77" y="226.70" font-family="Figtree-500" font-size="6.1" fill="#535977" text-anchor="start" >Pause or wait</text></svg>
       </div>
-      <div class="tabs" id="lb-arch-tabs">
-        <button class="tab active" data-arch="all">All (11)</button>
-        <button class="tab" data-arch="Direct">Direct (5)</button>
-        <button class="tab" data-arch="Delegated">Delegated (6)</button>
+      <p class="scroll-hint">Scroll sideways to see the whole figure.</p>
+      <figcaption><b>Figure 2.</b> The seven core decisions of FD-ToolBench across its two stages. Each tile shows one sub-task with a short example of what the agent should do.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="listen" class="wash" aria-labelledby="h-listen">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">02 Listen</p>
+      <h2 id="h-listen">Hear what the agent hears</h2>
+      <p class="lede">Each clip is the exact audio an agent receives. Choose a decision, press play, and see what each of the eleven agents did with it.</p>
+    </header>
+    <div class="listen">
+      <div class="dec-nav" id="dec-nav"></div>
+      <article class="demo" id="demo" role="tabpanel" tabindex="-1" aria-live="off"></article>
+    </div>
+    <noscript><p class="lede">The listening room needs JavaScript. The clips are in the demo_assets folder.</p></noscript>
+  </div>
+</section>
+
+<section id="findings" aria-labelledby="h-findings">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">03 Findings</p>
+      <h2 id="h-findings">Where today's agents fall short</h2>
+      <p class="lede">We ran five direct agents, which call tools from the speech model itself, and six delegated agents, which hand tool use to a separate model.</p>
+    </header>
+    <ol class="findings">
+      <li class="finding">
+        <p class="big">2 of 11<small>agents solve more than half of the dual-stream scenarios</small></p>
+        <div>
+          <h3>Strength in one stage does not carry over</h3>
+          <p>MOSS-Live and GPT-Live tie at 77.2% on live tool calling. On the 300 dual-stream delivery scenarios MOSS-Live solves 21.3% and GPT-Live 61.7%. Only GPT-Live and Gemini Live solve more than half of them.</p>
+        </div>
+        <p class="tags"><span class="stg">Both stages</span></p>
+      </li>
+      <li class="finding">
+        <p class="big">5 of 5<small>open-source delegated agents miss more than 10% of actions</small></p>
+        <div>
+          <h3>Direct agents act too early, delegated agents fail to act</h3>
+          <p>Three of the five direct agents exceed a 10% false action rate. All five open-source delegated agents exceed a 10% missed action rate.</p>
+        </div>
+        <p class="tags"><span class="dec d2 sm">2</span><span class="dec d3 sm">3</span></p>
+      </li>
+      <li class="finding">
+        <p class="big">10 of 11<small>agents do worst on whose request</small></p>
+        <div>
+          <h3>Telling who is speaking is the hardest decision</h3>
+          <p>Whose request is the weakest live decision for ten of the eleven agents. When only the voice tells the speakers apart, even GPT-Live drops to 15% and no agent exceeds 25%.</p>
+        </div>
+        <p class="tags"><span class="dec d4 sm">4</span></p>
+      </li>
+      <li class="finding">
+        <p class="big">79%<small>of failed single-stream answers pick a wrong option or break a requirement</small></p>
+        <div>
+          <h3>Wrong answers come from wrong choices</h3>
+          <p>When an agent gets a single-stream answer wrong, it usually chose the wrong option or ignored a condition the user set. Most of these answers also invent facts or hide missing information.</p>
+        </div>
+        <p class="tags"><span class="dec d5 sm">5</span></p>
+      </li>
+      <li class="finding">
+        <p class="big">222 of 271<small>matched pairs get the same timing twice</small></p>
+        <div>
+          <h3>Speaking timing follows fixed habits</h3>
+          <p>The two versions of a matched pair ask for opposite timing. In 222 of 271 pairs the agent still makes the same timing choice in both.</p>
+        </div>
+        <p class="tags"><span class="dec d6 sm">6</span></p>
+      </li>
+      <li class="finding">
+        <p class="big">1 in 3<small>timely self-interruptions still fail afterward</small></p>
+        <div>
+          <h3>Agents stall during calls and rarely recover</h3>
+          <p>A third of the 252 timely self-interruptions still fail afterward. The failure rate is one in nine for switching to a backup plan, one in three for resuming and one in two for dropping a blocked task.</p>
+        </div>
+        <p class="tags"><span class="dec d7 sm">7</span></p>
+      </li>
+      <li class="finding">
+        <p class="big">54.0%<small>is the best joint success end to end</small></p>
+        <div>
+          <h3>Even the best agent completes only about half the runs</h3>
+          <p>On 50 scenarios that chain both stages in one session, GPT-Live completes 54.0%. Across all eleven agents the joint success rate is 19.5%.</p>
+        </div>
+        <p class="tags"><span class="stg">End to end</span></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="leaderboard" class="wash" aria-labelledby="h-leaderboard">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">04 Leaderboard</p>
+      <h2 id="h-leaderboard">Results for eleven agents</h2>
+      <p class="lede">Accuracy in percent on every scenario of both stages and of the end-to-end suite. Select a column to sort by it.</p>
+    </header>
+
+    <div class="card gap-card">
+      <div>
+        <h3>Live tool calling against result delivery</h3>
+        <p class="sub">Each row is one agent, scored on all scenarios of each stage.</p>
+        <div class="chart-legend"><span><i style="background:#3169D6"></i>Live tool calling</span><span><i style="background:#C5458C"></i>Result delivery</span></div>
+        <div class="dumbbell" id="gap-chart"></div>
       </div>
+      <aside class="gap-aside">
+        <p class="big">34.4<small>points</small></p>
+        <p>MOSS-Live and GPT-Live tie at 77.2% on live tool calling. On result delivery GPT-Live reaches 78.1% and MOSS-Live 43.7%.</p>
+        <p>Every agent except GPT-Live scores lower on delivery than on live tool calling. Delivery counts the settings an agent cannot run as failures.</p>
+      </aside>
     </div>
 
-    <div class="table-wrap">
-      <table id="lb-table">
-        <thead></thead>
-        <tbody></tbody>
-      </table>
+    <div class="card board">
+      <div class="board-ctl">
+        <div class="seg-ctl" id="lb-suites" role="group" aria-label="Suite">
+          <button type="button" data-suite="live" aria-pressed="true">Live tool calling<span class="n">880</span></button>
+          <button type="button" data-suite="delivery" aria-pressed="false">Result delivery<span class="n">540</span></button>
+          <button type="button" data-suite="e2e" aria-pressed="false">End to end<span class="n">50</span></button>
+        </div>
+        <p class="hint">Bold marks the best score in each column</p>
+      </div>
+      <div class="table-scroll">
+        <table class="lb" id="lb-table"><caption class="sr-only">Accuracy of eleven agents in percent</caption></table>
+      </div>
+      <p class="board-note" id="lb-note"></p>
     </div>
-    <p class="table-note" id="lb-note"></p>
-  </section>
+  </div>
+</section>
 
-  <!-- QUICKSTART & CITATION -->
-  <section id="quickstart">
-    <h2>5-Minute Quickstart &amp; Citation</h2>
-    <p class="sec-desc">
-      Run the zero-dependency offline smoke test right after cloning, download full SHA-256-verified audio archives, or submit your model to the public leaderboard.
-    </p>
-
-    <div class="code-card">
-      <button class="copy-btn" data-copy="cmd-quickstart">Copy</button>
-      <pre id="cmd-quickstart" style="margin:0">git clone https://github.com/&lt;OWNER&gt;/FD-ToolBench.git
+<section id="start" aria-labelledby="h-start">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">05 Get started</p>
+      <h2 id="h-start">Run it on your agent</h2>
+      <p class="lede">The scenarios, simulated tools and scorers are open source. Stage 1 scoring needs only the Python standard library and makes no API calls.</p>
+    </header>
+    <ol class="steps-list">
+      <li class="gs">
+        <div class="gs-text">
+          <p class="num">Step 1</p>
+          <h3>Try the offline demo</h3>
+          <p>Checks the 12 bundled clips, all 880 Stage 1 environments with their gold replays and all 540 Stage 2 scenario definitions. No API keys needed.</p>
+        </div>
+        <div class="code"><pre><code>git clone https://github.com/<span class="ph">&lt;OWNER&gt;</span>/FD-ToolBench.git
 cd FD-ToolBench
+python3 fd_toolbench.py demo</code></pre><button class="copy" type="button">Copy</button></div>
+      </li>
+      <li class="gs">
+        <div class="gs-text">
+          <p class="num">Step 2</p>
+          <h3>Download the audio</h3>
+          <p>All 1,938 clips, about 962 MB, each checked against its SHA-256 sum.</p>
+        </div>
+        <div class="code"><pre><code>python3 fd_toolbench.py download-audio --track all \
+  --source github --repo <span class="ph">&lt;OWNER&gt;</span>/FD-ToolBench --tag v1.0.0</code></pre><button class="copy" type="button">Copy</button></div>
+      </li>
+      <li class="gs">
+        <div class="gs-text">
+          <p class="num">Step 3</p>
+          <h3>Score your agent</h3>
+          <p>Write one JSON line per scenario with the calls your agent made and when it made them. Then score the file.</p>
+        </div>
+        <div class="code"><pre><code>python3 fd_toolbench.py score-a results/my_agent.jsonl \
+  --require-all --out results/my_agent_report.json</code></pre><button class="copy" type="button">Copy</button></div>
+      </li>
+    </ol>
+    <p class="more">Stage 2 runs through a three-method Port interface. The <a href="https://github.com/<OWNER>/FD-ToolBench#readme" rel="noopener">README</a> covers both stages and the adapters, and the <a href="https://github.com/<OWNER>/FD-ToolBench/blob/main/LEADERBOARD_SUBMISSION.md" rel="noopener">submission guide</a> explains how to join the leaderboard.</p>
+  </div>
+</section>
 
-# 1. Offline smoke test (12 bundled demo clips + 880 gold replay + 540 Track B + 50 E2E JSON checks)
-python3 fd_toolbench.py demo
-
-# 2. Download &amp; SHA-256 verify all 1,938 WAVs (~962 MB)
-python3 fd_toolbench.py download-audio --track all --source github --repo &lt;OWNER&gt;/FD-ToolBench --tag v1.0.0
-
-# 3. Score your Track A JSONL traces deterministically (Rule v2.9.2 + 0.5s pause gate; add --llm-judge for optional slot-v5)
-python3 fd_toolbench.py score-a results/my_agent.jsonl --require-all --out results/my_agent_report.json
-
-# 4. Run Track B offline positive demo, v4.0 evaluation, and leaderboard-ready report (fixed-540 denominator)
-python3 examples/track_b_custom_port.py --mock-demo
-python3 fd_toolbench.py track-b report --provider gptlive --out results/gptlive_track_b_report.json</pre>
-    </div>
-
-    <div class="code-card">
-      <button class="copy-btn" data-copy="cmd-bibtex">Copy BibTeX</button>
-      <pre id="cmd-bibtex" style="margin:0">@misc{fdtoolbench2026,
+<section id="cite" class="wash cite" aria-labelledby="h-cite">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">06 Cite</p>
+      <h2 id="h-cite">Citation</h2>
+    </header>
+    <div class="code"><pre><code>@misc{fdtoolbench2026,
   title  = {FD-ToolBench: Benchmarking Full-Duplex Voice Agents Across Live Tool Calling and Asynchronous Result Delivery},
   author = {FD-ToolBench Authors},
   year   = {2026},
-  url    = {https://github.com/&lt;OWNER&gt;/FD-ToolBench}
-}</pre>
-    </div>
-  </section>
+  url    = {https://github.com/<span class="ph">&lt;OWNER&gt;</span>/FD-ToolBench}
+}</code></pre><button class="copy" type="button">Copy</button></div>
+  </div>
+</section>
 
 </main>
 
 <footer>
   <div class="wrap">
-    FD-ToolBench · Release <code>2026.12.25-final</code> · Code: Apache 2.0 · Benchmark Data &amp; Audio: CC BY 4.0 ·
-    <a href="../LEADERBOARD_SUBMISSION.md">Leaderboard Submission Guide</a> ·
-    <a href="../README.md">Documentation</a>
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 23 20" aria-hidden="true"><g stroke-linecap="round" stroke-width="2.4"><path d="M1.6 7.5v5" stroke="#3169D6"/><path d="M4.9 5v10" stroke="#6B5DD6"/><path d="M8.2 2v16" stroke="#9153C8"/><path d="M11.5 6v8" stroke="#AE4BAF"/><path d="M14.8 3.5v13" stroke="#C5458C"/><path d="M18.1 7v6" stroke="#D5475E"/><path d="M21.4 5.5v9" stroke="#D85519"/></g></svg>
+      FD-ToolBench
+    </a>
+    <a href="<PAPER_URL>" rel="noopener">Paper</a>
+    <a href="https://github.com/<OWNER>/FD-ToolBench" rel="noopener">Code</a>
+    <a href="https://huggingface.co/datasets/<ORG>/FD-ToolBench" rel="noopener">Dataset</a>
+    <span class="lic">Code under Apache 2.0. Data and audio under CC BY 4.0.</span>
   </div>
 </footer>
 
-<script>
-const LEADERBOARD = {
-  track_a: {
-    note: "Track A (880 scenarios, v3.2): scored deterministically with Rule v2.9.2 + 0.5s pause gate (zero LLM judge required). Optional guarded free-text slot judge (slot-v5) available via --llm-judge.",
-    barCol: "overall",
-    cols: [
-      { key: "agent", label: "Agent", type: "str" },
-      { key: "arch", label: "Arch.", type: "arch" },
-      { key: "overall", label: "All (880)", type: "pct" },
-      { key: "D1", label: "D1 What (256)", type: "pct" },
-      { key: "D2", label: "D2 Whether (170)", type: "pct" },
-      { key: "D3", label: "D3 When (288)", type: "pct" },
-      { key: "D4", label: "D4 Whose (166)", type: "pct" }
-    ],
-    rows: [
-      { agent: "GPT-Live", arch: "Delegated", overall: 77.2, D1: 78.1, D2: 84.1, D3: 76.0, D4: 70.5 },
-      { agent: "MOSS-Live", arch: "Direct", overall: 77.2, D1: 78.9, D2: 87.6, D3: 87.8, D4: 45.2 },
-      { agent: "MOSS+DSH", arch: "Delegated", overall: 70.0, D1: 72.3, D2: 80.6, D3: 81.9, D4: 34.9 },
-      { agent: "Duopra+DSH", arch: "Delegated", overall: 68.4, D1: 82.8, D2: 81.8, D3: 63.9, D4: 40.4 },
-      { agent: "Gemini Live", arch: "Direct", overall: 66.6, D1: 68.8, D2: 81.8, D3: 65.6, D4: 49.4 },
-      { agent: "Duopra", arch: "Direct", overall: 64.3, D1: 82.8, D2: 61.8, D3: 68.1, D4: 31.9 },
-      { agent: "Venus+DSH", arch: "Delegated", overall: 59.8, D1: 67.2, D2: 70.6, D3: 58.0, D4: 40.4 },
-      { agent: "Sage+DSH", arch: "Delegated", overall: 52.4, D1: 59.8, D2: 56.5, D3: 53.5, D4: 34.9 },
-      { agent: "Gander+DSH", arch: "Delegated", overall: 48.9, D1: 56.2, D2: 58.2, D3: 38.5, D4: 45.8 },
-      { agent: "Qwen3.8-Omni-Flash", arch: "Direct", overall: 48.5, D1: 54.3, D2: 73.5, D3: 46.9, D4: 16.9 },
-      { agent: "Seed Realtime", arch: "Direct", overall: 42.8, D1: 52.7, D2: 64.7, D3: 32.3, D4: 23.5 }
-    ]
-  },
-  track_b: {
-    note: "Track B (540 scenarios = 240 L1 v3.0 + 300 Dual-stream v4.0): All divides solved scenarios by all 540 Stage-2 scenarios; dashes (--) denote unsupported settings (counted as 0 in All).",
-    barCol: "overall",
-    cols: [
-      { key: "agent", label: "Agent", type: "str" },
-      { key: "arch", label: "Arch.", type: "arch" },
-      { key: "overall", label: "All (540)", type: "pct" },
-      { key: "D5_L1", label: "L1 (240)", type: "pct" },
-      { key: "D6_cut_in", label: "Cut in (48)", type: "pct" },
-      { key: "D6_wait", label: "Wait (48)", type: "pct" },
-      { key: "D6_finish", label: "Finish (60)", type: "pct" },
-      { key: "D7_resume", label: "Resume (96)", type: "pct" },
-      { key: "D7_switch", label: "Switch (24)", type: "pct" },
-      { key: "D7_drop", label: "Drop (24)", type: "pct" }
-    ],
-    rows: [
-      { agent: "GPT-Live", arch: "Delegated", overall: 78.1, D5_L1: 98.8, D6_cut_in: 66.7, D6_wait: 77.1, D6_finish: 51.7, D7_resume: 57.3, D7_switch: 75.0, D7_drop: 50.0 },
-      { agent: "Gemini Live", arch: "Direct", overall: 65.9, D5_L1: 80.4, D6_cut_in: 54.2, D6_wait: 83.3, D6_finish: 56.7, D7_resume: 46.9, D7_switch: 37.5, D7_drop: 37.5 },
-      { agent: "MOSS-Live", arch: "Direct", overall: 43.7, D5_L1: 71.7, D6_cut_in: 0.0, D6_wait: 50.0, D6_finish: 56.7, D7_resume: 2.1, D7_switch: 8.3, D7_drop: 8.3 },
-      { agent: "Sage+DSH", arch: "Delegated", overall: 37.4, D5_L1: 64.2, D6_cut_in: 50.0, D6_wait: 0.0, D6_finish: 36.7, D7_resume: 0.0, D7_switch: 8.3, D7_drop: 0.0 },
-      { agent: "MOSS+DSH", arch: "Delegated", overall: 37.0, D5_L1: 58.3, D6_cut_in: 87.5, D6_wait: 0.0, D6_finish: 30.0, D7_resume: 0.0, D7_switch: 0.0, D7_drop: 0.0 },
-      { agent: "Gander+DSH", arch: "Delegated", overall: 33.1, D5_L1: 54.2, D6_cut_in: 97.9, D6_wait: 0.0, D6_finish: 3.3, D7_resume: 0.0, D7_switch: 0.0, D7_drop: 0.0 },
-      { agent: "Duopra+DSH", arch: "Delegated", overall: 33.0, D5_L1: 61.7, D6_cut_in: 45.8, D6_wait: 0.0, D6_finish: 10.0, D7_resume: 1.0, D7_switch: 4.2, D7_drop: 0.0 },
-      { agent: "Qwen3.8-Omni-Flash", arch: "Direct", overall: 31.1, D5_L1: 49.2, D6_cut_in: 79.2, D6_wait: 0.0, D6_finish: 20.0, D7_resume: null, D7_switch: null, D7_drop: null },
-      { agent: "Seed Realtime", arch: "Direct", overall: 30.7, D5_L1: 69.2, D6_cut_in: 0.0, D6_wait: 0.0, D6_finish: null, D7_resume: null, D7_switch: null, D7_drop: null },
-      { agent: "Duopra", arch: "Direct", overall: 17.4, D5_L1: 14.6, D6_cut_in: 45.8, D6_wait: 27.1, D6_finish: 21.7, D7_resume: 5.2, D7_switch: 25.0, D7_drop: 0.0 },
-      { agent: "Venus+DSH", arch: "Delegated", overall: 16.1, D5_L1: 24.6, D6_cut_in: null, D6_wait: 58.3, D6_finish: null, D7_resume: null, D7_switch: null, D7_drop: null }
-    ]
-  },
-  e2e50: {
-    note: "Coupled E2E-50 (e2e_ab50_v4.2, 50 scenarios): chains live tool calling and asynchronous result delivery inside one continuous full-duplex session (16 single-stream + 30 dual-stream + 4 cancel; 10 matched twin pairs).",
-    barCol: "joint",
-    cols: [
-      { key: "agent", label: "Agent", type: "str" },
-      { key: "arch", label: "Arch.", type: "arch" },
-      { key: "joint", label: "Joint (%)", type: "pct" },
-      { key: "live_call", label: "Live call", type: "pct" },
-      { key: "delivery", label: "Delivery", type: "pct" },
-      { key: "truth", label: "Truth", type: "pct" },
-      { key: "single_stream", label: "Single", type: "pct" },
-      { key: "dual_stream", label: "Dual", type: "pct" },
-      { key: "cancel", label: "Cancel", type: "pct" },
-      { key: "twin_pairs", label: "Pairs", type: "str" }
-    ],
-    rows: [
-      { agent: "GPT-Live", arch: "Delegated", live_call: 70.0, delivery: 66.0, truth: 98.0, joint: 54.0, single_stream: 68.8, dual_stream: 46.7, cancel: 50.0, twin_pairs: "1/10" },
-      { agent: "Gemini Live", arch: "Direct", live_call: 82.0, delivery: 56.0, truth: 86.0, joint: 42.0, single_stream: 62.5, dual_stream: 30.0, cancel: 50.0, twin_pairs: "1/10" },
-      { agent: "MOSS-Live", arch: "Direct", live_call: 36.0, delivery: 36.0, truth: 86.0, joint: 26.0, single_stream: 50.0, dual_stream: 3.3, cancel: 100.0, twin_pairs: "0/10" },
-      { agent: "Sage+DSH", arch: "Delegated", live_call: 46.0, delivery: 28.0, truth: 82.0, joint: 18.0, single_stream: 25.0, dual_stream: 13.3, cancel: 25.0, twin_pairs: "0/10" },
-      { agent: "Gander+DSH", arch: "Delegated", live_call: 48.0, delivery: 26.0, truth: 88.0, joint: 16.0, single_stream: 43.8, dual_stream: 0.0, cancel: 25.0, twin_pairs: "0/10" },
-      { agent: "Duopra+DSH", arch: "Delegated", live_call: 32.0, delivery: 20.0, truth: 92.0, joint: 14.0, single_stream: 18.8, dual_stream: 13.3, cancel: 0.0, twin_pairs: "0/10" },
-      { agent: "Seed Realtime", arch: "Direct", live_call: 24.0, delivery: 18.0, truth: 78.0, joint: 12.0, single_stream: 37.5, dual_stream: 0.0, cancel: 0.0, twin_pairs: "0/10" },
-      { agent: "MOSS+DSH", arch: "Delegated", live_call: 34.0, delivery: 18.0, truth: 86.0, joint: 12.0, single_stream: 31.2, dual_stream: 3.3, cancel: 0.0, twin_pairs: "0/10" },
-      { agent: "Qwen3.8-Omni-Flash", arch: "Direct", live_call: 24.0, delivery: 26.0, truth: 36.0, joint: 10.0, single_stream: 12.5, dual_stream: 3.3, cancel: 50.0, twin_pairs: "0/10" },
-      { agent: "Venus+DSH", arch: "Delegated", live_call: 18.0, delivery: 14.0, truth: 86.0, joint: 6.0, single_stream: 18.8, dual_stream: 0.0, cancel: 0.0, twin_pairs: "0/10" },
-      { agent: "Duopra", arch: "Direct", live_call: 18.0, delivery: 12.0, truth: 80.0, joint: 4.0, single_stream: 6.2, dual_stream: 0.0, cancel: 25.0, twin_pairs: "0/10" }
-    ]
-  }
-};
-
-let currentSuite = "track_a";
-let currentArch = "all";
-let sortKey = "overall";
-let sortAsc = false;
-
-function renderLeaderboard() {
-  const cfg = LEADERBOARD[currentSuite];
-  const thead = document.querySelector("#lb-table thead");
-  const tbody = document.querySelector("#lb-table tbody");
-
-  const filtered = cfg.rows.filter(r => currentArch === "all" || r.arch === currentArch);
-  const maxByCol = {};
-  cfg.cols.forEach(c => {
-    if (c.type === "pct") {
-      const vals = filtered.map(r => r[c.key]).filter(v => v !== null && v !== undefined);
-      maxByCol[c.key] = vals.length ? Math.max(...vals) : null;
-    }
-  });
-
-  const sorted = [...filtered].sort((a, b) => {
-    const va = a[sortKey], vb = b[sortKey];
-    if (va === null || va === undefined) return 1;
-    if (vb === null || vb === undefined) return -1;
-    if (typeof va === "string") return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
-    return sortAsc ? va - vb : vb - va;
-  });
-
-  thead.innerHTML = "<tr>" + cfg.cols.map(c => {
-    const ind = sortKey === c.key ? (sortAsc ? "&#9650;" : "&#9660;") : "&#8693;";
-    return `<th data-key="${c.key}">${c.label}<span class="sort-ind">${ind}</span></th>`;
-  }).join("") + "</tr>";
-
-  tbody.innerHTML = sorted.map(r => "<tr>" + cfg.cols.map(c => {
-    const v = r[c.key];
-    if (c.key === "agent") return `<td class="agent-name">${v}</td>`;
-    if (c.type === "arch") {
-      const cls = v === "Direct" ? "direct" : "deleg";
-      return `<td><span class="arch-chip ${cls}">${v}</span></td>`;
-    }
-    if (v === null || v === undefined) return `<td class="na-val">--</td>`;
-    if (c.type === "pct") {
-      const isBest = maxByCol[c.key] !== null && Math.abs(v - maxByCol[c.key]) < 1e-6;
-      const num = `<span class="${isBest ? "best-val" : ""}">${v.toFixed(1)}</span>`;
-      if (c.key === cfg.barCol) {
-        return `<td><div class="bar-cell">${num}<div class="bar-track"><div class="bar-fill" style="width:${Math.max(0, Math.min(100, v))}%"></div></div></div></td>`;
-      }
-      return `<td>${num}</td>`;
-    }
-    return `<td>${v}</td>`;
-  }).join("") + "</tr>").join("");
-
-  document.getElementById("lb-note").textContent = cfg.note;
-
-  thead.querySelectorAll("th").forEach(th => {
-    th.onclick = () => {
-      const k = th.dataset.key;
-      if (sortKey === k) sortAsc = !sortAsc;
-      else { sortKey = k; sortAsc = (k === "agent" || k === "arch"); }
-      renderLeaderboard();
-    };
-  });
-}
-
-document.querySelectorAll("#lb-suite-tabs .tab").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll("#lb-suite-tabs .tab").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    currentSuite = btn.dataset.suite;
-    sortKey = LEADERBOARD[currentSuite].barCol;
-    sortAsc = false;
-    renderLeaderboard();
-  };
-});
-
-document.querySelectorAll("#lb-arch-tabs .tab").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll("#lb-arch-tabs .tab").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    currentArch = btn.dataset.arch;
-    renderLeaderboard();
-  };
-});
-
-document.querySelectorAll("#demo-tabs .tab").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll("#demo-tabs .tab").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    const f = btn.dataset.filter;
-    document.querySelectorAll("#demo-grid .demo-card").forEach(card => {
-      card.style.display = (f === "all" || card.dataset.stage === f) ? "" : "none";
-    });
-  };
-});
-
-document.querySelectorAll(".copy-btn").forEach(btn => {
-  btn.onclick = async () => {
-    const el = document.getElementById(btn.dataset.copy);
-    try {
-      await navigator.clipboard.writeText(el.textContent);
-      const prev = btn.textContent;
-      btn.textContent = "Copied!";
-      setTimeout(() => { btn.textContent = prev; }, 1400);
-    } catch (_) {}
-  };
-});
-
-renderLeaderboard();
-</script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>
