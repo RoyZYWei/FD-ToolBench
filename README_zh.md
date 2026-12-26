@@ -240,7 +240,22 @@ class MyCustomDuplexPort:
 
 ### 端到端耦合评测（Coupled E2E-50，50 题，v4.2）
 
-[`coupled_e2e_50/e2e_suite_50_v42.json`](coupled_e2e_50/e2e_suite_50_v42.json) 将实时工具调用（Stage 1）与异步结果播报（Stage 2）串联在同一条连续全双工对话流中，共 **50 道题**（16 道单流播报 + 30 道双流异步 + 4 道句中取消，含 10 组孪生对照对）。详见 [`coupled_e2e_50/README.md`](coupled_e2e_50/README.md)。
+[`coupled_e2e_50/e2e_suite_50_v42.json`](coupled_e2e_50/e2e_suite_50_v42.json) 将实时工具调用（Stage 1）与异步结果播报（Stage 2）串联在同一条连续全双工对话流中，共 **50 道题**（16 道单流播报 + 30 道双流异步 + 4 道句中取消，含 10 组孪生对照对），复用统一的 `fd_toolbench.py` CLI 与 `track_b/config/` 凭据：
+
+```bash
+# 1. 离线校验 50 题结构并跑通 50/50 Track A 金标准回放（无需 API Key）
+python3 fd_toolbench.py e2e50 verify --skip-audio
+
+# 2. 下载 184 条 E2E-50 音频并运行 3 题冒烟测试（单流 + 双流 + 句中取消）
+python3 fd_toolbench.py download-audio --track e2e50 --source github --repo <OWNER>/FD-ToolBench --tag v1.0.0
+source track_b/config/local.env
+python3 fd_toolbench.py e2e50 eval --provider gptlive --cases E2E50-01 E2E50-17 E2E50-47 --batch-dir coupled_e2e_50/runs/gptlive_smoke
+
+# 3. 全量 50 题耦合评测（Live Call + Delivery + Truth + Joint）并导出 Table 17 报告
+python3 fd_toolbench.py e2e50 eval --provider gptlive --workers 2 --judge-workers 4 --out results/gptlive_e2e50_report.json
+```
+
+自定义模型 `Port` 接入与单元测试（`python3 -m unittest discover -s coupled_e2e_50/tests -v`）详见 [`coupled_e2e_50/README.md`](coupled_e2e_50/README.md)。
 
 ---
 

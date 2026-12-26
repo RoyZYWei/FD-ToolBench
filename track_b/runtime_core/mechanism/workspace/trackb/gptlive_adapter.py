@@ -211,7 +211,7 @@ class GPTLivePort:
   write_json(self.directory/'wire-input-frames.json',self.wire_frames)
 
 
-async def record(scenario,root,auth_file=AUTH,*,run_id=None,listener=None,prompt=None,run_session_fn=None):
+async def record(scenario,root,auth_file=AUTH,*,run_id=None,listener=None,prompt=None,run_session_fn=None,input_cls=None):
  from websockets.asyncio.client import connect
  class NoRedirect(connect):
   def process_redirect(self,exc):return exc
@@ -231,7 +231,7 @@ async def record(scenario,root,auth_file=AUTH,*,run_id=None,listener=None,prompt
   input_version=scenario.get('input_capture',{}).get('version')
   if input_version=='measurement-v1-causal-whisper-progress-20261202':
    from .v2_gate_inputs import GateAudioInputs
-   inputs=GateAudioInputs(port,scenario,listener)
+   inputs=(input_cls or GateAudioInputs)(port,scenario,listener)
   elif input_version=='reactive-user-8-sol-prefix-yield':
    from .reactive_inputs_v18 import ReactiveAudioInputsV18
    if scenario.get('user_reaction',{}).get('reactive_utterance_ids') and listener is None:raise ValueError('Semantic yield requires listener')

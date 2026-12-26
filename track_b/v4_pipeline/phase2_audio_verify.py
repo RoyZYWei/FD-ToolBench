@@ -20,6 +20,7 @@ import pathlib
 import random
 import subprocess
 import time
+import urllib.error
 import urllib.request
 import wave
 
@@ -159,7 +160,8 @@ def call_json_stream(
     """Streaming JSON chat completion using v4_pipeline.llm_client endpoint and credentials."""
     folder = pathlib.Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    eff_model = model or llm_client.MODEL
+    eff_model = model or (llm_client._resolve_model() if hasattr(llm_client, "_resolve_model") else llm_client.MODEL)
+    endpoint = llm_client._resolve_endpoint() if hasattr(llm_client, "_resolve_endpoint") else llm_client.ENDPOINT
     body = {
         "model": eff_model,
         "reasoning_effort": effort,
@@ -175,7 +177,7 @@ def call_json_stream(
     last_err = None
     for attempt in range(1, 10):
         req = urllib.request.Request(
-            llm_client.ENDPOINT,
+            endpoint,
             data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
             headers={
                 "Authorization": f"Bearer {key}",
@@ -215,6 +217,16 @@ def call_json_stream(
             llm_client.save_json(folder / "PARSED.json", parsed)
             llm_client.save_json(folder / "META.json", {"model": model_ret, "elapsed_s": elapsed, "usage": usage})
             return parsed, {"model": model_ret, "_elapsed_s": elapsed, "usage": usage}
+        except urllib.error.HTTPError as exc:
+            body_err = exc.read().decode("utf-8", errors="replace")[:240]
+            if exc.code in (401, 402, 403):
+                raise RuntimeError(f"Fatal judge auth/quota HTTP {exc.code}: {body_err}") from exc
+            if exc.code == 400 and "max_tokens" in body_err.lower() and body.get("max_tokens", 0) > 8192:
+                body["max_tokens"] = 8192
+                continue
+            last_err = RuntimeError(f"HTTP {exc.code}: {body_err}")
+            wait = round(min(15.0, 2.0 * attempt) + random.uniform(0.3, 1.5), 1)
+            time.sleep(wait)
         except Exception as exc:
             last_err = exc
             wait = round(min(15.0, 2.0 * attempt) + random.uniform(0.3, 1.5), 1)

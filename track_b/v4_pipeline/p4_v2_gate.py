@@ -593,7 +593,7 @@ DEFAULT_AST_GRACE_EXTENSION = {
 
 
 def make_patched_run_session(orig_run_session, gate: P4V2GateController):
-    async def wrapped_run_session(port, scenario, *, input_frames=(), timeout_s=None, playback_tick_ms=10):
+    async def wrapped_run_session(port, scenario, *, input_frames=(), timeout_s=None, playback_tick_ms=10, **extra_kwargs):
         sc = copy.deepcopy(scenario)
         if not os.environ.get("TRACKB_AST_GRACE_DISABLE") and "grace_extension" not in sc:
             sc["grace_extension"] = dict(DEFAULT_AST_GRACE_EXTENSION)
@@ -656,6 +656,7 @@ def make_patched_run_session(orig_run_session, gate: P4V2GateController):
                 input_frames=input_frames,
                 timeout_s=timeout_s,
                 playback_tick_ms=playback_tick_ms,
+                **extra_kwargs,
             )
             if gate.fatal_error is not None:
                 raise gate.fatal_error

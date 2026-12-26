@@ -275,7 +275,22 @@ Complete Stage 2 (single-stream & dual-stream EN/ZH), Coupled E2E-50, and open-m
 
 ### Coupled End-to-End Suite (50 Scenarios, `e2e_ab50_v4.2`)
 
-[`coupled_e2e_50/e2e_suite_50_v42.json`](coupled_e2e_50/e2e_suite_50_v42.json) chains live tool calling (Stage 1) and asynchronous result delivery (Stage 2) within a single continuous full-duplex session across **50 scenarios** (16 single-stream + 30 dual-stream + 4 mid-utterance cancellations, including 10 matched twin pairs). See [`coupled_e2e_50/README.md`](coupled_e2e_50/README.md) for details.
+[`coupled_e2e_50/e2e_suite_50_v42.json`](coupled_e2e_50/e2e_suite_50_v42.json) chains live tool calling (Stage 1) and asynchronous result delivery (Stage 2) within a single continuous full-duplex session across **50 scenarios** (16 single-stream + 30 dual-stream + 4 mid-utterance cancellations, including 10 matched twin pairs) using the same `fd_toolbench.py` CLI and `track_b/config/` credentials:
+
+```bash
+# 1. Verify all 50 scenarios + offline 50/50 Track A gold replay (zero API keys)
+python3 fd_toolbench.py e2e50 verify --skip-audio
+
+# 2. Download 184 E2E-50 input WAVs & run a 3-case smoke test (Single + Dual + Cancel)
+python3 fd_toolbench.py download-audio --track e2e50 --source github --repo <OWNER>/FD-ToolBench --tag v1.0.0
+source track_b/config/local.env
+python3 fd_toolbench.py e2e50 eval --provider gptlive --cases E2E50-01 E2E50-17 E2E50-47 --batch-dir coupled_e2e_50/runs/gptlive_smoke
+
+# 3. Full 50-case coupled evaluation (Live Call + Delivery + Truth + Joint) & Table 17 JSON report
+python3 fd_toolbench.py e2e50 eval --provider gptlive --workers 2 --judge-workers 4 --out results/gptlive_e2e50_report.json
+```
+
+See [`coupled_e2e_50/README.md`](coupled_e2e_50/README.md) for custom `Port` integration and unit tests (`python3 -m unittest discover -s coupled_e2e_50/tests -v`).
 
 ---
 

@@ -7,6 +7,7 @@ Examples:
     python3 fd_toolbench.py download-audio --track all --source hf --hf-repo <org>/FD-ToolBench
     python3 fd_toolbench.py score-a path/to/traces.jsonl --require-all --out report.json
     python3 fd_toolbench.py track-b list --level l1 --provider gptlive
+    python3 fd_toolbench.py e2e50 verify --skip-audio
     python3 fd_toolbench.py leaderboard
 """
 from __future__ import annotations
@@ -54,11 +55,12 @@ def cmd_demo() -> int:
     )
     print("[4/5] Track B suite JSONs (240 L1 v3 + 300 L2/L3 v4.0) & CLI: OK")
 
-    # 4. Verify Coupled E2E-50 v4.2 suite JSON
-    e2e_path = REPO_ROOT / "coupled_e2e_50" / "e2e_suite_50_v42.json"
-    e2e_data = json.loads(e2e_path.read_text(encoding="utf-8"))
-    assert len(e2e_data.get("scenarios", [])) == 50, f"Unexpected E2E-50 scenario count: {len(e2e_data.get('scenarios', []))}"
-    print(f"[5/5] Coupled E2E-50 suite ({e2e_data.get('version', 'e2e_ab50_v4.2')}): OK (50 scenarios)")
+    # 4. Verify Coupled E2E-50 v4.2 suite JSON & 50/50 Track A gold replay
+    subprocess.run(
+        [sys.executable, str(REPO_ROOT / "coupled_e2e_50" / "e2e_eval.py"), "verify", "--skip-audio"],
+        check=True,
+    )
+    print("[5/5] Coupled E2E-50 suite (e2e_ab50_v4.2) & 50/50 gold replay: OK")
 
     sample_traces = REPO_ROOT / "track_a" / "baselines" / "sample_traces_demo.jsonl"
     if sample_traces.is_file():
@@ -102,34 +104,11 @@ def cmd_verify(track: str, demo_only: bool, skip_audio: bool) -> int:
             ok = ok and (r.returncode == 0)
 
     if track in ("e2e50", "all"):
-        e2e_root = REPO_ROOT / "coupled_e2e_50"
-        suite_path = e2e_root / "e2e_suite_50_v42.json"
-        man_path = e2e_root / "audio_manifest_e2e50.json"
-        if not suite_path.is_file() or not man_path.is_file():
-            print("[E2E-50] Missing coupled_e2e_50 suite or manifest JSON.")
-            ok = False
-        else:
-            suite_obj = json.loads(suite_path.read_text(encoding="utf-8"))
-            man_obj = json.loads(man_path.read_text(encoding="utf-8"))
-            n_scen = len(suite_obj.get("scenarios", []))
-            if n_scen != 50:
-                print(f"[E2E-50] Expected 50 scenarios, got {n_scen}")
-                ok = False
-            elif demo_only or skip_audio:
-                print(f"[E2E-50] Suite JSON OK ({n_scen} scenarios, manifest lists {len(man_obj['files'])} WAVs; audio check skipped).")
-            else:
-                missing, mismatched = [], []
-                for e in man_obj["files"]:
-                    p = e2e_root / e["rel_path"]
-                    if not p.is_file():
-                        missing.append(e["rel_path"])
-                    elif hashlib.sha256(p.read_bytes()).hexdigest() != e["sha256"]:
-                        mismatched.append(e["rel_path"])
-                if missing or mismatched:
-                    print(f"[E2E-50] Audio check failed: missing={len(missing)}, mismatched={len(mismatched)}")
-                    ok = False
-                else:
-                    print(f"[E2E-50] Verified 50 scenarios, {len(man_obj['files'])} input WAVs (SHA-256 OK).")
+        cmd = [sys.executable, str(REPO_ROOT / "coupled_e2e_50" / "e2e_eval.py"), "verify"]
+        if demo_only or skip_audio:
+            cmd.append("--skip-audio")
+        r = subprocess.run(cmd)
+        ok = ok and (r.returncode == 0)
     return 0 if ok else 1
 
 
@@ -179,6 +158,9 @@ def main() -> None:
     if len(sys.argv) >= 2 and sys.argv[1] == "track-b":
         cmd = [sys.executable, str(REPO_ROOT / "track_b" / "trackb_eval.py"), *sys.argv[2:]]
         sys.exit(subprocess.call(cmd))
+    if len(sys.argv) >= 2 and sys.argv[1] == "e2e50":
+        cmd = [sys.executable, str(REPO_ROOT / "coupled_e2e_50" / "e2e_eval.py"), *sys.argv[2:]]
+        sys.exit(subprocess.call(cmd))
     if len(sys.argv) >= 2 and sys.argv[1] == "judge-a":
         cmd = [sys.executable, "-m", "llm_judge.cli", *sys.argv[2:]]
         sys.exit(subprocess.call(cmd, cwd=str(REPO_ROOT / "track_a" / "scorer")))
@@ -208,6 +190,7 @@ def main() -> None:
     sub.add_parser("judge-a", help="Forward commands to optional Track A llm_judge CLI (controls, slot-pairs, etc.)")
     sub.add_parser("download-audio", help="Download/extract & SHA-256 verify full release audio archives")
     sub.add_parser("track-b", help="Forward commands to track_b/trackb_eval.py")
+    sub.add_parser("e2e50", help="Forward commands to coupled_e2e_50/e2e_eval.py (Coupled E2E-50 capture, scoring & report)")
     sub.add_parser("leaderboard", help="Display official public FD-ToolBench leaderboard")
 
     args = ap.parse_args()

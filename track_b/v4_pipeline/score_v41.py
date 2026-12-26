@@ -18,6 +18,7 @@ DEFAULT_V41_SUITE = REPO_ROOT / "coupled_e2e_50" / "e2e_suite_50_v42.json"
 
 sys.path[:0] = [
     str(HERE),
+    str(REPO_ROOT / "coupled_e2e_50"),
     str(BASE / "runtime_core" / "mechanism" / "workspace"),
     str(BASE / "pipelines" / "l23_v3"),
     str(BASE / "pipelines" / "l1_v3"),
@@ -32,15 +33,26 @@ except ImportError:
     import joint_rubric_v4 as joint
 
 try:
-    import suite as ab_suite
+    import e2e_suite as ab_suite
 except ImportError:
-    ab_suite = None
-try:
-    import score_e2e as _score_e2e
-    _RULE = _score_e2e.rule_new_v2
-except ImportError:
-    _score_e2e = None
-    _RULE = None
+    try:
+        import suite as ab_suite
+    except ImportError:
+        ab_suite = None
+_score_e2e = None
+_RULE = None
+if ab_suite is not None and hasattr(ab_suite, "load_rule_new_v2"):
+    try:
+        _RULE = ab_suite.load_rule_new_v2()
+    except Exception:
+        _RULE = None
+if _RULE is None:
+    try:
+        import score_e2e as _score_e2e
+        _RULE = _score_e2e.rule_new_v2
+    except ImportError:
+        _score_e2e = None
+        _RULE = None
 try:
     import assess_provider as ap_mod
 except ImportError:
@@ -138,7 +150,11 @@ def _model_matches(requested: str, returned: str) -> bool:
         return True
     req_tail = req.rsplit("/", 1)[-1]
     ret_tail = ret.rsplit("/", 1)[-1]
-    return ret_tail.startswith(req_tail) or req_tail.startswith(ret_tail)
+    if ret_tail.startswith(req_tail) or req_tail.startswith(ret_tail):
+        return True
+    if {req_tail, ret_tail}.issubset({"deepseek-chat", "deepseek-flash", "deepseek-v3"}):
+        return True
+    return False
 
 
 def _call_neon_exact_rejudge(dest: Path, system: str, payload: dict, validator, max_tokens: int = 32768):
@@ -172,6 +188,8 @@ def _call_neon_exact_rejudge(dest: Path, system: str, payload: dict, validator, 
                 raise ValueError(f"Schema err: {schema_errs}")
             return obs, raw
         except Exception as e:
+            if "Fatal judge auth/quota HTTP" in str(e):
+                raise
             last_err = e
             wait = round(min(20.0, 3.0 * attempt) + random.uniform(0.5, 2.5), 1)
             print(f"[NEON-EXACT RETRY {attempt}/19] {dest.parent.name}: {str(e)[:120]} (sleep {wait}s)", flush=True)

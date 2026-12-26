@@ -3,6 +3,8 @@ track_a/audio/
 track_b/l1_v3_240/inputs
 track_b/l23_v4_300/inputs
 coupled_e2e_50/inputs
+coupled_e2e_50/audio
+coupled_e2e_50/runs/
 
 # Live evaluation outputs & logs
 results/

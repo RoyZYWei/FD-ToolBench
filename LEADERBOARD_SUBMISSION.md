@@ -44,6 +44,16 @@ python3 fd_toolbench.py track-b report --provider my_agent --agent-name "MyVoice
 
 - If an interface constraint prevents running a dual-stream subset (e.g., no barge-in or no agent self-interruption), leave that subset as `null` (`--`) and document the exact interface constraint; `All (540)` is always computed over the fixed 540 denominator (unsupported settings count as failed).
 
+### Coupled End-to-End (E2E-50, 50 Scenarios, v4.2)
+
+```bash
+# Run all 50 Coupled E2E-50 scenarios (capture -> Whisper alignment -> Live Call + Delivery + Truth + Joint)
+python3 fd_toolbench.py e2e50 eval --provider gptlive --workers 2 --judge-workers 4 --out results/my_agent_e2e50_report.json
+
+# Or generate Table 17 JSON from any captured custom Port batch directory
+python3 fd_toolbench.py e2e50 report --batch-dir coupled_e2e_50/runs/my_agent --agent-name "MyVoiceAgent-v1" --out results/my_agent_e2e50_report.json
+```
+
 ---
 
 ## 3. Submitting a Pull Request
@@ -73,6 +83,19 @@ python3 fd_toolbench.py track-b report --provider my_agent --agent-name "MyVoice
   "D7_resume": 52.1,
   "D7_switch": 58.3,
   "D7_drop": 41.7
+}
+
+// Coupled E2E-50 (coupled_e2e_50 — generated directly by `fd_toolbench.py e2e50 report`)
+{
+  "agent": "MyVoiceAgent-v1",
+  "live_call": 70.0,
+  "delivery": 66.0,
+  "truth": 98.0,
+  "joint": 54.0,
+  "single_stream": 68.8,
+  "dual_stream": 46.7,
+  "cancel": 50.0,
+  "twin_pairs": "1/10"
 }
 ```
 

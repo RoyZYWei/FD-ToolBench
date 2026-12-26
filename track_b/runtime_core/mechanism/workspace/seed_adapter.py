@@ -321,7 +321,7 @@ class SeedPort:
         write_json(self.directory/'audio.json', clips)
 
 
-async def record(scenario, root, run_id, auth_file, listener=None, *, prompt=None, run_session_fn=None):
+async def record(scenario, root, run_id, auth_file, listener=None, *, prompt=None, run_session_fn=None, input_cls=None):
     from websockets.asyncio.client import connect
     class NoRedirect(connect):
         def process_redirect(self, exc):
@@ -367,7 +367,7 @@ async def record(scenario, root, run_id, auth_file, listener=None, *, prompt=Non
                 fields_echoed_by_provider=False, log_id=ws.response.headers.get('X-Tt-Logid')))
             if actual['input_capture']['version'] in {'reactive-user-v2-deepseek-v18-dual-asr', 'measurement-v1-causal-whisper-progress-20261202'}:
                 from trackb.v2_gate_inputs import GateAudioInputs
-                inputs = GateAudioInputs(port, actual, listener)
+                inputs = (input_cls or GateAudioInputs)(port, actual, listener)
             elif actual['input_capture']['version'] == 'reactive-user-7-sol-dual-asr-yield':
                 if listener is None:
                     raise ValueError('USR scenarios require the unchanged independent listener')

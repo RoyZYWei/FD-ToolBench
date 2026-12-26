@@ -1,7 +1,0 @@
-websockets==16.1.1
-faster-whisper==1.2.1
-ctranslate2==4.8.2
-numpy==1.26.4
-scipy==1.15.3
-soundfile==0.12.1
-async-timeout>=4,<6

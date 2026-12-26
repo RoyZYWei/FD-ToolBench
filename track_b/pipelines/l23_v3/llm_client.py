@@ -26,8 +26,25 @@ def save_json(path, obj):
     os.replace(tmp, path)
 
 
+def _resolve_base_url() -> str:
+    env_val = os.environ.get("TRACKB_LLM_BASE_URL", "").strip().rstrip("/")
+    return env_val or BASE_URL
+
+
+def _resolve_endpoint() -> str:
+    base = _resolve_base_url()
+    if not base:
+        return ENDPOINT
+    return (base if base.endswith("/v1") else base + "/v1") + "/chat/completions"
+
+
+def _resolve_model() -> str:
+    return (os.environ.get("TRACKB_LLM_MODEL", "").strip() or MODEL or "gemini-4-neon")
+
+
 def _api_key():
-    if not BASE_URL.startswith(("http://", "https://")):
+    base = _resolve_base_url()
+    if not base.startswith(("http://", "https://")):
         raise ValueError("Set TRACKB_LLM_BASE_URL to the judge API base URL")
     key = os.environ.get("TRACKB_LLM_API_KEY", "").strip()
     if not key:
@@ -48,8 +65,9 @@ def chat_json(folder, system_prompt, user_payload, *, effort="medium", max_token
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     user_str = user_payload if isinstance(user_payload, str) else json.dumps(user_payload, ensure_ascii=False, indent=2)
+    endpoint = _resolve_endpoint()
     body = {
-        "model": MODEL,
+        "model": _resolve_model(),
         "reasoning_effort": effort,
         "response_format": {"type": "json_object"},
         "max_tokens": max_tokens,
@@ -58,12 +76,12 @@ def chat_json(folder, system_prompt, user_payload, *, effort="medium", max_token
             {"role": "user", "content": user_str},
         ],
     }
-    save_json(folder / "REQUEST.json", {"endpoint": ENDPOINT, "body": body})
+    save_json(folder / "REQUEST.json", {"endpoint": endpoint, "body": body})
     key = _api_key()
     last_err = None
     for attempt in range(1, retries + 1):
         req = urllib.request.Request(
-            ENDPOINT,
+            endpoint,
             data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
             headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
             method="POST",
@@ -81,12 +99,19 @@ def chat_json(folder, system_prompt, user_payload, *, effort="medium", max_token
             return parsed, raw
         except Exception as exc:
             msg = str(exc).replace(key, "[REDACTED]")
+            code = None
             if isinstance(exc, urllib.error.HTTPError):
+                code = int(exc.code)
                 try:
                     msg += " | " + exc.read().decode("utf-8", "ignore").replace(key, "[REDACTED]")[:400]
                 except Exception:
                     pass
             save_json(folder / f"ERROR-{attempt}.json", {"type": type(exc).__name__, "detail": msg})
+            if code in (401, 402, 403):
+                raise RuntimeError(f"Fatal judge auth/quota HTTP {code}: {msg}") from exc
+            if code == 400 and "max_tokens" in msg.lower() and body.get("max_tokens", 0) > 8192:
+                body["max_tokens"] = 8192
+                continue
             last_err = RuntimeError(f"{folder.name} attempt {attempt} failed: {msg}")
             if attempt < retries:
                 time.sleep(min(15, 2 * attempt))

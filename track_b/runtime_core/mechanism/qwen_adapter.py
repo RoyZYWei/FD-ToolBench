@@ -79,7 +79,7 @@ def read_key():
     return auth['api_key']
 
 
-async def record(scenario, root, *, run_id, prompt, listener=None, run_session_fn=None, model=None, api_key=None):
+async def record(scenario, root, *, run_id, prompt, listener=None, run_session_fn=None, model=None, api_key=None, input_cls=None):
     active_model = model or MODEL
     active_profile = dict(PROFILE, model=active_model)
     capture = scenario['input_capture']
@@ -109,7 +109,7 @@ async def record(scenario, root, *, run_id, prompt, listener=None, run_session_f
         if ready['session']['id'] != created['session']['id']:
             raise ValueError('Qwen session identity changed')
         port = QwenV13Port(ws, directory)
-        inputs = GateAudioInputs(port, scenario, listener)
+        inputs = (input_cls or GateAudioInputs)(port, scenario, listener)
         try:
             session_runner = run_session_fn or run_session
             events = await session_runner(port, scenario, input_frames=inputs, playback_tick_ms=10)

@@ -10,7 +10,7 @@ from .playback import PCMPlayback
 from .failures import SystemFailure
 
 
-async def run_session(port, scenario, *, input_frames=(), timeout_s=None, playback_tick_ms=10):
+async def run_session(port, scenario, *, input_frames=(), timeout_s=None, playback_tick_ms=10, tool_controller_cls=MockToolController):
     if playback_tick_ms <= 0:
         raise ValueError("playback tick must be positive")
     clock = MonotonicClock()
@@ -30,7 +30,7 @@ async def run_session(port, scenario, *, input_frames=(), timeout_s=None, playba
     state = RuntimeState(gap_ms=scenario.get('measurement',{}).get('voice_gap_ms',250), silent_pcm_is_idle=getattr(port,'silent_pcm_is_idle',False), cumulative_voice=scenario.get('measurement',{}).get('voice_accumulation_mode')=='post_user_cumulative') if scenario.get('input_capture',{}).get('version') in {'reactive-user-4-audible-yield','reactive-user-5-semantic-yield','measurement-v1-causal-whisper-progress-20261202'} or scenario.get('suite_version') in {'trackb-v0.4-pilot','trackb-v0.5-expanded','trackb-v0.6-standard','trackb-v0.7-delivery','trackb-v0.8-layers','trackb-v11-diverse'} else None
     if hasattr(input_frames, 'bind_clock'):
         input_frames.bind_clock(clock)
-    broker = MockToolController(scenario, clock=clock, timeout_s=timeout_s or max_deadline/1000+1,
+    broker = tool_controller_cls(scenario, clock=clock, timeout_s=timeout_s or max_deadline/1000+1,
                                 playback_status=(lambda t: state.playback(t, sink)) if state else sink.active_window,
                                 state_status=(lambda t: state.state(t, sink)) if state else None)
     events, tasks, tool_tasks = [], [], []

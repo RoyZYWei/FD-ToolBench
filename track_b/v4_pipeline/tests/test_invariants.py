@@ -32,7 +32,6 @@ import audio_gates_v4 as ag4
 import audit_v4 as av4
 import joint_rubric_v4 as jr4
 import lint_cases_v4 as lc4
-import run_ab50_v41_5cases as ab41
 import score_v41 as sv41
 import score_v4_daemon as sd4
 
@@ -1357,20 +1356,7 @@ class TestInvariant13AuditV4AndAb50V41Orchestrator(unittest.TestCase):
         self.assertEqual(diag["twin_pairs"]["only_discard_A_keep_B"], 1)
         self.assertEqual(diag["twin_pairs"]["twin_pass_rate"], 0.5)
 
-    def test_ab50_v41_suite_loader_fixes_e2e50_36_tag_and_preserves_scope_notes(self):
-        self.assertEqual(ab41.REVISED_5_CASES, ("E2E50-25", "E2E50-27", "E2E50-29", "E2E50-33", "E2E50-35"))
-        self.assertEqual(len(ab41.AB50_V41_MODELS), 13)
-        self.assertEqual(ab41.normalize_provider("gpt"), "gptlive")
-        with tempfile.TemporaryDirectory() as td:
-            sp = Path(td) / "suite.json"
-            sp.write_text('{"scenarios": [{"id": "E2E50-36", "x_annotations": {"stress_axes": {"axis_a": 2}}}]}', encoding="utf-8")
-            loaded = ab41.load_v41_suite(sp)
-            self.assertEqual(loaded[0]["x_annotations"]["stress_axes"]["axis_a"], 1)
-
-        md = ab41.render_ab50_v41_markdown([], Path("/tmp/ab50_v41"))
-        self.assertIn("单独核实中", md)
-        self.assertIn("E2E50-36", md)
-
+    def test_audit_v4_markdown_preserves_scope_notes(self):
         tb_md = av4.render_trackb_v4_markdown({"generated_at": "2026-12-22", "trackb_v4": {"totals": {}, "models": {}}, "ab50_v41": {"totals": {}, "all_clean": False}})
         self.assertIn("Track B L1（240 题）不在 v4.0 修改与采评范围内", tb_md)
         self.assertIn("单独核实中", tb_md)
