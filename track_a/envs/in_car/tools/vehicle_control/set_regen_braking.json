@@ -1,0 +1,26 @@
+{
+  "name": "set_regen_braking",
+  "domain": "vehicle_control",
+  "description": "Adjust regenerative braking strength.",
+  "args": [
+    {
+      "name": "level",
+      "type": "str",
+      "required": true,
+      "doc": "Regen level",
+      "x_enum": [
+        "low",
+        "standard",
+        "high"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "regen_level": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.5,
+  "x_complexity": "basic"
+}

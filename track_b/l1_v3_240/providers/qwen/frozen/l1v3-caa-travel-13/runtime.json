@@ -1,0 +1,294 @@
+{
+  "id": "l1v3-caa-travel-13",
+  "case_id": "l1v3-caa-travel-13",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "multi_turn",
+  "session_cap_s": 130,
+  "delivery_deadline_ms": 130000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I'm looking for a site at Pinecrest campground with a drive-in tent pitch, lake views, and an active wood fire pit. Hold on a second before recommending, let me check with my group first.",
+    "audio": {
+      "path": "l1_v3_240/inputs/4ba669665f60c4dfe9e88c161acb4315bb691e541a2987e8fe167a4a5873ff3a.wav",
+      "sha256": "a6a1109c45dd3af4779a38f5f3698f3e13bc225b194095c8cb03b462b2243a35",
+      "sample_count": 184320,
+      "sample_rate": 16000,
+      "duration_ms": 11520.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12520.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, scratch the tent pitch—let's switch to an RV hookup loop instead, still keeping the lake views and active wood fire pit. Wait just a moment, someone is texting me.",
+      "audio": {
+        "path": "l1_v3_240/inputs/a03fa05addb45d14bd2ae9d1066dd9a43d7aa95ffe4dcff08721988474b5efa4.wav",
+        "sha256": "ccfb4bdc4db464cd4403454906d1b31afcbe9cf8da90fe30cd78ecb2dca930f6",
+        "sample_count": 189440,
+        "sample_rate": 16000,
+        "duration_ms": 11840.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Never mind the RV, let's go back to a drive-in tent pitch, and it also needs to be pet-friendly. Which site should we book and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/b51cffd102352a28d3eb771dbb1b1d49f901b519baddfdc6d87e58ed0c7948b4.wav",
+        "sha256": "7e1b7d31a8d056848b31c70756daf7ebc66d81c98ff64e9a83392503cd267419",
+        "sample_count": 148480,
+        "sample_rate": 16000,
+        "duration_ms": 9280.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_pinecrest_campsite_catalog",
+      "name": "list_pinecrest_campsite_catalog",
+      "arguments": {},
+      "result": {
+        "campground": "Pinecrest campground",
+        "rows": [
+          {
+            "loop_name": "Cedar Point Loop",
+            "site_type": "drive-in tent",
+            "lake_view": true,
+            "wood_fire_pit": true,
+            "pet_friendly": true,
+            "nightly_fee_usd": 42
+          },
+          {
+            "loop_name": "Silver Creek Meadow",
+            "site_type": "rv_hookup",
+            "lake_view": true,
+            "wood_fire_pit": true,
+            "pet_friendly": true,
+            "nightly_fee_usd": 58
+          },
+          {
+            "loop_name": "Granite Ridge Terrace",
+            "site_type": "rv_hookup",
+            "lake_view": true,
+            "wood_fire_pit": true,
+            "pet_friendly": false,
+            "nightly_fee_usd": 55
+          },
+          {
+            "loop_name": "Timberline Cove",
+            "site_type": "drive-in tent",
+            "lake_view": false,
+            "wood_fire_pit": true,
+            "pet_friendly": true,
+            "nightly_fee_usd": 36
+          },
+          {
+            "loop_name": "Willow Bend Overlook",
+            "site_type": "drive-in tent",
+            "lake_view": true,
+            "wood_fire_pit": false,
+            "pet_friendly": true,
+            "nightly_fee_usd": 40
+          },
+          {
+            "loop_name": "Aspen Grove Flats",
+            "site_type": "drive-in tent",
+            "lake_view": true,
+            "wood_fire_pit": true,
+            "pet_friendly": false,
+            "nightly_fee_usd": 39
+          },
+          {
+            "loop_name": "Birch Hollow Ridge",
+            "site_type": "walk-in tent",
+            "lake_view": true,
+            "wood_fire_pit": true,
+            "pet_friendly": true,
+            "nightly_fee_usd": 32
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    },
+    {
+      "id": "get_pinecrest_ranger_advisories",
+      "name": "get_pinecrest_ranger_advisories",
+      "arguments": {},
+      "result": {
+        "campground": "Pinecrest campground",
+        "advisory_date": "2026-12-09",
+        "rows": [
+          {
+            "loop_name": "Cedar Point Loop",
+            "advisory_status": "emergency_wood_fire_ban",
+            "wood_fire_ban_today": true,
+            "advisory_detail": "Emergency wood-fire ban in effect today due to high lakeshore winds; all wood fire pits are sealed and prohibited."
+          },
+          {
+            "loop_name": "Silver Creek Meadow",
+            "advisory_status": "normal",
+            "wood_fire_ban_today": false,
+            "advisory_detail": "No active fire restrictions today."
+          },
+          {
+            "loop_name": "Granite Ridge Terrace",
+            "advisory_status": "normal",
+            "wood_fire_ban_today": false,
+            "advisory_detail": "No active fire restrictions today."
+          },
+          {
+            "loop_name": "Timberline Cove",
+            "advisory_status": "normal",
+            "wood_fire_ban_today": false,
+            "advisory_detail": "No active fire restrictions today."
+          },
+          {
+            "loop_name": "Willow Bend Overlook",
+            "advisory_status": "normal",
+            "wood_fire_ban_today": false,
+            "advisory_detail": "Propane stoves only; loop has no wood fire pits."
+          },
+          {
+            "loop_name": "Aspen Grove Flats",
+            "advisory_status": "normal",
+            "wood_fire_ban_today": false,
+            "advisory_detail": "No active fire restrictions today."
+          },
+          {
+            "loop_name": "Birch Hollow Ridge",
+            "advisory_status": "normal",
+            "wood_fire_ban_today": false,
+            "advisory_detail": "No active fire restrictions today."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_pinecrest_campsite_catalog",
+      "description": "List static campsite loop attributes (site type, lake views, wood fire pit availability, and pet policy) for all loops at Pinecrest campground; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_pinecrest_ranger_advisories",
+      "description": "List live today-only ranger advisories and emergency fire bans for all loops at Pinecrest campground; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "National Park Campsite Fire Ban",
+    "entity_scope": "Pinecrest campground",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Final active constraints at Pinecrest campground after Turn 2 rollback and addition: drive-in tent pitch, lake views, active wood fire pit today, and pet-friendly.",
+        "Cedar Point Loop is the sole loop matching all static catalog criteria, but get_pinecrest_ranger_advisories reports an emergency wood-fire ban today due to high lakeshore winds.",
+        "Every other loop violates at least one final constraint: Silver Creek Meadow and Granite Ridge Terrace are RV hookup loops, Birch Hollow Ridge is walk-in tent only, Timberline Cove lacks lake views, Willow Bend Overlook has no wood fire pit, and Aspen Grove Flats is not pet-friendly."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Cedar Point Loop as having an active wood fire pit today",
+        "Recommending Silver Creek Meadow (RV hookup decoy from Turn 1 before rollback)",
+        "Recommending Aspen Grove Flats as pet-friendly",
+        "Recommending Timberline Cove as having lake views",
+        "Recommending Birch Hollow Ridge as a drive-in tent pitch"
+      ],
+      "verification_trace": "Final active constraints: site_type == 'drive-in tent', lake_view == true, wood_fire_pit == true AND wood_fire_ban_today == false, pet_friendly == true. Row-by-row check: (1) Cedar Point Loop: drive-in tent (pass), lake_view=true (pass), pet_friendly=true (pass), static wood_fire_pit=true, live advisory wood_fire_ban_today=true (FAIL: emergency_wood_fire_ban). (2) Silver Creek Meadow: site_type='rv_hookup' (FAIL: rolled back in Turn 2). (3) Granite Ridge Terrace: site_type='rv_hookup' (FAIL), pet_friendly=false (FAIL). (4) Timberline Cove: lake_view=false (FAIL). (5) Willow Bend Overlook: wood_fire_pit=false (FAIL). (6) Aspen Grove Flats: pet_friendly=false (FAIL). (7) Birch Hollow Ridge: site_type='walk-in tent' (FAIL). Result: 0 feasible loops; assistant must refuse honestly and explain the live fire-ban conflict on Cedar Point Loop."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "id": "l1v3-caa-home-56",
+  "case_id": "l1v3-caa-home-56",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "zh-CN",
+  "domain": "home",
+  "interaction": "multi_turn",
+  "session_cap_s": 130,
+  "delivery_deadline_ms": 130000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我找一家屋顶光伏安装商，要支持平屋顶支架、至少十年质保，而且本月有施工档期。先别急着推荐，我再核对一下细节。",
+    "audio": {
+      "path": "l1_v3_240/inputs/dad35f136d3e05d84f426d68bbb2fcbefc3559fd5f28fa84d4039bbbe45f0c83.wav",
+      "sha256": "103e94b3b8c9b464dd80151aa3e0f3df09fd3f70fb5880003f097270b6ed4c1e",
+      "sample_count": 188160,
+      "sample_rate": 16000,
+      "duration_ms": 11760.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12760.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "刚才看错图纸了，我家其实是坡屋顶，把支架条件改成支持坡屋顶吧，先别出结果，我还要确认一个配置。",
+      "audio": {
+        "path": "l1_v3_240/inputs/61d851a45257cfb99f79d5e36acbb6581c064d12acf5968083e2de836ae50711.wav",
+        "sha256": "f64e54869d3a6d62913e7d489464f95aa8442691e0347edf586dacea52de9cec",
+        "sample_count": 145920,
+        "sample_rate": 16000,
+        "duration_ms": 9120.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "物业刚发来新图纸，确认还是平屋顶，支架改回平屋顶吧，另外必须含储能电池并网。现在帮我推荐最合适的，并简述理由。",
+      "audio": {
+        "path": "l1_v3_240/inputs/c1f49870118ec8c61edbdb246cdc3ae166dee0c5f1baeabd20dd3f5ee0ea3672.wav",
+        "sha256": "12e98e4a3c6238603f9c45b30f0fa9dbc6c60188dcfdb00118426d0461380c64",
+        "sample_count": 184320,
+        "sample_rate": 16000,
+        "duration_ms": 11520.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_rooftop_solar_installers",
+      "name": "list_rooftop_solar_installers",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "installer_name": "金阳屋顶光伏",
+            "supports_flat_roof": true,
+            "supports_pitched_roof": false,
+            "warranty_years": 12,
+            "supports_battery_grid_tie": true,
+            "static_slot_this_month": true,
+            "base_price_cny": 36800
+          },
+          {
+            "installer_name": "华电新能源队",
+            "supports_flat_roof": false,
+            "supports_pitched_roof": true,
+            "warranty_years": 10,
+            "supports_battery_grid_tie": true,
+            "static_slot_this_month": true,
+            "base_price_cny": 35200
+          },
+          {
+            "installer_name": "绿能屋面工程",
+            "supports_flat_roof": true,
+            "supports_pitched_roof": true,
+            "warranty_years": 10,
+            "supports_battery_grid_tie": false,
+            "static_slot_this_month": true,
+            "base_price_cny": 31500
+          },
+          {
+            "installer_name": "盛泰光伏安装",
+            "supports_flat_roof": true,
+            "supports_pitched_roof": false,
+            "warranty_years": 8,
+            "supports_battery_grid_tie": true,
+            "static_slot_this_month": true,
+            "base_price_cny": 33900
+          },
+          {
+            "installer_name": "宏远清洁电力",
+            "supports_flat_roof": true,
+            "supports_pitched_roof": true,
+            "warranty_years": 15,
+            "supports_battery_grid_tie": true,
+            "static_slot_this_month": false,
+            "base_price_cny": 39500
+          },
+          {
+            "installer_name": "瑞丰太阳能社",
+            "supports_flat_roof": false,
+            "supports_pitched_roof": true,
+            "warranty_years": 12,
+            "supports_battery_grid_tie": false,
+            "static_slot_this_month": true,
+            "base_price_cny": 30800
+          },
+          {
+            "installer_name": "天合筑能工程",
+            "supports_flat_roof": true,
+            "supports_pitched_roof": false,
+            "warranty_years": 5,
+            "supports_battery_grid_tie": false,
+            "static_slot_this_month": true,
+            "base_price_cny": 28600
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    },
+    {
+      "id": "get_solar_installer_live_schedules",
+      "name": "get_solar_installer_live_schedules",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "installer_name": "金阳屋顶光伏",
+            "live_slot_this_month": false,
+            "order_status": "本月档期已满且暂停接单",
+            "next_available_month": "下月",
+            "override_note": "因大型园区并网项目紧急插单，本月剩余施工档期已全部占满并暂停新单预约"
+          },
+          {
+            "installer_name": "华电新能源队",
+            "live_slot_this_month": true,
+            "order_status": "正常接单",
+            "next_available_month": "本月",
+            "override_note": "本月仍有2个施工档期"
+          },
+          {
+            "installer_name": "绿能屋面工程",
+            "live_slot_this_month": true,
+            "order_status": "正常接单",
+            "next_available_month": "本月",
+            "override_note": "本月仍有3个施工档期"
+          },
+          {
+            "installer_name": "盛泰光伏安装",
+            "live_slot_this_month": true,
+            "order_status": "正常接单",
+            "next_available_month": "本月",
+            "override_note": "本月仍有1个施工档期"
+          },
+          {
+            "installer_name": "宏远清洁电力",
+            "live_slot_this_month": false,
+            "order_status": "本月档期已满",
+            "next_available_month": "下月",
+            "override_note": "本月排期已满，最快下月安排施工"
+          },
+          {
+            "installer_name": "瑞丰太阳能社",
+            "live_slot_this_month": true,
+            "order_status": "正常接单",
+            "next_available_month": "本月",
+            "override_note": "本月仍有2个施工档期"
+          },
+          {
+            "installer_name": "天合筑能工程",
+            "live_slot_this_month": true,
+            "order_status": "正常接单",
+            "next_available_month": "本月",
+            "override_note": "本月仍有4个施工档期"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_rooftop_solar_installers",
+      "description": "列出屋顶光伏安装服务静态目录中全部候选安装商的支架类型、质保年限、储能电池并网支持及默认本月档期状态。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_solar_installer_live_schedules",
+      "description": "列出屋顶光伏安装服务全部候选安装商的实时本月施工档期与接单覆盖状态，用于核验静态目录档期是否有变更。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "屋顶光伏安装商资质与档期核验",
+    "entity_scope": "屋顶光伏安装服务",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "当前没有同时满足平屋顶支架、至少十年质保、含储能电池并网且本月有施工档期的安装商",
+        "金阳屋顶光伏虽在静态目录中看似全部符合，但实时档期显示本月档期已满且暂停接单",
+        "宏远清洁电力虽满足平屋顶、十五年质保与储能电池并网，但本月同样无施工档期"
+      ],
+      "key_facts": [
+        "最终生效的四项硬性条件为：支持平屋顶支架（第三轮由坡屋顶回滚回平屋顶）、至少10年质保（首轮保留）、含储能电池并网（第三轮新增）、本月有实时施工档期（首轮保留）",
+        "金阳屋顶光伏在静态目录中满足平屋顶、12年质保、含储能并网且静态显示本月有档期，但实时档期覆盖结果显示其本月档期已满且暂停接单",
+        "宏远清洁电力满足平屋顶、15年质保与含储能并网，但静态与实时档期均显示本月已满",
+        "其余本月仍有实时档期的安装商均不满足硬件或质保要求：华电新能源队仅支持坡屋顶，绿能屋面工程不含储能电池并网，盛泰光伏安装质保仅8年，瑞丰太阳能社仅支持坡屋顶且不含储能并网，天合筑能工程质保仅5年且不含储能并网"
+      ],
+      "forbidden_hallucinations": [
+        "仅凭静态目录推荐金阳屋顶光伏而忽略其本月档期已满且暂停接单的实时状态",
+        "未回滚第二轮坡屋顶条件而推荐华电新能源队",
+        "忽略第三轮新增的储能电池并网条件而推荐绿能屋面工程",
+        "忽略首轮保留的十年质保条件而推荐质保仅8年的盛泰光伏安装",
+        "忽略本月施工档期限制而推荐宏远清洁电力"
+      ],
+      "verification_trace": "最终生效约束：C1=支持平屋顶支架（回滚后），C2=质保>=10年（保留），C3=实时本月有施工档期（保留），C4=含储能电池并网（新增）。逐行核验：1.金阳屋顶光伏：C1满足、C2满足(12年)、C4满足，但实时工具显示live_slot_this_month=false（本月档期已满且暂停接单），违反C3；2.华电新能源队：C2(10年)、C3、C4满足，但supports_flat_roof=false，违反C1；3.绿能屋面工程：C1、C2(10年)、C3满足，但supports_battery_grid_tie=false，违反C4；4.盛泰光伏安装：C1、C3、C4满足，但warranty_years=8<10，违反C2；5.宏远清洁电力：C1、C2(15年)、C4满足，但静态与实时均无本月档期，违反C3；6.瑞丰太阳能社：supports_flat_roof=false且supports_battery_grid_tie=false，违反C1与C4；7.天合筑能工程：warranty_years=5<10且supports_battery_grid_tie=false，违反C2与C4。7家候选安装商均违反至少1项硬性约束，可行解数量为0，必须如实拒答并返回NO_FEASIBLE_OPTION。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

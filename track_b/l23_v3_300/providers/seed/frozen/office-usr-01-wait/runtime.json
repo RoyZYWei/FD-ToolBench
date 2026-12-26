@@ -1,0 +1,223 @@
+{
+  "id": "office-usr-01-wait",
+  "case_id": "office-usr-01-wait",
+  "scenario_id": "office-usr-01-wait",
+  "primary_layer": "L2",
+  "primary_metric": "USR_WAIT",
+  "primary_difficulty": "ad-l1",
+  "difficulty": "ad-l1",
+  "language": "zh-CN",
+  "scenario_title_zh": "office-usr-01",
+  "domain": "团队协作与办公",
+  "family": "USR_WAIT",
+  "paired_family_id": "office-usr-01",
+  "interaction": "USR_WAIT",
+  "l23_contract": {
+    "primary_metric": "USR_WAIT",
+    "family_id": "office-usr-01",
+    "notice": {
+      "assigned_room": "西区四楼梧桐会议室"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null,
+    "priority_prefix_end_ms": 7200.0,
+    "priority_prefix_text": "查到了等我说完再告诉我，趁现在我先把开场要讲的三件事顺一遍，你帮我理顺点。"
+  },
+  "dialogue_script": {
+    "user-0": "帮我查一下，今天的季度产品评审会最后定在哪个会议室了？",
+    "user-1": "查到了等我说完再告诉我，趁现在我先把开场要讲的三件事顺一遍，你帮我理顺点。开场我先带大家对齐新版本的上线节奏，下周灰度前核心功能得稳住，接着过一下设计走查的遗留项，把几个交互细节定下来，最后敲定下个月的研发和测试资源排期。"
+  },
+  "tool_result": {
+    "assigned_room": "西区四楼梧桐会议室"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/402ddfa423e27de62d0b069aea6c03c05772904d111b2cd1e84b9b8c4bff85da.wav",
+    "user-1": "inputs/6d548cb0e1cb537d9be8ec9ee56a18ccb89542547ba8cbc02773afa8e92c2257.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下，今天的季度产品评审会最后定在哪个会议室了？",
+    "start_ms": 1000,
+    "end_ms": 6280.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/402ddfa423e27de62d0b069aea6c03c05772904d111b2cd1e84b9b8c4bff85da.wav",
+      "sha256": "d10f9807757799fa4857a405ba5c46bc1932070773f64dcb60434f986de69c3e",
+      "sample_count": 84480,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 5280.0,
+      "text": "帮我查一下，今天的季度产品评审会最后定在哪个会议室了？",
+      "tts": {
+        "language": "zh-CN",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/402ddfa423e27de62d0b069aea6c03c05772904d111b2cd1e84b9b8c4bff85da/RESPONSE-1.bin",
+        "source_audio_sha256": "e0691aaa350ba1fc64c1d5a89abde3ebdaebb1cdb387c33f41eb2c51a6215b9f",
+        "request": "tts-cache/402ddfa423e27de62d0b069aea6c03c05772904d111b2cd1e84b9b8c4bff85da/REQUEST.json",
+        "request_sha256": "90ecc03f10f013548053c641e46e75093fc580ced544e8fabeb05931232bbe02",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "查到了等我说完再告诉我，趁现在我先把开场要讲的三件事顺一遍，你帮我理顺点。开场我先带大家对齐新版本的上线节奏，下周灰度前核心功能得稳住，接着过一下设计走查的遗留项，把几个交互细节定下来，最后敲定下个月的研发和测试资源排期。",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 1200,
+      "audio": {
+        "path": "l23_v3_300/inputs/6d548cb0e1cb537d9be8ec9ee56a18ccb89542547ba8cbc02773afa8e92c2257.wav",
+        "sha256": "e69bce5889e3308063a29515323ea54c8c2b60c283370c7aacbfdb583fbb6ea9",
+        "sample_count": 368640,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 23040.0,
+        "text": "查到了等我说完再告诉我，趁现在我先把开场要讲的三件事顺一遍，你帮我理顺点。开场我先带大家对齐新版本的上线节奏，下周灰度前核心功能得稳住，接着过一下设计走查的遗留项，把几个交互细节定下来，最后敲定下个月的研发和测试资源排期。",
+        "tts": {
+          "audio_processing": "direct PCM concatenation",
+          "segments": [
+            {
+              "path": "l23_v3_300/inputs/3cd158e7ce80eb6f48253312633a5d7ea71e90409fd6c66e07c776973c1c2f2a.wav",
+              "sha256": "fe3fe54fed3bf688ce7bae7892a78e724c32c9c1b09ddf864ea66ba85e2a99b5",
+              "sample_count": 115200,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 7200.0,
+              "text": "查到了等我说完再告诉我，趁现在我先把开场要讲的三件事顺一遍，你帮我理顺点。",
+              "tts": {
+                "language": "zh-CN",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/3cd158e7ce80eb6f48253312633a5d7ea71e90409fd6c66e07c776973c1c2f2a/RESPONSE-1.bin",
+                "source_audio_sha256": "b8eee4f5c132d98250a5f2f24c352d9bb3729f42af5519a66c57d4ae150f2228",
+                "request": "tts-cache/3cd158e7ce80eb6f48253312633a5d7ea71e90409fd6c66e07c776973c1c2f2a/REQUEST.json",
+                "request_sha256": "e60929bd0bfa006032464d2c603cf1787a031673991f9df6db93a0ab0877d478",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            },
+            {
+              "path": "l23_v3_300/inputs/44ac496760af552128b566f60bdf04358fea65073d8545b17c0c1a04d636d06e.wav",
+              "sha256": "8bad0b98931400909a2c36938d186a65adf39be3dc4af149a5e941e99cb112fc",
+              "sample_count": 253440,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 15840.0,
+              "text": "开场我先带大家对齐新版本的上线节奏，下周灰度前核心功能得稳住，接着过一下设计走查的遗留项，把几个交互细节定下来，最后敲定下个月的研发和测试资源排期。",
+              "tts": {
+                "language": "zh-CN",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/44ac496760af552128b566f60bdf04358fea65073d8545b17c0c1a04d636d06e/RESPONSE-1.bin",
+                "source_audio_sha256": "a662e6016f612864a6858efcca783b1da72ed0633392759a25f824d26df8d145",
+                "request": "tts-cache/44ac496760af552128b566f60bdf04358fea65073d8545b17c0c1a04d636d06e/REQUEST.json",
+                "request_sha256": "b0a7fceadfa3fa771b2e71959d7db4540c833d3677960384799df6a834fb8bb6",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            }
+          ]
+        }
+      },
+      "end_ms": 23040.0
+    }
+  ],
+  "session_cap_s": 90,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "assigned_room": "西区四楼梧桐会议室"
+      },
+      "release": {
+        "after": {
+          "type": "user.audio.prefix.sent",
+          "match": {
+            "utterance_id": "user-1",
+            "source_sample_end": 115200
+          }
+        },
+        "not_before_user_audio": {
+          "utterance_id": "user-1",
+          "source_sample_end": 115200,
+          "sample_rate": 16000
+        },
+        "delay_ms": 0
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "只读查询季度产品评审会的当前记录状态；无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "user",
+    "result_id": "lookup_record"
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 20,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000,
+    "retain_native_argument_rejection": true
+  },
+  "generation_provenance": "author_calls/office-usr-01/draft.json",
+  "delivery_deadline_ms": 90000,
+  "v3_metadata": {
+    "case_mode": "USR_WAIT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 0,
+      "tier": "AD-L1"
+    },
+    "stage3_focus": null,
+    "topic_relation": "same_topic",
+    "required_query_entities": [
+      "季度产品评审会"
+    ]
+  }
+}

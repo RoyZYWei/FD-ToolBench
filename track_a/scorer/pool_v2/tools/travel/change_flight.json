@@ -1,0 +1,30 @@
+{
+  "name": "change_flight",
+  "domain": "travel",
+  "description": "Move an existing booking to a different flight. Any fare difference and change fee are charged at once.",
+  "args": [
+    {
+      "name": "booking_ref",
+      "type": "str",
+      "required": true,
+      "doc": "Booking reference of the existing trip",
+      "x_norm": "id"
+    },
+    {
+      "name": "new_flight_id",
+      "type": "str",
+      "required": true,
+      "doc": "flight_id of the replacement flight, from search_flights",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "booking_ref": "str",
+    "new_flight_id": "str",
+    "change_fee": "float"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "new",
+  "x_latency_s": 1.2
+}

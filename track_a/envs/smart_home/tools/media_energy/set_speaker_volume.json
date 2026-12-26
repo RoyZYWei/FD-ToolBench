@@ -1,0 +1,36 @@
+{
+  "name": "set_speaker_volume",
+  "domain": "media_energy",
+  "description": "Change or mute smart speaker / TV audio volume in a room.",
+  "args": [
+    {
+      "name": "room",
+      "type": "str",
+      "required": true,
+      "doc": "Room",
+      "x_enum": [
+        "living_room",
+        "kitchen",
+        "bedroom",
+        "nursery",
+        "office",
+        "all_speakers"
+      ]
+    },
+    {
+      "name": "volume",
+      "type": "int",
+      "required": true,
+      "doc": "Target volume 0 (mute) to 100"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "room": "str",
+    "volume": "int"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.4,
+  "x_complexity": "standard"
+}

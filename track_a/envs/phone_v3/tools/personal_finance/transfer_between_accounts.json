@@ -1,0 +1,44 @@
+{
+  "name": "transfer_between_accounts",
+  "domain": "personal_finance",
+  "description": "Transfer money between the user's own checking and savings accounts.",
+  "args": [
+    {
+      "name": "from_account",
+      "type": "str",
+      "required": true,
+      "doc": "Source account",
+      "x_norm": "exact",
+      "x_enum": [
+        "checking",
+        "savings"
+      ]
+    },
+    {
+      "name": "to_account",
+      "type": "str",
+      "required": true,
+      "doc": "Destination account",
+      "x_norm": "exact",
+      "x_enum": [
+        "checking",
+        "savings"
+      ]
+    },
+    {
+      "name": "amount",
+      "type": "float",
+      "required": true,
+      "doc": "Transfer amount in USD",
+      "x_norm": "currency"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "transfer_id": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.1,
+  "x_complexity": "medium"
+}

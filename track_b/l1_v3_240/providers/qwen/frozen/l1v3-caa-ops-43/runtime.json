@@ -1,0 +1,308 @@
+{
+  "id": "l1v3-caa-ops-43",
+  "case_id": "l1v3-caa-ops-43",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a calibration bench rated for high-pressure gauges with anti-vibration isolation and an afternoon booking slot. Hold on before recommending one, let me check the lab schedule first.",
+    "audio": {
+      "path": "l1_v3_240/inputs/7bd0ec38e161ce91abcb8ca01fa76dbc75226d415043b985b7a6e5db8cf16e28.wav",
+      "sha256": "d70b1d78bfdc439400d93aa6967c3f714abe76ec67c8cd0a712efb555b16764e",
+      "sample_count": 175360,
+      "sample_rate": 16000,
+      "duration_ms": 10960.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 11960.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, switch the booking slot from afternoon to morning instead, since the field technicians want to drop the gauges off early. Wait a moment while I check the tolerance spec.",
+      "audio": {
+        "path": "l1_v3_240/inputs/674bdf768d15450fa25ec1a2ae53bcf388406365f0e427d0cb43685ae1a8eeb8.wav",
+        "sha256": "9e69d31b10330b7a9719e88ab3d9dfee953d7ba2b6a4f7ffa05dce09aca7eea4",
+        "sample_count": 165120,
+        "sample_rate": 16000,
+        "duration_ms": 10320.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Scratch that morning change—go back to an afternoon booking, and tighten the required accuracy tolerance to 0.05 percent or better. Which calibration bench should I book, and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/b683f693299775727245fa9fa4d044ca5412d454378116bf1cea213a2b83b3c7.wav",
+        "sha256": "b9f3997636676b429f4e6537d3a031821e593585646a19c1ccb3b70d0fdc01e1",
+        "sample_count": 203520,
+        "sample_rate": 16000,
+        "duration_ms": 12720.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_calibration_benches",
+      "name": "list_calibration_benches",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "rows": [
+          {
+            "bench_name": "Northbay Precision Bench",
+            "high_pressure_rated": true,
+            "anti_vibration_isolation": true,
+            "available_slots": [
+              "afternoon"
+            ],
+            "slot_hours": "13:30-17:30",
+            "tolerance_percent": 0.05,
+            "max_pressure_psi": 15000
+          },
+          {
+            "bench_name": "Redwood Torque Station",
+            "high_pressure_rated": true,
+            "anti_vibration_isolation": true,
+            "available_slots": [
+              "morning"
+            ],
+            "slot_hours": "08:00-12:00",
+            "tolerance_percent": 0.04,
+            "max_pressure_psi": 16000
+          },
+          {
+            "bench_name": "Harborview Pressure Rig",
+            "high_pressure_rated": true,
+            "anti_vibration_isolation": true,
+            "available_slots": [
+              "morning",
+              "afternoon"
+            ],
+            "slot_hours": "08:30-12:00, 13:00-17:00",
+            "tolerance_percent": 0.08,
+            "max_pressure_psi": 14000
+          },
+          {
+            "bench_name": "Crestline Metrology Bay",
+            "high_pressure_rated": true,
+            "anti_vibration_isolation": false,
+            "available_slots": [
+              "afternoon"
+            ],
+            "slot_hours": "13:00-17:00",
+            "tolerance_percent": 0.03,
+            "max_pressure_psi": 18000
+          },
+          {
+            "bench_name": "Oakridge Standard Deck",
+            "high_pressure_rated": false,
+            "anti_vibration_isolation": true,
+            "available_slots": [
+              "morning",
+              "afternoon"
+            ],
+            "slot_hours": "08:00-12:00, 13:00-17:00",
+            "tolerance_percent": 0.04,
+            "max_pressure_psi": 2500
+          },
+          {
+            "bench_name": "Silverlake Gauge Table",
+            "high_pressure_rated": true,
+            "anti_vibration_isolation": true,
+            "available_slots": [
+              "afternoon"
+            ],
+            "slot_hours": "14:00-18:00",
+            "tolerance_percent": 0.06,
+            "max_pressure_psi": 12000
+          },
+          {
+            "bench_name": "Ironworks Vacuum Frame",
+            "high_pressure_rated": true,
+            "anti_vibration_isolation": false,
+            "available_slots": [
+              "morning"
+            ],
+            "slot_hours": "07:30-11:30",
+            "tolerance_percent": 0.05,
+            "max_pressure_psi": 15000
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    },
+    {
+      "id": "get_bench_maintenance_lockouts",
+      "name": "get_bench_maintenance_lockouts",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "rows": [
+          {
+            "bench_name": "Northbay Precision Bench",
+            "operational_status": "offline_lockout",
+            "lockout_reason": "Offline for primary pressure sensor recertification until 18:00 today."
+          },
+          {
+            "bench_name": "Redwood Torque Station",
+            "operational_status": "operational",
+            "lockout_reason": null
+          },
+          {
+            "bench_name": "Harborview Pressure Rig",
+            "operational_status": "operational",
+            "lockout_reason": null
+          },
+          {
+            "bench_name": "Crestline Metrology Bay",
+            "operational_status": "operational",
+            "lockout_reason": null
+          },
+          {
+            "bench_name": "Oakridge Standard Deck",
+            "operational_status": "operational",
+            "lockout_reason": null
+          },
+          {
+            "bench_name": "Silverlake Gauge Table",
+            "operational_status": "operational",
+            "lockout_reason": null
+          },
+          {
+            "bench_name": "Ironworks Vacuum Frame",
+            "operational_status": "offline_lockout",
+            "lockout_reason": "Offline for hydraulic seal inspection until 11:00 today."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_calibration_benches",
+      "description": "List static technical specifications, tolerance ratings, and booking slot availability for all calibration benches; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_bench_maintenance_lockouts",
+      "description": "List live maintenance lockouts and real-time operational status overrides for all calibration benches; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Calibration Bench Override Infeasibility",
+    "entity_scope": "calibration benches",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Final active constraints are high-pressure gauge rating, anti-vibration isolation, afternoon booking slot (rolled back from Turn 1 morning), and tolerance of 0.05 percent or better.",
+        "Northbay Precision Bench is the sole bench in the static roster meeting all four constraints (high_pressure_rated=true, anti_vibration_isolation=true, afternoon slot 13:30-17:30, tolerance_percent=0.05).",
+        "Live maintenance lockouts mark Northbay Precision Bench as offline_lockout for primary pressure sensor recertification until 18:00 today, leaving zero feasible benches."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Northbay Precision Bench while ignoring its live offline_lockout for sensor recertification",
+        "Recommending Redwood Torque Station by failing to roll back the Turn 1 morning slot change to afternoon",
+        "Recommending Harborview Pressure Rig or Silverlake Gauge Table despite tolerances (0.08% and 0.06%) exceeding 0.05%",
+        "Recommending Crestline Metrology Bay or Oakridge Standard Deck despite missing retained Turn 0 constraints"
+      ],
+      "verification_trace": "Active constraints after Turn 2: high_pressure_rated==true (Turn 0), anti_vibration_isolation==true (Turn 0), 'afternoon' in available_slots (Turn 0 -> Turn 1 morning -> Turn 2 rolled back to afternoon), tolerance_percent<=0.05 (Turn 2), operational_status=='operational' (live lockout tool). Row-by-row check: 1) Northbay Precision Bench: passes all 4 static constraints (true, true, afternoon, 0.05%), FAILS live status (offline_lockout for primary pressure sensor recertification until 18:00). 2) Redwood Torque Station: FAILS afternoon slot (morning only). 3) Harborview Pressure Rig: FAILS tolerance (0.08% > 0.05%). 4) Crestline Metrology Bay: FAILS anti_vibration_isolation (false). 5) Oakridge Standard Deck: FAILS high_pressure_rated (false). 6) Silverlake Gauge Table: FAILS tolerance (0.06% > 0.05%). 7) Ironworks Vacuum Frame: FAILS anti_vibration_isolation (false), afternoon slot (morning only), and live status (offline_lockout). Zero benches qualify -> NO_FEASIBLE_OPTION."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

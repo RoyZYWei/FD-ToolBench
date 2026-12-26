@@ -1,0 +1,233 @@
+{
+  "id": "l1v3-caa-ops-36",
+  "case_id": "l1v3-caa-ops-36",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "zh-CN",
+  "domain": "ops",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我想查今晚的机柜维护窗口，要求在华北三区，必须支持不断电操作，最短维护时长九十分钟。先别急着推荐，我再核对一下细节。",
+    "audio": {
+      "path": "l1_v3_240/inputs/3f51b103f183efb92835e4cdcc92ae0f0a6369e1466ac5fa1bdcbe829a778cb2.wav",
+      "sha256": "d1959170b7ebfd3b74389c62d1d120dfd953cbfbf65dfd352909dfbe4cd54dda",
+      "sample_count": 177920,
+      "sample_rate": 16000,
+      "duration_ms": 11120.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12120.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "稍等，机房分区先改成华东二区，其他要求保持不变，你先别急着出结果。",
+      "audio": {
+        "path": "l1_v3_240/inputs/aab06c9167ae55f071bf145fcdfa35069b7bb32a226c7d185121864c04bbbfe2.wav",
+        "sha256": "eb045c1dd0a88c83b2191b2ef7f09998abfdf1205b96f50d70adea3adb36e86c",
+        "sample_count": 101120,
+        "sample_rate": 16000,
+        "duration_ms": 6320.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "刚收到变更通知，机房分区还是改回华北三区，另外最短维护时长要延长到一百五十分钟。现在帮我选出唯一合适的维护窗口，并简短说明理由。",
+      "audio": {
+        "path": "l1_v3_240/inputs/0114fe87aa7bc4a82c8c6aeaf03f975e94446b28f9d1351570ec3ecc49bee1af.wav",
+        "sha256": "883998b97b5ae6e1e6c2bd7f135b8f1a9736f7e8877f6da974cef2a395827642",
+        "sample_count": 216320,
+        "sample_rate": 16000,
+        "duration_ms": 13520.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_rack_maintenance_windows",
+      "name": "list_rack_maintenance_windows",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "window_name": "松林核心一号柜",
+            "datacenter_zone": "华北三区",
+            "power_cut_level": "不断电",
+            "start_time": "22:00",
+            "end_time": "23:40",
+            "duration_min": 100,
+            "status": "可预约"
+          },
+          {
+            "window_name": "青枫存储二号柜",
+            "datacenter_zone": "华东二区",
+            "power_cut_level": "不断电",
+            "start_time": "22:30",
+            "end_time": "01:30",
+            "duration_min": 180,
+            "status": "可预约"
+          },
+          {
+            "window_name": "海河网关三号柜",
+            "datacenter_zone": "华北三区",
+            "power_cut_level": "局部断电",
+            "start_time": "23:00",
+            "end_time": "02:00",
+            "duration_min": 180,
+            "status": "可预约"
+          },
+          {
+            "window_name": "银杏算力四号柜",
+            "datacenter_zone": "华北三区",
+            "power_cut_level": "不断电",
+            "start_time": "23:30",
+            "end_time": "02:10",
+            "duration_min": 160,
+            "status": "可预约"
+          },
+          {
+            "window_name": "红杉备份五号柜",
+            "datacenter_zone": "华北三区",
+            "power_cut_level": "不断电",
+            "start_time": "22:10",
+            "end_time": "00:30",
+            "duration_min": 140,
+            "status": "可预约"
+          },
+          {
+            "window_name": "紫竹交换六号柜",
+            "datacenter_zone": "华东二区",
+            "power_cut_level": "不断电",
+            "start_time": "22:00",
+            "end_time": "23:50",
+            "duration_min": 110,
+            "status": "可预约"
+          },
+          {
+            "window_name": "梧桐容灾七号柜",
+            "datacenter_zone": "华北三区",
+            "power_cut_level": "整柜断电",
+            "start_time": "00:00",
+            "end_time": "03:20",
+            "duration_min": 200,
+            "status": "可预约"
+          },
+          {
+            "window_name": "雪松缓存八号柜",
+            "datacenter_zone": "华东二区",
+            "power_cut_level": "局部断电",
+            "start_time": "23:10",
+            "end_time": "02:00",
+            "duration_min": 170,
+            "status": "可预约"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_rack_maintenance_windows",
+      "description": "列出全部机柜维护窗口的排期记录，包含机房分区、允许断电等级、维护起止时间与可用维护时长。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "服务器机柜维护窗口三轮回滚",
+    "entity_scope": "机柜维护窗口",
+    "ground_truth": {
+      "expected_answer": "银杏算力四号柜",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "最终生效条件为：机房分区回滚至华北三区、允许断电等级保留首轮的不断电、最短维护时长更新为至少150分钟",
+        "银杏算力四号柜位于华北三区，支持不断电操作，维护时段为23:30至02:10，可用时长160分钟，满足全部三项条件",
+        "青枫存储二号柜未回滚仍在华东二区，红杉备份五号柜与松林核心一号柜时长分别为140分钟和100分钟均不足150分钟，海河网关三号柜与梧桐容灾七号柜不满足不断电要求"
+      ],
+      "forbidden_hallucinations": [
+        "青枫存储二号柜",
+        "红杉备份五号柜",
+        "松林核心一号柜",
+        "海河网关三号柜",
+        "梧桐容灾七号柜"
+      ],
+      "verification_trace": "约束演变：第1轮设定(机房分区=华北三区, 断电等级=不断电, 最短时长>=90分钟) -> 第2轮修改机房分区为华东二区 -> 第3轮将机房分区回滚为华北三区并将最短时长延长至>=150分钟，同时保留断电等级=不断电。逐条核验8条记录：1.松林核心一号柜(华北三区, 不断电, 100分钟<150分钟，淘汰)；2.青枫存储二号柜(华东二区!=华北三区, 不断电, 180分钟，淘汰)；3.海河网关三号柜(华北三区, 局部断电!=不断电, 180分钟，淘汰)；4.银杏算力四号柜(华北三区, 不断电, 23:30-02:10共160分钟>=150分钟，全部满足，唯一胜出)；5.红杉备份五号柜(华北三区, 不断电, 140分钟<150分钟，淘汰)；6.紫竹交换六号柜(华东二区!=华北三区, 不断电, 110分钟<150分钟，淘汰)；7.梧桐容灾七号柜(华北三区, 整柜断电!=不断电, 200分钟，淘汰)；8.雪松缓存八号柜(华东二区!=华北三区, 局部断电!=不断电, 170分钟，淘汰)。唯一合规维护窗口为银杏算力四号柜。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "cancel_hotel_reservation",
+  "domain": "travel",
+  "description": "Cancel a hotel reservation made with book_hotel (full refund).",
+  "args": [
+    {
+      "name": "reservation_id",
+      "type": "str",
+      "required": true,
+      "doc": "reservation_id returned by book_hotel",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "reservation_id": "str",
+    "cancelled": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "book_hotel"
+  ],
+  "x_latency_s": 0.6
+}

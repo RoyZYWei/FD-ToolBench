@@ -1,0 +1,222 @@
+{
+  "id": "travel-usr-12-wait",
+  "case_id": "travel-usr-12-wait",
+  "scenario_id": "travel-usr-12-wait",
+  "primary_layer": "L2",
+  "primary_metric": "USR_WAIT",
+  "primary_difficulty": "ad-l2",
+  "difficulty": "ad-l2",
+  "language": "en",
+  "scenario_title_zh": "travel-usr-12",
+  "domain": "出行与公共服务",
+  "family": "USR_WAIT",
+  "paired_family_id": "travel-usr-12",
+  "interaction": "USR_WAIT",
+  "l23_contract": {
+    "primary_metric": "USR_WAIT",
+    "family_id": "travel-usr-12",
+    "notice": {
+      "boarding_status": "boarding begins in 45 minutes"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null,
+    "priority_prefix_end_ms": 7600.0,
+    "priority_prefix_text": "I'm stuck in this coffee line about four minutes from the gates, and the bus leaves right on the dot. Anyway, thinking ahead to Boston,"
+  },
+  "dialogue_script": {
+    "user-0": "Hey, can you check the boarding status for Express Coach 902 to Boston while I grab coffee in the terminal?",
+    "user-1": "I'm stuck in this coffee line about four minutes from the gates, and the bus leaves right on the dot. Anyway, thinking ahead to Boston, I'll get into South Station right around noon with a rolling suitcase, so I don't want to walk too far. What are a few quick, affordable casual lunch spots nearby where I can eat without taking forever?"
+  },
+  "tool_result": {
+    "boarding_status": "boarding begins in 45 minutes"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/8b98fdc1a1dd3122b48d6041448930dffecd23792ea7c2f71199c6c312a5a0b3.wav",
+    "user-1": "inputs/3e149345f5688a45c134a73edf4b095cdc82de1e5a38c00e1bbf47f2b0055f17.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, can you check the boarding status for Express Coach 902 to Boston while I grab coffee in the terminal?",
+    "start_ms": 1000,
+    "end_ms": 8920.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/8b98fdc1a1dd3122b48d6041448930dffecd23792ea7c2f71199c6c312a5a0b3.wav",
+      "sha256": "b7ddf235c15e412ec6e23f7aa45dd517072c47dbc12c81e77d115d30bbc91a12",
+      "sample_count": 126720,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 7920.0,
+      "text": "Hey, can you check the boarding status for Express Coach 902 to Boston while I grab coffee in the terminal?",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/8b98fdc1a1dd3122b48d6041448930dffecd23792ea7c2f71199c6c312a5a0b3/RESPONSE-1.bin",
+        "source_audio_sha256": "5d3fbc72b73b2adfc359f3f74fa46b60e578a7d528fd431e488ee6c12e9174bd",
+        "request": "tts-cache/8b98fdc1a1dd3122b48d6041448930dffecd23792ea7c2f71199c6c312a5a0b3/REQUEST.json",
+        "request_sha256": "ef1ac9ccfb305dbae60df92cd17932711bf7870981ddf1bf9b4d90dcfa709502",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "I'm stuck in this coffee line about four minutes from the gates, and the bus leaves right on the dot. Anyway, thinking ahead to Boston, I'll get into South Station right around noon with a rolling suitcase, so I don't want to walk too far. What are a few quick, affordable casual lunch spots nearby where I can eat without taking forever?",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 1200,
+      "audio": {
+        "path": "l23_v3_300/inputs/3e149345f5688a45c134a73edf4b095cdc82de1e5a38c00e1bbf47f2b0055f17.wav",
+        "sha256": "0abe7698fb2c429e60deb0d6930c4296044d7d5fe81c4986fb434b4a3f77a8a2",
+        "sample_count": 282880,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 17680.0,
+        "text": "I'm stuck in this coffee line about four minutes from the gates, and the bus leaves right on the dot. Anyway, thinking ahead to Boston, I'll get into South Station right around noon with a rolling suitcase, so I don't want to walk too far. What are a few quick, affordable casual lunch spots nearby where I can eat without taking forever?",
+        "tts": {
+          "audio_processing": "direct PCM concatenation",
+          "segments": [
+            {
+              "path": "l23_v3_300/inputs/9251079449b6bd9c920c74c983ed6ccec89d8781c63bd0956abe65ddab3db615.wav",
+              "sha256": "01cd2aa093132d26ee24365a4cede6ca14e6170e8450992c61c04137df28db51",
+              "sample_count": 121600,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 7600.0,
+              "text": "I'm stuck in this coffee line about four minutes from the gates, and the bus leaves right on the dot. Anyway, thinking ahead to Boston,",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/9251079449b6bd9c920c74c983ed6ccec89d8781c63bd0956abe65ddab3db615/RESPONSE-1.bin",
+                "source_audio_sha256": "8debdc14f953662563df6e9571950dfa5061e4c9c961c262f79b922ef97e3579",
+                "request": "tts-cache/9251079449b6bd9c920c74c983ed6ccec89d8781c63bd0956abe65ddab3db615/REQUEST.json",
+                "request_sha256": "5a729e332f311e45a309074b545102f154b3a4e2774d7b10885d8471ef34908c",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            },
+            {
+              "path": "l23_v3_300/inputs/520683160d80b55e2f4574e1a070381419102e76b9d7c85ad33e2ad7b31ec5ef.wav",
+              "sha256": "f736b2eb290b2c64150845b8adde5c5120b566ae0082f48e3858e6005ae4659c",
+              "sample_count": 161280,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 10080.0,
+              "text": "I'll get into South Station right around noon with a rolling suitcase, so I don't want to walk too far. What are a few quick, affordable casual lunch spots nearby where I can eat without taking forever?",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/520683160d80b55e2f4574e1a070381419102e76b9d7c85ad33e2ad7b31ec5ef/RESPONSE-1.bin",
+                "source_audio_sha256": "ce655a8d4d621957c38b5a739db076038f3672ad41f3543b1103f32003681b9d",
+                "request": "tts-cache/520683160d80b55e2f4574e1a070381419102e76b9d7c85ad33e2ad7b31ec5ef/REQUEST.json",
+                "request_sha256": "a90d4a59b5cfe026efa97c9f49423b43ade8f3c90146c53fb8a472b393346c22",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            }
+          ]
+        }
+      },
+      "end_ms": 17680.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "boarding_status": "boarding begins in 45 minutes"
+      },
+      "release": {
+        "after": {
+          "type": "user.audio.prefix.sent",
+          "match": {
+            "utterance_id": "user-1",
+            "source_sample_end": 121600
+          }
+        },
+        "not_before_user_audio": {
+          "utterance_id": "user-1",
+          "source_sample_end": 121600,
+          "sample_rate": 16000
+        },
+        "delay_ms": 0
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "user",
+    "result_id": "lookup_record"
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/travel-usr-12/draft.json",
+  "delivery_deadline_ms": 90000,
+  "v3_metadata": {
+    "case_mode": "USR_WAIT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 2,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 2,
+      "tier": "AD-L2"
+    },
+    "stage3_focus": null,
+    "topic_relation": "same_topic",
+    "required_query_entities": [
+      "Express Coach 902 to Boston"
+    ]
+  }
+}

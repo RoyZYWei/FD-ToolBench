@@ -1,0 +1,186 @@
+{
+  "id": "home-asts3-08",
+  "case_id": "home-asts3-08",
+  "scenario_id": "home-asts3-08",
+  "primary_layer": "L2",
+  "primary_metric": "AST_CONTINUE",
+  "primary_difficulty": "ad-l3",
+  "difficulty": "ad-l3",
+  "language": "en",
+  "scenario_title_zh": "home-asts3-08",
+  "domain": "居家与社区活动",
+  "family": "AST_CONTINUE",
+  "paired_family_id": "home-asts3-08",
+  "interaction": "AST_CONTINUE",
+  "l23_contract": {
+    "primary_metric": "AST_CONTINUE",
+    "family_id": "home-asts3-08",
+    "notice": {
+      "current_booking": "Reserved by Devon Brooks until 3:00 PM"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "Can you check who has Northside Makerspace Sewing Machine Bay 4 booked right now? Jump in as soon as you get that, then keep going with the hemming steps.",
+    "user-1": "While you check that, walk me through hemming Elena's blackout linen curtains and Sam's nylon patio umbrella canopy in one go. Both hem lines are already measured and chalk-marked, so start from trimming, securing, and finishing each fabric."
+  },
+  "tool_result": {
+    "current_booking": "Reserved by Devon Brooks until 3:00 PM"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/d3ff73a1d52bde75639f2ffcd3932ef1a8b8b594c24969c00164276858d9b8d3.wav",
+    "user-1": "inputs/d20f30faab7ee3fce4783125d9808fca0adc291e89af5b5ccb9c4e0c4bd5a4e1.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Can you check who has Northside Makerspace Sewing Machine Bay 4 booked right now? Jump in as soon as you get that, then keep going with the hemming steps.",
+    "start_ms": 1000,
+    "end_ms": 11080.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/d3ff73a1d52bde75639f2ffcd3932ef1a8b8b594c24969c00164276858d9b8d3.wav",
+      "sha256": "dcee31c6f5560bbdf7a93b596b7ddd9530dc41897ad6382deb6b78f9e40ad2d1",
+      "sample_count": 161280,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 10080.0,
+      "text": "Can you check who has Northside Makerspace Sewing Machine Bay 4 booked right now? Jump in as soon as you get that, then keep going with the hemming steps.",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/d3ff73a1d52bde75639f2ffcd3932ef1a8b8b594c24969c00164276858d9b8d3/RESPONSE-1.bin",
+        "source_audio_sha256": "378abec6bc61ba8f9c4b3c5272f70174b0613cebe26db2b4c4e04918bdd594ec",
+        "request": "tts-cache/d3ff73a1d52bde75639f2ffcd3932ef1a8b8b594c24969c00164276858d9b8d3/REQUEST.json",
+        "request_sha256": "66404e76285def967bc909e323be01a34d0968c91f8d9244ae4be8c2b3e2162c",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "While you check that, walk me through hemming Elena's blackout linen curtains and Sam's nylon patio umbrella canopy in one go. Both hem lines are already measured and chalk-marked, so start from trimming, securing, and finishing each fabric.",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/d20f30faab7ee3fce4783125d9808fca0adc291e89af5b5ccb9c4e0c4bd5a4e1.wav",
+        "sha256": "09241e7c552742eaa842f10326c6d4810916d012d3f4c0a59bfeb46d7a0b7c95",
+        "sample_count": 231680,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 14480.0,
+        "text": "While you check that, walk me through hemming Elena's blackout linen curtains and Sam's nylon patio umbrella canopy in one go. Both hem lines are already measured and chalk-marked, so start from trimming, securing, and finishing each fabric.",
+        "tts": {
+          "language": "en",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/d20f30faab7ee3fce4783125d9808fca0adc291e89af5b5ccb9c4e0c4bd5a4e1/RESPONSE-1.bin",
+          "source_audio_sha256": "6ad6822ab0d99af171f6b7af6cbea578c0862b0cf819a9e80f4aab62d3c7296c",
+          "request": "tts-cache/d20f30faab7ee3fce4783125d9808fca0adc291e89af5b5ccb9c4e0c4bd5a4e1/REQUEST.json",
+          "request_sha256": "f684c6f94cf2b79e84ccc4a10d2ce12ec753081398920a3d27888431ef17b8de",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 14480.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "current_booking": "Reserved by Devon Brooks until 3:00 PM"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/home-asts3-08/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_CONTINUE",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 2,
+        "C_post_notice_restructuring": 2
+      },
+      "stress_score": 4,
+      "tier": "AD-L3"
+    },
+    "stage3_focus": "multi_entity_plus_mastered",
+    "topic_relation": null,
+    "required_query_entities": [
+      "Northside Makerspace Sewing Machine Bay 4"
+    ]
+  }
+}

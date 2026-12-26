@@ -1,0 +1,29 @@
+{
+  "name": "list_active_devices",
+  "domain": "identity_account",
+  "description": "List hardware devices or lines registered to the customer's account.",
+  "args": [
+    {
+      "name": "customer_id",
+      "type": "str",
+      "required": true,
+      "doc": "Customer ID",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "devices": [
+      {
+        "device_id": "str",
+        "model": "str",
+        "status": "str",
+        "warranty_end": "str"
+      }
+    ]
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.0,
+  "x_complexity": "basic"
+}

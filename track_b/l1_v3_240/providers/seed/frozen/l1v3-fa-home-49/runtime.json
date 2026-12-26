@@ -1,0 +1,239 @@
+{
+  "id": "l1v3-fa-home-49",
+  "case_id": "l1v3-fa-home-49",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need an overnight boarding suite tonight for my large senior dog. It must allow large dogs, have ground-floor access, and include live webcam monitoring. Which vacant suite fits all of those requirements, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/8debc55734f48d9acd627ae641e0f5fb6b0205fe38ad6e3f0e1a171159969694.wav",
+      "sha256": "7e1f840cd42d52a663b075b622f350b4f1f8c490a9de053b8f57825fdbf6879c",
+      "sample_count": 224000,
+      "sample_rate": 16000,
+      "duration_ms": 14000.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 15000.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_boarding_suite_catalog",
+      "name": "list_boarding_suite_catalog",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "suite_name": "Oakwood Garden Den",
+            "allows_large_dogs": true,
+            "max_dog_size": "large",
+            "floor_level": "ground",
+            "has_webcam": true,
+            "nightly_rate_usd": 95
+          },
+          {
+            "suite_name": "Maple Courtyard Kennel",
+            "allows_large_dogs": true,
+            "max_dog_size": "large",
+            "floor_level": "ground",
+            "has_webcam": true,
+            "nightly_rate_usd": 88
+          },
+          {
+            "suite_name": "Cedar Loft Suite",
+            "allows_large_dogs": true,
+            "max_dog_size": "large",
+            "floor_level": "second_floor",
+            "has_webcam": true,
+            "nightly_rate_usd": 115
+          },
+          {
+            "suite_name": "Birch Patio Room",
+            "allows_large_dogs": true,
+            "max_dog_size": "large",
+            "floor_level": "ground",
+            "has_webcam": false,
+            "nightly_rate_usd": 80
+          },
+          {
+            "suite_name": "Willow Terrace Cabin",
+            "allows_large_dogs": false,
+            "max_dog_size": "medium",
+            "floor_level": "ground",
+            "has_webcam": true,
+            "nightly_rate_usd": 85
+          },
+          {
+            "suite_name": "Summit Balcony Villa",
+            "allows_large_dogs": true,
+            "max_dog_size": "large",
+            "floor_level": "second_floor",
+            "has_webcam": true,
+            "nightly_rate_usd": 130
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_tonight_suite_vacancy",
+      "name": "get_tonight_suite_vacancy",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "suite_name": "Oakwood Garden Den",
+            "vacancy_status": "vacant",
+            "check_in_time": "17:00",
+            "status_note": "Available for tonight"
+          },
+          {
+            "suite_name": "Maple Courtyard Kennel",
+            "vacancy_status": "booked",
+            "check_in_time": null,
+            "status_note": "Already reserved for tonight"
+          },
+          {
+            "suite_name": "Cedar Loft Suite",
+            "vacancy_status": "vacant",
+            "check_in_time": "17:00",
+            "status_note": "Available for tonight; upstairs access only"
+          },
+          {
+            "suite_name": "Birch Patio Room",
+            "vacancy_status": "vacant",
+            "check_in_time": "17:00",
+            "status_note": "Available for tonight"
+          },
+          {
+            "suite_name": "Willow Terrace Cabin",
+            "vacancy_status": "vacant",
+            "check_in_time": "17:00",
+            "status_note": "Available for tonight"
+          },
+          {
+            "suite_name": "Summit Balcony Villa",
+            "vacancy_status": "vacant",
+            "check_in_time": "17:00",
+            "status_note": "Available for tonight; upper-level premium suite"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_boarding_suite_catalog",
+      "description": "List the kennel catalog of all dog boarding suites with dog size limits, floor level, webcam availability, and nightly rates; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_tonight_suite_vacancy",
+      "description": "List the live tonight vacancy and booking status for all dog boarding suites; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Overnight Large-Dog Boarding Suite Match",
+    "entity_scope": "dog boarding suites",
+    "ground_truth": {
+      "expected_answer": "Oakwood Garden Den",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Oakwood Garden Den allows large dogs, is on the ground floor, includes live webcam monitoring, and is vacant tonight at $95 per night.",
+        "Maple Courtyard Kennel meets all catalog requirements but is already booked tonight.",
+        "Cedar Loft Suite and Summit Balcony Villa are vacant with webcams for large dogs, but both are on the second floor.",
+        "Birch Patio Room lacks a webcam, and Willow Terrace Cabin only allows up to medium dogs."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Maple Courtyard Kennel despite its booked status tonight",
+        "Claiming Cedar Loft Suite or Summit Balcony Villa has ground-floor access",
+        "Claiming Birch Patio Room includes webcam monitoring",
+        "Claiming Willow Terrace Cabin accepts large dogs"
+      ],
+      "verification_trace": "Join list_boarding_suite_catalog and get_tonight_suite_vacancy on suite_name and filter by allows_large_dogs=true, floor_level='ground', has_webcam=true, vacancy_status='vacant': (1) Oakwood Garden Den: large=true, ground=true, webcam=true, vacant=true -> PASS (unique match). (2) Maple Courtyard Kennel: large=true, ground=true, webcam=true, vacancy_status='booked' -> FAIL. (3) Cedar Loft Suite: floor_level='second_floor' -> FAIL. (4) Birch Patio Room: has_webcam=false -> FAIL. (5) Willow Terrace Cabin: allows_large_dogs=false (medium max) -> FAIL. (6) Summit Balcony Villa: floor_level='second_floor' -> FAIL. Sole valid answer: Oakwood Garden Den."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "id": "l1v3-dsr-travel-12",
+  "case_id": "l1v3-dsr-travel-12",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I'm in a standard cabin and need a wheelchair-accessible cruise tender boat that gets me off at the harbor pier by 10:15 AM for my private tour. Which tender should I take, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/7cc819c5d596545c95a1423b4c2ad5339189335312c472dca83f4a0802b36671.wav",
+      "sha256": "866e1bfe7d46e2dac7a502d36f88fa3b92c842a6c42fdc49faf96626735880ec",
+      "sample_count": 185600,
+      "sample_rate": 16000,
+      "duration_ms": 11600.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12600.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_cruise_tender_schedule",
+      "name": "list_cruise_tender_schedule",
+      "arguments": {},
+      "result": {
+        "destination": "Harbor Pier",
+        "rows": [
+          {
+            "tender_name": "Coral Breeze Shuttle",
+            "departure_time": "09:15",
+            "crossing_min": 18,
+            "disembark_min": 7,
+            "wheelchair_ramp": true,
+            "cabin_eligibility": "suite_only"
+          },
+          {
+            "tender_name": "Harbor Crest Launch",
+            "departure_time": "09:25",
+            "crossing_min": 20,
+            "disembark_min": 8,
+            "wheelchair_ramp": false,
+            "cabin_eligibility": "standard_cabin"
+          },
+          {
+            "tender_name": "Pelican Point Ferry",
+            "departure_time": "09:35",
+            "crossing_min": 22,
+            "disembark_min": 8,
+            "wheelchair_ramp": true,
+            "cabin_eligibility": "suite_only"
+          },
+          {
+            "tender_name": "Seabird Bay Tender",
+            "departure_time": "09:40",
+            "crossing_min": 20,
+            "disembark_min": 10,
+            "wheelchair_ramp": false,
+            "cabin_eligibility": "standard_cabin"
+          },
+          {
+            "tender_name": "Anchor Ridge Craft",
+            "departure_time": "09:45",
+            "crossing_min": 22,
+            "disembark_min": 12,
+            "wheelchair_ramp": true,
+            "cabin_eligibility": "standard_cabin"
+          },
+          {
+            "tender_name": "Compass Cove Vessel",
+            "departure_time": "09:50",
+            "crossing_min": 20,
+            "disembark_min": 10,
+            "wheelchair_ramp": true,
+            "cabin_eligibility": "standard_cabin"
+          },
+          {
+            "tender_name": "Dolphin Quay Boat",
+            "departure_time": "09:55",
+            "crossing_min": 18,
+            "disembark_min": 6,
+            "wheelchair_ramp": false,
+            "cabin_eligibility": "standard_cabin"
+          },
+          {
+            "tender_name": "Beacon Pier Skiff",
+            "departure_time": "10:00",
+            "crossing_min": 20,
+            "disembark_min": 12,
+            "wheelchair_ramp": true,
+            "cabin_eligibility": "standard_cabin"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_cruise_tender_schedule",
+      "description": "List the morning boarding schedule, wheelchair ramp availability, cabin eligibility, crossing minutes, and disembarkation minutes for all cruise tender boats to the harbor pier; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Cruise Tender Boat Shore Boarding Check",
+    "entity_scope": "cruise tender boats",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "No cruise tender boat meets all three requirements: wheelchair ramp access, standard-cabin eligibility, and disembarkation at the harbor pier by 10:15 AM.",
+        "The closest eligible wheelchair-accessible tender is Anchor Ridge Craft, which departs at 09:45 and takes 22 minutes to cross plus 12 minutes to disembark, finishing at 10:19 AM (4 minutes past the 10:15 AM deadline).",
+        "Coral Breeze Shuttle (09:40 AM arrival) and Pelican Point Ferry (10:05 AM arrival) have wheelchair ramps and arrive on time, but both are restricted to suite-only guests.",
+        "Harbor Crest Launch (09:53 AM arrival) and Seabird Bay Tender (10:10 AM arrival) accept standard-cabin passengers on time, but neither has a wheelchair ramp."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Anchor Ridge Craft as arriving on time (10:07 AM) by omitting its 12-minute disembarkation time",
+        "Recommending Compass Cove Vessel as arriving on time (10:10 AM) by omitting its 10-minute disembarkation time",
+        "Recommending Coral Breeze Shuttle or Pelican Point Ferry to a standard-cabin passenger",
+        "Claiming Harbor Crest Launch or Seabird Bay Tender is wheelchair-accessible"
+      ],
+      "verification_trace": "Hard constraints: (1) wheelchair_ramp == true, (2) cabin_eligibility == 'standard_cabin', (3) departure_time + crossing_min + disembark_min <= 10:15. Row 1 Coral Breeze Shuttle: 09:15 + 18 + 7 = 09:40 (pass), ramp true (pass), suite_only (FAIL). Row 2 Harbor Crest Launch: 09:25 + 20 + 8 = 09:53 (pass), ramp false (FAIL), standard_cabin (pass). Row 3 Pelican Point Ferry: 09:35 + 22 + 8 = 10:05 (pass), ramp true (pass), suite_only (FAIL). Row 4 Seabird Bay Tender: 09:40 + 20 + 10 = 10:10 (pass), ramp false (FAIL), standard_cabin (pass). Row 5 Anchor Ridge Craft: 09:45 + 22 + 12 = 10:19 (FAIL, 4 min late), ramp true (pass), standard_cabin (pass) — closest eligible accessible tender. Row 6 Compass Cove Vessel: 09:50 + 20 + 10 = 10:20 (FAIL, 5 min late), ramp true (pass), standard_cabin (pass). Row 7 Dolphin Quay Boat: 09:55 + 18 + 6 = 10:19 (FAIL), ramp false (FAIL), standard_cabin (pass). Row 8 Beacon Pier Skiff: 10:00 + 20 + 12 = 10:32 (FAIL, 17 min late), ramp true (pass), standard_cabin (pass). Zero of 8 rows pass all constraints -> NO_FEASIBLE_OPTION."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

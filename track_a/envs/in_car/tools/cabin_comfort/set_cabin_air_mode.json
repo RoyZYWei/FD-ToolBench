@@ -1,0 +1,28 @@
+{
+  "name": "set_cabin_air_mode",
+  "domain": "cabin_comfort",
+  "description": "Switch cabin air intake mode (recirculate, fresh, biodefense/HEPA) or toggle dog/camp mode.",
+  "args": [
+    {
+      "name": "mode",
+      "type": "str",
+      "required": true,
+      "doc": "Cabin air mode",
+      "x_enum": [
+        "recirculate",
+        "fresh",
+        "hepa",
+        "dog_mode",
+        "camp_mode"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "air_mode": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.6,
+  "x_complexity": "standard"
+}

@@ -1,0 +1,311 @@
+{
+  "id": "l1v3-caa-travel-11",
+  "case_id": "l1v3-caa-travel-11",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "zh-CN",
+  "domain": "travel",
+  "interaction": "multi_turn",
+  "session_cap_s": 130,
+  "delivery_deadline_ms": 130000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我想查今天从客运南站出发、直达古镇而且允许带小型宠物箱的城际大巴，先别急着推荐，我再核对一下细节。",
+    "audio": {
+      "path": "l1_v3_240/inputs/a9b3f02f908b33412ff3d5db450768c176ba82fbc6c172c308207ea737ef53eb.wav",
+      "sha256": "64b122a3c7ade10e67989f16795c9656a90356004c12988ebc0c8aad1b91cb81",
+      "sample_count": 172800,
+      "sample_rate": 16000,
+      "duration_ms": 10800.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 11800.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "刚才朋友说想顺路泡个温泉，改成查经停温泉站的班次吧，其他条件不变，等我再确认一下出发时间。",
+      "audio": {
+        "path": "l1_v3_240/inputs/2c11001d69002e17d046e9e07f88e674d3a43a360a98298a2c2b998111f10f98.wav",
+        "sha256": "fa4e8c886d81c21d7c417cd995995074f0586b8eec608902cec63c8a6d9a20ff",
+        "sample_count": 149760,
+        "sample_rate": 16000,
+        "duration_ms": 9360.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "不好意思，还是不绕路了，改回直达古镇，不过出发时间必须在15点以后。请帮我推荐最合适的班次并简短说明理由。",
+      "audio": {
+        "path": "l1_v3_240/inputs/c52e477c281c2f28bd1d5e283dc0ab483d99dd7c7e47cd530ec84c3bbcaf9623.wav",
+        "sha256": "8e87b7c4996f0d301651438f90678cb7a1339eedb0a977ca648b3034461ba031",
+        "sample_count": 153600,
+        "sample_rate": 16000,
+        "duration_ms": 9600.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_south_station_bus_schedule",
+      "name": "list_south_station_bus_schedule",
+      "arguments": {},
+      "result": {
+        "station": "客运南站",
+        "service_date": "2026-12-09",
+        "rows": [
+          {
+            "route_name": "南站古镇快线",
+            "departure_station": "客运南站",
+            "route_type": "直达古镇",
+            "stops": [],
+            "departure_time": "15:40",
+            "pet_carrier_allowed": true,
+            "ticket_price_cny": 58,
+            "duration_min": 75
+          },
+          {
+            "route_name": "青石古镇专车",
+            "departure_station": "客运南站",
+            "route_type": "直达古镇",
+            "stops": [],
+            "departure_time": "14:20",
+            "pet_carrier_allowed": true,
+            "ticket_price_cny": 55,
+            "duration_min": 70
+          },
+          {
+            "route_name": "松林古镇直通车",
+            "departure_station": "客运南站",
+            "route_type": "直达古镇",
+            "stops": [],
+            "departure_time": "16:15",
+            "pet_carrier_allowed": false,
+            "ticket_price_cny": 52,
+            "duration_min": 80
+          },
+          {
+            "route_name": "翠竹温泉专线",
+            "departure_station": "客运南站",
+            "route_type": "经停温泉站",
+            "stops": [
+              "温泉站"
+            ],
+            "departure_time": "15:25",
+            "pet_carrier_allowed": true,
+            "ticket_price_cny": 62,
+            "duration_min": 95
+          },
+          {
+            "route_name": "云溪温泉快巴",
+            "departure_station": "客运南站",
+            "route_type": "经停温泉站",
+            "stops": [
+              "温泉站"
+            ],
+            "departure_time": "13:50",
+            "pet_carrier_allowed": true,
+            "ticket_price_cny": 60,
+            "duration_min": 90
+          },
+          {
+            "route_name": "枫桥古镇午班车",
+            "departure_station": "客运南站",
+            "route_type": "直达古镇",
+            "stops": [],
+            "departure_time": "14:50",
+            "pet_carrier_allowed": true,
+            "ticket_price_cny": 56,
+            "duration_min": 75
+          },
+          {
+            "route_name": "西山古镇慢线",
+            "departure_station": "客运南站",
+            "route_type": "经停西山站",
+            "stops": [
+              "西山站"
+            ],
+            "departure_time": "17:00",
+            "pet_carrier_allowed": true,
+            "ticket_price_cny": 50,
+            "duration_min": 95
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    },
+    {
+      "id": "get_south_station_bus_dispatch_status",
+      "name": "get_south_station_bus_dispatch_status",
+      "arguments": {},
+      "result": {
+        "station": "客运南站",
+        "updated_at": "2026-12-09 11:30",
+        "rows": [
+          {
+            "route_name": "南站古镇快线",
+            "operating_status": "临时停运",
+            "notice": "因古镇高速出口道路施工封闭，今日15:40班次临时停运。"
+          },
+          {
+            "route_name": "青石古镇专车",
+            "operating_status": "正常运营",
+            "notice": "准点发车。"
+          },
+          {
+            "route_name": "松林古镇直通车",
+            "operating_status": "正常运营",
+            "notice": "准点发车。"
+          },
+          {
+            "route_name": "翠竹温泉专线",
+            "operating_status": "正常运营",
+            "notice": "准点发车。"
+          },
+          {
+            "route_name": "云溪温泉快巴",
+            "operating_status": "正常运营",
+            "notice": "准点发车。"
+          },
+          {
+            "route_name": "枫桥古镇午班车",
+            "operating_status": "正常运营",
+            "notice": "准点发车。"
+          },
+          {
+            "route_name": "西山古镇慢线",
+            "operating_status": "正常运营",
+            "notice": "准点发车。"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_south_station_bus_schedule",
+      "description": "列出客运南站城际大巴全部班次的静态时刻表与乘车规定，包含班次名称、出发站、路线类型、经停站点、发车时间、宠物箱携带规定及票价。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_south_station_bus_dispatch_status",
+      "description": "获取客运南站城际大巴全部班次的实时调度公告与运营状态，包含正常运营或临时停运原因。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "城际大巴班次与临时停运核查",
+    "entity_scope": "南站城际大巴",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "唯一符合静态条件的南站古镇快线（15:40）因古镇高速出口道路施工封闭已临时停运",
+        "当前没有同时满足客运南站出发、直达古镇、允许携带小型宠物箱且15点以后发车的可用班次"
+      ],
+      "key_facts": [
+        "最终生效约束为：客运南站出发、直达古镇（已回滚第二轮经停温泉站的要求）、允许携带小型宠物箱、15:00以后发车且实时状态正常运营",
+        "南站古镇快线在静态时刻表中为15:40直达古镇且允许携带小型宠物箱，但在实时调度公告中因古镇高速出口道路施工封闭临时停运",
+        "其余正常运营班次均至少违反一项硬约束：松林古镇直通车不允许携带宠物箱，翠竹温泉专线与西山古镇慢线非直达，枫桥古镇午班车与青石古镇专车均早于15:00发车"
+      ],
+      "forbidden_hallucinations": [
+        "推荐南站古镇快线并忽略其临时停运公告",
+        "推荐松林古镇直通车（遗漏允许携带小型宠物箱的保留约束）",
+        "推荐翠竹温泉专线（未回滚第二轮经停温泉站的约束）",
+        "推荐枫桥古镇午班车或青石古镇专车（违反15点以后发车的约束）",
+        "虚构不存在的15点后直达古镇且允许携带宠物箱的加班车"
+      ],
+      "verification_trace": "最终约束：C1=客运南站出发，C2=直达古镇（第2轮改经停温泉站，第3轮回滚为直达古镇），C3=允许携带小型宠物箱（第1轮保留），C4=发车时间晚于15:00（第3轮新增），C5=实时调度状态为正常运营。逐行核验：1) 南站古镇快线：C1✓ C2✓ C3✓ C4✓(15:40) C5✗(实时公告显示因古镇高速出口道路施工封闭临时停运) -> 排除；2) 青石古镇专车：C4✗(14:20早于15:00) -> 排除；3) 松林古镇直通车：C3✗(pet_carrier_allowed=false) -> 排除；4) 翠竹温泉专线：C2✗(经停温泉站，非直达) -> 排除；5) 云溪温泉快巴：C2✗(经停温泉站)且C4✗(13:50) -> 排除；6) 枫桥古镇午班车：C4✗(14:50早于15:00) -> 排除；7) 西山古镇慢线：C2✗(经停西山站，非直达) -> 排除。7个候选班次无一满足全部条件，结论唯一为NO_FEASIBLE_OPTION。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

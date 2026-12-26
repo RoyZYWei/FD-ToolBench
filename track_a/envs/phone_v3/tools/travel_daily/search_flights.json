@@ -1,0 +1,43 @@
+{
+  "name": "search_flights",
+  "domain": "travel_daily",
+  "description": "Search available flights by route and date.",
+  "args": [
+    {
+      "name": "origin",
+      "type": "str",
+      "required": true,
+      "doc": "Origin airport code (e.g. SEA)",
+      "x_norm": "id"
+    },
+    {
+      "name": "destination",
+      "type": "str",
+      "required": true,
+      "doc": "Destination airport code (e.g. DEN)",
+      "x_norm": "id"
+    },
+    {
+      "name": "date",
+      "type": "str",
+      "required": true,
+      "doc": "Departure date (e.g. 'May 18' or '2026-05-18')",
+      "x_norm": "date"
+    },
+    {
+      "name": "max_price",
+      "type": "float",
+      "required": false,
+      "doc": "Optional max fare in USD",
+      "x_norm": "currency"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "flights": "list"
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.6,
+  "x_complexity": "medium"
+}

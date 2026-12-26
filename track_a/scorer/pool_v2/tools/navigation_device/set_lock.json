@@ -1,0 +1,32 @@
+{
+  "name": "set_lock",
+  "domain": "navigation_device",
+  "description": "Lock or unlock the car or a smart lock at home.",
+  "args": [
+    {
+      "name": "target",
+      "type": "str",
+      "required": true,
+      "doc": "Which lock",
+      "x_enum": [
+        "car",
+        "front_door",
+        "garage"
+      ]
+    },
+    {
+      "name": "locked",
+      "type": "bool",
+      "required": true,
+      "doc": "true to lock, false to unlock"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "target": "str",
+    "locked": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "new",
+  "x_latency_s": 0.8
+}

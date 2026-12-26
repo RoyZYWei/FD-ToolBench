@@ -1,0 +1,35 @@
+{
+  "now": "Monday, May 11, 2026, 9:40 AM",
+  "user": {
+    "name": "Alex Morgan"
+  },
+  "current_location": "home",
+  "saved_places": {
+    "home": "12 Elm Street, Austin, TX",
+    "work": "400 Congress Avenue, Austin, TX",
+    "gym": "Eastside Fitness, 1800 East 6th Street, Austin, TX"
+  },
+  "payment_methods": [
+    "Visa ending 4417",
+    "Amex ending 1009"
+  ],
+  "accounts": [
+    "checking",
+    "savings",
+    "credit_card"
+  ],
+  "home": {
+    "type": "rented apartment",
+    "address": "12 Elm Street, Austin, TX",
+    "managed_by": "Cedar Property Management"
+  },
+  "car": "Tesla Model 3 (connected)",
+  "smart_home": [
+    "living room lights",
+    "bedroom lights",
+    "kitchen lights",
+    "thermostat",
+    "front door lock",
+    "garage lock"
+  ]
+}

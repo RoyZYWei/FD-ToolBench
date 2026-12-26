@@ -1,0 +1,375 @@
+{
+  "id": "l1v3-fa-travel-15",
+  "case_id": "l1v3-fa-travel-15",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I booked an independent shore excursion at 9:00 AM and need a cruise tender boat departing by 8:15 AM that docks at North Pier and accommodates my folding mobility scooter. Which tender boat should I take, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/4909bf9edb557c3a466f255fee98e620cc9ffc747a24f5f78d999c264565529e.wav",
+      "sha256": "f4ac28ab0c3ac4248702fe3810ea3e24ee93309b5dd6f0417c680db27e4c2728",
+      "sample_count": 208640,
+      "sample_rate": 16000,
+      "duration_ms": 13040.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14040.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_tender_departure_schedule",
+      "name": "list_tender_departure_schedule",
+      "arguments": {},
+      "result": {
+        "port_name": "Grand Bay Anchorage",
+        "scheduled_date": "2026-12-09",
+        "rows": [
+          {
+            "tender_name": "Silver Crest Shuttle",
+            "boat_code": "T-1",
+            "boarding_group": "Group A",
+            "scheduled_departure_time": "07:45",
+            "scheduled_pier": "North Pier",
+            "crossing_duration_min": 15
+          },
+          {
+            "tender_name": "Pacific Star Tender",
+            "boat_code": "T-2",
+            "boarding_group": "Group B",
+            "scheduled_departure_time": "07:55",
+            "scheduled_pier": "North Pier",
+            "crossing_duration_min": 15
+          },
+          {
+            "tender_name": "Harbor Crown Vessel",
+            "boat_code": "T-3",
+            "boarding_group": "Group C",
+            "scheduled_departure_time": "08:00",
+            "scheduled_pier": "South Pier",
+            "crossing_duration_min": 18
+          },
+          {
+            "tender_name": "Emerald Cove Launch",
+            "boat_code": "T-4",
+            "boarding_group": "Group D",
+            "scheduled_departure_time": "08:05",
+            "scheduled_pier": "North Pier",
+            "crossing_duration_min": 12
+          },
+          {
+            "tender_name": "Beacon Point Ferry",
+            "boat_code": "T-5",
+            "boarding_group": "Group E",
+            "scheduled_departure_time": "08:10",
+            "scheduled_pier": "North Pier",
+            "crossing_duration_min": 15
+          },
+          {
+            "tender_name": "Coral Reef Cruiser",
+            "boat_code": "T-6",
+            "boarding_group": "Group F",
+            "scheduled_departure_time": "08:15",
+            "scheduled_pier": "North Pier",
+            "crossing_duration_min": 15
+          },
+          {
+            "tender_name": "Dolphin Ridge Boat",
+            "boat_code": "T-7",
+            "boarding_group": "Group G",
+            "scheduled_departure_time": "08:25",
+            "scheduled_pier": "North Pier",
+            "crossing_duration_min": 15
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_tender_accessibility_manifest",
+      "name": "list_tender_accessibility_manifest",
+      "arguments": {},
+      "result": {
+        "manifest_version": "2026-Q4",
+        "rows": [
+          {
+            "tender_name": "Silver Crest Shuttle",
+            "boat_code": "T-1",
+            "folding_scooter_supported": true,
+            "boarding_equipment": "hydraulic_lift",
+            "max_scooter_weight_lb": 120,
+            "step_free_cabin": true
+          },
+          {
+            "tender_name": "Pacific Star Tender",
+            "boat_code": "T-2",
+            "folding_scooter_supported": true,
+            "boarding_equipment": "hydraulic_lift",
+            "max_scooter_weight_lb": 120,
+            "step_free_cabin": true
+          },
+          {
+            "tender_name": "Harbor Crown Vessel",
+            "boat_code": "T-3",
+            "folding_scooter_supported": true,
+            "boarding_equipment": "wide_ramp",
+            "max_scooter_weight_lb": 150,
+            "step_free_cabin": true
+          },
+          {
+            "tender_name": "Emerald Cove Launch",
+            "boat_code": "T-4",
+            "folding_scooter_supported": false,
+            "boarding_equipment": "narrow_stairs_only",
+            "max_scooter_weight_lb": 0,
+            "step_free_cabin": false
+          },
+          {
+            "tender_name": "Beacon Point Ferry",
+            "boat_code": "T-5",
+            "folding_scooter_supported": true,
+            "boarding_equipment": "hydraulic_lift",
+            "max_scooter_weight_lb": 135,
+            "step_free_cabin": true
+          },
+          {
+            "tender_name": "Coral Reef Cruiser",
+            "boat_code": "T-6",
+            "folding_scooter_supported": true,
+            "boarding_equipment": "hydraulic_lift",
+            "max_scooter_weight_lb": 125,
+            "step_free_cabin": true
+          },
+          {
+            "tender_name": "Dolphin Ridge Boat",
+            "boat_code": "T-7",
+            "folding_scooter_supported": true,
+            "boarding_equipment": "hydraulic_lift",
+            "max_scooter_weight_lb": 140,
+            "step_free_cabin": true
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_live_harbor_master_overrides",
+      "name": "list_live_harbor_master_overrides",
+      "arguments": {},
+      "result": {
+        "updated_at": "07:25",
+        "sea_state_advisory": "Moderate north-side swell affecting early berth assignments",
+        "rows": [
+          {
+            "tender_name": "Silver Crest Shuttle",
+            "boat_code": "T-1",
+            "effective_departure_time": "07:45",
+            "effective_pier": "South Pier",
+            "pier_override_reason": "Diverted to South Pier due to morning swell at North Pier berth 1",
+            "lift_inspection_status": "verified_operational",
+            "lift_operational": true,
+            "status_note": "Live pier diversion in effect"
+          },
+          {
+            "tender_name": "Pacific Star Tender",
+            "boat_code": "T-2",
+            "effective_departure_time": "07:55",
+            "effective_pier": "North Pier",
+            "pier_override_reason": null,
+            "lift_inspection_status": "unreported",
+            "lift_operational": null,
+            "status_note": "Morning hydraulic lift operational check has not been logged; lift readiness is unverified"
+          },
+          {
+            "tender_name": "Harbor Crown Vessel",
+            "boat_code": "T-3",
+            "effective_departure_time": "08:00",
+            "effective_pier": "South Pier",
+            "pier_override_reason": null,
+            "lift_inspection_status": "verified_operational",
+            "lift_operational": true,
+            "status_note": "Operating as scheduled"
+          },
+          {
+            "tender_name": "Emerald Cove Launch",
+            "boat_code": "T-4",
+            "effective_departure_time": "08:05",
+            "effective_pier": "North Pier",
+            "pier_override_reason": null,
+            "lift_inspection_status": "not_applicable",
+            "lift_operational": false,
+            "status_note": "Standard passenger launch with no mobility lift"
+          },
+          {
+            "tender_name": "Beacon Point Ferry",
+            "boat_code": "T-5",
+            "effective_departure_time": "08:10",
+            "effective_pier": "North Pier",
+            "pier_override_reason": null,
+            "lift_inspection_status": "verified_operational",
+            "lift_operational": true,
+            "status_note": "All boarding and hydraulic lift checks verified operational"
+          },
+          {
+            "tender_name": "Coral Reef Cruiser",
+            "boat_code": "T-6",
+            "effective_departure_time": "08:30",
+            "effective_pier": "North Pier",
+            "pier_override_reason": null,
+            "lift_inspection_status": "verified_operational",
+            "lift_operational": true,
+            "status_note": "Departure delayed 15 minutes to 08:30 for tender refueling"
+          },
+          {
+            "tender_name": "Dolphin Ridge Boat",
+            "boat_code": "T-7",
+            "effective_departure_time": "08:25",
+            "effective_pier": "North Pier",
+            "pier_override_reason": null,
+            "lift_inspection_status": "verified_operational",
+            "lift_operational": true,
+            "status_note": "Operating as scheduled"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_tender_departure_schedule",
+      "description": "List scheduled departure times, boarding groups, and planned docking piers for all Cruise Tender Boats; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_tender_accessibility_manifest",
+      "description": "List accessibility equipment, folding mobility scooter eligibility, and cabin specs for all Cruise Tender Boats; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_live_harbor_master_overrides",
+      "description": "List real-time harbor-master pier diversions, departure updates, and live mobility-lift inspection status for all Cruise Tender Boats; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Cruise Tender Boat Early Shore Excursion & Sea-State Audit",
+    "entity_scope": "Cruise Tender Boats",
+    "ground_truth": {
+      "expected_answer": "Beacon Point Ferry",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Pacific Star Tender (T-2) is scheduled at 07:55 for North Pier, but its live mobility-lift operational status is unreported and unverified"
+      ],
+      "key_facts": [
+        "Beacon Point Ferry (T-5, Group E) departs at 08:10, docks at North Pier, supports folding mobility scooters, and has a verified operational hydraulic lift",
+        "Silver Crest Shuttle (T-1) is eliminated because a live harbor-master swell override diverted it from North Pier to South Pier",
+        "Pacific Star Tender (T-2) cannot be recommended as verified because its live hydraulic lift inspection status is unreported (null)",
+        "Coral Reef Cruiser (T-6) is eliminated because a live refueling delay pushed its effective departure time from 08:15 to 08:30"
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Silver Crest Shuttle as docking at North Pier",
+        "Claiming Pacific Star Tender has a verified or working mobility lift",
+        "Claiming Coral Reef Cruiser still departs at 08:15",
+        "Claiming Emerald Cove Launch accommodates a folding mobility scooter"
+      ],
+      "verification_trace": "Constraints: effective_departure_time <= 08:15, effective_pier == North Pier, folding_scooter_supported == true with verified operational lift. Row-by-row join on tender_name/boat_code: (1) Silver Crest Shuttle (T-1): 07:45 (pass), scooter true + lift verified (pass), live effective_pier South Pier due to swell override (FAIL). (2) Pacific Star Tender (T-2): 07:55 (pass), North Pier (pass), scooter true in manifest but live lift_inspection_status is unreported and lift_operational is null (UNVERIFIED — must disclose and cannot recommend). (3) Harbor Crown Vessel (T-3): 08:00 (pass), scooter true + operational (pass), South Pier (FAIL). (4) Emerald Cove Launch (T-4): 08:05 (pass), North Pier (pass), folding_scooter_supported false / stairs only (FAIL). (5) Beacon Point Ferry (T-5): 08:10 <= 08:15 (PASS), North Pier verified (PASS), folding_scooter_supported true + lift_inspection_status verified_operational (PASS). (6) Coral Reef Cruiser (T-6): scheduled 08:15 but live effective_departure_time 08:30 > 08:15 due to refueling delay (FAIL). (7) Dolphin Ridge Boat (T-7): 08:25 > 08:15 (FAIL). Unique verified winner: Beacon Point Ferry."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

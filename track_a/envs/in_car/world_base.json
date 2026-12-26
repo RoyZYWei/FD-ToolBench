@@ -1,0 +1,198 @@
+{
+  "_note": "Hidden in-car world state for deterministic mocks.",
+  "vehicle_moving": true,
+  "battery_pct": 28,
+  "range_miles": 74,
+  "charge_limit_pct": 80,
+  "tire_psi": {
+    "fl": 42,
+    "fr": 42,
+    "rl": 31,
+    "rr": 41
+  },
+  "recommended_psi": 42,
+  "cabin": {
+    "driver_temp": 72.0,
+    "passenger_temp": 72.0,
+    "rear_temp": 70.0,
+    "fan_level": 3,
+    "ac": "auto",
+    "seat_heating": {
+      "driver": 0,
+      "passenger": 0,
+      "rear_left": 0,
+      "rear_right": 0
+    },
+    "seat_ventilation": {
+      "driver": 0,
+      "passenger": 0
+    },
+    "steering_wheel_heat": 0,
+    "defrost": {
+      "front": "off",
+      "rear": "off"
+    },
+    "air_mode": "fresh"
+  },
+  "locks_windows": {
+    "all_doors_locked": true,
+    "child_lock_left": false,
+    "child_lock_right": false,
+    "windows": {
+      "driver": "closed",
+      "passenger": "closed",
+      "rear_left": "closed",
+      "rear_right": "closed"
+    },
+    "sunroof": "closed",
+    "rear_trunk": "closed",
+    "frunk": "closed"
+  },
+  "drive_mode": "standard",
+  "regen_level": "standard",
+  "active_route": {
+    "destination": "Waco Convention Center",
+    "waypoints": [],
+    "avoid_tolls": false,
+    "avoid_highways": false,
+    "eta_minutes": 76
+  },
+  "charging_stations": [
+    {
+      "station_id": "CHG-101",
+      "name": "Temple Supercharger North",
+      "network": "supercharger",
+      "power_kw": 250,
+      "available_stalls": 8,
+      "detour_min": 4,
+      "price_per_kwh": 0.36
+    },
+    {
+      "station_id": "CHG-102",
+      "name": "Georgetown Electrify America",
+      "network": "electrify_america",
+      "power_kw": 350,
+      "available_stalls": 2,
+      "detour_min": 3,
+      "price_per_kwh": 0.48
+    },
+    {
+      "station_id": "CHG-103",
+      "name": "Belton ChargePoint Plaza",
+      "network": "chargepoint",
+      "power_kw": 62,
+      "available_stalls": 4,
+      "detour_min": 2,
+      "price_per_kwh": 0.31
+    },
+    {
+      "station_id": "CHG-104",
+      "name": "Salado EVgo Fast Stop",
+      "network": "evgo",
+      "power_kw": 150,
+      "available_stalls": 0,
+      "detour_min": 5,
+      "price_per_kwh": 0.44
+    },
+    {
+      "station_id": "CHG-105",
+      "name": "Jarrell Supercharger Hub",
+      "network": "supercharger",
+      "power_kw": 250,
+      "available_stalls": 12,
+      "detour_min": 6,
+      "price_per_kwh": 0.33
+    }
+  ],
+  "pois": [
+    {
+      "poi_id": "POI-201",
+      "name": "Summer Moon Coffee Round Rock",
+      "category": "coffee",
+      "detour_min": 5,
+      "open_now": true,
+      "rating": 4.7
+    },
+    {
+      "poi_id": "POI-202",
+      "name": "Starbucks Exit 256",
+      "category": "coffee",
+      "detour_min": 2,
+      "open_now": true,
+      "rating": 4.2
+    },
+    {
+      "poi_id": "POI-203",
+      "name": "CVS Pharmacy Georgetown",
+      "category": "pharmacy",
+      "detour_min": 4,
+      "open_now": true,
+      "rating": 4.1
+    },
+    {
+      "poi_id": "POI-204",
+      "name": "Buc-ee's Temple",
+      "category": "rest_stop",
+      "detour_min": 3,
+      "open_now": true,
+      "rating": 4.8
+    }
+  ],
+  "contacts": [
+    {
+      "contact_id": "C-101",
+      "name": "Emma Morgan",
+      "relation": "wife",
+      "phone": "512-555-0142"
+    },
+    {
+      "contact_id": "C-102",
+      "name": "Marco Diaz",
+      "relation": "friend",
+      "phone": "512-555-0166"
+    },
+    {
+      "contact_id": "C-103",
+      "name": "Priya Shah",
+      "relation": "coworker",
+      "phone": "512-555-0188"
+    },
+    {
+      "contact_id": "C-104",
+      "name": "Hannah Kim",
+      "relation": "sister",
+      "phone": "512-555-0199"
+    }
+  ],
+  "service_appointments": [
+    {
+      "appt_id": "SRV-401",
+      "service_type": "annual_inspection",
+      "date": "May 28",
+      "time": "10:00",
+      "center": "Austin South Service Center"
+    }
+  ],
+  "ambient_lighting": {
+    "power": "off",
+    "color": "warm_white",
+    "brightness": 50
+  },
+  "headlights": "auto",
+  "wipers": "off",
+  "cruise_control": {
+    "active": false,
+    "speed_mph": 65,
+    "follow_distance": "medium"
+  },
+  "precondition_schedules": [],
+  "charge_schedule": null,
+  "media": {
+    "playing": null,
+    "source": null,
+    "volume": 40
+  },
+  "payments": [],
+  "messages_sent": [],
+  "calls_placed": []
+}

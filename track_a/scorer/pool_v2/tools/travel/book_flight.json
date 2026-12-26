@@ -1,0 +1,51 @@
+{
+  "name": "book_flight",
+  "domain": "travel",
+  "description": "Buy a ticket on a specific flight. Charges the payment method immediately and issues a booking reference.",
+  "args": [
+    {
+      "name": "flight_id",
+      "type": "str",
+      "required": true,
+      "doc": "flight_id from a search_flights result",
+      "x_norm": "id"
+    },
+    {
+      "name": "passenger_name",
+      "type": "str",
+      "required": true,
+      "doc": "Full name of the traveller as on their ID",
+      "x_norm": "person"
+    },
+    {
+      "name": "seat_preference",
+      "type": "str",
+      "required": false,
+      "doc": "Seat type to request",
+      "default": null,
+      "x_enum": [
+        "window",
+        "aisle",
+        "middle"
+      ]
+    },
+    {
+      "name": "payment_method",
+      "type": "str",
+      "required": false,
+      "doc": "Saved payment method label, e.g. 'Visa ending 4417'",
+      "default": null,
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "booking_ref": "str",
+    "flight_id": "str",
+    "passenger": "str",
+    "amount_charged": "float"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "fdbv3_extended",
+  "x_latency_s": 1.2
+}

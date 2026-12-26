@@ -1,0 +1,49 @@
+{
+  "name": "set_hvac_zone",
+  "domain": "lighting_climate",
+  "description": "Set thermostat mode (cool/heat/auto/off) and target temperature for a home HVAC zone.",
+  "args": [
+    {
+      "name": "zone",
+      "type": "str",
+      "required": true,
+      "doc": "HVAC zone",
+      "x_enum": [
+        "downstairs",
+        "upstairs",
+        "master_suite",
+        "all"
+      ]
+    },
+    {
+      "name": "temperature",
+      "type": "float",
+      "required": false,
+      "doc": "Target temperature in Fahrenheit (60-82)",
+      "default": null
+    },
+    {
+      "name": "mode",
+      "type": "str",
+      "required": false,
+      "doc": "HVAC mode; omit to keep the zone's current mode",
+      "default": null,
+      "x_enum": [
+        "cool",
+        "heat",
+        "auto",
+        "off"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "zone": "str",
+    "temperature": "float",
+    "mode": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.6,
+  "x_complexity": "complex"
+}

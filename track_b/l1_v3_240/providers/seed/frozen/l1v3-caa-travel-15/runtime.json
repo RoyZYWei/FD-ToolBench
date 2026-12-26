@@ -1,0 +1,299 @@
+{
+  "id": "l1v3-caa-travel-15",
+  "case_id": "l1v3-caa-travel-15",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "multi_turn",
+  "session_cap_s": 130,
+  "delivery_deadline_ms": 130000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a Metro bike dock within 300 meters of Central Market with at least two charged e-bikes and a credit-card kiosk. Hold on before recommending, let me double-check my route first.",
+    "audio": {
+      "path": "l1_v3_240/inputs/5f6a0b497a684f472b1c0f8f3687114e3415d153d200e430c2d2ab21047879fa.wav",
+      "sha256": "a4791a4241578959726821d2fb05332ac3f3268bc58f285764b0f4525bda1557",
+      "sample_count": 203520,
+      "sample_rate": 16000,
+      "duration_ms": 12720.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13720.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, switch the location to within 300 meters of Civic Plaza instead of Central Market, keeping the same e-bike and kiosk requirements. Wait a second while I check one more thing.",
+      "audio": {
+        "path": "l1_v3_240/inputs/5ce87323f21ead82a50075fa406719cba62afd3e4f005d6e30f13c3ac6818575.wav",
+        "sha256": "90f9311ff7a9ffd6d6008176d987e50f24a0d666f45fe49c579ba16219c7b42d",
+        "sample_count": 225280,
+        "sample_rate": 16000,
+        "duration_ms": 14080.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Scratch that, go back to within 300 meters of Central Market, and make sure the dock has child-seat equipped e-bikes available. Which dock should I use, and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/7c98f2c7ec26a1c4311cc056869c8bc7915e67313f423c21b48c96bd6a1a1369.wav",
+        "sha256": "48b73be61dc6e03d8405f213b1e556d157687d3b4d2977d338ae8cb39ff798e7",
+        "sample_count": 162560,
+        "sample_rate": 16000,
+        "duration_ms": 10160.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_metro_bike_dock_directory",
+      "name": "list_metro_bike_dock_directory",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "dock_name": "Market Arcade Dock",
+            "distance_to_central_market_m": 180,
+            "distance_to_civic_plaza_m": 790,
+            "has_credit_card_kiosk": true,
+            "supports_child_seat_ebikes": true,
+            "listed_charged_ebikes": 4
+          },
+          {
+            "dock_name": "Mercer Corner Dock",
+            "distance_to_central_market_m": 140,
+            "distance_to_civic_plaza_m": 830,
+            "has_credit_card_kiosk": true,
+            "supports_child_seat_ebikes": false,
+            "listed_charged_ebikes": 5
+          },
+          {
+            "dock_name": "Harbor Steps Dock",
+            "distance_to_central_market_m": 210,
+            "distance_to_civic_plaza_m": 740,
+            "has_credit_card_kiosk": false,
+            "supports_child_seat_ebikes": true,
+            "listed_charged_ebikes": 3
+          },
+          {
+            "dock_name": "Clocktower East Dock",
+            "distance_to_central_market_m": 260,
+            "distance_to_civic_plaza_m": 810,
+            "has_credit_card_kiosk": true,
+            "supports_child_seat_ebikes": false,
+            "listed_charged_ebikes": 3
+          },
+          {
+            "dock_name": "Bakers Alley Dock",
+            "distance_to_central_market_m": 380,
+            "distance_to_civic_plaza_m": 620,
+            "has_credit_card_kiosk": true,
+            "supports_child_seat_ebikes": true,
+            "listed_charged_ebikes": 4
+          },
+          {
+            "dock_name": "Linden Hall Dock",
+            "distance_to_central_market_m": 850,
+            "distance_to_civic_plaza_m": 120,
+            "has_credit_card_kiosk": true,
+            "supports_child_seat_ebikes": true,
+            "listed_charged_ebikes": 6
+          },
+          {
+            "dock_name": "Townhall Terrace Dock",
+            "distance_to_central_market_m": 920,
+            "distance_to_civic_plaza_m": 190,
+            "has_credit_card_kiosk": true,
+            "supports_child_seat_ebikes": true,
+            "listed_charged_ebikes": 3
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    },
+    {
+      "id": "list_metro_bike_dock_telemetry",
+      "name": "list_metro_bike_dock_telemetry",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "dock_name": "Market Arcade Dock",
+            "operational_status": "offline",
+            "charged_ebikes": 0,
+            "charged_child_seat_ebikes": 0,
+            "status_note": "Offline for firmware maintenance until 18:00; rentals and unlocks disabled."
+          },
+          {
+            "dock_name": "Mercer Corner Dock",
+            "operational_status": "online",
+            "charged_ebikes": 5,
+            "charged_child_seat_ebikes": 0,
+            "status_note": "Operating normally; standard e-bikes only."
+          },
+          {
+            "dock_name": "Harbor Steps Dock",
+            "operational_status": "online",
+            "charged_ebikes": 3,
+            "charged_child_seat_ebikes": 2,
+            "status_note": "Operating normally; mobile app unlock only."
+          },
+          {
+            "dock_name": "Clocktower East Dock",
+            "operational_status": "online",
+            "charged_ebikes": 1,
+            "charged_child_seat_ebikes": 0,
+            "status_note": "Operating normally; low battery fleet with only 1 charged standard e-bike."
+          },
+          {
+            "dock_name": "Bakers Alley Dock",
+            "operational_status": "online",
+            "charged_ebikes": 4,
+            "charged_child_seat_ebikes": 2,
+            "status_note": "Operating normally."
+          },
+          {
+            "dock_name": "Linden Hall Dock",
+            "operational_status": "online",
+            "charged_ebikes": 4,
+            "charged_child_seat_ebikes": 3,
+            "status_note": "Operating normally."
+          },
+          {
+            "dock_name": "Townhall Terrace Dock",
+            "operational_status": "online",
+            "charged_ebikes": 3,
+            "charged_child_seat_ebikes": 2,
+            "status_note": "Operating normally."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_metro_bike_dock_directory",
+      "description": "List static directory records for all Metro bike docks, including distances to Central Market and Civic Plaza, credit-card kiosk availability, child-seat e-bike support, and listed e-bike counts; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_metro_bike_dock_telemetry",
+      "description": "List real-time operational status and live charged e-bike telemetry for all Metro bike docks; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "City Bike-Share E-Bike Dock Status",
+    "entity_scope": "Metro bike docks",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Final active constraints are: within 300 meters of Central Market (rolled back from Civic Plaza), at least 2 charged e-bikes, a credit-card kiosk, and child-seat equipped e-bikes.",
+        "Market Arcade Dock is the only dock within 300 meters of Central Market with both a credit-card kiosk and child-seat e-bike support, but live telemetry shows it is offline for firmware maintenance until 18:00 with 0 available e-bikes.",
+        "Every other dock violates at least one active constraint: Mercer Corner Dock and Clocktower East Dock lack child-seat e-bikes, Harbor Steps Dock lacks a credit-card kiosk, and Bakers Alley Dock, Linden Hall Dock, and Townhall Terrace Dock are more than 300 meters from Central Market."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Market Arcade Dock as currently available based on its static directory count of 4 charged e-bikes",
+        "Recommending Linden Hall Dock or Townhall Terrace Dock using the rolled-back Civic Plaza location",
+        "Recommending Harbor Steps Dock while ignoring the credit-card kiosk requirement",
+        "Recommending Mercer Corner Dock while ignoring the child-seat e-bike requirement",
+        "Recommending Bakers Alley Dock while ignoring the 300-meter Central Market limit"
+      ],
+      "verification_trace": "Active constraints after Turn 2: (1) distance_to_central_market_m <= 300 (rolled back from Turn 1 Civic Plaza override), (2) live charged_ebikes >= 2, (3) has_credit_card_kiosk == true, (4) child-seat equipped e-bikes available (supports_child_seat_ebikes == true and charged_child_seat_ebikes >= 1), (5) operational_status == online. Row check: Market Arcade Dock -> 180m (pass), kiosk true (pass), child-seat true (pass in static), BUT live telemetry is offline for firmware maintenance with 0 charged e-bikes (FAIL). Mercer Corner Dock -> 140m (pass), kiosk true (pass), online with 5 charged e-bikes (pass), supports_child_seat_ebikes false / 0 child-seat e-bikes (FAIL). Harbor Steps Dock -> 210m (pass), online with 3 charged / 2 child-seat e-bikes (pass), has_credit_card_kiosk false (FAIL). Clocktower East Dock -> 260m (pass), kiosk true (pass), online, BUT only 1 charged e-bike (<2) and no child-seat e-bikes (FAIL). Bakers Alley Dock -> 380m from Central Market (>300m, FAIL). Linden Hall Dock -> 850m from Central Market (>300m, Civic Plaza decoy, FAIL). Townhall Terrace Dock -> 920m from Central Market (>300m, Civic Plaza decoy, FAIL). Zero docks satisfy all active constraints -> NO_FEASIBLE_OPTION."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

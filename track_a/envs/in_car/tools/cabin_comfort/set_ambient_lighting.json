@@ -1,0 +1,47 @@
+{
+  "name": "set_ambient_lighting",
+  "domain": "cabin_comfort",
+  "description": "Set interior cabin ambient lighting color and brightness.",
+  "args": [
+    {
+      "name": "power",
+      "type": "str",
+      "required": true,
+      "doc": "Power state",
+      "x_enum": [
+        "on",
+        "off"
+      ]
+    },
+    {
+      "name": "color",
+      "type": "str",
+      "required": false,
+      "doc": "Lighting color",
+      "default": null,
+      "x_enum": [
+        "warm_white",
+        "cool_blue",
+        "amber",
+        "emerald",
+        "purple",
+        "red"
+      ]
+    },
+    {
+      "name": "brightness",
+      "type": "int",
+      "required": false,
+      "doc": "Brightness percent 1-100",
+      "default": null
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "ambient_lighting": "dict"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.5,
+  "x_complexity": "standard"
+}

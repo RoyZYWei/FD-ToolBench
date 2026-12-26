@@ -1,0 +1,26 @@
+{
+  "name": "remove_from_wishlist",
+  "domain": "ecommerce",
+  "description": "Remove a product from the wishlist.",
+  "args": [
+    {
+      "name": "product_id",
+      "type": "str",
+      "required": true,
+      "doc": "Product ID on the wishlist",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "product_id": "str",
+    "removed": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "add_to_wishlist"
+  ],
+  "x_latency_s": 0.6
+}

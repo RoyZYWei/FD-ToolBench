@@ -1,0 +1,29 @@
+{
+  "name": "dispute_transaction",
+  "domain": "finance",
+  "description": "Dispute a card or account transaction the user does not recognize or was wrongly charged for.",
+  "args": [
+    {
+      "name": "transaction_id",
+      "type": "str",
+      "required": true,
+      "doc": "transaction_id from get_transactions",
+      "x_norm": "id"
+    },
+    {
+      "name": "reason",
+      "type": "str",
+      "required": true,
+      "doc": "Short reason",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "dispute_id": "str",
+    "transaction_id": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "new",
+  "x_latency_s": 1.2
+}

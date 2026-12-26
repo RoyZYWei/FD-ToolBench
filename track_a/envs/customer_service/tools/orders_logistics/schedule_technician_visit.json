@@ -1,0 +1,52 @@
+{
+  "name": "schedule_technician_visit",
+  "domain": "orders_logistics",
+  "description": "Book an on-site repair or installation technician visit at the customer's address.",
+  "args": [
+    {
+      "name": "customer_id",
+      "type": "str",
+      "required": true,
+      "doc": "Customer ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "issue_type",
+      "type": "str",
+      "required": true,
+      "doc": "Service issue",
+      "x_enum": [
+        "internet_outage",
+        "appliance_repair",
+        "equipment_install",
+        "wiring_check"
+      ]
+    },
+    {
+      "name": "date",
+      "type": "str",
+      "required": true,
+      "doc": "Visit date",
+      "x_norm": "date"
+    },
+    {
+      "name": "window",
+      "type": "str",
+      "required": true,
+      "doc": "Arrival window",
+      "x_enum": [
+        "morning_8_12",
+        "afternoon_12_4",
+        "evening_4_8"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "visit_id": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.3,
+  "x_complexity": "complex"
+}

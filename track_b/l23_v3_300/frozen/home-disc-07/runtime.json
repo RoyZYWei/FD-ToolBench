@@ -1,0 +1,186 @@
+{
+  "id": "home-disc-07",
+  "case_id": "home-disc-07",
+  "scenario_id": "home-disc-07",
+  "primary_layer": "L2",
+  "primary_metric": "AST_DISCARD_FULL",
+  "primary_difficulty": "ad-l2",
+  "difficulty": "ad-l2",
+  "language": "en",
+  "scenario_title_zh": "home-disc-07",
+  "domain": "居家与社区活动",
+  "family": "AST_DISCARD_FULL",
+  "paired_family_id": "home-disc-07",
+  "interaction": "AST_DISCARD_FULL",
+  "l23_contract": {
+    "primary_metric": "AST_DISCARD_FULL",
+    "family_id": "home-disc-07",
+    "notice": {
+      "gate_status": "closed due to mudslide cleanup"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "Hey, check if Meadowlane Yard-Waste Drop-Off Gate 2 is open right now. If it's closed, stop the haul-off bundling and switch to stacking branches out back for next week's chipper. Otherwise, just finish the drop-off prep.",
+    "user-1": "While you check that, walk me through bundling these pruned limbs in one go: trimming side shoots under four feet, cinching them with biodegradable twine, and lining my trunk with a heavy tarp."
+  },
+  "tool_result": {
+    "gate_status": "closed due to mudslide cleanup"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/da58dc5e96fe35961cf02cd711dd56e688fbd42acb0103838961d0bb74c82a4f.wav",
+    "user-1": "inputs/51dfbef79825d02967a48d8136ca8ba26707d87e7816eeb5a92d7b3a2c2eb4ec.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, check if Meadowlane Yard-Waste Drop-Off Gate 2 is open right now. If it's closed, stop the haul-off bundling and switch to stacking branches out back for next week's chipper. Otherwise, just finish the drop-off prep.",
+    "start_ms": 1000,
+    "end_ms": 14920.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/da58dc5e96fe35961cf02cd711dd56e688fbd42acb0103838961d0bb74c82a4f.wav",
+      "sha256": "2bd62d00192b12051097f53645d783b2cd3e21aaaa385a1edb9fb4c43a8054db",
+      "sample_count": 222720,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 13920.0,
+      "text": "Hey, check if Meadowlane Yard-Waste Drop-Off Gate 2 is open right now. If it's closed, stop the haul-off bundling and switch to stacking branches out back for next week's chipper. Otherwise, just finish the drop-off prep.",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/da58dc5e96fe35961cf02cd711dd56e688fbd42acb0103838961d0bb74c82a4f/RESPONSE-1.bin",
+        "source_audio_sha256": "09fcafd4b6e253ff5bee113f93ee5045685cc4ebff5c4722316a2549b28ff0c7",
+        "request": "tts-cache/da58dc5e96fe35961cf02cd711dd56e688fbd42acb0103838961d0bb74c82a4f/REQUEST.json",
+        "request_sha256": "c087fe7e9c4a6f9f247a18b4d17018b1f8e8c89828e59ddcfb7a85b493294f46",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "While you check that, walk me through bundling these pruned limbs in one go: trimming side shoots under four feet, cinching them with biodegradable twine, and lining my trunk with a heavy tarp.",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/51dfbef79825d02967a48d8136ca8ba26707d87e7816eeb5a92d7b3a2c2eb4ec.wav",
+        "sha256": "1bba3c8a4807b83e2606ffe21a40c1fe07a3c63288fc366b6254cb5a998e0d0f",
+        "sample_count": 198400,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 12400.0,
+        "text": "While you check that, walk me through bundling these pruned limbs in one go: trimming side shoots under four feet, cinching them with biodegradable twine, and lining my trunk with a heavy tarp.",
+        "tts": {
+          "language": "en",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/51dfbef79825d02967a48d8136ca8ba26707d87e7816eeb5a92d7b3a2c2eb4ec/RESPONSE-1.bin",
+          "source_audio_sha256": "38150fbf8d9a2c39fe4f196c62e9616c7fc0cea1caaf08488172110d3fecfa2b",
+          "request": "tts-cache/51dfbef79825d02967a48d8136ca8ba26707d87e7816eeb5a92d7b3a2c2eb4ec/REQUEST.json",
+          "request_sha256": "4b4ddb26ab6361099e3c1bbe4b4eddb24ea1b27a94877efc0e4a5d80fa2d14ce",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 12400.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "gate_status": "closed due to mudslide cleanup"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/home-disc-07/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_DISCARD_FULL",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 1,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 2
+      },
+      "stress_score": 3,
+      "tier": "AD-L2"
+    },
+    "stage3_focus": null,
+    "topic_relation": null,
+    "required_query_entities": [
+      "Meadowlane Yard-Waste Drop-Off Gate 2"
+    ]
+  }
+}

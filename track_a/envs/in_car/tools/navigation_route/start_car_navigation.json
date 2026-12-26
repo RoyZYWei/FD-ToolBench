@@ -1,0 +1,48 @@
+{
+  "name": "start_car_navigation",
+  "domain": "navigation_route",
+  "description": "Start turn-by-turn vehicle navigation to a new destination, replacing any active route.",
+  "args": [
+    {
+      "name": "destination",
+      "type": "str",
+      "required": true,
+      "doc": "Destination name or address",
+      "x_norm": "place"
+    },
+    {
+      "name": "avoid",
+      "type": "str",
+      "required": false,
+      "doc": "Route avoidance preference",
+      "default": "none",
+      "x_enum": [
+        "tolls",
+        "highways",
+        "ferries",
+        "none"
+      ]
+    },
+    {
+      "name": "route_type",
+      "type": "str",
+      "required": false,
+      "doc": "Preferred route style",
+      "default": "fastest",
+      "x_enum": [
+        "fastest",
+        "shortest",
+        "scenic"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "destination": "str",
+    "eta_minutes": "int"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.9,
+  "x_complexity": "complex"
+}

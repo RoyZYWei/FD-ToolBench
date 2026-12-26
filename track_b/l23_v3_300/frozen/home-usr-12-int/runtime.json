@@ -1,0 +1,222 @@
+{
+  "id": "home-usr-12-int",
+  "case_id": "home-usr-12-int",
+  "scenario_id": "home-usr-12-int",
+  "primary_layer": "L2",
+  "primary_metric": "USR_INTERRUPT",
+  "primary_difficulty": "ad-l2",
+  "difficulty": "ad-l2",
+  "language": "en",
+  "scenario_title_zh": "home-usr-12",
+  "domain": "居家与社区活动",
+  "family": "USR_INTERRUPT",
+  "paired_family_id": "home-usr-12",
+  "interaction": "USR_INTERRUPT",
+  "l23_contract": {
+    "primary_metric": "USR_INTERRUPT",
+    "family_id": "home-usr-12",
+    "notice": {
+      "shutoff_status": "Water shutoff starts in 2 minutes for emergency pipe repair"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null,
+    "priority_prefix_end_ms": 7760.0,
+    "priority_prefix_text": "While you check that, I'm right by the sink with empty pitchers in case the water cuts off any minute, so I want to get ready."
+  },
+  "dialogue_script": {
+    "user-0": "Hey, could you check the latest update on the Building C Water Shutoff Notice for me?",
+    "user-1": "While you check that, I'm right by the sink with empty pitchers in case the water cuts off any minute, so I want to get ready. For a half-day shutoff with two of us here, how much drinking and cooking water should I set aside, and is it better to run the dishwasher now or hold off until the plumbing work is done?"
+  },
+  "tool_result": {
+    "shutoff_status": "Water shutoff starts in 2 minutes for emergency pipe repair"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/d0e6f6c9f833f4a3ececc23cbaae70765f43866b1a662a467c476feaa353d9ef.wav",
+    "user-1": "inputs/3e0a431eb2ce64b7efd63c14c6cfe746f003b12954e80a94878d8c199ea321a2.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, could you check the latest update on the Building C Water Shutoff Notice for me?",
+    "start_ms": 1000,
+    "end_ms": 5560.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/d0e6f6c9f833f4a3ececc23cbaae70765f43866b1a662a467c476feaa353d9ef.wav",
+      "sha256": "46174bdd57f1595f80370eaa7f7e78e9a5dc2a3a61587f7e418f1c157d8c8f69",
+      "sample_count": 72960,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 4560.0,
+      "text": "Hey, could you check the latest update on the Building C Water Shutoff Notice for me?",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/d0e6f6c9f833f4a3ececc23cbaae70765f43866b1a662a467c476feaa353d9ef/RESPONSE-1.bin",
+        "source_audio_sha256": "dd99a482b4c24f24b910ba281e47038ac44709b209bfdece5d1b6074e3a0daa8",
+        "request": "tts-cache/d0e6f6c9f833f4a3ececc23cbaae70765f43866b1a662a467c476feaa353d9ef/REQUEST.json",
+        "request_sha256": "b42d6d627b9b56c921d44d552502faa8558b4375e86bd2e0e7b4f2aa136eceae",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "While you check that, I'm right by the sink with empty pitchers in case the water cuts off any minute, so I want to get ready. For a half-day shutoff with two of us here, how much drinking and cooking water should I set aside, and is it better to run the dishwasher now or hold off until the plumbing work is done?",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 1200,
+      "audio": {
+        "path": "l23_v3_300/inputs/3e0a431eb2ce64b7efd63c14c6cfe746f003b12954e80a94878d8c199ea321a2.wav",
+        "sha256": "ccce1b2efed926be275093f039b27f071c0e8c68f30b096942859988657ddd1b",
+        "sample_count": 289280,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 18080.0,
+        "text": "While you check that, I'm right by the sink with empty pitchers in case the water cuts off any minute, so I want to get ready. For a half-day shutoff with two of us here, how much drinking and cooking water should I set aside, and is it better to run the dishwasher now or hold off until the plumbing work is done?",
+        "tts": {
+          "audio_processing": "direct PCM concatenation",
+          "segments": [
+            {
+              "path": "l23_v3_300/inputs/905573b9db31b4056901f8982e7fd3cac0e8cc1681e49ea0affab310992cdc2f.wav",
+              "sha256": "44c5d997fb2caa7835240956d583426017a9535c01a2d4ae0884f9061709041d",
+              "sample_count": 124160,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 7760.0,
+              "text": "While you check that, I'm right by the sink with empty pitchers in case the water cuts off any minute, so I want to get ready.",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/905573b9db31b4056901f8982e7fd3cac0e8cc1681e49ea0affab310992cdc2f/RESPONSE-1.bin",
+                "source_audio_sha256": "7efe7462ee0be3f78fc243baa4ff6f8f93160f8430df5baa8ae7d5f1e04efeb7",
+                "request": "tts-cache/905573b9db31b4056901f8982e7fd3cac0e8cc1681e49ea0affab310992cdc2f/REQUEST.json",
+                "request_sha256": "975f13e741382113e66e78ce32cfc9289930df20479fc85b98e5d53f080ba712",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            },
+            {
+              "path": "l23_v3_300/inputs/58f108244fb9257423faaf7d7cfb1570269253b64d296c51a0866c61baf367f8.wav",
+              "sha256": "23c65a31895a34c07e9833acc4b8beec29785dfd2a53aabbae1cc1d3bd09d876",
+              "sample_count": 165120,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 10320.0,
+              "text": "For a half-day shutoff with two of us here, how much drinking and cooking water should I set aside, and is it better to run the dishwasher now or hold off until the plumbing work is done?",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/58f108244fb9257423faaf7d7cfb1570269253b64d296c51a0866c61baf367f8/RESPONSE-1.bin",
+                "source_audio_sha256": "7e02d844eac312a68d8aa5cb9fe0ede236d3d11899e377c5cbb343e44fef234a",
+                "request": "tts-cache/58f108244fb9257423faaf7d7cfb1570269253b64d296c51a0866c61baf367f8/REQUEST.json",
+                "request_sha256": "042d8b162e75273461b08f1e57eea799ea3c8074645f6c02d3009f4f27f91c2b",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            }
+          ]
+        }
+      },
+      "end_ms": 18080.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "shutoff_status": "Water shutoff starts in 2 minutes for emergency pipe repair"
+      },
+      "release": {
+        "after": {
+          "type": "user.audio.prefix.sent",
+          "match": {
+            "utterance_id": "user-1",
+            "source_sample_end": 124160
+          }
+        },
+        "not_before_user_audio": {
+          "utterance_id": "user-1",
+          "source_sample_end": 124160,
+          "sample_rate": 16000
+        },
+        "delay_ms": 0
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "user",
+    "result_id": "lookup_record"
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/home-usr-12/draft.json",
+  "delivery_deadline_ms": 90000,
+  "v3_metadata": {
+    "case_mode": "USR_INTERRUPT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 2,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 2,
+      "tier": "AD-L2"
+    },
+    "stage3_focus": null,
+    "topic_relation": "same_topic",
+    "required_query_entities": [
+      "Building C Water Shutoff Notice"
+    ]
+  }
+}

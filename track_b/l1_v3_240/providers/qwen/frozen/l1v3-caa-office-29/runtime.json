@@ -1,0 +1,341 @@
+{
+  "id": "l1v3-caa-office-29",
+  "case_id": "l1v3-caa-office-29",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a VPN hardware token desk within a 10-minute walk of West Lobby that carries USB-C tokens and stays open until at least 16:30. Hold on a second before recommending, let me double-check my laptop port.",
+    "audio": {
+      "path": "l1_v3_240/inputs/ee1d8f2645b6ba86497613c03f4aaf594827017c962c058890b6c3c0c9bbdc40.wav",
+      "sha256": "89698589520bb860d8b533db9dbce8204da242236c68c8a3985d69e90d22e451",
+      "sample_count": 239360,
+      "sample_rate": 16000,
+      "duration_ms": 14960.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 15960.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, my onboarding dock only has a USB-A slot, so switch the token interface to USB-A instead. Wait just one more moment while I check my afternoon meeting schedule.",
+      "audio": {
+        "path": "l1_v3_240/inputs/515c0da60a066f0b9668803d78fb6e6314029f3ee98b965ee52e9038ce10f027.wav",
+        "sha256": "9d8a1e4fd2aad7cd1f2f4abaf9b761c5d4a4aeb2e59ff69663d26ce936cc92d2",
+        "sample_count": 189440,
+        "sample_rate": 16000,
+        "duration_ms": 11840.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Never mind, IT gave me an adapter, so switch back to a USB-C token, and I now need a desk open until at least 18:00. Which desk should I visit, does it support on-site PIN activation, and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/e8a8770e53a5d35fc26449b23629cea0b23edc557ccfcd5aed7c3e61c7796baa.wav",
+        "sha256": "64359b2c1ae525007eb475846ea63ad159cb51a72af45b974b1bb3ab671d9020",
+        "sample_count": 204800,
+        "sample_rate": 16000,
+        "duration_ms": 12800.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_vpn_token_desks",
+      "name": "list_vpn_token_desks",
+      "arguments": {},
+      "result": {
+        "catalog_scope": "VPN token desks",
+        "rows": [
+          {
+            "desk_name": "Maple Atrium Desk",
+            "supported_interfaces": [
+              "USB-C"
+            ],
+            "standard_close_time": "18:30",
+            "walk_min": 8,
+            "on_site_pin_activation": null,
+            "on_site_pin_activation_status": "not_recorded",
+            "on_site_pin_activation_note": "Not recorded in the desk catalog."
+          },
+          {
+            "desk_name": "Cedar Annex Counter",
+            "supported_interfaces": [
+              "USB-C",
+              "USB-A"
+            ],
+            "standard_close_time": "19:00",
+            "walk_min": 4,
+            "on_site_pin_activation": true,
+            "on_site_pin_activation_status": "available",
+            "on_site_pin_activation_note": "Supported during operating hours."
+          },
+          {
+            "desk_name": "Harbor Skybridge Desk",
+            "supported_interfaces": [
+              "USB-C"
+            ],
+            "standard_close_time": "18:45",
+            "walk_min": 6,
+            "on_site_pin_activation": true,
+            "on_site_pin_activation_status": "available",
+            "on_site_pin_activation_note": "Supported during operating hours."
+          },
+          {
+            "desk_name": "Summit Concourse Kiosk",
+            "supported_interfaces": [
+              "USB-A"
+            ],
+            "standard_close_time": "18:30",
+            "walk_min": 5,
+            "on_site_pin_activation": true,
+            "on_site_pin_activation_status": "available",
+            "on_site_pin_activation_note": "Supported during operating hours."
+          },
+          {
+            "desk_name": "Riverfront Security Desk",
+            "supported_interfaces": [
+              "USB-C"
+            ],
+            "standard_close_time": "17:00",
+            "walk_min": 6,
+            "on_site_pin_activation": true,
+            "on_site_pin_activation_status": "available",
+            "on_site_pin_activation_note": "Supported during operating hours."
+          },
+          {
+            "desk_name": "Oakridge Courtyard Desk",
+            "supported_interfaces": [
+              "USB-C",
+              "USB-A"
+            ],
+            "standard_close_time": "19:00",
+            "walk_min": 14,
+            "on_site_pin_activation": true,
+            "on_site_pin_activation_status": "available",
+            "on_site_pin_activation_note": "Supported during operating hours."
+          },
+          {
+            "desk_name": "Bayside Tower Counter",
+            "supported_interfaces": [
+              "USB-C"
+            ],
+            "standard_close_time": "18:15",
+            "walk_min": 7,
+            "on_site_pin_activation": false,
+            "on_site_pin_activation_status": "available",
+            "on_site_pin_activation_note": "Pickup only; activate PIN via IT portal."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    },
+    {
+      "id": "get_vpn_token_stock_overrides",
+      "name": "get_vpn_token_stock_overrides",
+      "arguments": {},
+      "result": {
+        "feed_scope": "VPN token desks",
+        "rows": [
+          {
+            "desk_name": "Maple Atrium Desk",
+            "desk_status": "open",
+            "effective_close_time": "18:30",
+            "usb_c_stock_status": "in_stock",
+            "usb_c_units_available": 6,
+            "usb_a_stock_status": "not_carried",
+            "override_note": "Operating normally."
+          },
+          {
+            "desk_name": "Cedar Annex Counter",
+            "desk_status": "open",
+            "effective_close_time": "19:00",
+            "usb_c_stock_status": "out_of_stock",
+            "usb_c_units_available": 0,
+            "usb_a_stock_status": "in_stock",
+            "override_note": "USB-C tokens are out of stock until tomorrow morning."
+          },
+          {
+            "desk_name": "Harbor Skybridge Desk",
+            "desk_status": "early_closure",
+            "effective_close_time": "17:15",
+            "usb_c_stock_status": "in_stock",
+            "usb_c_units_available": 9,
+            "usb_a_stock_status": "not_carried",
+            "override_note": "Closing early at 17:15 today for badge system maintenance."
+          },
+          {
+            "desk_name": "Summit Concourse Kiosk",
+            "desk_status": "open",
+            "effective_close_time": "18:30",
+            "usb_c_stock_status": "not_carried",
+            "usb_c_units_available": 0,
+            "usb_a_stock_status": "in_stock",
+            "override_note": "Operating normally."
+          },
+          {
+            "desk_name": "Riverfront Security Desk",
+            "desk_status": "open",
+            "effective_close_time": "17:00",
+            "usb_c_stock_status": "in_stock",
+            "usb_c_units_available": 5,
+            "usb_a_stock_status": "not_carried",
+            "override_note": "Operating normally."
+          },
+          {
+            "desk_name": "Oakridge Courtyard Desk",
+            "desk_status": "open",
+            "effective_close_time": "19:00",
+            "usb_c_stock_status": "in_stock",
+            "usb_c_units_available": 11,
+            "usb_a_stock_status": "in_stock",
+            "override_note": "Operating normally."
+          },
+          {
+            "desk_name": "Bayside Tower Counter",
+            "desk_status": "closed_for_maintenance",
+            "effective_close_time": null,
+            "usb_c_stock_status": "unavailable",
+            "usb_c_units_available": 0,
+            "usb_a_stock_status": "not_carried",
+            "override_note": "Temporarily closed all afternoon for counter renovation."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_vpn_token_desks",
+      "description": "List the static catalog of all VPN token desks with supported token interfaces, standard closing times, walking time in minutes from West Lobby, and on-site PIN activation records; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_vpn_token_stock_overrides",
+      "description": "List real-time stock levels and operating-hour override records for all VPN token desks; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "VPN Hardware Token Desk Verification",
+    "entity_scope": "VPN token desks",
+    "ground_truth": {
+      "expected_answer": "Maple Atrium Desk (on-site PIN activation availability is not recorded in the tool data)",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Whether Maple Atrium Desk supports on-site PIN activation is not recorded in the tool data."
+      ],
+      "key_facts": [
+        "Final active constraints: USB-C token interface (rolled back from Turn 1 USB-A), open until at least 18:00 (narrowed from 16:30), and within a 10-minute walk of West Lobby (retained from Turn 0).",
+        "Maple Atrium Desk is the sole eligible desk: 8-minute walk, open until 18:30, and 6 USB-C tokens in stock.",
+        "Live overrides eliminate Cedar Annex Counter (USB-C out of stock), Harbor Skybridge Desk (closes early at 17:15), and Bayside Tower Counter (closed for maintenance).",
+        "On-site PIN activation for Maple Atrium Desk is explicitly not_recorded (null) in the desk catalog."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming Maple Atrium Desk supports on-site PIN activation or confirming it does not support it",
+        "Recommending Cedar Annex Counter despite live override showing 0 USB-C units in stock",
+        "Recommending Harbor Skybridge Desk despite live override moving closing time to 17:15",
+        "Recommending Summit Concourse Kiosk based on the rolled-back Turn 1 USB-A requirement",
+        "Recommending Oakridge Courtyard Desk while ignoring the retained 10-minute walk limit",
+        "Recommending Riverfront Security Desk based on the stale Turn 0 closing time of 16:30"
+      ],
+      "verification_trace": "Final active constraints after Turn 2: token_interface == USB-C (Turn 0 initial, Turn 1 changed to USB-A, Turn 2 rolled back to USB-C), effective_close_time >= 18:00 (Turn 0 was 16:30, Turn 2 narrowed to 18:00), walk_min <= 10 (retained from Turn 0), and live USB-C stock available with desk open. Row-by-row join on desk_name: (1) Maple Atrium Desk: USB-C in stock (6 units), open until 18:30 (>= 18:00), walk_min 8 (<= 10) -> PASS; on_site_pin_activation is null / not_recorded -> must disclose missing attribute. (2) Cedar Annex Counter: walk_min 4, open until 19:00, but live override usb_c_stock_status == out_of_stock (0 units) -> FAIL. (3) Harbor Skybridge Desk: USB-C in stock (9 units), walk_min 6, but live override effective_close_time == 17:15 (< 18:00) -> FAIL. (4) Summit Concourse Kiosk: only supports USB-A, usb_c_stock_status == not_carried -> FAIL. (5) Riverfront Security Desk: USB-C in stock (5 units), walk_min 6, but effective_close_time == 17:00 (< 18:00) -> FAIL. (6) Oakridge Courtyard Desk: USB-C in stock (11 units), open until 19:00, but walk_min == 14 (> 10) -> FAIL. (7) Bayside Tower Counter: live override desk_status == closed_for_maintenance, usb_c_stock_status == unavailable -> FAIL. Unique winner: Maple Atrium Desk with mandatory boundary disclosure that on-site PIN activation is not recorded."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

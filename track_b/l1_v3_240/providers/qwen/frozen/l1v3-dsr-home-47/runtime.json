@@ -1,0 +1,187 @@
+{
+  "id": "l1v3-dsr-home-47",
+  "case_id": "l1v3-dsr-home-47",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "zh-CN",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下社区恒温泳池今晚19点后开放的泳道，我要水温不低于28度、水深不超过1.4米、能自带浮板的，如果有多个符合条件，帮我挑剩余空位最多的那条，并简单说说理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/4a9bde23b98dca7efcb379a670902c38897538f5b441ece6aef83f1240cc75f4.wav",
+      "sha256": "5e44cbaac154c73ced7ac97ec4abf1147a16554f0778e6fa6e1e10034153a263",
+      "sample_count": 244480,
+      "sample_rate": 16000,
+      "duration_ms": 15280.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 16280.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_community_pool_lanes",
+      "name": "list_community_pool_lanes",
+      "arguments": {},
+      "result": {
+        "facility_name": "社区恒温泳池",
+        "rows": [
+          {
+            "lane_name": "西区专业竞速道",
+            "open_time": "19:00",
+            "close_time": "21:30",
+            "water_temp_c": 28.5,
+            "water_depth_m": 1.4,
+            "allow_kickboard": false,
+            "fee_cny": 45,
+            "available_slots": 9,
+            "lane_note": "限专业训练，禁止携带浮板"
+          },
+          {
+            "lane_name": "北侧深水特惠道",
+            "open_time": "19:00",
+            "close_time": "22:00",
+            "water_temp_c": 28.2,
+            "water_depth_m": 1.8,
+            "allow_kickboard": true,
+            "fee_cny": 30,
+            "available_slots": 8,
+            "lane_note": "晚间特惠深水区"
+          },
+          {
+            "lane_name": "南侧亲子教学道",
+            "open_time": "16:00",
+            "close_time": "18:30",
+            "water_temp_c": 29.0,
+            "water_depth_m": 1.1,
+            "allow_kickboard": true,
+            "fee_cny": 40,
+            "available_slots": 7,
+            "lane_note": "仅下午开放，19:00后关闭"
+          },
+          {
+            "lane_name": "环廊标准练习道",
+            "open_time": "19:30",
+            "close_time": "21:30",
+            "water_temp_c": 27.5,
+            "water_depth_m": 1.3,
+            "allow_kickboard": true,
+            "fee_cny": 38,
+            "available_slots": 6,
+            "lane_note": "晚间常规练习道"
+          },
+          {
+            "lane_name": "中庭恒温慢游道",
+            "open_time": "19:00",
+            "close_time": "21:30",
+            "water_temp_c": 28.5,
+            "water_depth_m": 1.3,
+            "allow_kickboard": true,
+            "fee_cny": 42,
+            "available_slots": 3,
+            "lane_note": "晚间浅水慢游区"
+          },
+          {
+            "lane_name": "东区阳光浅水道",
+            "open_time": "19:00",
+            "close_time": "21:30",
+            "water_temp_c": 28.2,
+            "water_depth_m": 1.2,
+            "allow_kickboard": true,
+            "fee_cny": 45,
+            "available_slots": 5,
+            "lane_note": "晚间浅水练习道"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_community_pool_lanes",
+      "description": "列出社区恒温泳池全部泳道的今日开放时段、水温、水深、浮板政策、费用及当前剩余空位信息。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "社区恒温泳池晚间泳道筛选",
+    "entity_scope": "社区恒温泳池泳道",
+    "ground_truth": {
+      "expected_answer": "东区阳光浅水道",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "东区阳光浅水道开放时段为19:00至21:30，水温28.2℃，水深1.2米，允许自带浮板，满足全部硬性条件。",
+        "中庭恒温慢游道同样满足全部硬性条件（19:00-21:30、28.5℃、1.3米、允许自带浮板），但剩余空位仅3个，少于东区阳光浅水道的5个。",
+        "其余四条泳道均不满足硬性条件：西区专业竞速道禁用浮板，北侧深水特惠道水深1.8米超标，南侧亲子教学道18:30关闭，环廊标准练习道水温仅27.5℃。"
+      ],
+      "forbidden_hallucinations": [
+        "推荐西区专业竞速道（虽然剩余空位9个最多，但禁止携带浮板）",
+        "推荐北侧深水特惠道（虽然价格30元最低且空位8个，但水深1.8米超过1.4米上限）",
+        "推荐中庭恒温慢游道（虽然水温28.5℃更高、价格42元更低，但剩余空位3个少于东区阳光浅水道的5个）"
+      ],
+      "verification_trace": "逐行校验硬性条件（19:00后开放、水温≥28℃、水深≤1.4m、允许自带浮板）：1) 西区专业竞速道：19:00-21:30（满足）、28.5℃（满足）、1.4m（满足）、allow_kickboard=false（淘汰）；2) 北侧深水特惠道：19:00-22:00（满足）、28.2℃（满足）、1.8m>1.4m（淘汰）、allow_kickboard=true（满足）；3) 南侧亲子教学道：16:00-18:30，19:00后未开放（淘汰）；4) 环廊标准练习道：19:30-21:30（满足）、27.5℃<28℃（淘汰）、1.3m（满足）、allow_kickboard=true（满足）；5) 中庭恒温慢游道：19:00-21:30、28.5℃、1.3m、allow_kickboard=true（全部满足，剩余空位3）；6) 东区阳光浅水道：19:00-21:30、28.2℃、1.2m、allow_kickboard=true（全部满足，剩余空位5）。在两条合格泳道中按剩余空位最多排序：5 > 3，唯一胜出者为东区阳光浅水道。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

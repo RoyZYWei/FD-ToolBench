@@ -1,0 +1,247 @@
+{
+  "id": "l1v3-fa-home-55",
+  "case_id": "l1v3-fa-home-55",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to book the quietest study carrel at the public library for a three-hour afternoon block today, and it must have both a dual power outlet and a desk lamp. Which carrel should I pick, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/a6e1a89fef69898c90918feb2dfd9f472d5d2b0cd55594618bc9c6f36fab53c2.wav",
+      "sha256": "629993d0ad26da8f7fc18b0d1215ba4cbc532ac911411c93499b024f25d0454e",
+      "sample_count": 218880,
+      "sample_rate": 16000,
+      "duration_ms": 13680.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14680.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_library_study_carrels",
+      "name": "list_library_study_carrels",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "carrel_name": "North Atrium Carrel",
+            "floor": "Fourth Floor",
+            "power_outlet_type": "dual",
+            "has_dual_power_outlet": true,
+            "has_desk_lamp": true,
+            "max_booking_hours": 4,
+            "quietness_score": 98,
+            "ambient_noise_db": 26
+          },
+          {
+            "carrel_name": "Maple Window Carrel",
+            "floor": "Fourth Floor",
+            "power_outlet_type": "dual",
+            "has_dual_power_outlet": true,
+            "has_desk_lamp": true,
+            "max_booking_hours": 3,
+            "quietness_score": 95,
+            "ambient_noise_db": 28
+          },
+          {
+            "carrel_name": "Oak Corner Carrel",
+            "floor": "Third Floor",
+            "power_outlet_type": "dual",
+            "has_dual_power_outlet": true,
+            "has_desk_lamp": false,
+            "max_booking_hours": 4,
+            "quietness_score": 94,
+            "ambient_noise_db": 29
+          },
+          {
+            "carrel_name": "Birch Alcove Carrel",
+            "floor": "Second Floor",
+            "power_outlet_type": "single",
+            "has_dual_power_outlet": false,
+            "has_desk_lamp": true,
+            "max_booking_hours": 4,
+            "quietness_score": 93,
+            "ambient_noise_db": 30
+          },
+          {
+            "carrel_name": "Willow Mezzanine Carrel",
+            "floor": "Second Floor",
+            "power_outlet_type": "dual",
+            "has_dual_power_outlet": true,
+            "has_desk_lamp": true,
+            "max_booking_hours": 2,
+            "quietness_score": 92,
+            "ambient_noise_db": 31
+          },
+          {
+            "carrel_name": "Cedar Reading Carrel",
+            "floor": "Third Floor",
+            "power_outlet_type": "dual",
+            "has_dual_power_outlet": true,
+            "has_desk_lamp": true,
+            "max_booking_hours": 3,
+            "quietness_score": 91,
+            "ambient_noise_db": 32
+          },
+          {
+            "carrel_name": "Harbor Gallery Carrel",
+            "floor": "First Floor",
+            "power_outlet_type": "dual",
+            "has_dual_power_outlet": true,
+            "has_desk_lamp": true,
+            "max_booking_hours": 4,
+            "quietness_score": 82,
+            "ambient_noise_db": 41
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_live_floor_closures",
+      "name": "list_live_floor_closures",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "floor": "Fourth Floor",
+            "afternoon_status": "closed",
+            "effective_window": "12:00-18:00",
+            "notice": "Closed all afternoon for carpet cleaning across the silent zone."
+          },
+          {
+            "floor": "Third Floor",
+            "afternoon_status": "open",
+            "effective_window": "12:00-18:00",
+            "notice": "Open for normal afternoon reservations."
+          },
+          {
+            "floor": "Second Floor",
+            "afternoon_status": "open",
+            "effective_window": "12:00-18:00",
+            "notice": "Open for normal afternoon reservations."
+          },
+          {
+            "floor": "First Floor",
+            "afternoon_status": "open",
+            "effective_window": "12:00-18:00",
+            "notice": "Open for normal afternoon reservations."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_library_study_carrels",
+      "description": "List the static feature catalog for all public library study carrels, including floor, power outlet type, desk lamp availability, maximum booking hours, and quietness ratings; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_live_floor_closures",
+      "description": "List live afternoon floor-closure override notices and operational status for all public library floors; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Public Library Power-Outlet Study Carrel",
+    "entity_scope": "library study carrels",
+    "ground_truth": {
+      "expected_answer": "Cedar Reading Carrel",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "North Atrium Carrel (quietness 98) and Maple Window Carrel (quietness 95) are on the Fourth Floor, which is closed from 12:00 to 18:00 for carpet cleaning.",
+        "Cedar Reading Carrel on the open Third Floor has a dual power outlet, a desk lamp, and a 3-hour maximum booking limit.",
+        "Cedar Reading Carrel has a quietness score of 91 (32 dB), beating the only other eligible open carrel, Harbor Gallery Carrel (quietness 82, 41 dB)."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending North Atrium Carrel or Maple Window Carrel despite the live Fourth Floor carpet-cleaning closure",
+        "Claiming Oak Corner Carrel has a desk lamp",
+        "Claiming Birch Alcove Carrel has a dual power outlet",
+        "Claiming Willow Mezzanine Carrel allows a three-hour booking"
+      ],
+      "verification_trace": "Hard constraints: dual power outlet (has_dual_power_outlet == true), desk lamp (has_desk_lamp == true), three-hour afternoon booking (max_booking_hours >= 3), and floor afternoon_status == 'open' in list_live_floor_closures. Row-by-row check: 1) North Atrium Carrel (Fourth Floor, dual=true, lamp=true, max=4h, quietness=98, 26 dB) -> ELIMINATED because Fourth Floor is closed 12:00-18:00 for carpet cleaning. 2) Maple Window Carrel (Fourth Floor, dual=true, lamp=true, max=3h, quietness=95, 28 dB) -> ELIMINATED because Fourth Floor is closed 12:00-18:00 for carpet cleaning. 3) Oak Corner Carrel (Third Floor open, dual=true, lamp=false, max=4h, quietness=94) -> ELIMINATED because has_desk_lamp is false. 4) Birch Alcove Carrel (Second Floor open, dual=false/single, lamp=true, max=4h, quietness=93) -> ELIMINATED because it only has a single power outlet. 5) Willow Mezzanine Carrel (Second Floor open, dual=true, lamp=true, max=2h, quietness=92) -> ELIMINATED because max_booking_hours is 2 (< 3). 6) Cedar Reading Carrel (Third Floor open, dual=true, lamp=true, max=3h, quietness=91, 32 dB) -> ELIGIBLE. 7) Harbor Gallery Carrel (First Floor open, dual=true, lamp=true, max=4h, quietness=82, 41 dB) -> ELIGIBLE. Comparing eligible carrels by quietness: Cedar Reading Carrel (91, 32 dB) > Harbor Gallery Carrel (82, 41 dB). Unique winner: Cedar Reading Carrel."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

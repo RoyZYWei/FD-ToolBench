@@ -1,0 +1,36 @@
+{
+  "name": "set_phone_alarm",
+  "domain": "calendar_productivity",
+  "description": "Set a wall-clock alarm on the phone for a specific clock time.",
+  "args": [
+    {
+      "name": "time",
+      "type": "str",
+      "required": true,
+      "doc": "Alarm clock time (e.g. '6:30 AM')",
+      "x_norm": "time"
+    },
+    {
+      "name": "label",
+      "type": "str",
+      "required": false,
+      "doc": "Optional alarm label",
+      "x_norm": "words"
+    },
+    {
+      "name": "repeat_days",
+      "type": "str",
+      "required": false,
+      "doc": "Optional repeat cadence (e.g. 'weekdays', 'daily')",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "alarm_id": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.4,
+  "x_complexity": "simple"
+}

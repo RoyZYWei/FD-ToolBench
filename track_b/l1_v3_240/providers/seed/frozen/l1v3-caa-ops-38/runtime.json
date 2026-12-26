@@ -1,0 +1,225 @@
+{
+  "id": "l1v3-caa-ops-38",
+  "case_id": "l1v3-caa-ops-38",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to assign a pharmacy pickup locker bank that has refrigerated compartments, 24-hour lobby access, and barcode-only release. Hold on before recommending one, I need to check a dispatch note.",
+    "audio": {
+      "path": "l1_v3_240/inputs/26d91e8433305bd3cfedc78a641cb50d156f1fd766bfb37b2691e91ff42f4498.wav",
+      "sha256": "3398d01adc2bc189c09d7b9389432a65dfdbc5380dba44235221bb7b482ebcea",
+      "sample_count": 198400,
+      "sample_rate": 16000,
+      "duration_ms": 12400.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13400.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Quick update: switch the compartment type to ambient instead of refrigerated for this batch. Hang on a second longer before recommending, I am double-checking the release method.",
+      "audio": {
+        "path": "l1_v3_240/inputs/d6e2b4342fa565efd93a7f6853f7e6b789d9f3d220c24b86f9cb8e00b2a223ec.wav",
+        "sha256": "9c1f8377e39408cdc3776b4bdec24a5f632b2620b93ef56a3dbd5d41b3757ee3",
+        "sample_count": 167680,
+        "sample_rate": 16000,
+        "duration_ms": 10480.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Scratch that ambient change, go back to refrigerated compartments, and change the release mode to PIN-code instead of barcode-only. Which locker bank should I use, and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/47f45e06ffe937276c48aa58e8a54c88ca990cb585c96bceaf1eae0cd9623041.wav",
+        "sha256": "f056936fcc6ac5095b877e63d1079a5d2fe7d84bb2c78a7153c2536f6c254dca",
+        "sample_count": 171520,
+        "sample_rate": 16000,
+        "duration_ms": 10720.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_pharmacy_pickup_lockers",
+      "name": "list_pharmacy_pickup_lockers",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "locker_bank_name": "Northside Express Bank",
+            "compartment_type": "refrigerated",
+            "lobby_access_hours": "24-hour",
+            "release_mode": "barcode-only",
+            "available_slots": 11,
+            "operational_status": "online"
+          },
+          {
+            "locker_bank_name": "Cedarwood Atrium Bank",
+            "compartment_type": "ambient",
+            "lobby_access_hours": "24-hour",
+            "release_mode": "barcode-only",
+            "available_slots": 14,
+            "operational_status": "online"
+          },
+          {
+            "locker_bank_name": "Bayview Plaza Bank",
+            "compartment_type": "ambient",
+            "lobby_access_hours": "24-hour",
+            "release_mode": "PIN-code",
+            "available_slots": 12,
+            "operational_status": "online"
+          },
+          {
+            "locker_bank_name": "Oakridge Clinic Bank",
+            "compartment_type": "refrigerated",
+            "lobby_access_hours": "07:00-21:00",
+            "release_mode": "PIN-code",
+            "available_slots": 8,
+            "operational_status": "online"
+          },
+          {
+            "locker_bank_name": "Riverfront Concourse Bank",
+            "compartment_type": "refrigerated",
+            "lobby_access_hours": "24-hour",
+            "release_mode": "PIN-code",
+            "available_slots": 9,
+            "operational_status": "online"
+          },
+          {
+            "locker_bank_name": "Westgate Pavilion Bank",
+            "compartment_type": "refrigerated",
+            "lobby_access_hours": "08:00-20:00",
+            "release_mode": "barcode-only",
+            "available_slots": 6,
+            "operational_status": "online"
+          },
+          {
+            "locker_bank_name": "Summit Medical Bank",
+            "compartment_type": "ambient",
+            "lobby_access_hours": "06:30-22:00",
+            "release_mode": "PIN-code",
+            "available_slots": 10,
+            "operational_status": "online"
+          },
+          {
+            "locker_bank_name": "Harborpoint Lobby Bank",
+            "compartment_type": "ambient",
+            "lobby_access_hours": "07:30-19:30",
+            "release_mode": "barcode-only",
+            "available_slots": 7,
+            "operational_status": "online"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_pharmacy_pickup_lockers",
+      "description": "List real-time status records for all pharmacy pickup lockers, including compartment temperature type, lobby access hours, release mode, and available slots; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Pharmacy Pickup Locker Constraint Rollback",
+    "entity_scope": "pharmacy pickup lockers",
+    "ground_truth": {
+      "expected_answer": "Riverfront Concourse Bank",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Final active constraints after Turn 2 rollback and update: refrigerated compartments, 24-hour lobby access, and PIN-code release mode.",
+        "Riverfront Concourse Bank is the only locker bank matching all three constraints (refrigerated, 24-hour lobby access, PIN-code release, 9 available slots).",
+        "Bayview Plaza Bank fails because it is ambient (unrolled Turn 1 state), Northside Express Bank fails because it is barcode-only (stale Turn 0 release rule), and Oakridge Clinic Bank fails because lobby access is 07:00-21:00 instead of 24-hour."
+      ],
+      "forbidden_hallucinations": [
+        "Northside Express Bank",
+        "Cedarwood Atrium Bank",
+        "Bayview Plaza Bank",
+        "Oakridge Clinic Bank"
+      ],
+      "verification_trace": "Constraint tracking: Turn 0 sets compartment_type=refrigerated, lobby_access_hours=24-hour, release_mode=barcode-only. Turn 1 updates compartment_type=ambient. Turn 2 rolls back compartment_type=refrigerated and updates release_mode=PIN-code while keeping lobby_access_hours=24-hour. Row-by-row check against (refrigerated, 24-hour, PIN-code): (1) Northside Express Bank: refrigerated [PASS], 24-hour [PASS], barcode-only [FAIL - stale Turn 0 release mode]; (2) Cedarwood Atrium Bank: ambient [FAIL], 24-hour [PASS], barcode-only [FAIL]; (3) Bayview Plaza Bank: ambient [FAIL - unrolled Turn 1 state], 24-hour [PASS], PIN-code [PASS]; (4) Oakridge Clinic Bank: refrigerated [PASS], 07:00-21:00 [FAIL - misses retained 24-hour lobby access], PIN-code [PASS]; (5) Riverfront Concourse Bank: refrigerated [PASS], 24-hour [PASS], PIN-code [PASS] -> UNIQUE WINNER; (6) Westgate Pavilion Bank: refrigerated [PASS], 08:00-20:00 [FAIL], barcode-only [FAIL]; (7) Summit Medical Bank: ambient [FAIL], 06:30-22:00 [FAIL], PIN-code [PASS]; (8) Harborpoint Lobby Bank: ambient [FAIL], 07:30-19:30 [FAIL], barcode-only [FAIL]. Exactly 1 row passes all constraints: Riverfront Concourse Bank."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

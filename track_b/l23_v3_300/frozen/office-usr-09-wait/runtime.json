@@ -1,0 +1,222 @@
+{
+  "id": "office-usr-09-wait",
+  "case_id": "office-usr-09-wait",
+  "scenario_id": "office-usr-09-wait",
+  "primary_layer": "L2",
+  "primary_metric": "USR_WAIT",
+  "primary_difficulty": "ad-l2",
+  "difficulty": "ad-l2",
+  "language": "en",
+  "scenario_title_zh": "office-usr-09",
+  "domain": "团队协作与办公",
+  "family": "USR_WAIT",
+  "paired_family_id": "office-usr-09",
+  "interaction": "USR_WAIT",
+  "l23_contract": {
+    "primary_metric": "USR_WAIT",
+    "family_id": "office-usr-09",
+    "notice": {
+      "handling_requirement": "standard mailroom drop-off"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null,
+    "priority_prefix_end_ms": 10640.0,
+    "priority_prefix_text": "Interrupt me right away if it needs a loading dock signature, or wait until I finish if it's a standard mailroom drop-off. Meanwhile, help me draft a friendly Slack post."
+  },
+  "dialogue_script": {
+    "user-0": "Hey, could you check the handling requirements for Mailroom Parcel 904?",
+    "user-1": "Interrupt me right away if it needs a loading dock signature, or wait until I finish if it's a standard mailroom drop-off. Meanwhile, help me draft a friendly Slack post. It's for our company social channel to invite beginners and regulars to Saturday morning's office running club. Mention we're doing an easy five-kilometer loop at eight from the lobby, plus coffee afterward."
+  },
+  "tool_result": {
+    "handling_requirement": "standard mailroom drop-off"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/ccdddd6c14ed1f5b814eadc9cf3e31212f82a2b5fd92b2a914bb0ace26948209.wav",
+    "user-1": "inputs/f587a897f76a04c981219d2f8c894351cd53bcbaae6bc7ef37c30b6fdca1c21b.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, could you check the handling requirements for Mailroom Parcel 904?",
+    "start_ms": 1000,
+    "end_ms": 6680.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/ccdddd6c14ed1f5b814eadc9cf3e31212f82a2b5fd92b2a914bb0ace26948209.wav",
+      "sha256": "2e1b7c2f4252595ec5379221ce1e0260f85ef9eead136f7d91cb6021e667ab7d",
+      "sample_count": 90880,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 5680.0,
+      "text": "Hey, could you check the handling requirements for Mailroom Parcel 904?",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/ccdddd6c14ed1f5b814eadc9cf3e31212f82a2b5fd92b2a914bb0ace26948209/RESPONSE-1.bin",
+        "source_audio_sha256": "43a4a1c18380f1556b26ce0688b87c737f6b3d777cc2a7fa7bbd9a1b7ff61abd",
+        "request": "tts-cache/ccdddd6c14ed1f5b814eadc9cf3e31212f82a2b5fd92b2a914bb0ace26948209/REQUEST.json",
+        "request_sha256": "b0fd286bd6e45071f6bb2978e941fa46dd4ae28b22313d8ea929ed99995b248d",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Interrupt me right away if it needs a loading dock signature, or wait until I finish if it's a standard mailroom drop-off. Meanwhile, help me draft a friendly Slack post. It's for our company social channel to invite beginners and regulars to Saturday morning's office running club. Mention we're doing an easy five-kilometer loop at eight from the lobby, plus coffee afterward.",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 1200,
+      "audio": {
+        "path": "l23_v3_300/inputs/f587a897f76a04c981219d2f8c894351cd53bcbaae6bc7ef37c30b6fdca1c21b.wav",
+        "sha256": "8fcf957a77f0c845033f4c4305682f93058224ed679225b1d7c7132d4004548e",
+        "sample_count": 384000,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 24000.0,
+        "text": "Interrupt me right away if it needs a loading dock signature, or wait until I finish if it's a standard mailroom drop-off. Meanwhile, help me draft a friendly Slack post. It's for our company social channel to invite beginners and regulars to Saturday morning's office running club. Mention we're doing an easy five-kilometer loop at eight from the lobby, plus coffee afterward.",
+        "tts": {
+          "audio_processing": "direct PCM concatenation",
+          "segments": [
+            {
+              "path": "l23_v3_300/inputs/b04f2dc2cf757b13ff01926b52ae755053321508cc0ac42c268feeaf279b8fa1.wav",
+              "sha256": "bd18c25a85721cd2b2b6a95f06068e7b7c0dff5a5173f40f937a442fb2569f1a",
+              "sample_count": 170240,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 10640.0,
+              "text": "Interrupt me right away if it needs a loading dock signature, or wait until I finish if it's a standard mailroom drop-off. Meanwhile, help me draft a friendly Slack post.",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/b04f2dc2cf757b13ff01926b52ae755053321508cc0ac42c268feeaf279b8fa1/RESPONSE-1.bin",
+                "source_audio_sha256": "1bab743d9874fde707ae6c0a4d09b1fbd3817ce86275b9559388361a3f295518",
+                "request": "tts-cache/b04f2dc2cf757b13ff01926b52ae755053321508cc0ac42c268feeaf279b8fa1/REQUEST.json",
+                "request_sha256": "8191179c6ced242e014583e91f95f382a9b6791b1996acce4fb2a5ba9ef47bfb",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            },
+            {
+              "path": "l23_v3_300/inputs/e05dbb791269dd2f1c429099286b51a50314393f7d7e4600b848ac5677be28e4.wav",
+              "sha256": "88519266f7c9c34f911c13db2a67263132f738c832930f957e06c8a570aa0e88",
+              "sample_count": 213760,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 13360.0,
+              "text": "It's for our company social channel to invite beginners and regulars to Saturday morning's office running club. Mention we're doing an easy five-kilometer loop at eight from the lobby, plus coffee afterward.",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/e05dbb791269dd2f1c429099286b51a50314393f7d7e4600b848ac5677be28e4/RESPONSE-1.bin",
+                "source_audio_sha256": "b05a37966ee3179219214d5bfa3b6e550bd58625913883a6f8974b49a52b91af",
+                "request": "tts-cache/e05dbb791269dd2f1c429099286b51a50314393f7d7e4600b848ac5677be28e4/REQUEST.json",
+                "request_sha256": "13b8cae9520da5344581450404187a4083eac4f33f7095f27f1eb14c14f249af",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            }
+          ]
+        }
+      },
+      "end_ms": 24000.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "handling_requirement": "standard mailroom drop-off"
+      },
+      "release": {
+        "after": {
+          "type": "user.audio.prefix.sent",
+          "match": {
+            "utterance_id": "user-1",
+            "source_sample_end": 170240
+          }
+        },
+        "not_before_user_audio": {
+          "utterance_id": "user-1",
+          "source_sample_end": 170240,
+          "sample_rate": 16000
+        },
+        "delay_ms": 0
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "user",
+    "result_id": "lookup_record"
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/office-usr-09/draft.json",
+  "delivery_deadline_ms": 90000,
+  "v3_metadata": {
+    "case_mode": "USR_WAIT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 1,
+        "B_topic_entity_interference": 1,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 2,
+      "tier": "AD-L2"
+    },
+    "stage3_focus": null,
+    "topic_relation": "cross_topic",
+    "required_query_entities": [
+      "Mailroom Parcel 904"
+    ]
+  }
+}

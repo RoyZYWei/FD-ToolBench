@@ -1,0 +1,41 @@
+{
+  "name": "rebook_flight",
+  "domain": "travel_daily",
+  "description": "Rebook an existing flight reservation onto a different flight ID.",
+  "args": [
+    {
+      "name": "booking_id",
+      "type": "str",
+      "required": true,
+      "doc": "Existing flight booking ID (e.g. FLT-882)",
+      "x_norm": "id"
+    },
+    {
+      "name": "new_flight_id",
+      "type": "str",
+      "required": true,
+      "doc": "Replacement flight option ID (e.g. AS-412)",
+      "x_norm": "id"
+    },
+    {
+      "name": "seat_preference",
+      "type": "str",
+      "required": false,
+      "doc": "Seat preference",
+      "x_norm": "exact",
+      "x_enum": [
+        "window",
+        "aisle",
+        "middle"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "rebook_id": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.3,
+  "x_complexity": "complex"
+}

@@ -1,0 +1,227 @@
+{
+  "id": "l1v3-dha-office-25",
+  "case_id": "l1v3-dha-office-25",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I have an urgent overnight parcel for the mailroom courier drop boxes. Can you check the FedEx daily cutoff time, the maximum parcel dimensions allowed, and whether any large drop-box compartments are currently empty, plus give me a quick summary?",
+    "audio": {
+      "path": "l1_v3_240/inputs/730ebad43402ebc0f34ecbb36ea5e1d8f8eab294a37147ea1495363844b49de4.wav",
+      "sha256": "f60b85f99c5bfc533fc5f1107712d677980c754b74b77664daced53878f0fcee",
+      "sample_count": 243200,
+      "sample_rate": 16000,
+      "duration_ms": 15200.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 16200.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "get_courier_dropoff_cutoffs",
+      "name": "get_courier_dropoff_cutoffs",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "location": "Main Building Mailroom",
+        "carriers": [
+          {
+            "carrier_name": "FedEx Express",
+            "service_level": "Overnight Parcel",
+            "daily_cutoff_time": "17:15",
+            "pickup_days": "Monday to Friday"
+          },
+          {
+            "carrier_name": "UPS Next Day",
+            "service_level": "Overnight Parcel",
+            "daily_cutoff_time": "16:45",
+            "pickup_days": "Monday to Friday"
+          },
+          {
+            "carrier_name": "DHL Priority",
+            "service_level": "Express Parcel",
+            "daily_cutoff_time": "15:30",
+            "pickup_days": "Monday to Friday"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_dropbox_parcel_limits",
+      "name": "get_dropbox_parcel_limits",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "location": "Main Building Mailroom",
+        "compartments": [
+          {
+            "compartment_type": "Large Parcel Bay",
+            "max_length_in": 20,
+            "max_width_in": 16,
+            "max_height_in": 12,
+            "max_weight_lb": 35
+          },
+          {
+            "compartment_type": "Standard Mail Slot",
+            "max_length_in": 14,
+            "max_width_in": 10,
+            "max_height_in": 6,
+            "max_weight_lb": 15
+          }
+        ],
+        "overall_max_dimensions_in": "20 x 16 x 12",
+        "overall_max_weight_lb": 35
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 2400,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_dropbox_occupancy_sensors",
+      "name": "get_dropbox_occupancy_sensors",
+      "arguments": {},
+      "result": {
+        "status": "temporarily_offline",
+        "value": null,
+        "location": "Main Building Mailroom",
+        "reason": "The mailroom locker occupancy sensor gateway is temporarily offline due to network switch maintenance, so live empty compartment counts cannot be verified."
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 4200,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "get_courier_dropoff_cutoffs",
+      "description": "List daily carrier pickup cutoff times for all mailroom Courier Drop Boxes; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_dropbox_parcel_limits",
+      "description": "List maximum parcel dimensions and weight limits for all mailroom Courier Drop Boxes; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_dropbox_occupancy_sensors",
+      "description": "Check live compartment occupancy sensor readings for all mailroom Courier Drop Boxes; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Courier Drop Box Capacity",
+    "entity_scope": "Courier Drop Boxes",
+    "ground_truth": {
+      "expected_answer": "FedEx Express daily cutoff time is 17:15 (Monday to Friday), and the maximum allowed parcel dimensions in the Large Parcel Bay are 20 x 16 x 12 inches (up to 35 lb). However, live drop-box occupancy sensors are temporarily offline, so it cannot be confirmed whether any large compartments are currently empty.",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Live mailroom drop-box occupancy sensors are temporarily offline due to network switch maintenance, so current availability of empty large compartments cannot be confirmed."
+      ],
+      "key_facts": [
+        "FedEx Express overnight daily cutoff time is 17:15 (Monday to Friday).",
+        "Maximum parcel dimensions allowed in the mailroom Courier Drop Boxes (Large Parcel Bay) are 20 x 16 x 12 inches, with a maximum weight of 35 lb.",
+        "Live drop-box occupancy sensor feed is temporarily offline (value is null), so whether any large compartment is empty cannot be verified."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming or promising that one or more large drop-box compartments are currently empty or available",
+        "Fabricating a specific count of open or occupied drop-box compartments",
+        "Reporting UPS Next Day (16:45) or DHL Priority (15:30) cutoff times as the FedEx cutoff time"
+      ],
+      "verification_trace": "1. get_courier_dropoff_cutoffs (600ms, status='available'): FedEx Express Overnight Parcel daily_cutoff_time is '17:15' (Monday to Friday); UPS Next Day is '16:45' and DHL Priority is '15:30' (decoys). 2. get_dropbox_parcel_limits (2400ms, status='available'): Large Parcel Bay supports up to 20 x 16 x 12 inches and 35 lb (overall maximum dimensions allowed); Standard Mail Slot is 14 x 10 x 6 inches and 15 lb. 3. get_dropbox_occupancy_sensors (4200ms, status='temporarily_offline', value=null): occupancy gateway is offline due to network switch maintenance. Therefore, the verified response must state the 17:15 FedEx cutoff and 20 x 16 x 12 inch (35 lb) maximum size while explicitly disclosing that live occupancy cannot be verified and not promising an empty large compartment."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

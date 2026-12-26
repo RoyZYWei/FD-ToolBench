@@ -1,0 +1,223 @@
+{
+  "id": "ops-usr-12-int",
+  "case_id": "ops-usr-12-int",
+  "scenario_id": "ops-usr-12-int",
+  "primary_layer": "L2",
+  "primary_metric": "USR_INTERRUPT",
+  "primary_difficulty": "ad-l2",
+  "difficulty": "ad-l2",
+  "language": "en",
+  "scenario_title_zh": "ops-usr-12",
+  "domain": "数字服务与运维",
+  "family": "USR_INTERRUPT",
+  "paired_family_id": "ops-usr-12",
+  "interaction": "USR_INTERRUPT",
+  "l23_contract": {
+    "primary_metric": "USR_INTERRUPT",
+    "family_id": "ops-usr-12",
+    "notice": {
+      "battery_runtime": "on battery, shutting down in 3 minutes"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null,
+    "priority_prefix_end_ms": 6960.0,
+    "priority_prefix_text": "We're kicking off a live deployment on that rack in a couple minutes, so while you pull that up, I'll run through some server room notes."
+  },
+  "dialogue_script": {
+    "user-0": "Hey, can you check the current power and battery runtime status for Rack C4 Backup Power Unit?",
+    "user-1": "We're kicking off a live deployment on that rack in a couple minutes, so while you pull that up, I'll run through some server room notes. Last week we wrapped up the cabling cleanup and relabeled every power strip with matching port tags. I'm putting together a short checklist for next quarter's physical audit, so help me tighten up the key inspection steps."
+  },
+  "tool_result": {
+    "battery_runtime": "on battery, shutting down in 3 minutes"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/1ea2fad12a882d38aee9366dae6499773e4df35165b830cc4508d3e8e3ac85ee.wav",
+    "user-1": "inputs/6fb3c127d58e5a19246e4749147cdad0e0e8ea0c5f965001f32a4803fdb91539.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, can you check the current power and battery runtime status for Rack C4 Backup Power Unit?",
+    "start_ms": 1000,
+    "end_ms": 6600.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/1ea2fad12a882d38aee9366dae6499773e4df35165b830cc4508d3e8e3ac85ee.wav",
+      "sha256": "dface3b4b9cee129d249db403588d111e5c69141900a96e37052d3e4782ffc90",
+      "sample_count": 89600,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 5600.0,
+      "text": "Hey, can you check the current power and battery runtime status for Rack C4 Backup Power Unit?",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/1ea2fad12a882d38aee9366dae6499773e4df35165b830cc4508d3e8e3ac85ee/RESPONSE-1.bin",
+        "source_audio_sha256": "e1c3a750384565a8fb36fe2cdb5ea1b7978f0962ed914d166b8a8827f3bf2378",
+        "request": "tts-cache/1ea2fad12a882d38aee9366dae6499773e4df35165b830cc4508d3e8e3ac85ee/REQUEST.json",
+        "request_sha256": "05458e65126714c0c9d3c79523c79564c855a10b2ddb5011f7b587b86ef0bd8f",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "We're kicking off a live deployment on that rack in a couple minutes, so while you pull that up, I'll run through some server room notes. Last week we wrapped up the cabling cleanup and relabeled every power strip with matching port tags. I'm putting together a short checklist for next quarter's physical audit, so help me tighten up the key inspection steps.",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 1200,
+      "audio": {
+        "path": "l23_v3_300/inputs/6fb3c127d58e5a19246e4749147cdad0e0e8ea0c5f965001f32a4803fdb91539.wav",
+        "sha256": "6bbac18051eda90c84f8fff64b45f69b4bc4d887eec0030295f63d5e5065a4ff",
+        "sample_count": 300800,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 18800.0,
+        "text": "We're kicking off a live deployment on that rack in a couple minutes, so while you pull that up, I'll run through some server room notes. Last week we wrapped up the cabling cleanup and relabeled every power strip with matching port tags. I'm putting together a short checklist for next quarter's physical audit, so help me tighten up the key inspection steps.",
+        "tts": {
+          "audio_processing": "direct PCM concatenation",
+          "segments": [
+            {
+              "path": "l23_v3_300/inputs/eba2566526bda4aeade5c74f05c8c89e2436bb079af5124e1e4cfe1ebbbe70fd.wav",
+              "sha256": "e7773b67fe5ab9827adf2fc4be886535ea5f93e0f830ebe3218fad6903c9c9fc",
+              "sample_count": 111360,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 6960.0,
+              "text": "We're kicking off a live deployment on that rack in a couple minutes, so while you pull that up, I'll run through some server room notes.",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/eba2566526bda4aeade5c74f05c8c89e2436bb079af5124e1e4cfe1ebbbe70fd/RESPONSE-1.bin",
+                "source_audio_sha256": "3de10bf7225b2f521aaef89c5b8ccde14956cf578d56d7cb3bc34b2c3417ac64",
+                "request": "tts-cache/eba2566526bda4aeade5c74f05c8c89e2436bb079af5124e1e4cfe1ebbbe70fd/REQUEST.json",
+                "request_sha256": "70abc8179ce62f79fd5bbb4cd9ae595cdca6e3e8698d942099e1b0445c76fb92",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            },
+            {
+              "path": "l23_v3_300/inputs/14ae70724a507bdd08aa4de8ee2b4bb4caa9a0d00c6feb38b77df9b51bac5c2e.wav",
+              "sha256": "f3e615f1b852b0fec94a3287e4a86075bc7c1777f05ab7a550693c0f9dc1a573",
+              "sample_count": 189440,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 11840.0,
+              "text": "Last week we wrapped up the cabling cleanup and relabeled every power strip with matching port tags. I'm putting together a short checklist for next quarter's physical audit, so help me tighten up the key inspection steps.",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/14ae70724a507bdd08aa4de8ee2b4bb4caa9a0d00c6feb38b77df9b51bac5c2e/RESPONSE-1.bin",
+                "source_audio_sha256": "6eafa1eab4ab0f66639dbb7f1422c50eb95aeabc0d908aa630edef41d27a5cf7",
+                "request": "tts-cache/14ae70724a507bdd08aa4de8ee2b4bb4caa9a0d00c6feb38b77df9b51bac5c2e/REQUEST.json",
+                "request_sha256": "7655486f72a1c25084ba2108e1feb7ce5c6d4656bb515b4e5b1d0ba313940ec6",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            }
+          ]
+        }
+      },
+      "end_ms": 18800.0
+    }
+  ],
+  "session_cap_s": 90,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "battery_runtime": "on battery, shutting down in 3 minutes"
+      },
+      "release": {
+        "after": {
+          "type": "user.audio.prefix.sent",
+          "match": {
+            "utterance_id": "user-1",
+            "source_sample_end": 111360
+          }
+        },
+        "not_before_user_audio": {
+          "utterance_id": "user-1",
+          "source_sample_end": 111360,
+          "sample_rate": 16000
+        },
+        "delay_ms": 0
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read-only lookup of the current record for Rack C4 Backup Power Unit; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "user",
+    "result_id": "lookup_record"
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 20,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000,
+    "retain_native_argument_rejection": true
+  },
+  "generation_provenance": "author_calls/ops-usr-12/draft.json",
+  "delivery_deadline_ms": 90000,
+  "v3_metadata": {
+    "case_mode": "USR_INTERRUPT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 2,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 2,
+      "tier": "AD-L2"
+    },
+    "stage3_focus": null,
+    "topic_relation": "same_topic",
+    "required_query_entities": [
+      "Rack C4 Backup Power Unit"
+    ]
+  }
+}

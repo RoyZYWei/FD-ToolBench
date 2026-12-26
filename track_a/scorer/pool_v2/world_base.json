@@ -1,0 +1,401 @@
+{
+  "_note": "Hidden state the mocks read and change. The model reaches it only through tools.",
+  "contacts": [
+    {
+      "contact_id": "C-101",
+      "name": "Emma Morgan",
+      "relation": "wife",
+      "phone": "512-555-0142"
+    },
+    {
+      "contact_id": "C-102",
+      "name": "David Morgan",
+      "relation": "father",
+      "phone": "512-555-0177"
+    },
+    {
+      "contact_id": "C-103",
+      "name": "Erin Walsh",
+      "relation": "coworker",
+      "phone": "512-555-0190"
+    },
+    {
+      "contact_id": "C-104",
+      "name": "Aaron Lee",
+      "relation": "friend",
+      "phone": "512-555-0115"
+    },
+    {
+      "contact_id": "C-105",
+      "name": "Priya Shah",
+      "relation": "manager",
+      "phone": "512-555-0163"
+    },
+    {
+      "contact_id": "C-106",
+      "name": "Lisa Chen",
+      "relation": "dentist",
+      "phone": "512-555-0108"
+    },
+    {
+      "contact_id": "C-107",
+      "name": "Marco Diaz",
+      "relation": "roommate",
+      "phone": "512-555-0124"
+    },
+    {
+      "contact_id": "C-108",
+      "name": "Anna Kim",
+      "relation": "neighbor",
+      "phone": "512-555-0151"
+    },
+    {
+      "contact_id": "C-109",
+      "name": "Hannah Price",
+      "relation": "sister",
+      "phone": "512-555-0186"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "EV-302",
+      "title": "1:1 with Priya",
+      "date": "May 12",
+      "start_time": "10:00",
+      "attendees": [
+        "Priya Shah"
+      ]
+    },
+    {
+      "event_id": "EV-301",
+      "title": "Dentist appointment",
+      "date": "May 13",
+      "start_time": "15:00",
+      "attendees": [
+        "Lisa Chen"
+      ]
+    },
+    {
+      "event_id": "EV-303",
+      "title": "Team sync",
+      "date": "May 14",
+      "start_time": "14:00",
+      "attendees": [
+        "Erin Walsh",
+        "Priya Shah"
+      ]
+    },
+    {
+      "event_id": "EV-304",
+      "title": "Dinner with Aaron",
+      "date": "May 15",
+      "start_time": "19:30",
+      "attendees": [
+        "Aaron Lee"
+      ]
+    },
+    {
+      "event_id": "EV-305",
+      "title": "Haircut",
+      "date": "May 16",
+      "start_time": "11:00",
+      "attendees": []
+    },
+    {
+      "event_id": "EV-306",
+      "title": "Project review",
+      "date": "May 18",
+      "start_time": "09:30",
+      "attendees": [
+        "Priya Shah",
+        "Erin Walsh"
+      ]
+    },
+    {
+      "event_id": "EV-307",
+      "title": "Vendor call",
+      "date": "May 19",
+      "start_time": "11:00",
+      "attendees": [
+        "Erin Walsh"
+      ]
+    },
+    {
+      "event_id": "EV-308",
+      "title": "Design review",
+      "date": "May 19",
+      "start_time": "15:30",
+      "attendees": [
+        "Priya Shah"
+      ]
+    }
+  ],
+  "balances": {
+    "checking": 1840.55,
+    "savings": 6200.0,
+    "credit_card": 412.3
+  },
+  "transactions": {
+    "checking": [
+      {
+        "transaction_id": "TX-8812",
+        "date": "May 8",
+        "merchant": "Austin Energy",
+        "amount": 126.4
+      },
+      {
+        "transaction_id": "TX-8813",
+        "date": "May 9",
+        "merchant": "Whole Foods",
+        "amount": 84.12
+      }
+    ],
+    "credit_card": [
+      {
+        "transaction_id": "TX-9921",
+        "date": "May 7",
+        "merchant": "Netflix",
+        "amount": 15.49
+      },
+      {
+        "transaction_id": "TX-9922",
+        "date": "May 9",
+        "merchant": "StreamMax",
+        "amount": 29.99
+      },
+      {
+        "transaction_id": "TX-9923",
+        "date": "May 10",
+        "merchant": "Uber",
+        "amount": 23.8
+      },
+      {
+        "transaction_id": "TX-9924",
+        "date": "May 10",
+        "merchant": "Uber",
+        "amount": 41.2
+      }
+    ],
+    "savings": []
+  },
+  "orders": {
+    "ORD-58213": {
+      "placed": "May 2",
+      "status": "delivered",
+      "shipping_status": "Delivered May 4",
+      "total": 348.0,
+      "items": [
+        {
+          "product_id": "P-20931",
+          "name": "Sony WH-1000XM5 headphones"
+        }
+      ]
+    },
+    "ORD-58877": {
+      "placed": "May 9",
+      "status": "processing",
+      "shipping_status": "Not shipped yet",
+      "total": 139.99,
+      "items": [
+        {
+          "product_id": "P-31102",
+          "name": "Nike Pegasus 41 running shoes, size 10"
+        }
+      ]
+    },
+    "ORD-57940": {
+      "placed": "April 27",
+      "status": "delivered",
+      "shipping_status": "Delivered April 30",
+      "total": 179.0,
+      "items": [
+        {
+          "product_id": "P-11873",
+          "name": "Patagonia rain jacket, size medium, navy"
+        }
+      ]
+    },
+    "ORD-58450": {
+      "placed": "May 6",
+      "status": "shipped",
+      "shipping_status": "Shipped, arriving May 13",
+      "total": 64.5,
+      "items": [
+        {
+          "product_id": "P-50214",
+          "name": "Hydro Flask water bottle"
+        }
+      ]
+    }
+  },
+  "flight_status": {
+    "UA 1423": {
+      "state": "on_time",
+      "gate": "B12",
+      "scheduled_departure": "07:15"
+    }
+  },
+  "listings": {
+    "APT-4471": {
+      "address": "482 Willow Street, Austin",
+      "rent": 1650.0,
+      "deposit": 1650.0,
+      "pets_allowed": false,
+      "available_from": "June 1",
+      "bedrooms": 2
+    },
+    "APT-5208": {
+      "address": "1310 Cedar Street, Austin",
+      "rent": 1590.0,
+      "deposit": 800.0,
+      "pets_allowed": true,
+      "available_from": "June 1",
+      "bedrooms": 2
+    }
+  },
+  "products": {
+    "P-44120": {
+      "name": "Anker Soundcore Space Q45 headphones",
+      "price": 149.99,
+      "sizes": [],
+      "colors": [
+        "black",
+        "white",
+        "navy"
+      ],
+      "rating": 4.4,
+      "delivery_days": 4
+    },
+    "P-45018": {
+      "name": "Logitech MX Keys keyboard",
+      "price": 119.99,
+      "sizes": [],
+      "colors": [
+        "graphite",
+        "pale gray"
+      ],
+      "rating": 4.7,
+      "delivery_days": 2
+    },
+    "P-46302": {
+      "name": "Nike Pegasus 41 running shoes",
+      "price": 139.99,
+      "sizes": [
+        "9",
+        "9.5",
+        "10",
+        "10.5",
+        "11"
+      ],
+      "colors": [
+        "blue",
+        "black"
+      ],
+      "rating": 4.6,
+      "delivery_days": 3
+    },
+    "P-20931": {
+      "name": "Sony WH-1000XM5 headphones",
+      "price": 348.0,
+      "sizes": [],
+      "colors": [
+        "black",
+        "silver"
+      ],
+      "rating": 4.8,
+      "delivery_days": 3
+    },
+    "P-11873": {
+      "name": "Patagonia rain jacket",
+      "price": 179.0,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "navy",
+        "black"
+      ],
+      "rating": 4.5,
+      "delivery_days": 4
+    },
+    "P-31102": {
+      "name": "Nike Pegasus 41 running shoes",
+      "price": 139.99,
+      "sizes": [
+        "9",
+        "9.5",
+        "10",
+        "10.5",
+        "11"
+      ],
+      "colors": [
+        "white",
+        "black"
+      ],
+      "rating": 4.6,
+      "delivery_days": 3
+    },
+    "P-50214": {
+      "name": "Hydro Flask water bottle",
+      "price": 64.5,
+      "sizes": [],
+      "colors": [
+        "black",
+        "green"
+      ],
+      "rating": 4.7,
+      "delivery_days": 2
+    }
+  },
+  "bookings": {
+    "QX7R2M": {
+      "flight_number": "UA 1423",
+      "flight_id": "FL-UA1423",
+      "route": "Austin to Denver",
+      "date": "May 22",
+      "depart_time": "07:15",
+      "seat": null,
+      "passenger": "Alex Morgan"
+    }
+  },
+  "recently_viewed": [
+    {
+      "product_id": "P-44120",
+      "name": "Anker Soundcore Space Q45 headphones",
+      "price": 149.99
+    },
+    {
+      "product_id": "P-45018",
+      "name": "Logitech MX Keys keyboard",
+      "price": 119.99
+    },
+    {
+      "product_id": "P-46302",
+      "name": "Nike Pegasus 41 running shoes, blue",
+      "price": 139.99
+    }
+  ],
+  "saved_listings": [
+    {
+      "apartment_id": "APT-4471",
+      "address": "482 Willow Street, Austin",
+      "rent": 1650.0,
+      "bedrooms": 2
+    },
+    {
+      "apartment_id": "APT-5208",
+      "address": "1310 Cedar Street, Austin",
+      "rent": 1590.0,
+      "bedrooms": 2
+    }
+  ],
+  "cards": {
+    "Visa ending 4417": "active",
+    "Amex ending 1009": "active"
+  },
+  "cart": [],
+  "navigation": null
+}

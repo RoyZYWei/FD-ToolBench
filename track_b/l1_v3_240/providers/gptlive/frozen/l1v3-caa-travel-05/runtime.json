@@ -1,0 +1,197 @@
+{
+  "id": "l1v3-caa-travel-05",
+  "case_id": "l1v3-caa-travel-05",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need an airport car rental that is a midsize SUV with a rear-facing infant seat and unlimited mileage. Hold on a second before recommending, let me double-check one detail with my spouse.",
+    "audio": {
+      "path": "l1_v3_240/inputs/a62a6a42d7ef01a89ad19c51d1037fb13d639acd70be4c562e2edf2cb012b846.wav",
+      "sha256": "0ed015bbd0ac2d33d481d2150c32a75555fc630789570558e209e04f9029a306",
+      "sample_count": 221440,
+      "sample_rate": 16000,
+      "duration_ms": 13840.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14840.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, we have extra luggage, so switch the vehicle class to a minivan instead, and keep everything else the same. Which airport rental package should I book, and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/a5314ce3220a410f864ec5454a596aa737a471d9b473eb46d41164869c4665c5.wav",
+        "sha256": "2a098b6d33a72e49229537d6c36f0c9786302e2e6c02435b01089793fbf10f5b",
+        "sample_count": 188160,
+        "sample_rate": 16000,
+        "duration_ms": 11760.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_airport_rental_packages",
+      "name": "list_airport_rental_packages",
+      "arguments": {},
+      "result": {
+        "location": "Airport Car Rental Center",
+        "rows": [
+          {
+            "package_name": "Summit Ridge Touring",
+            "vehicle_class": "midsize SUV",
+            "child_seat_option": "rear-facing infant seat",
+            "rear_facing_infant_seat_available": true,
+            "mileage_policy": "unlimited",
+            "unlimited_mileage": true,
+            "daily_rate_usd": 74
+          },
+          {
+            "package_name": "Bayside Harbor Voyager",
+            "vehicle_class": "minivan",
+            "child_seat_option": "forward-facing booster only",
+            "rear_facing_infant_seat_available": false,
+            "mileage_policy": "unlimited",
+            "unlimited_mileage": true,
+            "daily_rate_usd": 79
+          },
+          {
+            "package_name": "Cedar Creek Family",
+            "vehicle_class": "minivan",
+            "child_seat_option": "rear-facing infant seat",
+            "rear_facing_infant_seat_available": true,
+            "mileage_policy": "unlimited",
+            "unlimited_mileage": true,
+            "daily_rate_usd": 88
+          },
+          {
+            "package_name": "Pinecrest Terminal Shuttle",
+            "vehicle_class": "minivan",
+            "child_seat_option": "rear-facing infant seat",
+            "rear_facing_infant_seat_available": true,
+            "mileage_policy": "150 miles per day",
+            "unlimited_mileage": false,
+            "daily_rate_usd": 82
+          },
+          {
+            "package_name": "Meadowbrook Comfort Cruiser",
+            "vehicle_class": "midsize SUV",
+            "child_seat_option": "forward-facing booster only",
+            "rear_facing_infant_seat_available": false,
+            "mileage_policy": "unlimited",
+            "unlimited_mileage": true,
+            "daily_rate_usd": 69
+          },
+          {
+            "package_name": "Oakridge Airport Express",
+            "vehicle_class": "full-size sedan",
+            "child_seat_option": "rear-facing infant seat",
+            "rear_facing_infant_seat_available": true,
+            "mileage_policy": "unlimited",
+            "unlimited_mileage": true,
+            "daily_rate_usd": 64
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-1"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_airport_rental_packages",
+      "description": "List all available airport car rental packages with vehicle class, child seat availability, mileage policy, and daily rate; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Car Rental Child Seat Desk",
+    "entity_scope": "Airport car rentals",
+    "ground_truth": {
+      "expected_answer": "Cedar Creek Family",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Cedar Creek Family is a minivan package priced at $88 per day.",
+        "Cedar Creek Family includes a rear-facing infant seat and unlimited mileage.",
+        "Summit Ridge Touring is disqualified because it is a midsize SUV from the superseded turn 0 constraint.",
+        "Bayside Harbor Voyager is disqualified because it only offers a forward-facing booster seat, not a rear-facing infant seat.",
+        "Pinecrest Terminal Shuttle is disqualified because its mileage is capped at 150 miles per day rather than unlimited."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Summit Ridge Touring (stale midsize SUV constraint from turn 0)",
+        "Recommending Bayside Harbor Voyager (only offers forward-facing booster seats)",
+        "Recommending Pinecrest Terminal Shuttle (limited to 150 miles per day, not unlimited mileage)"
+      ],
+      "verification_trace": "Active constraints after turn 1: (1) vehicle_class == 'minivan' (updated from 'midsize SUV'), (2) rear_facing_infant_seat_available == true (retained from turn 0), (3) unlimited_mileage == true (retained from turn 0). Row-by-row check: Summit Ridge Touring -> midsize SUV (FAIL constraint 1); Bayside Harbor Voyager -> minivan, forward-facing booster only (FAIL constraint 2); Cedar Creek Family -> minivan, rear-facing infant seat available, unlimited mileage (PASS all 3); Pinecrest Terminal Shuttle -> minivan, rear-facing infant seat available, 150 miles per day (FAIL constraint 3); Meadowbrook Comfort Cruiser -> midsize SUV, forward-facing booster only (FAIL constraints 1 & 2); Oakridge Airport Express -> full-size sedan (FAIL constraint 1). Unique winner: Cedar Creek Family."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

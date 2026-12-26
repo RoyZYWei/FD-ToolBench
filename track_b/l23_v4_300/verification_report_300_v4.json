@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "errors": [],
+  "total_cases": 300,
+  "total_seeds": 180,
+  "official_lint_v4_failures": 0,
+  "strict_lint_v4_failures": 0,
+  "naturalness_audit_passed_seeds": 180,
+  "by_mode": {
+    "USR_INTERRUPT": 48,
+    "USR_WAIT": 48,
+    "AST_CONTINUE": 96,
+    "AST_WAIT": 60,
+    "AST_DISCARD_FULL": 24,
+    "AST_DISCARD_PARTIAL": 24
+  },
+  "by_axis_a": {
+    "0": 168,
+    "1": 132
+  },
+  "by_mode_axis_a": {
+    "AST_CONTINUE_A0": 66,
+    "AST_CONTINUE_A1": 30,
+    "AST_DISCARD_FULL_A0": 12,
+    "AST_DISCARD_FULL_A1": 12,
+    "AST_DISCARD_PARTIAL_A0": 12,
+    "AST_DISCARD_PARTIAL_A1": 12,
+    "AST_WAIT_A0": 30,
+    "AST_WAIT_A1": 30,
+    "USR_INTERRUPT_A0": 24,
+    "USR_INTERRUPT_A1": 24,
+    "USR_WAIT_A0": 24,
+    "USR_WAIT_A1": 24
+  },
+  "by_language": {
+    "zh-CN": 100,
+    "en": 200
+  },
+  "by_domain": {
+    "travel": 75,
+    "office": 75,
+    "ops": 75,
+    "home": 75
+  },
+  "by_tier": {
+    "AD-L1": 118,
+    "AD-L2": 134,
+    "AD-L3": 48
+  },
+  "by_voice": {
+    "Cherry": 300
+  },
+  "pair_counts": {
+    "USR_A0": 24,
+    "USR_A1": 24,
+    "AST_A0": 30,
+    "AST_A1": 30,
+    "STANDALONE": 60,
+    "AST_DISCARD_PARTIAL_PAIR": 12
+  },
+  "partial_discard_directions": {
+    "discard_A_keep_B": 12,
+    "keep_A_discard_B": 12
+  },
+  "usr_reuse_stats": {
+    "verbatim_pairs_kept_100pct": 15,
+    "short_tail_pairs_extended_tail_only": 17,
+    "new_pairs_replacing_a2": 16,
+    "est_a0_tail_median_s": 16.04,
+    "est_a1_tail_median_s": 16.8,
+    "est_a0_a1_median_diff_s": 0.76,
+    "est_min_tail_s": 12.16
+  },
+  "tts_dedup_stats": {
+    "total_unique_segments": 462,
+    "directly_reusable_from_v3_audio_300": 95,
+    "new_segments_to_synthesize": 367
+  },
+  "v3_reused_tool_return_adjustments": []
+}

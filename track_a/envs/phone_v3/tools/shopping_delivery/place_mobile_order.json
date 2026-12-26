@@ -1,0 +1,43 @@
+{
+  "name": "place_mobile_order",
+  "domain": "shopping_delivery",
+  "description": "Immediately purchase an in-stock product using the default payment card.",
+  "args": [
+    {
+      "name": "product_id",
+      "type": "str",
+      "required": true,
+      "doc": "Product ID (e.g. PRD-101)",
+      "x_norm": "id"
+    },
+    {
+      "name": "quantity",
+      "type": "int",
+      "required": false,
+      "doc": "Quantity to buy",
+      "x_norm": "exact",
+      "default": 1
+    },
+    {
+      "name": "shipping_speed",
+      "type": "str",
+      "required": false,
+      "doc": "Shipping speed",
+      "x_norm": "exact",
+      "x_enum": [
+        "standard",
+        "express"
+      ],
+      "default": "standard"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "order_id": "str",
+    "total_usd": "float"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.2,
+  "x_complexity": "medium"
+}

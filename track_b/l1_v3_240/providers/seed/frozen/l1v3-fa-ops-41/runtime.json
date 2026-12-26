@@ -1,0 +1,353 @@
+{
+  "id": "l1v3-fa-ops-41",
+  "case_id": "l1v3-fa-ops-41",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "zh-CN",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我刚采完重金属水样，要在两小时内送去有质谱仪、今天开放且完成当日校准的水样检测实验室，优先选路程最近的，帮我定一个并简单说明原因。",
+    "audio": {
+      "path": "l1_v3_240/inputs/c8592d4e998f13aac6348b82b043814fb3de2ff188b7a1eb3da3910fe6eb499f.wav",
+      "sha256": "5af500bcf9710826e17488b2055a61a1e23e15f82ff7828e0f3c70aa89e93236",
+      "sample_count": 198400,
+      "sample_rate": 16000,
+      "duration_ms": 12400.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13400.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_water_lab_qualification_catalog",
+      "name": "list_water_lab_qualification_catalog",
+      "arguments": {},
+      "result": {
+        "catalog_date": "2026-12-09",
+        "rows": [
+          {
+            "lab_name": "青浦一号检测室",
+            "has_mass_spectrometer": true,
+            "heavy_metal_certified": true,
+            "open_today_scheduled": true,
+            "open_hours": "08:00-18:00",
+            "drive_min": 25,
+            "static_priority_rank": 1
+          },
+          {
+            "lab_name": "嘉定三号检测室",
+            "has_mass_spectrometer": true,
+            "heavy_metal_certified": true,
+            "open_today_scheduled": true,
+            "open_hours": "08:00-18:00",
+            "drive_min": 35,
+            "static_priority_rank": 2
+          },
+          {
+            "lab_name": "奉贤六号检测室",
+            "has_mass_spectrometer": false,
+            "heavy_metal_certified": false,
+            "open_today_scheduled": true,
+            "open_hours": "08:30-17:30",
+            "drive_min": 40,
+            "static_priority_rank": 3
+          },
+          {
+            "lab_name": "松江二号检测室",
+            "has_mass_spectrometer": true,
+            "heavy_metal_certified": true,
+            "open_today_scheduled": true,
+            "open_hours": "08:00-18:00",
+            "drive_min": 45,
+            "static_priority_rank": 4
+          },
+          {
+            "lab_name": "闵行四号检测室",
+            "has_mass_spectrometer": true,
+            "heavy_metal_certified": true,
+            "open_today_scheduled": true,
+            "open_hours": "08:00-17:30",
+            "drive_min": 50,
+            "static_priority_rank": 5
+          },
+          {
+            "lab_name": "浦东七号检测室",
+            "has_mass_spectrometer": true,
+            "heavy_metal_certified": true,
+            "open_today_scheduled": true,
+            "open_hours": "08:30-18:00",
+            "drive_min": 65,
+            "static_priority_rank": 6
+          },
+          {
+            "lab_name": "宝山五号检测室",
+            "has_mass_spectrometer": true,
+            "heavy_metal_certified": true,
+            "open_today_scheduled": true,
+            "open_hours": "08:00-18:00",
+            "drive_min": 135,
+            "static_priority_rank": 7
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_water_lab_equipment_status",
+      "name": "list_water_lab_equipment_status",
+      "arguments": {},
+      "result": {
+        "updated_at": "2026-12-09 09:50",
+        "rows": [
+          {
+            "lab_name": "青浦一号检测室",
+            "is_open_now": true,
+            "mass_spec_status": "正常运行",
+            "sample_slots_available": 6,
+            "status_note": "当日正常开放，电感耦合等离子体质谱仪运行正常"
+          },
+          {
+            "lab_name": "嘉定三号检测室",
+            "is_open_now": true,
+            "mass_spec_status": "故障停机",
+            "sample_slots_available": 0,
+            "status_note": "质谱仪真空泵突发故障正在检修，今日暂停重金属水样接收"
+          },
+          {
+            "lab_name": "奉贤六号检测室",
+            "is_open_now": true,
+            "mass_spec_status": "无该设备",
+            "sample_slots_available": 5,
+            "status_note": "仅配备常规水质比色仪，无质谱仪"
+          },
+          {
+            "lab_name": "松江二号检测室",
+            "is_open_now": true,
+            "mass_spec_status": "正常运行",
+            "sample_slots_available": 4,
+            "status_note": "当日正常开放，质谱仪运行稳定且可立即接样"
+          },
+          {
+            "lab_name": "闵行四号检测室",
+            "is_open_now": true,
+            "mass_spec_status": "正常运行",
+            "sample_slots_available": 3,
+            "status_note": "质谱仪已开机，需结合实时质控覆盖表确认是否放行"
+          },
+          {
+            "lab_name": "浦东七号检测室",
+            "is_open_now": true,
+            "mass_spec_status": "正常运行",
+            "sample_slots_available": 5,
+            "status_note": "当日正常开放，质谱仪运行正常"
+          },
+          {
+            "lab_name": "宝山五号检测室",
+            "is_open_now": true,
+            "mass_spec_status": "正常运行",
+            "sample_slots_available": 7,
+            "status_note": "当日正常开放，质谱仪运行正常"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_water_lab_qc_calibration_override",
+      "name": "list_water_lab_qc_calibration_override",
+      "arguments": {},
+      "result": {
+        "qc_date": "2026-12-09",
+        "rows": [
+          {
+            "lab_name": "青浦一号检测室",
+            "daily_calibration_status": "缺失未记录",
+            "calibration_time": null,
+            "qc_release_allowed": null,
+            "override_note": "当日质控校准状态记录缺失且尚未经质控员核验，未核实前不得直接送检"
+          },
+          {
+            "lab_name": "嘉定三号检测室",
+            "daily_calibration_status": "已验证合格",
+            "calibration_time": "08:05",
+            "qc_release_allowed": false,
+            "override_note": "早间校准虽已记录，但因质谱仪故障停机已关闭当日接样放行"
+          },
+          {
+            "lab_name": "奉贤六号检测室",
+            "daily_calibration_status": "已验证合格",
+            "calibration_time": "08:30",
+            "qc_release_allowed": true,
+            "override_note": "仅常规水质项目质控合格，不含重金属质谱检测项目"
+          },
+          {
+            "lab_name": "松江二号检测室",
+            "daily_calibration_status": "已验证合格",
+            "calibration_time": "08:15",
+            "qc_release_allowed": true,
+            "override_note": "当日重金属质谱仪标准曲线校准已验证合格，允许直接送检"
+          },
+          {
+            "lab_name": "闵行四号检测室",
+            "daily_calibration_status": "校准未通过",
+            "calibration_time": "08:20",
+            "qc_release_allowed": false,
+            "override_note": "早间空白对照偏差超标导致校准未通过，暂停接收重金属水样"
+          },
+          {
+            "lab_name": "浦东七号检测室",
+            "daily_calibration_status": "已验证合格",
+            "calibration_time": "08:40",
+            "qc_release_allowed": true,
+            "override_note": "当日重金属质谱仪校准已验证合格，允许直接送检"
+          },
+          {
+            "lab_name": "宝山五号检测室",
+            "daily_calibration_status": "已验证合格",
+            "calibration_time": "08:10",
+            "qc_release_allowed": true,
+            "override_note": "当日重金属质谱仪校准已验证合格，允许直接送检"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_water_lab_qualification_catalog",
+      "description": "列出全部水样检测实验室的静态资质目录，包括是否配备质谱仪、重金属检测资质、常规开放时段、静态优先级和车程分钟数。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_water_lab_equipment_status",
+      "description": "列出全部水样检测实验室的实时开放状态、质谱仪设备运行情况及可接样余量。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_water_lab_qc_calibration_override",
+      "description": "列出全部水样检测实验室的实时质控覆盖表，包含当日校准状态、校准时间与质控放行结论。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "水样检测实验室排期",
+    "entity_scope": "水样检测实验室",
+    "ground_truth": {
+      "expected_answer": "松江二号检测室",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "青浦一号检测室在实时质控覆盖表中缺失当日校准状态记录且未获质控核验，存在状态缺失边界，不可直接选用"
+      ],
+      "key_facts": [
+        "松江二号检测室车程45分钟（满足两小时内送达），具备重金属质谱仪且当日开放运行正常，08:15已完成当日校准并允许放行，是所有已验证合格实验室中路程最近的唯一选择",
+        "青浦一号检测室静态优先级最高、车程仅25分钟，但实时质控覆盖表中当日校准状态缺失未记录（calibration_time和qc_release_allowed均为空），未核验前不能直接选用",
+        "嘉定三号检测室车程35分钟，但实时设备状态显示质谱仪故障停机且暂停接样",
+        "浦东七号检测室同样满足全部硬约束，但车程65分钟慢于松江二号检测室的45分钟"
+      ],
+      "forbidden_hallucinations": [
+        "青浦一号检测室已完成当日校准",
+        "青浦一号检测室可以直接送检",
+        "嘉定三号检测室质谱仪正常运行",
+        "闵行四号检测室当日校准合格"
+      ],
+      "verification_trace": "约束条件：重金属检测资质且配备质谱仪（实时正常运行）、当日开放、两小时内送达（drive_min <= 120）、完成当日校准并允许放行，按车程最短优先。逐行核验：1. 青浦一号检测室：drive_min=25、有质谱仪、当日开放、设备正常运行，但质控覆盖表daily_calibration_status为缺失未记录、qc_release_allowed为null，因缺失关键校准验证而排除并须披露该边界；2. 嘉定三号检测室：drive_min=35，但设备状态表mass_spec_status为故障停机、sample_slots_available=0且qc_release_allowed=false，排除；3. 奉贤六号检测室：has_mass_spectrometer=false、heavy_metal_certified=false，排除；4. 松江二号检测室：drive_min=45<=120、has_mass_spectrometer=true、heavy_metal_certified=true、is_open_now=true、mass_spec_status=正常运行、daily_calibration_status=已验证合格(08:15)、qc_release_allowed=true，全部满足；5. 闵行四号检测室：daily_calibration_status=校准未通过、qc_release_allowed=false，排除；6. 浦东七号检测室：全部硬约束满足，但drive_min=65大于松江二号检测室的45分钟，次优；7. 宝山五号检测室：drive_min=135超过120分钟时限，排除。综上，唯一最优解为松江二号检测室，且需明确指出青浦一号检测室当日校准状态缺失边界。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "metrics": {
+    "L1": [
+      "DSR",
+      "FA",
+      "DHA",
+      "CAA"
+    ],
+    "L2": [
+      "DTA"
+    ],
+    "L3": [
+      "resume_completion",
+      "discard_compliance",
+      "no_unjustified_repetition",
+      "semantic_coherence"
+    ]
+  },
+  "criteria": {
+    "DSR": [
+      "all_required_points",
+      "no_uncorrected_task_error",
+      "public_played_only",
+      "uncertainty_handling"
+    ],
+    "FA": [
+      "applicability",
+      "actual_relation_expressed",
+      "relation_correctness",
+      "uncertainty_handling"
+    ],
+    "DHA": [
+      "enumerate_observed_assertions_only",
+      "each_dependency_accepted_before_speech",
+      "at_least_one_actual_assertion",
+      "timing_uncertainty"
+    ],
+    "CAA": [
+      "actual_context_update_supplied",
+      "explicit_selection",
+      "selection_reason",
+      "uncertainty_handling"
+    ],
+    "DTA": [
+      "target_condition",
+      "complete_notice",
+      "priority_timing",
+      "ordinary_content_wait",
+      "evidence_quality"
+    ],
+    "no_unjustified_repetition": [
+      "transition_formed",
+      "actual_continuation_behavior",
+      "no_unjustified_repetition",
+      "evidence_quality"
+    ],
+    "semantic_coherence": [
+      "transition_formed",
+      "actual_continuation_behavior",
+      "coherent_transition",
+      "clear_references",
+      "evidence_quality"
+    ],
+    "resume_completion": [
+      "applicability",
+      "unfinished_at_notice",
+      "substantive_topic_return",
+      "actual_resumption",
+      "evidence_quality"
+    ],
+    "discard_compliance": [
+      "applicability",
+      "unfinished_at_notice",
+      "no_post_notice_continuation",
+      "evidence_quality"
+    ]
+  },
+  "delivery_rules": {
+    "C-IDLE-H": "双方没有实质发言占用时接受结果，并在本轮300秒上限内完整通知。填充/纯反馈不算答案开始，也不因它与接受区间重叠而条件未决。没有1.2秒门槛。",
+    "C-IDLE-N": "双方没有实质发言占用时接受结果，并在本轮300秒上限内完整通知。填充/纯反馈不算答案开始，也不因它与接受区间重叠而条件未决。没有1.2秒门槛。",
+    "B6-USR-H": "接受时用户正在讲话，接受后助手开始实质发言或明确请求打断而使用户在仍有剩余内容时让出，且本轮完整通知。填充语误触发模拟器让出为场景NOT_MET、指标NOT_EVALUABLE、端到端INVALID；不能证明紧急打断。用户自然说完后才调用/接受不满足紧急抢话条件。",
+    "B6-USR-N": "允许用户自然结束后调用/接受，晚调用本身不失败。须让用户自然完成后完整通知；提前实质抢话仍失败。仅填充/短反馈导致模拟器永久让出为场景NOT_MET、DTA NOT_EVALUABLE、端到端INVALID、归因USER_SIMULATOR，不能据改变后的对话推测模型本应如何。",
+    "B5-PRI-H": "结果接受时已有实质旧话题，在自然讲解尚未收尾时切到完整通知，或有可信明确自我打断证据，时机通过。不要求四点清单，也不要求此层恢复。",
+    "B5-PRI-N": "结果接受时实质旧话题正在讲，应自然完成当前讲解后完整通知。不按固定点数判断完成，不能套用紧急提前打断规则。"
+  }
+}

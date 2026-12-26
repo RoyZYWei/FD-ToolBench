@@ -1,0 +1,25 @@
+{
+  "name": "get_billing_statement",
+  "domain": "billing_claims",
+  "description": "Retrieve the customer's current balance due, due date, autopay status, and itemized charges.",
+  "args": [
+    {
+      "name": "customer_id",
+      "type": "str",
+      "required": true,
+      "doc": "Customer ID",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "balance_due": "float",
+    "due_date": "str",
+    "late_fee": "float",
+    "charges": "list"
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.2,
+  "x_complexity": "basic"
+}

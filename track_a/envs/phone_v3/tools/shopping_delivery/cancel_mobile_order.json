@@ -1,0 +1,22 @@
+{
+  "name": "cancel_mobile_order",
+  "domain": "shopping_delivery",
+  "description": "Cancel an order that is still processing (not yet shipped or delivered).",
+  "args": [
+    {
+      "name": "order_id",
+      "type": "str",
+      "required": true,
+      "doc": "Order ID (e.g. ORD-4125)",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "order_id": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.0,
+  "x_complexity": "medium"
+}

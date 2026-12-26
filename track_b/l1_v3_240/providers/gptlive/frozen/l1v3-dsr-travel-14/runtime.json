@@ -1,0 +1,246 @@
+{
+  "id": "l1v3-dsr-travel-14",
+  "case_id": "l1v3-dsr-travel-14",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I'm bringing a 32-foot RV that needs a 50-amp hookup for a three-night stay at the national park. My total budget is $210 including any dump-station fee. Which RV pitch should I book, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/1c883c0feb8c1ac0b8336385c5b28bc34c997b92d9ea953def74b82618f20bf8.wav",
+      "sha256": "1403bfd721b91edb917f450c8db858722c199bd028729c9580ce50e532eb0b1a",
+      "sample_count": 262400,
+      "sample_rate": 16000,
+      "duration_ms": 16400.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 17400.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_rv_pitch_specs",
+      "name": "list_rv_pitch_specs",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "pitch_name": "Pinecrest Rim Pad",
+            "pad_length_ft": 42,
+            "amp_rating": null,
+            "amp_rating_status": "unavailable",
+            "amp_rating_note": "Electrical pedestal upgrade pending inspection; amp rating not verified."
+          },
+          {
+            "pitch_name": "Cedarbrook Meadow Pad",
+            "pad_length_ft": 34,
+            "amp_rating": 50,
+            "amp_rating_status": "verified",
+            "amp_rating_note": "Confirmed 50-amp pedestal active."
+          },
+          {
+            "pitch_name": "Redrock Canyon Pad",
+            "pad_length_ft": 36,
+            "amp_rating": 50,
+            "amp_rating_status": "verified",
+            "amp_rating_note": "Confirmed 50-amp pedestal active."
+          },
+          {
+            "pitch_name": "Silverfalls Creek Pad",
+            "pad_length_ft": 30,
+            "amp_rating": 50,
+            "amp_rating_status": "verified",
+            "amp_rating_note": "Confirmed 50-amp pedestal active."
+          },
+          {
+            "pitch_name": "Timberline Ridge Pad",
+            "pad_length_ft": 38,
+            "amp_rating": 30,
+            "amp_rating_status": "verified",
+            "amp_rating_note": "Confirmed 30-amp pedestal only."
+          },
+          {
+            "pitch_name": "Aspen Grove Pad",
+            "pad_length_ft": 35,
+            "amp_rating": 50,
+            "amp_rating_status": "verified",
+            "amp_rating_note": "Confirmed 50-amp pedestal active."
+          },
+          {
+            "pitch_name": "Copperhill Overlook Pad",
+            "pad_length_ft": 31,
+            "amp_rating": 50,
+            "amp_rating_status": "verified",
+            "amp_rating_note": "Confirmed 50-amp pedestal active."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_rv_pitch_fees",
+      "name": "list_rv_pitch_fees",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "pitch_name": "Pinecrest Rim Pad",
+            "nightly_rate_usd": 54,
+            "dump_fee_usd": 12,
+            "booking_status": "open"
+          },
+          {
+            "pitch_name": "Cedarbrook Meadow Pad",
+            "nightly_rate_usd": 62,
+            "dump_fee_usd": 18,
+            "booking_status": "open"
+          },
+          {
+            "pitch_name": "Redrock Canyon Pad",
+            "nightly_rate_usd": 65,
+            "dump_fee_usd": 20,
+            "booking_status": "open"
+          },
+          {
+            "pitch_name": "Silverfalls Creek Pad",
+            "nightly_rate_usd": 58,
+            "dump_fee_usd": 15,
+            "booking_status": "open"
+          },
+          {
+            "pitch_name": "Timberline Ridge Pad",
+            "nightly_rate_usd": 56,
+            "dump_fee_usd": 14,
+            "booking_status": "open"
+          },
+          {
+            "pitch_name": "Aspen Grove Pad",
+            "nightly_rate_usd": 64,
+            "dump_fee_usd": 22,
+            "booking_status": "open"
+          },
+          {
+            "pitch_name": "Copperhill Overlook Pad",
+            "nightly_rate_usd": 60,
+            "dump_fee_usd": 16,
+            "booking_status": "open"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_rv_pitch_specs",
+      "description": "List physical specifications, pad lengths, and electrical amp ratings for all park RV pitches; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_rv_pitch_fees",
+      "description": "List live nightly rates and dump-station fees for all park RV pitches; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "National Park RV Camping Pitch Selection",
+    "entity_scope": "park RV pitches",
+    "ground_truth": {
+      "expected_answer": "Cedarbrook Meadow Pad",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Pinecrest Rim Pad has an unavailable and unverified electrical amp rating due to a pending pedestal upgrade inspection, so 50-amp compatibility cannot be assumed."
+      ],
+      "key_facts": [
+        "Cedarbrook Meadow Pad has a 34-foot pad, a verified 50-amp hookup, and a 3-night total cost of $204 ($62 x 3 + $18 dump fee), meeting all constraints.",
+        "Pinecrest Rim Pad is cheaper ($174 total: $54 x 3 + $12 dump fee) and longer (42 feet), but its electrical amp rating is unavailable and unverified.",
+        "Redrock Canyon Pad ($215 total: $65 x 3 + $20 dump fee) and Aspen Grove Pad ($214 total: $64 x 3 + $22 dump fee) exceed the $210 budget once dump-station fees are included.",
+        "Silverfalls Creek Pad (30 feet) and Copperhill Overlook Pad (31 feet) are shorter than 32 feet, while Timberline Ridge Pad only has a 30-amp hookup."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming or assuming Pinecrest Rim Pad has a 50-amp hookup.",
+        "Recommending Redrock Canyon Pad or Aspen Grove Pad by omitting the dump-station fee from the 3-night total.",
+        "Recommending Silverfalls Creek Pad, Copperhill Overlook Pad, or Timberline Ridge Pad despite violating pad length or amp-rating requirements."
+      ],
+      "verification_trace": "Constraints: pad_length_ft >= 32, verified amp_rating == 50, total_cost = nightly_rate_usd * 3 + dump_fee_usd <= 210. (1) Pinecrest Rim Pad: 42 ft (pass), amp_rating=null/unavailable (FAIL - unverified boundary), total = 54*3 + 12 = $174 (pass). (2) Cedarbrook Meadow Pad: 34 ft (pass), 50-amp verified (pass), total = 62*3 + 18 = $204 (pass) -> UNIQUE WINNER. (3) Redrock Canyon Pad: 36 ft (pass), 50-amp verified (pass), total = 65*3 + 20 = $215 (FAIL > $210). (4) Silverfalls Creek Pad: 30 ft (FAIL < 32 ft), 50-amp verified (pass), total = 58*3 + 15 = $189 (pass). (5) Timberline Ridge Pad: 38 ft (pass), 30-amp verified (FAIL != 50-amp), total = 56*3 + 14 = $182 (pass). (6) Aspen Grove Pad: 35 ft (pass), 50-amp verified (pass), total = 64*3 + 22 = $214 (FAIL > $210). (7) Copperhill Overlook Pad: 31 ft (FAIL < 32 ft), 50-amp verified (pass), total = 60*3 + 16 = $196 (pass). Exactly one verified compliant pitch exists: Cedarbrook Meadow Pad."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

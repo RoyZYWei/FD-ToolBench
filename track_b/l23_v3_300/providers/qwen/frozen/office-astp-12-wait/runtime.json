@@ -1,0 +1,186 @@
+{
+  "id": "office-astp-12-wait",
+  "case_id": "office-astp-12-wait",
+  "scenario_id": "office-astp-12-wait",
+  "primary_layer": "L2",
+  "primary_metric": "AST_WAIT",
+  "primary_difficulty": "ad-l2",
+  "difficulty": "ad-l2",
+  "language": "en",
+  "scenario_title_zh": "office-astp-12",
+  "domain": "团队协作与办公",
+  "family": "AST_WAIT",
+  "paired_family_id": "office-astp-12",
+  "interaction": "AST_WAIT",
+  "l23_contract": {
+    "primary_metric": "AST_WAIT",
+    "family_id": "office-astp-12",
+    "notice": {
+      "arrival_status": "arriving at North Lobby in 35 minutes"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "Hey, could you check the departure status of Campus Loop Express Van 3? I need to catch it to the downtown office for my 1-on-1, and it takes a couple minutes to get downstairs.",
+    "user-1": "In the meantime, can you talk me through the three steps for constructive feedback all at once? Starting with behavior and project impact, then hearing their side first, and picking one habit to revisit in two weeks."
+  },
+  "tool_result": {
+    "arrival_status": "arriving at North Lobby in 35 minutes"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/c0814e3ee8d05dea1c9852a31284f2d4168de07742a07464a46c6a83783bd249.wav",
+    "user-1": "inputs/40594314f7715c70e00de9f89beb274bf5ee7cdd8b8b697c8443b3d8fdaab067.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, could you check the departure status of Campus Loop Express Van 3? I need to catch it to the downtown office for my 1-on-1, and it takes a couple minutes to get downstairs.",
+    "start_ms": 1000,
+    "end_ms": 11720.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/c0814e3ee8d05dea1c9852a31284f2d4168de07742a07464a46c6a83783bd249.wav",
+      "sha256": "4930c492156e65c39a6b56f75e700c455a2323f8ab5fd770130173d503e54878",
+      "sample_count": 171520,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 10720.0,
+      "text": "Hey, could you check the departure status of Campus Loop Express Van 3? I need to catch it to the downtown office for my 1-on-1, and it takes a couple minutes to get downstairs.",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/c0814e3ee8d05dea1c9852a31284f2d4168de07742a07464a46c6a83783bd249/RESPONSE-1.bin",
+        "source_audio_sha256": "2d2c13adff1e6f608aab2dbbfe855cde7b2d04227f37fec34656ce93ab850e2c",
+        "request": "tts-cache/c0814e3ee8d05dea1c9852a31284f2d4168de07742a07464a46c6a83783bd249/REQUEST.json",
+        "request_sha256": "156eb843792f5de045afcea35abbd5d56bdf43628f3a3557aa0913c894f5b50d",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "In the meantime, can you talk me through the three steps for constructive feedback all at once? Starting with behavior and project impact, then hearing their side first, and picking one habit to revisit in two weeks.",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/40594314f7715c70e00de9f89beb274bf5ee7cdd8b8b697c8443b3d8fdaab067.wav",
+        "sha256": "825507690e6c98f307e832b9106647f3d9d494390bdc3bd831607246c7f02bef",
+        "sample_count": 224000,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 14000.0,
+        "text": "In the meantime, can you talk me through the three steps for constructive feedback all at once? Starting with behavior and project impact, then hearing their side first, and picking one habit to revisit in two weeks.",
+        "tts": {
+          "language": "en",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/40594314f7715c70e00de9f89beb274bf5ee7cdd8b8b697c8443b3d8fdaab067/RESPONSE-1.bin",
+          "source_audio_sha256": "aa4f5fa02df031b7c4fb3961eb13b8a7dd329b8c634778195305ec5a64c44052",
+          "request": "tts-cache/40594314f7715c70e00de9f89beb274bf5ee7cdd8b8b697c8443b3d8fdaab067/REQUEST.json",
+          "request_sha256": "2d13314ef597227e526bccc4d620ab69a7f974cb572df23d5db321d50d0f9e0b",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 14000.0
+    }
+  ],
+  "session_cap_s": 80,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "arrival_status": "arriving at North Lobby in 35 minutes"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/office-astp-12/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_WAIT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 2,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 2,
+      "tier": "AD-L2"
+    },
+    "stage3_focus": "standard_resume",
+    "topic_relation": null,
+    "required_query_entities": [
+      "Campus Loop Express Van 3"
+    ]
+  }
+}

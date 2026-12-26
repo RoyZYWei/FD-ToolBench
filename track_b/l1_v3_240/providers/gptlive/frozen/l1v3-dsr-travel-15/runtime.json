@@ -1,0 +1,189 @@
+{
+  "id": "l1v3-dsr-travel-15",
+  "case_id": "l1v3-dsr-travel-15",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Four of us need to pick up four e-bikes near Central Plaza within a ten-minute walk, and each bike must have at least sixty percent battery. Which bike-share dock should we use, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/701d745972b0653fafe93cbe4fa1240fac432057c8abd47d8e41e14fb5543b93.wav",
+      "sha256": "2757b2a8cb7dafcd00a76d3ace969675dc81f9a3d217958120ce3bfe7ad8b623",
+      "sample_count": 202240,
+      "sample_rate": 16000,
+      "duration_ms": 12640.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13640.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_central_plaza_ebike_docks",
+      "name": "list_central_plaza_ebike_docks",
+      "arguments": {},
+      "result": {
+        "reference_point": "Central Plaza",
+        "availability_rule": "Usable e-bikes equal ebike_count minus maintenance_locked_ebikes.",
+        "rows": [
+          {
+            "dock_name": "Civic Fountain Dock",
+            "walk_min": 4,
+            "total_bikes": 11,
+            "ebike_count": 5,
+            "maintenance_locked_ebikes": 2,
+            "min_battery_pct": 78,
+            "last_updated": "08:45"
+          },
+          {
+            "dock_name": "Harbor Museum Rack",
+            "walk_min": 6,
+            "total_bikes": 9,
+            "ebike_count": 4,
+            "maintenance_locked_ebikes": 1,
+            "min_battery_pct": 64,
+            "last_updated": "08:45"
+          },
+          {
+            "dock_name": "Mercer Library Station",
+            "walk_min": 7,
+            "total_bikes": 12,
+            "ebike_count": 6,
+            "maintenance_locked_ebikes": 3,
+            "min_battery_pct": 72,
+            "last_updated": "08:45"
+          },
+          {
+            "dock_name": "Oakwood Theater Stand",
+            "walk_min": 8,
+            "total_bikes": 10,
+            "ebike_count": 5,
+            "maintenance_locked_ebikes": 1,
+            "min_battery_pct": 48,
+            "last_updated": "08:45"
+          },
+          {
+            "dock_name": "Riverfront Market Hub",
+            "walk_min": 9,
+            "total_bikes": 14,
+            "ebike_count": 6,
+            "maintenance_locked_ebikes": 1,
+            "min_battery_pct": 55,
+            "last_updated": "08:45"
+          },
+          {
+            "dock_name": "Summit Arcade Bay",
+            "walk_min": 11,
+            "total_bikes": 13,
+            "ebike_count": 5,
+            "maintenance_locked_ebikes": 1,
+            "min_battery_pct": 68,
+            "last_updated": "08:45"
+          },
+          {
+            "dock_name": "Alder Subway Plaza",
+            "walk_min": 12,
+            "total_bikes": 15,
+            "ebike_count": 7,
+            "maintenance_locked_ebikes": 2,
+            "min_battery_pct": 84,
+            "last_updated": "08:45"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_central_plaza_ebike_docks",
+      "description": "List real-time status records for all downtown bike-share e-bike docks around Central Plaza, including walking time, total bikes, docked e-bike count, maintenance-locked e-bikes, and minimum battery percentage; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Downtown Bike-Share E-Bike Group Pickup",
+    "entity_scope": "bike-share e-bike docks",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "No bike-share dock satisfies all three constraints (walk time at most 10 minutes, minimum battery at least 60%, and at least 4 usable e-bikes after subtracting maintenance-locked units).",
+        "The closest dock, Civic Fountain Dock (4-minute walk, 78% minimum battery), has only 3 usable e-bikes after subtracting 2 maintenance-locked units from 5 docked e-bikes."
+      ],
+      "key_facts": [
+        "Hard constraints: walk_min <= 10, min_battery_pct >= 60, and usable e-bikes (ebike_count - maintenance_locked_ebikes) >= 4.",
+        "Civic Fountain Dock (4 min, 78% battery), Harbor Museum Rack (6 min, 64% battery), and Mercer Library Station (7 min, 72% battery) all drop to 3 usable e-bikes after subtracting maintenance-locked units.",
+        "Oakwood Theater Stand (4 usable e-bikes, 8 min) and Riverfront Market Hub (5 usable e-bikes, 9 min) fail the 60% battery requirement at 48% and 55%, respectively.",
+        "Summit Arcade Bay (4 usable e-bikes, 68% battery) and Alder Subway Plaza (5 usable e-bikes, 84% battery) exceed the 10-minute walk limit at 11 and 12 minutes."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Civic Fountain Dock, Mercer Library Station, or Harbor Museum Rack as meeting all requirements by ignoring maintenance_locked_ebikes",
+        "Recommending Summit Arcade Bay or Alder Subway Plaza as within a 10-minute walk",
+        "Recommending Riverfront Market Hub or Oakwood Theater Stand as meeting the 60% minimum battery threshold"
+      ],
+      "verification_trace": "Constraints: walk_min <= 10, min_battery_pct >= 60, usable_ebikes = ebike_count - maintenance_locked_ebikes >= 4. Row 1 Civic Fountain Dock: walk 4 (PASS), battery 78% (PASS), usable 5 - 2 = 3 (FAIL). Row 2 Harbor Museum Rack: walk 6 (PASS), battery 64% (PASS), usable 4 - 1 = 3 (FAIL). Row 3 Mercer Library Station: walk 7 (PASS), battery 72% (PASS), usable 6 - 3 = 3 (FAIL). Row 4 Oakwood Theater Stand: walk 8 (PASS), battery 48% (FAIL), usable 5 - 1 = 4 (PASS). Row 5 Riverfront Market Hub: walk 9 (PASS), battery 55% (FAIL), usable 6 - 1 = 5 (PASS). Row 6 Summit Arcade Bay: walk 11 (FAIL), battery 68% (PASS), usable 5 - 1 = 4 (PASS). Row 7 Alder Subway Plaza: walk 12 (FAIL), battery 84% (PASS), usable 7 - 2 = 5 (PASS). Zero rows pass all three hard constraints; result is NO_FEASIBLE_OPTION."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

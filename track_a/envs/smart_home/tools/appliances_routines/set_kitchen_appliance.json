@@ -1,0 +1,45 @@
+{
+  "name": "set_kitchen_appliance",
+  "domain": "appliances_routines",
+  "description": "Preheat or turn off the smart oven, or start the coffee maker / dishwasher.",
+  "args": [
+    {
+      "name": "appliance",
+      "type": "str",
+      "required": true,
+      "doc": "Kitchen appliance",
+      "x_enum": [
+        "oven",
+        "coffee_maker",
+        "dishwasher"
+      ]
+    },
+    {
+      "name": "action",
+      "type": "str",
+      "required": true,
+      "doc": "Action",
+      "x_enum": [
+        "start",
+        "preheat",
+        "off"
+      ]
+    },
+    {
+      "name": "temperature_f",
+      "type": "int",
+      "required": false,
+      "doc": "Oven temperature in Fahrenheit (175-500)",
+      "default": null
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "appliance": "str",
+    "state": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.7,
+  "x_complexity": "standard"
+}

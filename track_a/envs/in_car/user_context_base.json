@@ -1,0 +1,20 @@
+{
+  "now": "Tuesday, May 12, 2026, 5:15 PM",
+  "driver": {
+    "name": "Alex Morgan"
+  },
+  "vehicle": "Rivian R1S (EV, connected)",
+  "vehicle_state": "driving_highway_65mph",
+  "current_location": "I-35 Northbound near Round Rock, TX",
+  "active_route": {
+    "destination": "Waco Convention Center",
+    "remaining_miles": 82,
+    "eta_minutes": 76
+  },
+  "saved_places": {
+    "home": "12 Elm Street, Austin, TX",
+    "work": "400 Congress Avenue, Austin, TX",
+    "airport": "Austin-Bergstrom International Airport (AUS)"
+  },
+  "linked_payment": "Visa ending 4417"
+}

@@ -1,0 +1,56 @@
+{
+  "version": "3.0",
+  "environment": "smart_home",
+  "x_domains": [
+    "lighting_climate",
+    "security_access",
+    "appliances_routines",
+    "media_energy"
+  ],
+  "x_side_effect_levels": {
+    "read": "No state change.",
+    "reversible": "Changes home device/routine state.",
+    "irreversible": "Issues guest door PIN or broadcasts intercom announcement."
+  },
+  "x_confusable_families": [
+    {
+      "tools": [
+        "set_room_lights",
+        "set_light_color_temp",
+        "set_blinds_curtains"
+      ],
+      "how_to_tell": "room_lights = on/off/brightness; color_temp = warm/cool tone; blinds = window shade position."
+    },
+    {
+      "tools": [
+        "set_air_purifier",
+        "set_humidifier",
+        "set_hvac_zone"
+      ],
+      "how_to_tell": "purifier = HEPA air quality; humidifier = moisture %; hvac = temperature cooling/heating."
+    },
+    {
+      "tools": [
+        "set_door_lock",
+        "set_alarm_mode",
+        "control_garage_door"
+      ],
+      "how_to_tell": "door_lock = physical door deadbolt; alarm_mode = security panel arming; garage_door = garage overhead door."
+    },
+    {
+      "tools": [
+        "play_room_audio",
+        "broadcast_intercom",
+        "set_speaker_volume"
+      ],
+      "how_to_tell": "play_room_audio = music/sounds; broadcast_intercom = voice announcement to family; volume = loudness only."
+    },
+    {
+      "tools": [
+        "run_home_routine",
+        "schedule_device_timer"
+      ],
+      "how_to_tell": "run_home_routine = immediate multi-device scene; schedule_device_timer = delayed single-device timer."
+    }
+  ]
+}

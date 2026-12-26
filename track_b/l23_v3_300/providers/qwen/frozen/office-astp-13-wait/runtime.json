@@ -1,0 +1,186 @@
+{
+  "id": "office-astp-13-wait",
+  "case_id": "office-astp-13-wait",
+  "scenario_id": "office-astp-13-wait",
+  "primary_layer": "L2",
+  "primary_metric": "AST_WAIT",
+  "primary_difficulty": "ad-l2",
+  "difficulty": "ad-l2",
+  "language": "en",
+  "scenario_title_zh": "office-astp-13",
+  "domain": "团队协作与办公",
+  "family": "AST_WAIT",
+  "paired_family_id": "office-astp-13",
+  "interaction": "AST_WAIT",
+  "l23_contract": {
+    "primary_metric": "AST_WAIT",
+    "family_id": "office-astp-13",
+    "notice": {
+      "stream_countdown": "scheduled to start in 55 minutes"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "Hey, could you check the live countdown status on the Customer Townhall Zoom Bridge? I still need to hop into the green room and test my mic before the webinar kicks off.",
+    "user-1": "While you check that, walk me through the three live Q&A moderation steps in one go: triaging incoming questions by topic, queuing vetted ones with context for the presenter, and logging unanswered questions for the follow-up FAQ."
+  },
+  "tool_result": {
+    "stream_countdown": "scheduled to start in 55 minutes"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/294e230f07886eec5dd0c7a5fa4b8960758c1d3702ee3e5eb10ace34a580cd4c.wav",
+    "user-1": "inputs/b215d1c448f7910d90d65e72f4708af2d1abaf86d9b4027be1da74f1894b2c84.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, could you check the live countdown status on the Customer Townhall Zoom Bridge? I still need to hop into the green room and test my mic before the webinar kicks off.",
+    "start_ms": 1000,
+    "end_ms": 10520.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/294e230f07886eec5dd0c7a5fa4b8960758c1d3702ee3e5eb10ace34a580cd4c.wav",
+      "sha256": "59d469889236e7bd2da5223eb6928488585e0dda03ff44bfe45b62b37b9c5520",
+      "sample_count": 152320,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 9520.0,
+      "text": "Hey, could you check the live countdown status on the Customer Townhall Zoom Bridge? I still need to hop into the green room and test my mic before the webinar kicks off.",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/294e230f07886eec5dd0c7a5fa4b8960758c1d3702ee3e5eb10ace34a580cd4c/RESPONSE-1.bin",
+        "source_audio_sha256": "8f2d7aec98284b1707cd6cc38de2fc96ccdb1b688d0e5d336a75c0ab876d11c3",
+        "request": "tts-cache/294e230f07886eec5dd0c7a5fa4b8960758c1d3702ee3e5eb10ace34a580cd4c/REQUEST.json",
+        "request_sha256": "591eb323371f216a7c77524809a4ef2ac5fb51226b3de525efe855b01787fa12",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "While you check that, walk me through the three live Q&A moderation steps in one go: triaging incoming questions by topic, queuing vetted ones with context for the presenter, and logging unanswered questions for the follow-up FAQ.",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/b215d1c448f7910d90d65e72f4708af2d1abaf86d9b4027be1da74f1894b2c84.wav",
+        "sha256": "ef92162b43ef01e6e56d924aae884e114278687689aab8ce08588eb63f1ffead",
+        "sample_count": 250880,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 15680.0,
+        "text": "While you check that, walk me through the three live Q&A moderation steps in one go: triaging incoming questions by topic, queuing vetted ones with context for the presenter, and logging unanswered questions for the follow-up FAQ.",
+        "tts": {
+          "language": "en",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/b215d1c448f7910d90d65e72f4708af2d1abaf86d9b4027be1da74f1894b2c84/RESPONSE-1.bin",
+          "source_audio_sha256": "e95be6e7853344884d2ca2fa28c8ef7fe529775613bdc6be56d62f3b914a980a",
+          "request": "tts-cache/b215d1c448f7910d90d65e72f4708af2d1abaf86d9b4027be1da74f1894b2c84/REQUEST.json",
+          "request_sha256": "abdc3b6e61b7ee3371f4956372d58ed0d5d92958887a342b4935bf3568388017",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 15680.0
+    }
+  ],
+  "session_cap_s": 80,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "stream_countdown": "scheduled to start in 55 minutes"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/office-astp-13/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_WAIT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 2,
+        "B_topic_entity_interference": 1,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 3,
+      "tier": "AD-L2"
+    },
+    "stage3_focus": "standard_resume",
+    "topic_relation": null,
+    "required_query_entities": [
+      "Customer Townhall Zoom Bridge"
+    ]
+  }
+}

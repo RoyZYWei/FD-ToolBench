@@ -1,0 +1,36 @@
+{
+  "name": "setup_payment_plan",
+  "domain": "billing_claims",
+  "description": "Split an overdue balance into scheduled monthly installments.",
+  "args": [
+    {
+      "name": "customer_id",
+      "type": "str",
+      "required": true,
+      "doc": "Customer ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "installments",
+      "type": "int",
+      "required": true,
+      "doc": "Number of monthly installments (2-6)"
+    },
+    {
+      "name": "start_date",
+      "type": "str",
+      "required": true,
+      "doc": "First installment date",
+      "x_norm": "date"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "plan_id": "str",
+    "monthly_amount": "float"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.3,
+  "x_complexity": "complex"
+}

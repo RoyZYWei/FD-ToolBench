@@ -1,0 +1,196 @@
+{
+  "id": "l1v3-caa-home-50",
+  "case_id": "l1v3-caa-home-50",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "home",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a 24-hour outdoor parcel locker with extra-large compartments available within 500 meters of home. Hold on a second before recommending, let me double-check the package size.",
+    "audio": {
+      "path": "l1_v3_240/inputs/47d73aa414caecdc3846ccecc3bce5af188440ef0ed9003c45d493045dcacd97.wav",
+      "sha256": "17cc8ff48c468a45c334136aea776ae5286874b77f1f918d7da6d3412e4cea69",
+      "sample_count": 179200,
+      "sample_rate": 16000,
+      "duration_ms": 11200.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12200.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Okay, the courier assigned it to a medium compartment instead of extra-large, and I can walk up to 800 meters. Which parcel locker should I pick and briefly why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/8cba11f6c427f6717bfdc1453a3364c94072baec4dda5aa63fd8e46b73664ec5.wav",
+        "sha256": "fcaf532e31da77806ded43679deba6c94b3ccc5237bd5eb0a916c8363594d411",
+        "sample_count": 157440,
+        "sample_rate": 16000,
+        "duration_ms": 9840.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_neighborhood_parcel_lockers",
+      "name": "list_neighborhood_parcel_lockers",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "locker_name": "Maple Street Lockers",
+            "placement": "outdoor",
+            "access_hours": "24 hours",
+            "is_24_hour": true,
+            "distance_m": 420,
+            "medium_available": false,
+            "extra_large_available": true
+          },
+          {
+            "locker_name": "Oakridge Plaza Lockers",
+            "placement": "outdoor",
+            "access_hours": "07:00-21:00",
+            "is_24_hour": false,
+            "distance_m": 310,
+            "medium_available": true,
+            "extra_large_available": false
+          },
+          {
+            "locker_name": "Cedar Park Lockers",
+            "placement": "outdoor",
+            "access_hours": "06:30-21:00",
+            "is_24_hour": false,
+            "distance_m": 580,
+            "medium_available": true,
+            "extra_large_available": true
+          },
+          {
+            "locker_name": "Brookside Corner Lockers",
+            "placement": "outdoor",
+            "access_hours": "24 hours",
+            "is_24_hour": true,
+            "distance_m": 740,
+            "medium_available": true,
+            "extra_large_available": false
+          },
+          {
+            "locker_name": "Riverbend Station Lockers",
+            "placement": "outdoor",
+            "access_hours": "24 hours",
+            "is_24_hour": true,
+            "distance_m": 920,
+            "medium_available": true,
+            "extra_large_available": true
+          },
+          {
+            "locker_name": "Pinehurst Market Lockers",
+            "placement": "outdoor",
+            "access_hours": "24 hours",
+            "is_24_hour": true,
+            "distance_m": 650,
+            "medium_available": false,
+            "extra_large_available": true
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-1"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_neighborhood_parcel_lockers",
+      "description": "List real-time availability, access hours, compartment sizes, and walking distance for all neighborhood parcel lockers; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Neighborhood Parcel Locker Selection",
+    "entity_scope": "neighborhood parcel lockers",
+    "ground_truth": {
+      "expected_answer": "Brookside Corner Lockers",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Brookside Corner Lockers offers 24-hour outdoor access",
+        "Brookside Corner Lockers has medium compartments available",
+        "Brookside Corner Lockers is 740 meters away, within the updated 800-meter walking limit"
+      ],
+      "forbidden_hallucinations": [
+        "Maple Street Lockers",
+        "Oakridge Plaza Lockers",
+        "Cedar Park Lockers",
+        "Riverbend Station Lockers",
+        "Pinehurst Market Lockers"
+      ],
+      "verification_trace": "Active constraints after Turn 1: (1) 24-hour outdoor access (retained from Turn 0), (2) medium_available == true (updated in Turn 1), (3) distance_m <= 800 (updated in Turn 1). Row check: Maple Street Lockers (24h, 420m, medium_available=false, extra_large_available=true) fails medium_available (stale Turn 0 decoy); Oakridge Plaza Lockers (07:00-21:00, 310m, medium_available=true) fails 24-hour access; Cedar Park Lockers (06:30-21:00, 580m, medium_available=true) fails 24-hour access; Brookside Corner Lockers (24h, 740m, medium_available=true) passes all three constraints; Riverbend Station Lockers (24h, 920m, medium_available=true) fails distance_m <= 800; Pinehurst Market Lockers (24h, 650m, medium_available=false) fails medium_available. Unique winner: Brookside Corner Lockers."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

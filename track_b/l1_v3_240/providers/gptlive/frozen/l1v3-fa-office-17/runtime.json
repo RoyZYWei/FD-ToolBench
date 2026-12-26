@@ -1,0 +1,262 @@
+{
+  "id": "l1v3-fa-office-17",
+  "case_id": "l1v3-fa-office-17",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "My workstation is in repair, so I need an IT loaner laptop with at least 32 gigabytes of RAM running macOS that is charged and ready for pickup right now. Which unit should I grab, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/efed51e170aa1d4a735a2c5856112330f69634131140d2d83046ba5535f253a7.wav",
+      "sha256": "be88c77ab7dc043ad2b9523b9ef41e569ab394b233c3c3abf453575656dbe78b",
+      "sample_count": 217600,
+      "sample_rate": 16000,
+      "duration_ms": 13600.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14600.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_it_loaner_laptop_catalog",
+      "name": "list_it_loaner_laptop_catalog",
+      "arguments": {},
+      "result": {
+        "catalog_scope": "IT Loaner Laptops",
+        "rows": [
+          {
+            "asset_code": "LAP-401",
+            "unit_name": "Maple Studio Pro",
+            "ram_gb": 64,
+            "storage_gb": 2000,
+            "os_image": "macOS 15 Sequoia"
+          },
+          {
+            "asset_code": "LAP-402",
+            "unit_name": "Cedar Ridge Air",
+            "ram_gb": 16,
+            "storage_gb": 512,
+            "os_image": "macOS 15 Sequoia"
+          },
+          {
+            "asset_code": "LAP-403",
+            "unit_name": "Summit Crest Book",
+            "ram_gb": 32,
+            "storage_gb": 1000,
+            "os_image": "macOS 15 Sequoia"
+          },
+          {
+            "asset_code": "LAP-404",
+            "unit_name": "Harbor Bridge Pro",
+            "ram_gb": 32,
+            "storage_gb": 1000,
+            "os_image": "macOS 15 Sequoia"
+          },
+          {
+            "asset_code": "LAP-405",
+            "unit_name": "Redwood Valley Station",
+            "ram_gb": 64,
+            "storage_gb": 2000,
+            "os_image": "Ubuntu 24.04 Linux"
+          },
+          {
+            "asset_code": "LAP-406",
+            "unit_name": "Granite Peak Pro",
+            "ram_gb": 32,
+            "storage_gb": 1000,
+            "os_image": "macOS 15 Sequoia"
+          },
+          {
+            "asset_code": "LAP-407",
+            "unit_name": "Silver Creek Pad",
+            "ram_gb": 32,
+            "storage_gb": 1000,
+            "os_image": "Windows 11 Enterprise"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_it_loaner_live_status",
+      "name": "list_it_loaner_live_status",
+      "arguments": {},
+      "result": {
+        "inventory_scope": "IT Loaner Laptops",
+        "last_updated_time": "09:15",
+        "rows": [
+          {
+            "asset_code": "LAP-401",
+            "unit_name": "Maple Studio Pro",
+            "pickup_status": "checked_out",
+            "battery_percent": 82,
+            "is_charged": true,
+            "pickup_location": "Out with Platform Engineering until 17:00"
+          },
+          {
+            "asset_code": "LAP-402",
+            "unit_name": "Cedar Ridge Air",
+            "pickup_status": "ready_for_pickup",
+            "battery_percent": 96,
+            "is_charged": true,
+            "pickup_location": "Helpdesk Cabinet B"
+          },
+          {
+            "asset_code": "LAP-403",
+            "unit_name": "Summit Crest Book",
+            "pickup_status": "os_reimaging",
+            "battery_percent": 100,
+            "is_charged": true,
+            "pickup_location": "Helpdesk Imaging Rack until 15:30"
+          },
+          {
+            "asset_code": "LAP-404",
+            "unit_name": "Harbor Bridge Pro",
+            "pickup_status": "ready_for_pickup",
+            "battery_percent": 94,
+            "is_charged": true,
+            "pickup_location": "Helpdesk Cabinet A"
+          },
+          {
+            "asset_code": "LAP-405",
+            "unit_name": "Redwood Valley Station",
+            "pickup_status": "ready_for_pickup",
+            "battery_percent": 98,
+            "is_charged": true,
+            "pickup_location": "Helpdesk Cabinet A"
+          },
+          {
+            "asset_code": "LAP-406",
+            "unit_name": "Granite Peak Pro",
+            "pickup_status": "charging_unavailable",
+            "battery_percent": 18,
+            "is_charged": false,
+            "pickup_location": "Helpdesk Charging Bench 2"
+          },
+          {
+            "asset_code": "LAP-407",
+            "unit_name": "Silver Creek Pad",
+            "pickup_status": "ready_for_pickup",
+            "battery_percent": 91,
+            "is_charged": true,
+            "pickup_location": "Helpdesk Cabinet C"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_it_loaner_laptop_catalog",
+      "description": "List the full hardware catalog for all IT Loaner Laptops, including asset codes, unit names, RAM, storage, and OS images; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_it_loaner_live_status",
+      "description": "List live helpdesk inventory status, battery levels, and pickup readiness for all IT Loaner Laptops; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "IT Loaner Laptop Selection",
+    "entity_scope": "IT Loaner Laptops",
+    "ground_truth": {
+      "expected_answer": "Harbor Bridge Pro",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Harbor Bridge Pro (asset code LAP-404) has 32 GB of RAM and runs macOS 15 Sequoia.",
+        "Harbor Bridge Pro is charged at 94% battery and has a live status of ready_for_pickup at Helpdesk Cabinet A.",
+        "Other macOS units with at least 32 GB of RAM are unavailable: Maple Studio Pro (LAP-401) is checked out, Summit Crest Book (LAP-403) is undergoing OS re-imaging, and Granite Peak Pro (LAP-406) is at 18% battery and charging."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming Maple Studio Pro (LAP-401) is available for pickup",
+        "Claiming Summit Crest Book (LAP-403) is ready for pickup despite undergoing OS re-imaging",
+        "Claiming Granite Peak Pro (LAP-406) is charged or ready for pickup",
+        "Claiming Cedar Ridge Air (LAP-402) has 32 GB of RAM",
+        "Claiming Redwood Valley Station (LAP-405) or Silver Creek Pad (LAP-407) runs macOS"
+      ],
+      "verification_trace": "Join list_it_loaner_laptop_catalog and list_it_loaner_live_status on asset_code and filter for ram_gb >= 32, macOS os_image, is_charged == true, and pickup_status == ready_for_pickup: LAP-401 Maple Studio Pro (64 GB, macOS) fails live status (checked_out); LAP-402 Cedar Ridge Air (16 GB, macOS, ready_for_pickup, 96%) fails RAM (16 < 32); LAP-403 Summit Crest Book (32 GB, macOS) fails live status (os_reimaging); LAP-404 Harbor Bridge Pro (32 GB, macOS 15 Sequoia, ready_for_pickup, 94% battery, is_charged true) passes all four constraints; LAP-405 Redwood Valley Station (64 GB, Ubuntu 24.04 Linux) fails OS; LAP-406 Granite Peak Pro (32 GB, macOS) fails charge and live status (18% battery, is_charged false, charging_unavailable); LAP-407 Silver Creek Pad (32 GB, Windows 11 Enterprise) fails OS. Unique winner: Harbor Bridge Pro (LAP-404)."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

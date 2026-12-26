@@ -1,0 +1,27 @@
+{
+  "name": "cancel_transfer",
+  "domain": "finance",
+  "description": "Reverse a transfer between the user's own accounts made in this session.",
+  "args": [
+    {
+      "name": "transfer_id",
+      "type": "str",
+      "required": true,
+      "doc": "transfer_id returned by transfer_money",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "transfer_id": "str",
+    "reversed": "bool",
+    "new_balances": "dict"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "transfer_money"
+  ],
+  "x_latency_s": 0.6
+}

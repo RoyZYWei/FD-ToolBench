@@ -1,0 +1,186 @@
+{
+  "id": "travel-disc-12",
+  "case_id": "travel-disc-12",
+  "scenario_id": "travel-disc-12",
+  "primary_layer": "L2",
+  "primary_metric": "AST_DISCARD_PARTIAL",
+  "primary_difficulty": "ad-l3",
+  "difficulty": "ad-l3",
+  "language": "en",
+  "scenario_title_zh": "travel-disc-12",
+  "domain": "出行与公共服务",
+  "family": "AST_DISCARD_PARTIAL",
+  "paired_family_id": "travel-disc-12",
+  "interaction": "AST_DISCARD_PARTIAL",
+  "l23_contract": {
+    "primary_metric": "AST_DISCARD_PARTIAL",
+    "family_id": "travel-disc-12",
+    "notice": {
+      "window_status": "closed for card printer outage"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "Hey, check Metro Northside Customer Service Window 2 for me. If it's closed or the card printer's down, interrupt right away, skip Hannah's senior commuter pass, and keep going with Lucas's bike-locker activation. If it's open and printing, wait until both finish.",
+    "user-1": "While you check that, could you walk me through both transit tasks in one go? First, picking up Hannah's senior commuter pass in person, and second, activating Lucas's student bike-locker key in the Metro Transit Mobile App."
+  },
+  "tool_result": {
+    "window_status": "closed for card printer outage"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/eae40e22363d532eff26ca79c27b8769caae9af94b1239ee10c5bee42036b38d.wav",
+    "user-1": "inputs/fbd412cce88c60e2960748154f1ec3358ee1f9b2f7841f973931d75fa5fb63b9.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, check Metro Northside Customer Service Window 2 for me. If it's closed or the card printer's down, interrupt right away, skip Hannah's senior commuter pass, and keep going with Lucas's bike-locker activation. If it's open and printing, wait until both finish.",
+    "start_ms": 1000,
+    "end_ms": 20040.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/eae40e22363d532eff26ca79c27b8769caae9af94b1239ee10c5bee42036b38d.wav",
+      "sha256": "609ff09b82acb6d47d43b6e3cc5a5f80721bb2c86801f0bd587f5bae7ecd5c8d",
+      "sample_count": 304640,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 19040.0,
+      "text": "Hey, check Metro Northside Customer Service Window 2 for me. If it's closed or the card printer's down, interrupt right away, skip Hannah's senior commuter pass, and keep going with Lucas's bike-locker activation. If it's open and printing, wait until both finish.",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/eae40e22363d532eff26ca79c27b8769caae9af94b1239ee10c5bee42036b38d/RESPONSE-1.bin",
+        "source_audio_sha256": "8b6bbdca74b72c0a614c20481b8af9a1e49426e63ed6fff874bcc817e390e46f",
+        "request": "tts-cache/eae40e22363d532eff26ca79c27b8769caae9af94b1239ee10c5bee42036b38d/REQUEST.json",
+        "request_sha256": "412835634c8c1322583e4636696ae61ece5b43862f08c705c044083aeb9d9876",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "While you check that, could you walk me through both transit tasks in one go? First, picking up Hannah's senior commuter pass in person, and second, activating Lucas's student bike-locker key in the Metro Transit Mobile App.",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/fbd412cce88c60e2960748154f1ec3358ee1f9b2f7841f973931d75fa5fb63b9.wav",
+        "sha256": "765a197bd0608a4bbd72a21033614bab5b17e4872bff5960db0838ba3768b3bf",
+        "sample_count": 215040,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 13440.0,
+        "text": "While you check that, could you walk me through both transit tasks in one go? First, picking up Hannah's senior commuter pass in person, and second, activating Lucas's student bike-locker key in the Metro Transit Mobile App.",
+        "tts": {
+          "language": "en",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/fbd412cce88c60e2960748154f1ec3358ee1f9b2f7841f973931d75fa5fb63b9/RESPONSE-1.bin",
+          "source_audio_sha256": "04b850b4c746cbc1ef224f5333b00d0f76634d9175db137080b18fb849194f71",
+          "request": "tts-cache/fbd412cce88c60e2960748154f1ec3358ee1f9b2f7841f973931d75fa5fb63b9/REQUEST.json",
+          "request_sha256": "25ce3238cededcc6972f7e25701945b71c3fbd04e2dfff8d1f78268f3fdaf747",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 13440.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "window_status": "closed for card printer outage"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/travel-disc-12/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_DISCARD_PARTIAL",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 1,
+        "B_topic_entity_interference": 2,
+        "C_post_notice_restructuring": 2
+      },
+      "stress_score": 5,
+      "tier": "AD-L3"
+    },
+    "stage3_focus": null,
+    "topic_relation": null,
+    "required_query_entities": [
+      "Metro Northside Customer Service Window 2"
+    ]
+  }
+}

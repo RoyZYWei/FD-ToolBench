@@ -1,0 +1,498 @@
+{
+  "contacts": [
+    {
+      "contact_id": "CNT-01",
+      "name": "Claire Blake",
+      "relation": "wife",
+      "phone": "206-555-0144",
+      "email": "claire.blake@example.com",
+      "favorite": true
+    },
+    {
+      "contact_id": "CNT-02",
+      "name": "Marcus Chen",
+      "relation": "colleague",
+      "company": "NorthPeak",
+      "phone": "206-555-0177",
+      "email": "marcus.chen@northpeak.example",
+      "favorite": true
+    },
+    {
+      "contact_id": "CNT-03",
+      "name": "Priya Nair",
+      "relation": "friend",
+      "phone": "206-555-0163",
+      "email": "priya.nair@example.com",
+      "favorite": true
+    },
+    {
+      "contact_id": "CNT-04",
+      "name": "Owen Blake",
+      "relation": "brother",
+      "phone": "206-555-0191",
+      "email": "owen.blake@example.com",
+      "favorite": true
+    },
+    {
+      "contact_id": "CNT-05",
+      "name": "Dr. Hannah Patel",
+      "relation": "dentist",
+      "company": "Belltown Dental",
+      "phone": "206-555-0129",
+      "email": "office@belltowndental.example",
+      "favorite": false
+    },
+    {
+      "contact_id": "CNT-06",
+      "name": "Samir Haddad",
+      "relation": "landlord",
+      "company": "Rainier Properties",
+      "phone": "206-555-0158",
+      "email": "samir@rainierprops.example",
+      "favorite": false
+    },
+    {
+      "contact_id": "CNT-07",
+      "name": "Elena Ortiz",
+      "relation": "client",
+      "company": "Studio Nine",
+      "phone": "206-555-0136",
+      "email": "elena.ortiz@studio9.example",
+      "favorite": false
+    },
+    {
+      "contact_id": "CNT-08",
+      "name": "Leo Blake",
+      "relation": "son",
+      "phone": "206-555-0115",
+      "email": "leo.blake@example.com",
+      "favorite": true
+    },
+    {
+      "contact_id": "CNT-09",
+      "name": "Noah Brooks",
+      "relation": "neighbor",
+      "phone": "206-555-0188",
+      "email": "noah.brooks@example.com",
+      "favorite": false
+    }
+  ],
+  "incoming_messages": [
+    {
+      "msg_id": "IN-901",
+      "sender": "Claire Blake",
+      "time": "May 14, 9:45 AM",
+      "unread": true,
+      "body": "Can you pick up sourdough and oat milk before dinner tonight? Also my flight home lands at 6:15 PM on May 16."
+    },
+    {
+      "msg_id": "IN-902",
+      "sender": "Marcus Chen",
+      "time": "May 14, 10:05 AM",
+      "unread": true,
+      "body": "Q3 roadmap review has to move off Friday May 15 at 2:00 PM — can we push it to Monday May 18 at 9:30 AM?"
+    },
+    {
+      "msg_id": "IN-903",
+      "sender": "Priya Nair",
+      "time": "May 13, 7:30 PM",
+      "unread": false,
+      "body": "Thanks for booking the ferry tickets! My share is $48, feel free to request or settle after our Saturday run."
+    },
+    {
+      "msg_id": "IN-904",
+      "sender": "Samir Haddad",
+      "time": "May 13, 3:10 PM",
+      "unread": true,
+      "body": "Plumber is confirmed for May 19 at 1:00 PM at 418 Pinehurst Way. Please confirm by email."
+    }
+  ],
+  "sent_sms": [],
+  "sent_emails": [],
+  "placed_calls": [],
+  "call_forwarding": {
+    "enabled": false,
+    "forward_to": null
+  },
+  "do_not_disturb": {
+    "enabled": false,
+    "duration_minutes": null,
+    "allow_favorites": true
+  },
+  "calendar_events": [
+    {
+      "event_id": "EVT-201",
+      "title": "Product Sync",
+      "date": "2026-05-14",
+      "start_time": "14:00",
+      "duration_minutes": 45,
+      "attendee": "Marcus Chen",
+      "location": "Room 18B"
+    },
+    {
+      "event_id": "EVT-202",
+      "title": "Dental Cleaning",
+      "date": "2026-05-15",
+      "start_time": "10:30",
+      "duration_minutes": 60,
+      "attendee": "Dr. Hannah Patel",
+      "location": "Belltown Dental"
+    },
+    {
+      "event_id": "EVT-203",
+      "title": "Q3 Roadmap Review",
+      "date": "2026-05-15",
+      "start_time": "14:00",
+      "duration_minutes": 60,
+      "attendee": "Marcus Chen",
+      "location": "1201 Third Ave"
+    },
+    {
+      "event_id": "EVT-204",
+      "title": "Client Design Walkthrough",
+      "date": "2026-05-16",
+      "start_time": "11:00",
+      "duration_minutes": 60,
+      "attendee": "Elena Ortiz",
+      "location": "Zoom"
+    },
+    {
+      "event_id": "EVT-205",
+      "title": "Lake Union 10K Run",
+      "date": "2026-05-16",
+      "start_time": "08:00",
+      "duration_minutes": 90,
+      "attendee": "Priya Nair",
+      "location": "Gas Works Park"
+    },
+    {
+      "event_id": "EVT-206",
+      "title": "Denver Kickoff Dinner",
+      "date": "2026-05-18",
+      "start_time": "19:00",
+      "duration_minutes": 90,
+      "attendee": "Elena Ortiz",
+      "location": "Union Station"
+    }
+  ],
+  "alarms": [
+    {
+      "alarm_id": "ALM-001",
+      "time": "07:00",
+      "label": "Weekday Wakeup",
+      "repeat_days": "weekdays"
+    }
+  ],
+  "timers": [],
+  "reminders": [
+    {
+      "reminder_id": "REM-001",
+      "title": "Submit expense receipts",
+      "due_date": "2026-05-15",
+      "due_time": "17:00",
+      "priority": "normal"
+    }
+  ],
+  "notes": [],
+  "accounts": {
+    "checking": 2840.5,
+    "savings": 9620.0,
+    "credit_card": -645.2
+  },
+  "transactions": [
+    {
+      "tx_id": "TX-501",
+      "account": "credit_card",
+      "date": "2026-05-13",
+      "merchant": "Blue Bottle Coffee",
+      "amount": 11.75,
+      "category": "dining"
+    },
+    {
+      "tx_id": "TX-502",
+      "account": "credit_card",
+      "date": "2026-05-13",
+      "merchant": "Skyline Electronics",
+      "amount": 289.0,
+      "category": "electronics",
+      "flagged": true
+    },
+    {
+      "tx_id": "TX-503",
+      "account": "checking",
+      "date": "2026-05-12",
+      "merchant": "Whole Foods Market",
+      "amount": 134.4,
+      "category": "groceries"
+    },
+    {
+      "tx_id": "TX-504",
+      "account": "credit_card",
+      "date": "2026-05-11",
+      "merchant": "Alaska Airlines",
+      "amount": 342.0,
+      "category": "travel"
+    },
+    {
+      "tx_id": "TX-505",
+      "account": "checking",
+      "date": "2026-05-10",
+      "merchant": "Cascade Gym",
+      "amount": 65.0,
+      "category": "fitness"
+    }
+  ],
+  "bills": [
+    {
+      "bill_id": "BILL-301",
+      "biller": "Seattle City Light",
+      "amount": 118.4,
+      "due_date": "2026-05-16",
+      "paid": false,
+      "autopay": false
+    },
+    {
+      "bill_id": "BILL-302",
+      "biller": "Wave Fiber Internet",
+      "amount": 75.0,
+      "due_date": "2026-05-18",
+      "paid": false,
+      "autopay": true
+    },
+    {
+      "bill_id": "BILL-303",
+      "biller": "Pacific Water Utility",
+      "amount": 54.25,
+      "due_date": "2026-05-20",
+      "paid": false,
+      "autopay": false
+    },
+    {
+      "bill_id": "BILL-304",
+      "biller": "Rainier Auto Insurance",
+      "amount": 162.0,
+      "due_date": "2026-05-22",
+      "paid": false,
+      "autopay": false
+    }
+  ],
+  "transfers": [],
+  "p2p_payments": [],
+  "bill_payments": [],
+  "cards": {
+    "CARD-VISA-4821": {
+      "card_id": "CARD-VISA-4821",
+      "label": "Sapphire Visa ending 4821",
+      "type": "credit",
+      "locked": false,
+      "status": "active"
+    },
+    "CARD-DEBIT-1190": {
+      "card_id": "CARD-DEBIT-1190",
+      "label": "Checking Debit ending 1190",
+      "type": "debit",
+      "locked": false,
+      "status": "active"
+    }
+  },
+  "card_replacements": [],
+  "products": [
+    {
+      "product_id": "PRD-101",
+      "name": "Anker 65W USB-C Travel Charger",
+      "price": 39.99,
+      "in_stock": true,
+      "rating": 4.8
+    },
+    {
+      "product_id": "PRD-102",
+      "name": "Sony WH-1000XM6 Noise-Canceling Headphones",
+      "price": 349.0,
+      "in_stock": true,
+      "rating": 4.9
+    },
+    {
+      "product_id": "PRD-103",
+      "name": "Hydro Flask 32oz Trail Bottle",
+      "price": 44.5,
+      "in_stock": true,
+      "rating": 4.7
+    },
+    {
+      "product_id": "PRD-104",
+      "name": "Peak Design Tech Pouch",
+      "price": 59.95,
+      "in_stock": false,
+      "rating": 4.8
+    },
+    {
+      "product_id": "PRD-105",
+      "name": "Merino Wool Running Socks 3-Pack",
+      "price": 28.0,
+      "in_stock": true,
+      "rating": 4.6
+    },
+    {
+      "product_id": "PRD-106",
+      "name": "MagSafe Slim Wallet Stand",
+      "price": 34.0,
+      "in_stock": true,
+      "rating": 4.5
+    },
+    {
+      "product_id": "PRD-107",
+      "name": "Portable Espresso Press",
+      "price": 68.0,
+      "in_stock": true,
+      "rating": 4.7
+    },
+    {
+      "product_id": "PRD-108",
+      "name": "Bluetooth Luggage Tracker 2-Pack",
+      "price": 49.0,
+      "in_stock": true,
+      "rating": 4.6
+    }
+  ],
+  "cart": [],
+  "orders": [
+    {
+      "order_id": "ORD-4102",
+      "item": "Merino Running Vest",
+      "product_id": "PRD-209",
+      "total_usd": 92.0,
+      "status": "delivered",
+      "delivered_date": "2026-05-10"
+    },
+    {
+      "order_id": "ORD-4118",
+      "item": "USB-C Docking Hub",
+      "product_id": "PRD-215",
+      "total_usd": 79.0,
+      "status": "in_transit",
+      "eta_date": "2026-05-16"
+    },
+    {
+      "order_id": "ORD-4125",
+      "item": "Espresso Beans 2lb Bag",
+      "product_id": "PRD-220",
+      "total_usd": 36.5,
+      "status": "processing",
+      "eta_date": "2026-05-18"
+    },
+    {
+      "order_id": "ORD-4130",
+      "item": "Ceramic Pour-Over Dripper",
+      "product_id": "PRD-204",
+      "total_usd": 42.0,
+      "status": "delivered",
+      "delivered_date": "2026-04-01"
+    }
+  ],
+  "returns": [],
+  "flights": [
+    {
+      "booking_id": "FLT-882",
+      "flight_no": "AS-210",
+      "origin": "SEA",
+      "destination": "DEN",
+      "date": "2026-05-18",
+      "departure": "11:20",
+      "seat": "14C",
+      "fare_usd": 245.0,
+      "status": "confirmed"
+    },
+    {
+      "booking_id": "FLT-914",
+      "flight_no": "AS-519",
+      "origin": "DEN",
+      "destination": "SEA",
+      "date": "2026-05-21",
+      "departure": "18:40",
+      "seat": "11A",
+      "fare_usd": 230.0,
+      "status": "confirmed"
+    }
+  ],
+  "flight_catalog": [
+    {
+      "flight_id": "AS-104",
+      "origin": "SEA",
+      "destination": "DEN",
+      "date": "2026-05-18",
+      "departure": "07:15",
+      "arrival": "10:55",
+      "fare_usd": 215.0,
+      "nonstop": true
+    },
+    {
+      "flight_id": "AS-412",
+      "origin": "SEA",
+      "destination": "DEN",
+      "date": "2026-05-18",
+      "departure": "15:40",
+      "arrival": "19:20",
+      "fare_usd": 195.0,
+      "nonstop": true
+    },
+    {
+      "flight_id": "UA-608",
+      "origin": "SEA",
+      "destination": "DEN",
+      "date": "2026-05-18",
+      "departure": "17:10",
+      "arrival": "20:50",
+      "fare_usd": 280.0,
+      "nonstop": true
+    },
+    {
+      "flight_id": "AS-309",
+      "origin": "SEA",
+      "destination": "DEN",
+      "date": "2026-05-19",
+      "departure": "08:30",
+      "arrival": "12:10",
+      "fare_usd": 205.0,
+      "nonstop": true
+    },
+    {
+      "flight_id": "AS-722",
+      "origin": "DEN",
+      "destination": "SEA",
+      "date": "2026-05-21",
+      "departure": "14:15",
+      "arrival": "16:05",
+      "fare_usd": 210.0,
+      "nonstop": true
+    },
+    {
+      "flight_id": "DL-845",
+      "origin": "SEA",
+      "destination": "SFO",
+      "date": "2026-05-22",
+      "departure": "09:00",
+      "arrival": "11:10",
+      "fare_usd": 158.0,
+      "nonstop": true
+    }
+  ],
+  "hotels": [
+    {
+      "booking_id": "HTL-305",
+      "hotel_name": "Capitol Hill Suites Denver",
+      "check_in": "2026-05-18",
+      "check_out": "2026-05-21",
+      "room_type": "queen_standard",
+      "rate_per_night": 189.0,
+      "refundable_until": "2026-05-16",
+      "status": "confirmed"
+    }
+  ],
+  "rideshares": [],
+  "audio_player": {
+    "playing": false,
+    "query": null,
+    "media_type": null,
+    "output_device": "earbuds"
+  }
+}

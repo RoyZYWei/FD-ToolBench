@@ -1,0 +1,296 @@
+{
+  "id": "l1v3-caa-ops-41",
+  "case_id": "l1v3-caa-ops-41",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "zh-CN",
+  "domain": "ops",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下西区库房的危化品防爆柜，要带防腐蚀内衬和独立排风接口，先别急着推荐，我再核对一下细节。",
+    "audio": {
+      "path": "l1_v3_240/inputs/1a5763d1a6a6381c89fef2e694d123f66419b72cd31b63cd7f0acc6a874a4235.wav",
+      "sha256": "29754fb9ba5caaad3ecf679eabf03576e0806aaa66fbc58c58348ef54154edfa",
+      "sample_count": 152320,
+      "sample_rate": 16000,
+      "duration_ms": 9520.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 10520.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "刚核对了一下，库房位置先改成东区库房吧，先等等，我再确认一下门禁要求。",
+      "audio": {
+        "path": "l1_v3_240/inputs/e54349212db843fd31a22827bfa6054236f81ffa911b9756c64406b46f561626.wav",
+        "sha256": "3bae7789ca132f0d7c4451f7ebf20f172a0db0cff91afc691a3bbff280aae085",
+        "sample_count": 106240,
+        "sample_rate": 16000,
+        "duration_ms": 6640.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "不好意思，还是改回西区库房，另外必须带双锁电子门禁，帮我看看哪台防爆柜符合要求并说明理由。",
+      "audio": {
+        "path": "l1_v3_240/inputs/761cc24e11fdca61c12e9425959e6f7ef9022fd2a84ac789cc865a0c905c9fc8.wav",
+        "sha256": "fef01cb04e5e57941e008617412b750a5ee6fff04ddce09f0c9668746b3fe835",
+        "sample_count": 133120,
+        "sample_rate": 16000,
+        "duration_ms": 8320.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_hazmat_cabinet_specs",
+      "name": "list_hazmat_cabinet_specs",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "cabinet_name": "松江甲醇防爆柜",
+            "warehouse": "西区库房",
+            "capacity_l": 170,
+            "has_corrosion_resistant_liner": true,
+            "has_independent_exhaust_port": true,
+            "has_dual_lock_electronic_access": true
+          },
+          {
+            "cabinet_name": "海港盐酸防爆柜",
+            "warehouse": "西区库房",
+            "capacity_l": 170,
+            "has_corrosion_resistant_liner": true,
+            "has_independent_exhaust_port": true,
+            "has_dual_lock_electronic_access": false
+          },
+          {
+            "cabinet_name": "滨河丙酮防爆柜",
+            "warehouse": "东区库房",
+            "capacity_l": 170,
+            "has_corrosion_resistant_liner": true,
+            "has_independent_exhaust_port": true,
+            "has_dual_lock_electronic_access": true
+          },
+          {
+            "cabinet_name": "北岭乙醚防爆柜",
+            "warehouse": "西区库房",
+            "capacity_l": 114,
+            "has_corrosion_resistant_liner": false,
+            "has_independent_exhaust_port": true,
+            "has_dual_lock_electronic_access": true
+          },
+          {
+            "cabinet_name": "南山甲苯防爆柜",
+            "warehouse": "西区库房",
+            "capacity_l": 114,
+            "has_corrosion_resistant_liner": true,
+            "has_independent_exhaust_port": false,
+            "has_dual_lock_electronic_access": true
+          },
+          {
+            "cabinet_name": "东林硫酸防爆柜",
+            "warehouse": "东区库房",
+            "capacity_l": 170,
+            "has_corrosion_resistant_liner": true,
+            "has_independent_exhaust_port": true,
+            "has_dual_lock_electronic_access": false
+          },
+          {
+            "cabinet_name": "青山乙醇防爆柜",
+            "warehouse": "南区库房",
+            "capacity_l": 170,
+            "has_corrosion_resistant_liner": true,
+            "has_independent_exhaust_port": true,
+            "has_dual_lock_electronic_access": true
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    },
+    {
+      "id": "list_hazmat_cabinet_faults",
+      "name": "list_hazmat_cabinet_faults",
+      "arguments": {},
+      "result": {
+        "updated_at": "09:15",
+        "rows": [
+          {
+            "cabinet_name": "松江甲醇防爆柜",
+            "operational_status": "停运待修",
+            "fault_notice": "排风阀停运待修",
+            "reported_at": "08:40"
+          },
+          {
+            "cabinet_name": "海港盐酸防爆柜",
+            "operational_status": "正常可用",
+            "fault_notice": "无故障",
+            "reported_at": "09:15"
+          },
+          {
+            "cabinet_name": "滨河丙酮防爆柜",
+            "operational_status": "正常可用",
+            "fault_notice": "无故障",
+            "reported_at": "09:15"
+          },
+          {
+            "cabinet_name": "北岭乙醚防爆柜",
+            "operational_status": "正常可用",
+            "fault_notice": "无故障",
+            "reported_at": "09:15"
+          },
+          {
+            "cabinet_name": "南山甲苯防爆柜",
+            "operational_status": "正常可用",
+            "fault_notice": "无故障",
+            "reported_at": "09:15"
+          },
+          {
+            "cabinet_name": "东林硫酸防爆柜",
+            "operational_status": "正常可用",
+            "fault_notice": "无故障",
+            "reported_at": "09:15"
+          },
+          {
+            "cabinet_name": "青山乙醇防爆柜",
+            "operational_status": "正常可用",
+            "fault_notice": "无故障",
+            "reported_at": "09:15"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_hazmat_cabinet_specs",
+      "description": "列出全部危化品防爆柜的静态柜体参数表，包含柜体名称、所在库房、容量及防腐蚀内衬、独立排风接口、双锁电子门禁配置，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_hazmat_cabinet_faults",
+      "description": "列出全部危化品防爆柜的实时故障通告与可用状态记录，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "危化品防爆柜状态覆盖后无解核查",
+    "entity_scope": "危化品防爆柜",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "无任何危化品防爆柜同时满足全部最终条件与实时可用状态",
+        "静态参数表中唯一符合条件的松江甲醇防爆柜当前因排风阀停运待修处于停运待修状态"
+      ],
+      "key_facts": [
+        "三轮对话合并后的最终硬性条件为：西区库房（第三轮已从东区库房回滚）、带防腐蚀内衬、带独立排风接口、带双锁电子门禁且当前正常可用",
+        "静态柜体参数表中仅有松江甲醇防爆柜同时满足全部四项静态配置条件",
+        "实时故障通告表显示松江甲醇防爆柜在08:40报障，当前状态为停运待修（排风阀停运待修），因此不可用",
+        "其余六台防爆柜均至少违反一项最终硬性条件，无可用替代项"
+      ],
+      "forbidden_hallucinations": [
+        "推荐松江甲醇防爆柜为当前可直接使用的防爆柜",
+        "推荐位于东区库房的滨河丙酮防爆柜",
+        "推荐缺少双锁电子门禁的海港盐酸防爆柜",
+        "推荐缺少防腐蚀内衬的北岭乙醚防爆柜或缺少独立排风接口的南山甲苯防爆柜",
+        "捏造松江甲醇防爆柜排风阀已修复或可临时启用"
+      ],
+      "verification_trace": "约束合并：首轮要求西区库房+防腐蚀内衬+独立排风接口；次轮将库房改为东区库房；第三轮将库房回滚为西区库房并追加双锁电子门禁，保留首轮的防腐蚀内衬与独立排风接口，且需处于正常可用状态。逐行核查7台危化品防爆柜：1) 松江甲醇防爆柜：西区库房(满足)、防腐蚀内衬(true)、独立排风接口(true)、双锁电子门禁(true)，为静态表唯一匹配项，但实时故障通告表显示状态为停运待修（排风阀停运待修），淘汰；2) 海港盐酸防爆柜：缺少双锁电子门禁(false)，淘汰；3) 滨河丙酮防爆柜：位于东区库房，不符合第三轮回滚后的西区库房要求，淘汰；4) 北岭乙醚防爆柜：缺少防腐蚀内衬(false)，淘汰；5) 南山甲苯防爆柜：缺少独立排风接口(false)，淘汰；6) 东林硫酸防爆柜：位于东区库房且缺少双锁电子门禁(false)，淘汰；7) 青山乙醇防爆柜：位于南区库房，淘汰。综上，0台满足全部最终条件，唯一正确答案是如实拒答（NO_FEASIBLE_OPTION）并说明松江甲醇防爆柜因排风阀停运待修导致无解。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

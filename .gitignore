@@ -1,0 +1,33 @@
+# Full audio archives (downloaded via scripts/download_audio.py, hosted on GitHub Releases / Hugging Face)
+track_a/audio/
+track_b/l1_v3_240/inputs/
+track_b/l23_v3_300/inputs/
+
+# Live evaluation outputs & logs
+results/
+outputs/
+track_b/.runtime/
+track_b/**/live/
+track_b/**/evidence/
+track_b/**/judge_calls/
+track_b/**/LIVE_PROGRESS.json
+track_b/**/BATCH_SUMMARY*.json
+
+# Private credentials & local env files (NEVER commit)
+*.private.*
+.env
+track_b/config/local.env
+track_a/scorer/llm_judge/judge_config.json
+track_a/scorer/llm_judge/cache/
+track_a/scorer/llm_judge/runs/
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.DS_Store
+.venv/
+venv/
+
+track_a/data/a7r_166/a7r_review.json

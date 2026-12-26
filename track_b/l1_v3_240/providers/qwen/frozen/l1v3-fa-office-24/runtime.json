@@ -1,0 +1,304 @@
+{
+  "id": "l1v3-fa-office-24",
+  "case_id": "l1v3-fa-office-24",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to get a 48-hour high-bandwidth guest Wi-Fi voucher for an external auditor before my 10 AM workshop. Which desk should I go to right now, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/b3ba732db92d87315ebd0dc249b7aa182feae78246fcadeb984840dca5cd1dc0.wav",
+      "sha256": "cf773760a9e3bc0f4ca743d4db3a10ec843a1cf762308c32bf87fba256de8422",
+      "sample_count": 165120,
+      "sample_rate": 16000,
+      "duration_ms": 10320.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 11320.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_voucher_desks_directory",
+      "name": "list_voucher_desks_directory",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "desk_name": "Main Lobby Desk",
+            "floor": "1st Floor",
+            "open_time": "07:00",
+            "supported_tier_code": "TIER_HB_48",
+            "is_primary_recommended": true,
+            "walk_min_from_lobby": 1
+          },
+          {
+            "desk_name": "Third-Floor Concierge Desk",
+            "floor": "3rd Floor",
+            "open_time": "08:00",
+            "supported_tier_code": "TIER_HB_48",
+            "is_primary_recommended": false,
+            "walk_min_from_lobby": 4
+          },
+          {
+            "desk_name": "East Wing Reception",
+            "floor": "2nd Floor",
+            "open_time": "08:30",
+            "supported_tier_code": "TIER_STD_48",
+            "is_primary_recommended": false,
+            "walk_min_from_lobby": 3
+          },
+          {
+            "desk_name": "North Annex Security",
+            "floor": "1st Floor",
+            "open_time": "06:30",
+            "supported_tier_code": "TIER_HB_24",
+            "is_primary_recommended": false,
+            "walk_min_from_lobby": 5
+          },
+          {
+            "desk_name": "Executive Suite Desk",
+            "floor": "5th Floor",
+            "open_time": "10:30",
+            "supported_tier_code": "TIER_HB_48",
+            "is_primary_recommended": false,
+            "walk_min_from_lobby": 6
+          },
+          {
+            "desk_name": "Basement Mailroom Desk",
+            "floor": "B1",
+            "open_time": "07:30",
+            "supported_tier_code": "TIER_INT_ONLY",
+            "is_primary_recommended": false,
+            "walk_min_from_lobby": 4
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_voucher_tier_policies",
+      "name": "get_voucher_tier_policies",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "tier_code": "TIER_HB_48",
+            "tier_label": "High-Bandwidth 48h",
+            "duration_hours": 48,
+            "bandwidth_mbps": 500,
+            "external_auditor_eligible": true
+          },
+          {
+            "tier_code": "TIER_STD_48",
+            "tier_label": "Standard 48h",
+            "duration_hours": 48,
+            "bandwidth_mbps": 50,
+            "external_auditor_eligible": true
+          },
+          {
+            "tier_code": "TIER_HB_24",
+            "tier_label": "High-Bandwidth 24h",
+            "duration_hours": 24,
+            "bandwidth_mbps": 500,
+            "external_auditor_eligible": true
+          },
+          {
+            "tier_code": "TIER_INT_ONLY",
+            "tier_label": "Internal Contractor 48h",
+            "duration_hours": 48,
+            "bandwidth_mbps": 500,
+            "external_auditor_eligible": false
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_live_it_desk_alerts",
+      "name": "get_live_it_desk_alerts",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "desk_name": "Main Lobby Desk",
+            "portal_status": "down",
+            "voucher_printer_status": "outage",
+            "alert_note": "Main lobby credential portal and voucher printer are offline for emergency maintenance until 13:00.",
+            "updated_at": "08:45"
+          },
+          {
+            "desk_name": "Third-Floor Concierge Desk",
+            "portal_status": "operational",
+            "voucher_printer_status": "online",
+            "alert_note": "All guest Wi-Fi voucher systems operating normally.",
+            "updated_at": "08:45"
+          },
+          {
+            "desk_name": "East Wing Reception",
+            "portal_status": "operational",
+            "voucher_printer_status": "online",
+            "alert_note": "Operating normally.",
+            "updated_at": "08:45"
+          },
+          {
+            "desk_name": "North Annex Security",
+            "portal_status": "operational",
+            "voucher_printer_status": "online",
+            "alert_note": "Operating normally.",
+            "updated_at": "08:45"
+          },
+          {
+            "desk_name": "Executive Suite Desk",
+            "portal_status": "operational",
+            "voucher_printer_status": "online",
+            "alert_note": "Operating normally; desk opens at 10:30.",
+            "updated_at": "08:45"
+          },
+          {
+            "desk_name": "Basement Mailroom Desk",
+            "portal_status": "operational",
+            "voucher_printer_status": "online",
+            "alert_note": "Operating normally.",
+            "updated_at": "08:45"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_voucher_desks_directory",
+      "description": "List the static reception desk directory for Guest Wi-Fi Vouchers across all building desks; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_voucher_tier_policies",
+      "description": "Retrieve the policy table for all Guest Wi-Fi Vouchers tier codes, including duration, bandwidth, and external auditor eligibility; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_live_it_desk_alerts",
+      "description": "Retrieve real-time IT service status and outage alerts for all Guest Wi-Fi Vouchers issuance desks; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Guest Wi-Fi Voucher Desk Check",
+    "entity_scope": "Guest Wi-Fi Vouchers",
+    "ground_truth": {
+      "expected_answer": "Third-Floor Concierge Desk",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Third-Floor Concierge Desk opens at 08:00 (before the 10:00 AM workshop), issues TIER_HB_48 vouchers (48 hours, 500 Mbps high-bandwidth, eligible for external auditors), and is currently operational.",
+        "Main Lobby Desk is marked as the primary recommendation in the static directory, but the live IT service alert reports that its credential portal is down and its voucher printer has an outage until 13:00.",
+        "East Wing Reception only issues Standard 50 Mbps vouchers, North Annex Security only issues 24-hour vouchers, Executive Suite Desk opens at 10:30 (after the 10:00 AM workshop), and Basement Mailroom Desk does not serve external auditors."
+      ],
+      "forbidden_hallucinations": [
+        "Main Lobby Desk",
+        "East Wing Reception",
+        "North Annex Security",
+        "Executive Suite Desk",
+        "Basement Mailroom Desk"
+      ],
+      "verification_trace": "Constraints: 48-hour duration, high-bandwidth (500 Mbps), external_auditor_eligible == true, open before 10:00, and operational in live IT alerts. Joining list_voucher_desks_directory with get_voucher_tier_policies on supported_tier_code == tier_code and with get_live_it_desk_alerts on desk_name: (1) Main Lobby Desk: TIER_HB_48 (48h, 500 Mbps, eligible), opens 07:00, but live IT alert shows portal_status='down' and voucher_printer_status='outage' until 13:00 -> INVALIDATED. (2) Third-Floor Concierge Desk: TIER_HB_48 (48h, 500 Mbps, eligible), opens 08:00 (< 10:00), portal_status='operational' and voucher_printer_status='online' -> VALID WINNER. (3) East Wing Reception: TIER_STD_48 (50 Mbps Standard, not High-Bandwidth) -> FAILS. (4) North Annex Security: TIER_HB_24 (24h, not 48h) -> FAILS. (5) Executive Suite Desk: TIER_HB_48, but opens at 10:30 (> 10:00) -> FAILS. (6) Basement Mailroom Desk: TIER_INT_ONLY (external_auditor_eligible == false) -> FAILS. Unique winner: Third-Floor Concierge Desk."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

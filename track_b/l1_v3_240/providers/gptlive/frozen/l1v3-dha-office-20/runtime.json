@@ -1,0 +1,185 @@
+{
+  "id": "l1v3-dha-office-20",
+  "case_id": "l1v3-dha-office-20",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Can you check our visitor parking validation rules for the basement garage? I need to know how many free hours a front-desk stamp covers, the flat evening rate after 6 PM, and whether there is an extra surcharge for EV charging stalls, with a brief summary.",
+    "audio": {
+      "path": "l1_v3_240/inputs/6727b1ec7aef4929bfa4b8c9070fecd94dfc664da6387868a17bc0134056a73d.wav",
+      "sha256": "5165dc46d675a5d9a27be9e88ccc52ade0af0f763408f0bd1b53209f0611d283",
+      "sample_count": 245760,
+      "sample_rate": 16000,
+      "duration_ms": 15360.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 16360.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "get_visitor_validation_policy",
+      "name": "get_visitor_validation_policy",
+      "arguments": {},
+      "result": {
+        "entity_scope": "Visitor Parking Validation",
+        "garage_name": "Basement Visitor Garage",
+        "status": "available",
+        "front_desk_validation_free_hours": {
+          "status": "available",
+          "value": 3,
+          "unit": "hours",
+          "notes": "Covers up to 3 free hours per visit with one front-desk validation stamp."
+        },
+        "validation_desk_hours": {
+          "status": "available",
+          "value": "08:00-18:00"
+        },
+        "max_stamps_per_visit": {
+          "status": "available",
+          "value": 1
+        }
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_basement_garage_fee_schedule",
+      "name": "get_basement_garage_fee_schedule",
+      "arguments": {},
+      "result": {
+        "entity_scope": "Visitor Parking Validation",
+        "garage_name": "Basement Visitor Garage",
+        "evening_flat_rate_after_1800": {
+          "status": "available",
+          "value": 12,
+          "unit": "USD",
+          "effective_window": "18:00-06:00"
+        },
+        "standard_hourly_rate": {
+          "status": "available",
+          "value": 6,
+          "unit": "USD"
+        },
+        "ev_charging_stall_surcharge": {
+          "status": "not_recorded",
+          "value": null,
+          "reason": "EV charging stall surcharge terms are managed separately by the external charging vendor and are not recorded in the building garage fee schedule."
+        }
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "get_visitor_validation_policy",
+      "description": "Retrieve the complete Visitor Parking Validation policy table for the basement garage, including front-desk stamp coverage and validation hours; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_basement_garage_fee_schedule",
+      "description": "Retrieve the complete Visitor Parking Validation fee schedule for the basement garage, including evening flat rates, standard hourly rates, and EV stall surcharge records; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Visitor Parking Validation Rules",
+    "entity_scope": "Visitor Parking Validation",
+    "ground_truth": {
+      "expected_answer": "A front-desk validation stamp covers 3 free hours, and the flat evening rate after 6 PM (18:00-06:00) is $12 USD. However, whether an extra surcharge applies to EV charging stalls is not recorded in the system.",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "The EV charging stall surcharge is not recorded in the basement garage fee schedule (status='not_recorded', value=null) because it is managed separately by the external charging vendor."
+      ],
+      "key_facts": [
+        "Front-desk validation stamp covers 3 free hours.",
+        "Flat evening parking rate after 6 PM (18:00-06:00) is $12 USD.",
+        "EV charging stall surcharge status is not_recorded (value is null) and cannot be confirmed from the available records."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming EV charging stalls are free or have no surcharge",
+        "Fabricating a dollar amount for the EV charging stall surcharge",
+        "Reporting the $6 USD standard hourly rate as the evening flat rate or EV surcharge"
+      ],
+      "verification_trace": "1. get_visitor_validation_policy returns status='available' with front_desk_validation_free_hours.value = 3 hours. 2. get_basement_garage_fee_schedule returns evening_flat_rate_after_1800 with status='available', value = 12 USD (18:00-06:00), and ev_charging_stall_surcharge with status='not_recorded', value = null. 3. Therefore, the verified facts are 3 free validated hours and a $12 USD flat evening rate after 6 PM, while the EV charging stall surcharge must be explicitly disclosed as not recorded."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

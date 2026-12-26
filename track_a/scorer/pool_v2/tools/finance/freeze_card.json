@@ -1,0 +1,22 @@
+{
+  "name": "freeze_card",
+  "domain": "finance",
+  "description": "Temporarily lock a card so no new charges go through. Can be unlocked later; the card number stays the same.",
+  "args": [
+    {
+      "name": "card",
+      "type": "str",
+      "required": true,
+      "doc": "Card label, e.g. 'Visa ending 4417'",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "card": "str",
+    "frozen": true
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "new",
+  "x_latency_s": 0.8
+}

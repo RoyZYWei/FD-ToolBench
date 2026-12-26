@@ -1,0 +1,21 @@
+{
+  "name": "set_steering_wheel_heat",
+  "domain": "cabin_comfort",
+  "description": "Set the steering wheel heater level: 0 (off), 1 (low) or 2 (high).",
+  "args": [
+    {
+      "name": "level",
+      "type": "int",
+      "required": true,
+      "doc": "Steering wheel heat level: 0 (off), 1 (low), 2 (high)"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "steering_wheel_heat": "int"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.5,
+  "x_complexity": "standard"
+}

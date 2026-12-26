@@ -1,0 +1,26 @@
+{
+  "name": "delete_reminder",
+  "domain": "comms_calendar",
+  "description": "Delete a reminder.",
+  "args": [
+    {
+      "name": "reminder_id",
+      "type": "str",
+      "required": true,
+      "doc": "reminder_id returned by set_reminder",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "reminder_id": "str",
+    "deleted": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "set_reminder"
+  ],
+  "x_latency_s": 0.6
+}

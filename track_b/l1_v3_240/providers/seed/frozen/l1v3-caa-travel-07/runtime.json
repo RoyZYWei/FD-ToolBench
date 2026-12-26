@@ -1,0 +1,210 @@
+{
+  "id": "l1v3-caa-travel-07",
+  "case_id": "l1v3-caa-travel-07",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "zh-CN",
+  "domain": "travel",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我想订琼州海峡渡轮，车子需要甲板限高至少2.4米，上午10点前发船，而且要能上新能源车。先别急着推荐，我再核对一下细节。",
+    "audio": {
+      "path": "l1_v3_240/inputs/83be09acd21fb8175aa7776e7fe3ab1e0fa226abb2f4d325d8cbb84cab1a60b4.wav",
+      "sha256": "92b2cb48def875a3a3543f2391baeb607a637bb4ef681ee17b309b3202f00737",
+      "sample_count": 203520,
+      "sample_rate": 16000,
+      "duration_ms": 12720.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13720.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "刚和同伴商量了一下，早上可能赶不及，发船时间先改成下午2点以后吧。等一下，我再确认下车顶行李箱高度。",
+      "audio": {
+        "path": "l1_v3_240/inputs/158fb71bbfb2c0c82714934c31ebf67c64dedb01440816ac042be1b01176863a.wav",
+        "sha256": "d7808141fdde9e4ad82488ce11f4c4f971691d7537e79f8c7fb121fef35df175",
+        "sample_count": 149760,
+        "sample_rate": 16000,
+        "duration_ms": 9360.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "确认好了，我们决定还是早点走，发船时间改回上午10点前，不过车顶加了行李箱，限高得至少2.8米。帮我选个合适的班次，简单说下理由。",
+      "audio": {
+        "path": "l1_v3_240/inputs/60316e53dbddac135c126ba75a5f1cb07beb7f70d05bc5b081b792163108a2a4.wav",
+        "sha256": "c4f708fb9253e8091c93624965670b99e6b649e451a7a25e10ef5c37341fcb17",
+        "sample_count": 202240,
+        "sample_rate": 16000,
+        "duration_ms": 12640.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_qiongzhou_ferry_schedules",
+      "name": "list_qiongzhou_ferry_schedules",
+      "arguments": {},
+      "result": {
+        "route": "琼州海峡滚装渡轮",
+        "rows": [
+          {
+            "ferry_name": "海安港一号轮",
+            "departure_time": "08:30",
+            "deck_height_limit_m": 2.5,
+            "new_energy_vehicle_allowed": true,
+            "vehicle_ticket_cny": 415
+          },
+          {
+            "ferry_name": "徐闻北岸快船",
+            "departure_time": "14:40",
+            "deck_height_limit_m": 3.2,
+            "new_energy_vehicle_allowed": true,
+            "vehicle_ticket_cny": 410
+          },
+          {
+            "ferry_name": "新海港先锋号",
+            "departure_time": "09:10",
+            "deck_height_limit_m": 3.0,
+            "new_energy_vehicle_allowed": false,
+            "vehicle_ticket_cny": 398
+          },
+          {
+            "ferry_name": "秀英码头客滚轮",
+            "departure_time": "09:20",
+            "deck_height_limit_m": 3.1,
+            "new_energy_vehicle_allowed": true,
+            "vehicle_ticket_cny": 435
+          },
+          {
+            "ferry_name": "粤海铁三号渡轮",
+            "departure_time": "15:15",
+            "deck_height_limit_m": 2.4,
+            "new_energy_vehicle_allowed": true,
+            "vehicle_ticket_cny": 420
+          },
+          {
+            "ferry_name": "南港晨星滚装船",
+            "departure_time": "07:50",
+            "deck_height_limit_m": 2.6,
+            "new_energy_vehicle_allowed": true,
+            "vehicle_ticket_cny": 405
+          },
+          {
+            "ferry_name": "海峡明珠号",
+            "departure_time": "10:30",
+            "deck_height_limit_m": 3.4,
+            "new_energy_vehicle_allowed": true,
+            "vehicle_ticket_cny": 430
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_qiongzhou_ferry_schedules",
+      "description": "列出琼州海峡渡轮全部滚装船班次的发船时间、车辆甲板限高、新能源车准入及票价信息。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "海峡滚装渡轮车辆甲板预订",
+    "entity_scope": "琼州海峡渡轮",
+    "ground_truth": {
+      "expected_answer": "秀英码头客滚轮",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "秀英码头客滚轮发船时间为09:20，满足最终回滚后的上午10点前发船条件",
+        "秀英码头客滚轮车辆甲板限高3.1米，满足第三轮更新后的至少2.8米限高条件",
+        "秀英码头客滚轮支持新能源车上船，满足首轮保留的新能源车准入条件，车辆票价为435元"
+      ],
+      "forbidden_hallucinations": [
+        "推荐徐闻北岸快船（发船时间14:40，仍沿用第二轮已回滚的下午2点后约束）",
+        "推荐海安港一号轮或南港晨星滚装船（限高分别为2.5米和2.6米，仅满足旧约束2.4米而不满足2.8米）",
+        "推荐新海港先锋号（不支持新能源车上船，遗漏了首轮保留的新能源车约束）"
+      ],
+      "verification_trace": "最终生效的三项硬性约束为：（1）发船时间早于10:00（第一轮提出、第二轮改为14:00后、第三轮回滚为10:00前）；（2）甲板限高>=2.8米（第一轮为2.4米、第三轮提高至2.8米）；（3）支持新能源车上船（第一轮提出且全程保留）。逐行核验7条航次：1. 海安港一号轮（08:30满足，2.5米<2.8米淘汰，新能源车允许）；2. 徐闻北岸快船（14:40不早于10:00淘汰，3.2米满足，新能源车允许）；3. 新海港先锋号（09:10满足，3.0米满足，不支持新能源车淘汰）；4. 秀英码头客滚轮（09:20<10:00满足，3.1米>=2.8米满足，支持新能源车满足，唯一胜出）；5. 粤海铁三号渡轮（15:15淘汰，2.4米淘汰，新能源车允许）；6. 南港晨星滚装船（07:50满足，2.6米<2.8米淘汰，新能源车允许）；7. 海峡明珠号（10:30不早于10:00淘汰，3.4米满足，新能源车允许）。因此唯一符合全部最终条件的班次为秀英码头客滚轮。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

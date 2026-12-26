@@ -1,0 +1,224 @@
+{
+  "id": "l1v3-caa-ops-37",
+  "case_id": "l1v3-caa-ops-37",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "zh-CN",
+  "domain": "ops",
+  "interaction": "multi_turn",
+  "session_cap_s": 130,
+  "delivery_deadline_ms": 130000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下洁净室气闸间，要求洁净等级千级、物料推车通行宽度至少150厘米、班次选早班08:00到12:00。先别急着推荐，我再核对一下细节。",
+    "audio": {
+      "path": "l1_v3_240/inputs/69b17b6780551d956f067476c6fda96a27df68f7802364fbd9ec084485073b2a.wav",
+      "sha256": "33c1f7fab5dbac147ea9a6987e093b0075c5b5fb765ebd343e750021c0cd36e6",
+      "sample_count": 211200,
+      "sample_rate": 16000,
+      "duration_ms": 13200.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14200.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "刚接到排产调整，班次时段改到中班14:00到18:00，其他条件不变。先别推荐，我再确认下洁净等级。",
+      "audio": {
+        "path": "l1_v3_240/inputs/eb2ad05077bae92776dd52722fc0381290da6823d504b2dfd391ac20e57495fc.wav",
+        "sha256": "1f6ac11d69ca137a9a0e91dc7e3661921165e88a21f543791a610bcc42cf03ee",
+        "sample_count": 156160,
+        "sample_rate": 16000,
+        "duration_ms": 9760.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "确认好了，洁净等级要升级到百级，刚才改的中班时段和一开始定的推车宽度要求保持不变。现在帮我推荐合适的气闸间，并简述理由。",
+      "audio": {
+        "path": "l1_v3_240/inputs/b0de2bf904c7e94cfd072fd5e5b33bc5ba1cead3862ba61f5b3fdb64647207ef.wav",
+        "sha256": "b193dbf010028b1d4acdcf2dc558b01b70d8fbbd955240d73e172729bdb26443",
+        "sample_count": 211200,
+        "sample_rate": 16000,
+        "duration_ms": 13200.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_cleanroom_airlock_schedules",
+      "name": "list_cleanroom_airlock_schedules",
+      "arguments": {},
+      "result": {
+        "updated_at": "2026-12-09 09:30",
+        "rows": [
+          {
+            "airlock_name": "东区一号气闸间",
+            "cleanliness_grade": "千级",
+            "door_width_cm": 165,
+            "shift_name": "早班",
+            "shift_window": "08:00-12:00",
+            "purge_cycle_min": 6,
+            "status": "可用"
+          },
+          {
+            "airlock_name": "南翼物料缓冲间",
+            "cleanliness_grade": "千级",
+            "door_width_cm": 160,
+            "shift_name": "中班",
+            "shift_window": "14:00-18:00",
+            "purge_cycle_min": 5,
+            "status": "可用"
+          },
+          {
+            "airlock_name": "北楼精密气闸间",
+            "cleanliness_grade": "百级",
+            "door_width_cm": 155,
+            "shift_name": "早班",
+            "shift_window": "08:00-12:00",
+            "purge_cycle_min": 8,
+            "status": "可用"
+          },
+          {
+            "airlock_name": "西侧洁净通道口",
+            "cleanliness_grade": "百级",
+            "door_width_cm": 140,
+            "shift_name": "中班",
+            "shift_window": "14:00-18:00",
+            "purge_cycle_min": 7,
+            "status": "可用"
+          },
+          {
+            "airlock_name": "中庭无菌传递间",
+            "cleanliness_grade": "百级",
+            "door_width_cm": 160,
+            "shift_name": "中班",
+            "shift_window": "14:00-18:00",
+            "purge_cycle_min": 7,
+            "status": "可用"
+          },
+          {
+            "airlock_name": "研发楼双门气闸",
+            "cleanliness_grade": "百级",
+            "door_width_cm": 145,
+            "shift_name": "中班",
+            "shift_window": "14:00-18:00",
+            "purge_cycle_min": 6,
+            "status": "可用"
+          },
+          {
+            "airlock_name": "封装车间气闸口",
+            "cleanliness_grade": "万级",
+            "door_width_cm": 180,
+            "shift_name": "晚班",
+            "shift_window": "19:00-23:00",
+            "purge_cycle_min": 5,
+            "status": "可用"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_cleanroom_airlock_schedules",
+      "description": "列出厂区全部洁净室气闸间的实时排班时段、洁净等级、物料推车通行宽度及可用状态，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "洁净室气闸间排班多轮变更",
+    "entity_scope": "洁净室气闸间",
+    "ground_truth": {
+      "expected_answer": "中庭无菌传递间",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "最终有效约束为：洁净等级百级（第3轮更新）、班次时段中班14:00-18:00（第2轮更新并保持）、物料推车通行宽度至少150厘米（第1轮设定并保持）。",
+        "中庭无菌传递间的洁净等级为百级、通行宽度160厘米（满足至少150厘米）、班次时段为中班14:00-18:00且状态可用，是唯一全部符合的候选项。",
+        "南翼物料缓冲间仅为千级、北楼精密气闸间仅为早班、西侧洁净通道口和研发楼双门气闸通行宽度不足150厘米，均被排除。"
+      ],
+      "forbidden_hallucinations": [
+        "推荐仅满足首轮条件的东区一号气闸间（千级、早班）",
+        "推荐仅满足次轮中间状态的南翼物料缓冲间（千级、中班）",
+        "推荐未同步次轮班次变更的北楼精密气闸间（百级、早班）",
+        "推荐遗漏首轮推车宽度约束的西侧洁净通道口（140厘米）或研发楼双门气闸（145厘米）"
+      ],
+      "verification_trace": "最终有效约束集合：洁净等级=百级，推车通行宽度>=150厘米，班次时段=中班(14:00-18:00)，状态=可用。逐条核对7条记录：1. 东区一号气闸间（千级、165厘米、早班08:00-12:00）不满足百级和中班，排除；2. 南翼物料缓冲间（千级、160厘米、中班14:00-18:00）不满足百级，排除；3. 北楼精密气闸间（百级、155厘米、早班08:00-12:00）不满足中班，排除；4. 西侧洁净通道口（百级、140厘米、中班14:00-18:00）宽度140<150厘米，排除；5. 中庭无菌传递间（百级、160厘米、中班14:00-18:00、可用）全部满足，唯一命中；6. 研发楼双门气闸（百级、145厘米、中班14:00-18:00）宽度145<150厘米，排除；7. 封装车间气闸口（万级、180厘米、晚班19:00-23:00）不满足百级和中班，排除。唯一正解：中庭无菌传递间。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

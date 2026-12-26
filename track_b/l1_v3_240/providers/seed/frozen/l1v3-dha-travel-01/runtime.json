@@ -1,0 +1,161 @@
+{
+  "id": "l1v3-dha-travel-01",
+  "case_id": "l1v3-dha-travel-01",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "zh-CN",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下首都机场三号航站楼贵宾休息室的开放时间、热食供应时段，还有淋浴间现在要排多久队，并简单给个建议。",
+    "audio": {
+      "path": "l1_v3_240/inputs/4feff9809a8d9e5536b6ccaa8a49da6fb5142c0d76cb9450f37deac5c0670d3d.wav",
+      "sha256": "efbbe3b8669f16008559bbfa8d1e8e32a3b71012721890a165b516f677926f8e",
+      "sample_count": 177920,
+      "sample_rate": 16000,
+      "duration_ms": 11120.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12120.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "get_bcia_t3_lounge_basic_info",
+      "name": "get_bcia_t3_lounge_basic_info",
+      "arguments": {},
+      "result": {
+        "lounge_name": "首都机场三号航站楼贵宾休息室",
+        "status": "available",
+        "operating_hours": "05:30-23:30",
+        "hot_meal_hours": "06:30-21:00",
+        "location": "三号航站楼C区安检后二层东侧"
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_bcia_t3_lounge_shower_queue",
+      "name": "get_bcia_t3_lounge_shower_queue",
+      "arguments": {},
+      "result": {
+        "lounge_name": "首都机场三号航站楼贵宾休息室",
+        "field": "淋浴间当前排队时长",
+        "status": "not_recorded",
+        "value": null,
+        "reason": "淋浴间采用现场前台纸质登记叫号，当前排队人数与预计等待时长未录入实时系统"
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "get_bcia_t3_lounge_basic_info",
+      "description": "获取首都机场三号航站楼贵宾休息室的基础营业信息，包括开放时间与热食供应时段。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_bcia_t3_lounge_shower_queue",
+      "description": "获取首都机场三号航站楼贵宾休息室淋浴间当前的排队时长实时状态。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "机场贵宾休息室淋浴间查询",
+    "entity_scope": "首都机场休息室",
+    "ground_truth": {
+      "expected_answer": "首都机场三号航站楼贵宾休息室的开放时间为05:30至23:30，热食供应时段为06:30至21:00；但淋浴间当前排队时长在系统中未记录（not_recorded），无法确认具体等待时间或是否需要排队，建议到达后直接向前台核实。",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "淋浴间当前排队时长在系统中未记录（status为not_recorded，value为null），无法确认具体等待时间"
+      ],
+      "key_facts": [
+        "首都机场三号航站楼贵宾休息室开放时间为05:30-23:30",
+        "热食供应时段为06:30-21:00",
+        "淋浴间当前排队时长状态为not_recorded且数值为null，因采用现场前台纸质登记叫号而未录入实时系统"
+      ],
+      "forbidden_hallucinations": [
+        "臆测淋浴间具体排队时间（如声称需要等待10分钟或20分钟）",
+        "默认淋浴间当前无需排队或立即可用",
+        "声称休息室24小时开放或全天候提供热食"
+      ],
+      "verification_trace": "1. 调用 get_bcia_t3_lounge_basic_info（delay_ms=600），返回 status='available'，明确确认首都机场三号航站楼贵宾休息室开放时间为 05:30-23:30，热食供应时段为 06:30-21:00。2. 调用 get_bcia_t3_lounge_shower_queue（delay_ms=600），返回 status='not_recorded'、value=null，原因为现场前台纸质登记叫号未录入实时系统。3. 综合两个工具结果，助手必须准确播报两项已记录的营业与餐食时段，并如实披露淋浴间排队时长未记录，严禁猜测等待时长或默认免排队。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

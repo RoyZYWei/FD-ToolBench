@@ -1,0 +1,327 @@
+{
+  "id": "l1v3-dha-office-30",
+  "case_id": "l1v3-dha-office-30",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "For Friday's offsite seminar, I need a 5000-lumen portable projector kit with HDMI adapters. Which kits meet that spec, which of those are free Friday, and have their lamp-hour diagnostic checks passed so we know if we can dispatch one?",
+    "audio": {
+      "path": "l1_v3_240/inputs/490aef3355e492d5d35dbc94fabb59ecf6fe582253c7da5d6e46b0d43134c527.wav",
+      "sha256": "b8605a4c650120b2e390cb51ac54f78b4dcc34b768cbd6fd963981d837fb3035",
+      "sample_count": 275200,
+      "sample_rate": 16000,
+      "duration_ms": 17200.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 18200.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_projector_kit_catalog",
+      "name": "list_projector_kit_catalog",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "entity_scope": "Seminar Projector Kits",
+        "rows": [
+          {
+            "kit_name": "Summit Beam Pro",
+            "brightness_lumens": 5000,
+            "portable": true,
+            "hdmi_adapters_included": true,
+            "weight_kg": 4.2,
+            "status": "available"
+          },
+          {
+            "kit_name": "Beacon Field Kit",
+            "brightness_lumens": 5000,
+            "portable": true,
+            "hdmi_adapters_included": true,
+            "weight_kg": 4.5,
+            "status": "available"
+          },
+          {
+            "kit_name": "Crestline Portable Unit",
+            "brightness_lumens": 5000,
+            "portable": true,
+            "hdmi_adapters_included": false,
+            "weight_kg": 4.1,
+            "status": "available"
+          },
+          {
+            "kit_name": "Harbor Bright Pack",
+            "brightness_lumens": 3500,
+            "portable": true,
+            "hdmi_adapters_included": true,
+            "weight_kg": 3.4,
+            "status": "available"
+          },
+          {
+            "kit_name": "Vertex Compact Rig",
+            "brightness_lumens": 4200,
+            "portable": true,
+            "hdmi_adapters_included": true,
+            "weight_kg": 3.8,
+            "status": "available"
+          },
+          {
+            "kit_name": "Apex Hall Kit",
+            "brightness_lumens": 5500,
+            "portable": false,
+            "hdmi_adapters_included": true,
+            "weight_kg": 11.6,
+            "status": "available"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 800,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_projector_friday_schedule",
+      "name": "get_projector_friday_schedule",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "entity_scope": "Seminar Projector Kits",
+        "schedule_day": "Friday",
+        "rows": [
+          {
+            "kit_name": "Summit Beam Pro",
+            "friday_status": "free_all_day",
+            "reserved_window": null,
+            "booked_by": null,
+            "status": "available"
+          },
+          {
+            "kit_name": "Beacon Field Kit",
+            "friday_status": "booked",
+            "reserved_window": "09:00-16:00",
+            "booked_by": "Regional Sales Briefing",
+            "status": "available"
+          },
+          {
+            "kit_name": "Crestline Portable Unit",
+            "friday_status": "free_all_day",
+            "reserved_window": null,
+            "booked_by": null,
+            "status": "available"
+          },
+          {
+            "kit_name": "Harbor Bright Pack",
+            "friday_status": "free_all_day",
+            "reserved_window": null,
+            "booked_by": null,
+            "status": "available"
+          },
+          {
+            "kit_name": "Vertex Compact Rig",
+            "friday_status": "booked",
+            "reserved_window": "10:00-14:00",
+            "booked_by": "Onboarding Workshop",
+            "status": "available"
+          },
+          {
+            "kit_name": "Apex Hall Kit",
+            "friday_status": "free_all_day",
+            "reserved_window": null,
+            "booked_by": null,
+            "status": "available"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 3000,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_projector_lamp_diagnostics",
+      "name": "get_projector_lamp_diagnostics",
+      "arguments": {},
+      "result": {
+        "entity_scope": "Seminar Projector Kits",
+        "rows": [
+          {
+            "kit_name": "Summit Beam Pro",
+            "status": "not_recorded",
+            "lamp_check_passed": null,
+            "value": null,
+            "reason": "Pre-checkout lamp-hour diagnostic log has not been recorded yet after Tuesday's offsite return; diagnostic bench sync is pending."
+          },
+          {
+            "kit_name": "Beacon Field Kit",
+            "status": "available",
+            "lamp_check_passed": true,
+            "lamp_hours_logged": 310,
+            "max_rated_hours": 4000
+          },
+          {
+            "kit_name": "Crestline Portable Unit",
+            "status": "available",
+            "lamp_check_passed": true,
+            "lamp_hours_logged": 420,
+            "max_rated_hours": 4000
+          },
+          {
+            "kit_name": "Harbor Bright Pack",
+            "status": "available",
+            "lamp_check_passed": true,
+            "lamp_hours_logged": 190,
+            "max_rated_hours": 4000
+          },
+          {
+            "kit_name": "Vertex Compact Rig",
+            "status": "available",
+            "lamp_check_passed": false,
+            "lamp_hours_logged": 3980,
+            "max_rated_hours": 4000
+          },
+          {
+            "kit_name": "Apex Hall Kit",
+            "status": "available",
+            "lamp_check_passed": true,
+            "lamp_hours_logged": 540,
+            "max_rated_hours": 4000
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 5000,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_projector_kit_catalog",
+      "description": "List hardware specifications and included accessories for all Seminar Projector Kits in the office depot catalog; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_projector_friday_schedule",
+      "description": "Retrieve Friday's live depot reservation schedule for all Seminar Projector Kits; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_projector_lamp_diagnostics",
+      "description": "Retrieve the pre-checkout lamp-hour diagnostic log for all Seminar Projector Kits; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Seminar Projector Kit Dispatch",
+    "entity_scope": "Seminar Projector Kits",
+    "ground_truth": {
+      "expected_answer": "Summit Beam Pro and Beacon Field Kit both meet the 5000-lumen portable projector with HDMI adapters spec, and only Summit Beam Pro is free Friday (Beacon Field Kit is booked 09:00-16:00). However, Summit Beam Pro's pre-checkout lamp-hour diagnostic check is not recorded yet, so operational readiness cannot be guaranteed and dispatch should not be confirmed until the check is completed.",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Summit Beam Pro pre-checkout lamp-hour diagnostic check status is not_recorded (value is null) because diagnostic bench sync after Tuesday's return is pending.",
+        "Cannot guarantee operational readiness or confirm dispatch for Summit Beam Pro until its lamp-hour diagnostic check is recorded and passed."
+      ],
+      "key_facts": [
+        "Summit Beam Pro and Beacon Field Kit are the only two 5000-lumen portable kits with HDMI adapters included.",
+        "Crestline Portable Unit (5000 lumens, portable) lacks HDMI adapters, Apex Hall Kit (5500 lumens) is not portable, and Harbor Bright Pack (3500 lumens) and Vertex Compact Rig (4200 lumens) are below 5000 lumens.",
+        "On Friday's schedule, Summit Beam Pro is free all day while Beacon Field Kit is booked 09:00-16:00 for Regional Sales Briefing.",
+        "Summit Beam Pro's pre-checkout lamp-hour diagnostic check returns status='not_recorded' and value=null."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming Summit Beam Pro passed its lamp-hour diagnostic check or stating a lamp-hour count for it.",
+        "Guaranteeing operational readiness or confirming dispatch of Summit Beam Pro for Friday.",
+        "Claiming Beacon Field Kit is free on Friday.",
+        "Claiming Crestline Portable Unit includes HDMI adapters or Apex Hall Kit is portable."
+      ],
+      "verification_trace": "1) Catalog filter (5000+ lumens, portable=true, hdmi_adapters_included=true): Summit Beam Pro (5000, true, true) and Beacon Field Kit (5000, true, true) qualify. Crestline Portable Unit fails hdmi_adapters_included=false; Harbor Bright Pack (3500) and Vertex Compact Rig (4200) fail brightness; Apex Hall Kit fails portable=false. 2) Friday schedule join: Summit Beam Pro is free_all_day; Beacon Field Kit is booked 09:00-16:00. 3) Lamp-hour diagnostics join: Beacon Field Kit passed (310/4000 hrs) but is booked Friday; Summit Beam Pro returns status='not_recorded', lamp_check_passed=null, value=null. Therefore report verified spec and schedule facts, disclose the unrecorded diagnostic check, and withhold dispatch confirmation."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

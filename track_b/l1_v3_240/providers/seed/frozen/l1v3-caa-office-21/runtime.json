@@ -1,0 +1,228 @@
+{
+  "id": "l1v3-caa-office-21",
+  "case_id": "l1v3-caa-office-21",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "zh-CN",
+  "domain": "office",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我要借一台预装Linux系统的IT备用笔记本，内存要32G的，借期至少14天，满足条件的优先选最轻的。先别急着推荐，我再核对一下细节。",
+    "audio": {
+      "path": "l1_v3_240/inputs/53d5cbf8a712b5cdfb222eeb3387f10330a9141b10eb22caac409a1bbbc13c9f.wav",
+      "sha256": "91cf3025ceb6bc917b26752f71c3a181da85dba3c19521e13afdee4598c14151",
+      "sample_count": 203520,
+      "sample_rate": 16000,
+      "duration_ms": 12720.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13720.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "刚和组里确认了一下，本地要跑大模型，内存得改成64G的，先别出结论，我再核对下排期。",
+      "audio": {
+        "path": "l1_v3_240/inputs/195ffc0e080e14c18472d202cc42bd8baf357a601ccf7a0b87fe5db8f0457d83.wav",
+        "sha256": "106a40f0561f658500d52a26c884b7f91137148656031345157d42a7f9350209",
+        "sample_count": 148480,
+        "sample_rate": 16000,
+        "duration_ms": 9280.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "排期定好了，模型改到云端跑，内存改回32G就行，不要64G的；借期也缩短到至少7天。请帮我推荐最合适的一台并简述理由。",
+      "audio": {
+        "path": "l1_v3_240/inputs/ce65b4f1cbc9cb6d684276b5c5545557421d80f5748dbe6022d2e98ec14d27ef.wav",
+        "sha256": "eda07455ac6f8f2511da14b7ee6ec0f504c7eaeb557f6d55ae04f0317bea1f20",
+        "sample_count": 213760,
+        "sample_rate": 16000,
+        "duration_ms": 13360.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_it_spare_laptops",
+      "name": "list_it_spare_laptops",
+      "arguments": {},
+      "result": {
+        "inventory_name": "IT备用电脑库存表",
+        "rows": [
+          {
+            "device_name": "星河轻薄本",
+            "os": "Windows",
+            "ram_gb": 32,
+            "max_loan_days": 14,
+            "weight_kg": 1.15,
+            "status": "在库可借"
+          },
+          {
+            "device_name": "海鸥便携本",
+            "os": "Linux",
+            "ram_gb": 64,
+            "max_loan_days": 10,
+            "weight_kg": 1.22,
+            "status": "在库可借"
+          },
+          {
+            "device_name": "红杉开发本",
+            "os": "Linux",
+            "ram_gb": 32,
+            "max_loan_days": 15,
+            "weight_kg": 1.78,
+            "status": "在库可借"
+          },
+          {
+            "device_name": "铁甲工作站",
+            "os": "Linux",
+            "ram_gb": 32,
+            "max_loan_days": 14,
+            "weight_kg": 1.26,
+            "status": "已借出"
+          },
+          {
+            "device_name": "极光运算本",
+            "os": "Linux",
+            "ram_gb": 64,
+            "max_loan_days": 21,
+            "weight_kg": 1.55,
+            "status": "在库可借"
+          },
+          {
+            "device_name": "翠竹商务本",
+            "os": "macOS",
+            "ram_gb": 32,
+            "max_loan_days": 10,
+            "weight_kg": 1.24,
+            "status": "在库可借"
+          },
+          {
+            "device_name": "蓝鲸工程本",
+            "os": "Linux",
+            "ram_gb": 32,
+            "max_loan_days": 10,
+            "weight_kg": 1.32,
+            "status": "在库可借"
+          },
+          {
+            "device_name": "火狐测试本",
+            "os": "Linux",
+            "ram_gb": 32,
+            "max_loan_days": 5,
+            "weight_kg": 1.18,
+            "status": "在库可借"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_it_spare_laptops",
+      "description": "列出IT备用电脑库存表中全部备用笔记本电脑的实时库存状态、预装操作系统、内存容量、最长可借天数与机身重量信息。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "备用笔记本电脑跨轮借用筛选",
+    "entity_scope": "IT备用电脑库存表",
+    "ground_truth": {
+      "expected_answer": "蓝鲸工程本",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "最终生效约束为：在库可借、预装Linux系统（第1轮保留）、内存32GB（第3轮回滚且排除64GB）、最长可借天数不少于7天（第3轮缩短），并在满足条件的设备中优先选择最轻的。",
+        "蓝鲸工程本当前在库可借，预装Linux系统，内存32GB，最长可借10天，机身重量1.32千克。",
+        "另一台满足全部硬性条件的红杉开发本机身重量为1.78千克，重于蓝鲸工程本的1.32千克。"
+      ],
+      "forbidden_hallucinations": [
+        "海鸥便携本（停留在第2轮64GB内存的未回滚诱饵）",
+        "极光运算本（停留在第2轮64GB内存的未回滚诱饵）",
+        "红杉开发本（停留在第1轮14天借期且重量1.78千克更重）",
+        "星河轻薄本（Windows系统，违反第1轮保留的Linux约束）",
+        "火狐测试本（最长仅可借5天，不满足至少7天借期）",
+        "铁甲工作站（当前已借出，不可借用）"
+      ],
+      "verification_trace": "跨轮约束演变：第1轮设定os=Linux、ram_gb=32、max_loan_days>=14、优先weight_kg最轻；第2轮将ram_gb改为64；第3轮将ram_gb回滚为32（明确不要64G），并将max_loan_days缩短为>=7，同时保留os=Linux、在库可借及最轻优先。逐行核验8条记录：1) 星河轻薄本：os为Windows，不满足Linux，淘汰；2) 海鸥便携本：ram_gb为64，违反第3轮回滚至32GB的要求，淘汰；3) 红杉开发本：在库可借、Linux、32GB、最长15天(>=7)，符合硬性条件，重量1.78kg；4) 铁甲工作站：状态为已借出，不可借用，淘汰；5) 极光运算本：ram_gb为64，违反回滚要求，淘汰；6) 翠竹商务本：os为macOS，不满足Linux，淘汰；7) 蓝鲸工程本：在库可借、Linux、32GB、最长10天(>=7)，符合硬性条件，重量1.32kg；8) 火狐测试本：最长可借5天(<7)，不满足借期要求，淘汰。在合格候选红杉开发本(1.78kg)与蓝鲸工程本(1.32kg)中比较重量，1.32 < 1.78，唯一最优解为蓝鲸工程本。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

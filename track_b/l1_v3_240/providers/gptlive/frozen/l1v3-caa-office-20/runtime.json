@@ -1,0 +1,189 @@
+{
+  "id": "l1v3-caa-office-20",
+  "case_id": "l1v3-caa-office-20",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to book a standing desk bay for tomorrow with a dual-monitor dock, located in the quiet zone, and right next to a window. Hold on a second before recommending, let me double-check one detail.",
+    "audio": {
+      "path": "l1_v3_240/inputs/4bad977665913c1040278080a0b9802506d1f07260b09efb431c93cd1ed84fc0.wav",
+      "sha256": "a34fcc4cd5bf1eb116b8c6dd88058825d4903a289b4cef8a32cc2d608bd487dc",
+      "sample_count": 208640,
+      "sample_rate": 16000,
+      "duration_ms": 13040.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14040.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, my teammate is joining me, so let's switch from the quiet zone to a collaborative zone and drop the window requirement. Which standing desk bay should I reserve, and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/50d5c59af7df480a73cc6833f5951b38a73cbbbb25e8bcd1ea56583e55ddd9eb.wav",
+        "sha256": "07b3b30c7041925a7e0519eed23446275a25a87d27427b46dafe9179ba0bde51",
+        "sample_count": 206080,
+        "sample_rate": 16000,
+        "duration_ms": 12880.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_standing_desk_bays",
+      "name": "list_standing_desk_bays",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "bay_name": "Maple Corner Bay",
+            "zone": "quiet",
+            "dock_type": "dual_monitor_dock",
+            "window_adjacent": true,
+            "floor": 4,
+            "reservation_status": "available"
+          },
+          {
+            "bay_name": "Cedar Commons Bay",
+            "zone": "collaborative",
+            "dock_type": "dual_monitor_dock",
+            "window_adjacent": false,
+            "floor": 3,
+            "reservation_status": "available"
+          },
+          {
+            "bay_name": "Birch Studio Bay",
+            "zone": "collaborative",
+            "dock_type": "single_monitor_dock",
+            "window_adjacent": true,
+            "floor": 3,
+            "reservation_status": "available"
+          },
+          {
+            "bay_name": "Oak Atrium Bay",
+            "zone": "collaborative",
+            "dock_type": "laptop_power_only",
+            "window_adjacent": false,
+            "floor": 2,
+            "reservation_status": "available"
+          },
+          {
+            "bay_name": "Willow Terrace Bay",
+            "zone": "collaborative",
+            "dock_type": "dual_monitor_dock",
+            "window_adjacent": true,
+            "floor": 3,
+            "reservation_status": "already_booked"
+          },
+          {
+            "bay_name": "Spruce Lounge Bay",
+            "zone": "quiet",
+            "dock_type": "dual_monitor_dock",
+            "window_adjacent": false,
+            "floor": 4,
+            "reservation_status": "available"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-1"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_standing_desk_bays",
+      "description": "List all standing desk bays in the office directory with their zone, dock type, window adjacency, floor, and reservation status for tomorrow; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Standing Desk Bay Allocation",
+    "entity_scope": "standing desk bays",
+    "ground_truth": {
+      "expected_answer": "Cedar Commons Bay",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Cedar Commons Bay is available for reservation tomorrow on floor 3.",
+        "Cedar Commons Bay has a dual-monitor dock, satisfying the retained initial constraint from turn 1.",
+        "Cedar Commons Bay is in the collaborative zone, matching the updated zone constraint from turn 2, and its lack of window adjacency is acceptable because the window requirement was dropped."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Maple Corner Bay based on the outdated quiet-zone and window constraints.",
+        "Recommending Birch Studio Bay or Oak Atrium Bay while ignoring the retained dual-monitor dock requirement.",
+        "Recommending Willow Terrace Bay despite its already_booked status.",
+        "Claiming that Cedar Commons Bay is next to a window."
+      ],
+      "verification_trace": "Active constraints after turn 2: reservation_status == 'available', dock_type == 'dual_monitor_dock' (retained from turn 1), zone == 'collaborative' (updated in turn 2), window_adjacent == any (dropped in turn 2). Checking all 6 rows: (1) Maple Corner Bay -> fails zone ('quiet' != 'collaborative', old-constraint decoy). (2) Cedar Commons Bay -> available, dual_monitor_dock, collaborative zone, window_adjacent false (allowed) -> PASS. (3) Birch Studio Bay -> fails dock_type ('single_monitor_dock' != 'dual_monitor_dock'). (4) Oak Atrium Bay -> fails dock_type ('laptop_power_only' != 'dual_monitor_dock'). (5) Willow Terrace Bay -> fails reservation_status ('already_booked' != 'available'). (6) Spruce Lounge Bay -> fails zone ('quiet' != 'collaborative'). Unique winner: Cedar Commons Bay."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

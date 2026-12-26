@@ -1,0 +1,22 @@
+{
+  "name": "save_listing",
+  "domain": "housing",
+  "description": "Bookmark a listing in the user's saved list. Nobody is contacted.",
+  "args": [
+    {
+      "name": "apartment_id",
+      "type": "str",
+      "required": true,
+      "doc": "Apartment ID",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "apartment_id": "str",
+    "saved_count": "int"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "new",
+  "x_latency_s": 0.8
+}

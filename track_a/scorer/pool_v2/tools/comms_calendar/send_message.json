@@ -1,0 +1,41 @@
+{
+  "name": "send_message",
+  "domain": "comms_calendar",
+  "description": "Send a text message to a contact.",
+  "args": [
+    {
+      "name": "recipient",
+      "type": "str",
+      "required": true,
+      "doc": "Full contact name as returned by search_contacts",
+      "x_norm": "person"
+    },
+    {
+      "name": "text",
+      "type": "str",
+      "required": true,
+      "doc": "Message text",
+      "x_norm": "words"
+    },
+    {
+      "name": "channel",
+      "type": "str",
+      "required": false,
+      "doc": "How to send it",
+      "default": "sms",
+      "x_enum": [
+        "sms",
+        "whatsapp",
+        "email"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "message_id": "str",
+    "recipient": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "fdbv3_extended",
+  "x_latency_s": 1.2
+}

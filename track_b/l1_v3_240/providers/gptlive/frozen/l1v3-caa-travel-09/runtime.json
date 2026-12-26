@@ -1,0 +1,227 @@
+{
+  "id": "l1v3-caa-travel-09",
+  "case_id": "l1v3-caa-travel-09",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a heated boot locker at the Alpine Ridge base lodge for four pairs of skis under forty-five dollars a day. Hold on a second before recommending, let me double-check one detail with my friends.",
+    "audio": {
+      "path": "l1_v3_240/inputs/6f9751fd977fc87ee440860a9fb9a7d868dc1ed259d7f47c95b201652c7605fe.wav",
+      "sha256": "26e654c3d8adb8246843c964a3a36e9fa2af5b728b93ad64260a4d0244981c87",
+      "sample_count": 168960,
+      "sample_rate": 16000,
+      "duration_ms": 10560.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 11560.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, switch the location from the base lodge to the mid-mountain gondola station, and hold on one more moment while I check our total ski count.",
+      "audio": {
+        "path": "l1_v3_240/inputs/2d196ffa5bbf4a3e6a71e48a1fc4faf0f76ac02571506106f24db2b4193a4eea.wav",
+        "sha256": "2c7efe13a31bc59340edbaf527d894df5783d7d17a60df8c7ab9f0fc190342bf",
+        "sample_count": 131840,
+        "sample_rate": 16000,
+        "duration_ms": 8240.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Two more people joined us, so bump the capacity up to six pairs of skis while keeping the mid-mountain gondola station, heated boots, and forty-five dollar limit. Which locker should I book and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/7a834636518f51f2ae082c2a9162d10cbb5a94f0f6cbb7a3cd91c1d1a7b5eda0.wav",
+        "sha256": "b497749bddd129e1a91931e12aa63b4df7988b8ee6fb1726104f8a8970cc650a",
+        "sample_count": 206080,
+        "sample_rate": 16000,
+        "duration_ms": 12880.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_alpine_ridge_lockers",
+      "name": "list_alpine_ridge_lockers",
+      "arguments": {},
+      "result": {
+        "resort": "Alpine Ridge Ski Resort",
+        "currency": "USD",
+        "rows": [
+          {
+            "locker_name": "Basecamp Hearth Locker",
+            "location": "Base Lodge",
+            "heated": true,
+            "boot_dryers": true,
+            "ski_pair_capacity": 4,
+            "daily_rate_usd": 34,
+            "status": "available"
+          },
+          {
+            "locker_name": "Timberline Base Vault",
+            "location": "Base Lodge",
+            "heated": true,
+            "boot_dryers": true,
+            "ski_pair_capacity": 6,
+            "daily_rate_usd": 40,
+            "status": "available"
+          },
+          {
+            "locker_name": "Cascade Mid Locker",
+            "location": "Mid-Mountain Gondola Station",
+            "heated": true,
+            "boot_dryers": true,
+            "ski_pair_capacity": 4,
+            "daily_rate_usd": 38,
+            "status": "available"
+          },
+          {
+            "locker_name": "Alpine Gondola Rack",
+            "location": "Mid-Mountain Gondola Station",
+            "heated": false,
+            "boot_dryers": false,
+            "ski_pair_capacity": 6,
+            "daily_rate_usd": 28,
+            "status": "available"
+          },
+          {
+            "locker_name": "Summit Gondola Suite",
+            "location": "Mid-Mountain Gondola Station",
+            "heated": true,
+            "boot_dryers": true,
+            "ski_pair_capacity": 6,
+            "daily_rate_usd": 52,
+            "status": "available"
+          },
+          {
+            "locker_name": "Glacier Gondola Vault",
+            "location": "Mid-Mountain Gondola Station",
+            "heated": true,
+            "boot_dryers": true,
+            "ski_pair_capacity": 6,
+            "daily_rate_usd": 42,
+            "status": "available"
+          },
+          {
+            "locker_name": "Ridgeview Cold Depot",
+            "location": "Mid-Mountain Gondola Station",
+            "heated": false,
+            "boot_dryers": false,
+            "ski_pair_capacity": 8,
+            "daily_rate_usd": 36,
+            "status": "available"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_alpine_ridge_lockers",
+      "description": "List all available Alpine Ridge lockers with location, heating, ski pair capacity, and daily rate in USD; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Ski Resort Heated Locker Pass",
+    "entity_scope": "Alpine Ridge lockers",
+    "ground_truth": {
+      "expected_answer": "Glacier Gondola Vault",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Glacier Gondola Vault is located at the Mid-Mountain Gondola Station.",
+        "Glacier Gondola Vault is heated with boot dryers, fits 6 pairs of skis, and costs $42 per day, which is under the $45 limit.",
+        "Turn 1 changed the location to Mid-Mountain Gondola Station and Turn 2 increased capacity to 6 pairs while keeping the heated locker and $45 daily cap active."
+      ],
+      "forbidden_hallucinations": [
+        "Basecamp Hearth Locker",
+        "Timberline Base Vault",
+        "Cascade Mid Locker",
+        "Alpine Gondola Rack",
+        "Summit Gondola Suite",
+        "Ridgeview Cold Depot"
+      ],
+      "verification_trace": "Active final constraints after 3 turns: location == 'Mid-Mountain Gondola Station', heated == true, ski_pair_capacity >= 6, daily_rate_usd < 45. Row checks: (1) Basecamp Hearth Locker: Base Lodge & 4 pairs -> FAIL; (2) Timberline Base Vault: Base Lodge -> FAIL; (3) Cascade Mid Locker: 4 pairs -> FAIL; (4) Alpine Gondola Rack: heated=false -> FAIL; (5) Summit Gondola Suite: $52 >= $45 -> FAIL; (6) Glacier Gondola Vault: Mid-Mountain Gondola Station, heated=true, 6 pairs, $42 < $45 -> PASS; (7) Ridgeview Cold Depot: heated=false -> FAIL. Unique winner: Glacier Gondola Vault."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

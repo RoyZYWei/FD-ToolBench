@@ -1,0 +1,57 @@
+{
+  "name": "search_products",
+  "domain": "ecommerce",
+  "description": "Search the store catalog. Returns up to six products ordered by relevance, with brand, price, rating, delivery time and stock status.",
+  "args": [
+    {
+      "name": "query",
+      "type": "str",
+      "required": true,
+      "doc": "What to look for, e.g. 'running shoes'",
+      "x_norm": "words"
+    },
+    {
+      "name": "max_price",
+      "type": "float",
+      "required": false,
+      "doc": "Highest price in USD",
+      "default": null
+    },
+    {
+      "name": "brand",
+      "type": "str",
+      "required": false,
+      "doc": "Only this brand",
+      "default": null
+    },
+    {
+      "name": "sort_by",
+      "type": "str",
+      "required": false,
+      "doc": "Result order",
+      "default": "relevance",
+      "x_enum": [
+        "relevance",
+        "price_low_to_high",
+        "rating"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "products": [
+      {
+        "product_id": "str",
+        "name": "str",
+        "brand": "str",
+        "price": "float",
+        "rating": "float",
+        "delivery_days": "int",
+        "in_stock": "bool"
+      }
+    ]
+  },
+  "x_side_effect": "read",
+  "x_origin": "fdbv3_extended",
+  "x_latency_s": 1.5
+}

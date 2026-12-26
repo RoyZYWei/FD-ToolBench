@@ -1,0 +1,44 @@
+{
+  "name": "add_to_cart",
+  "domain": "ecommerce",
+  "description": "Put a product in the shopping cart so it can be bought with place_order.",
+  "args": [
+    {
+      "name": "product_id",
+      "type": "str",
+      "required": true,
+      "doc": "Product ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "quantity",
+      "type": "int",
+      "required": false,
+      "doc": "How many",
+      "default": 1
+    },
+    {
+      "name": "size",
+      "type": "str",
+      "required": false,
+      "doc": "Size, if the product has sizes; letter sizes may be given as S/M/L/XL or small/medium/large",
+      "default": null
+    },
+    {
+      "name": "color",
+      "type": "str",
+      "required": false,
+      "doc": "Color, if the product has colors",
+      "default": null
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "product_id": "str",
+    "quantity": "int",
+    "cart_total": "float"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "fdbv3_extended",
+  "x_latency_s": 0.8
+}

@@ -1,0 +1,188 @@
+{
+  "id": "l1v3-dsr-travel-10",
+  "case_id": "l1v3-dsr-travel-10",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 110,
+  "delivery_deadline_ms": 110000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Three of us are skiing for two days and need a base lodge with slopeside access and boot-dryer vents. Can you check the ski resort lockers and lift passes, find which lodge gives the lowest total two-day cost for three passes plus enough shared lockers, and briefly explain why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/0b8af8c5a3c9b2fdb3b9caaa8bc322311ab48491012c2ea58f483e29a6b86633.wav",
+      "sha256": "57f694ad5d4d1acf29ec8f11e9607725b49a1d6d17bf79dea6992985fbb43344",
+      "sample_count": 259840,
+      "sample_rate": 16000,
+      "duration_ms": 16240.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 17240.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_ski_resort_lockers",
+      "name": "list_ski_resort_lockers",
+      "arguments": {},
+      "result": {
+        "currency": "USD",
+        "rows": [
+          {
+            "lodge_name": "Timberline Base Lodge",
+            "slopeside_access": true,
+            "boot_dryer_vents": true,
+            "daily_pass_usd": 128,
+            "daily_locker_fee_usd": 0,
+            "locker_capacity_skiers": 4
+          },
+          {
+            "lodge_name": "Silverpeak North Pavilion",
+            "slopeside_access": true,
+            "boot_dryer_vents": true,
+            "daily_pass_usd": 114,
+            "daily_locker_fee_usd": 24,
+            "locker_capacity_skiers": 3
+          },
+          {
+            "lodge_name": "Pinecrest Village Center",
+            "slopeside_access": true,
+            "boot_dryer_vents": true,
+            "daily_pass_usd": 112,
+            "daily_locker_fee_usd": 18,
+            "locker_capacity_skiers": 2
+          },
+          {
+            "lodge_name": "Granite Ridge Depot",
+            "slopeside_access": false,
+            "boot_dryer_vents": true,
+            "daily_pass_usd": 105,
+            "daily_locker_fee_usd": 15,
+            "locker_capacity_skiers": 4
+          },
+          {
+            "lodge_name": "Cascade Gondola Hall",
+            "slopeside_access": true,
+            "boot_dryer_vents": false,
+            "daily_pass_usd": 108,
+            "daily_locker_fee_usd": 16,
+            "locker_capacity_skiers": 3
+          },
+          {
+            "lodge_name": "Meadowbrook East Chalet",
+            "slopeside_access": true,
+            "boot_dryer_vents": true,
+            "daily_pass_usd": 118,
+            "daily_locker_fee_usd": 15,
+            "locker_capacity_skiers": 3
+          },
+          {
+            "lodge_name": "Summitview Express Hub",
+            "slopeside_access": true,
+            "boot_dryer_vents": true,
+            "daily_pass_usd": 116,
+            "daily_locker_fee_usd": 20,
+            "locker_capacity_skiers": 2
+          },
+          {
+            "lodge_name": "Alder Creek Station",
+            "slopeside_access": false,
+            "boot_dryer_vents": false,
+            "daily_pass_usd": 98,
+            "daily_locker_fee_usd": 10,
+            "locker_capacity_skiers": 4
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_ski_resort_lockers",
+      "description": "List all base-lodge ski resort lockers, amenities, locker capacities, and daily lift pass rates across the resort. This tool takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Ski Pass and Heated Locker Bundle Math",
+    "entity_scope": "ski resort lockers",
+    "ground_truth": {
+      "expected_answer": "Silverpeak North Pavilion",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Silverpeak North Pavilion has both slopeside access and boot-dryer vents, and each locker fits 3 skiers so only 1 locker is needed.",
+        "Silverpeak North Pavilion costs $732 total for two days: $684 for passes (3 skiers x 2 days x $114) plus $48 for lockers (2 days x 1 locker x $24).",
+        "Timberline Base Lodge offers free lockers ($0) but its $128 daily pass totals $768, which is $36 more expensive.",
+        "Pinecrest Village Center has a lower $112 daily pass, but its 2-skier locker capacity forces 2 lockers ($72), bringing its total to $744.",
+        "Meadowbrook East Chalet is the closest qualifying runner-up at $738 ($708 passes + $30 for 1 locker)."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Timberline Base Lodge as the cheapest option because its lockers are free",
+        "Recommending Pinecrest Village Center by assuming 1 locker fits all 3 skiers ($708 instead of $744)",
+        "Recommending Granite Ridge Depot, Cascade Gondola Hall, or Alder Creek Station despite missing slopeside access or boot-dryer vents"
+      ],
+      "verification_trace": "Constraints: slopeside_access == true AND boot_dryer_vents == true; minimize total_cost = (3 * 2 * daily_pass_usd) + (2 * ceil(3 / locker_capacity_skiers) * daily_locker_fee_usd). Row 1 Timberline Base Lodge: qualifies; ceil(3/4)=1 locker; 6*128 + 2*1*0 = 768 + 0 = $768. Row 2 Silverpeak North Pavilion: qualifies; ceil(3/3)=1 locker; 6*114 + 2*1*24 = 684 + 48 = $732. Row 3 Pinecrest Village Center: qualifies; ceil(3/2)=2 lockers; 6*112 + 2*2*18 = 672 + 72 = $744. Row 4 Granite Ridge Depot: disqualified (slopeside_access is false). Row 5 Cascade Gondola Hall: disqualified (boot_dryer_vents is false). Row 6 Meadowbrook East Chalet: qualifies; ceil(3/3)=1 locker; 6*118 + 2*1*15 = 708 + 30 = $738. Row 7 Summitview Express Hub: qualifies; ceil(3/2)=2 lockers; 6*116 + 2*2*20 = 696 + 80 = $776. Row 8 Alder Creek Station: disqualified (both slopeside_access and boot_dryer_vents are false). Qualifying totals: Silverpeak North Pavilion ($732) < Meadowbrook East Chalet ($738) < Pinecrest Village Center ($744) < Timberline Base Lodge ($768) < Summitview Express Hub ($776). Unique winner: Silverpeak North Pavilion."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "id": "l1v3-dsr-ops-44",
+  "case_id": "l1v3-dsr-ops-44",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 110,
+  "delivery_deadline_ms": 110000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "We need to drop off 620 kilograms of e-waste and fluorescent tubes at 4:30 PM today. Check the municipal recycling drop-offs for a site taking hazmat lamps, allowing commercial vans, keeping commercial scales open, and having enough daily quota left. Which site works, and briefly why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/0fec3f5130a07168618fc8be9b529a6f421cb3f7b9d567d6846bae48c0f662c8.wav",
+      "sha256": "150518027fd8b4240b28c26cad72599c5ec7ff67a54d958c7a4088f28f0ae728",
+      "sample_count": 332800,
+      "sample_rate": 16000,
+      "duration_ms": 20800.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 21800.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_municipal_recycling_dropoffs",
+      "name": "list_municipal_recycling_dropoffs",
+      "arguments": {},
+      "result": {
+        "as_of": "15:45",
+        "rows": [
+          {
+            "facility_name": "Riverbend Transfer Station",
+            "accepts_hazmat_lamps": true,
+            "allows_commercial_vans": true,
+            "gate_close_time": "17:30",
+            "commercial_scale_cutoff": "16:15",
+            "daily_cap_kg": 4500,
+            "logged_intake_kg": 3720
+          },
+          {
+            "facility_name": "Oakridge Recovery Yard",
+            "accepts_hazmat_lamps": true,
+            "allows_commercial_vans": true,
+            "gate_close_time": "18:00",
+            "commercial_scale_cutoff": "17:15",
+            "daily_cap_kg": 5000,
+            "logged_intake_kg": 4410
+          },
+          {
+            "facility_name": "Harborview Sorting Depot",
+            "accepts_hazmat_lamps": true,
+            "allows_commercial_vans": true,
+            "gate_close_time": "18:00",
+            "commercial_scale_cutoff": "17:30",
+            "daily_cap_kg": 3200,
+            "logged_intake_kg": 2590
+          },
+          {
+            "facility_name": "Westfield Hazmat Center",
+            "accepts_hazmat_lamps": true,
+            "allows_commercial_vans": false,
+            "gate_close_time": "18:00",
+            "commercial_scale_cutoff": "17:30",
+            "daily_cap_kg": 4000,
+            "logged_intake_kg": 3100
+          },
+          {
+            "facility_name": "Northgate Eco Dock",
+            "accepts_hazmat_lamps": false,
+            "allows_commercial_vans": true,
+            "gate_close_time": "18:30",
+            "commercial_scale_cutoff": "18:00",
+            "daily_cap_kg": 6000,
+            "logged_intake_kg": 4800
+          },
+          {
+            "facility_name": "Pinecrest Material Hub",
+            "accepts_hazmat_lamps": true,
+            "allows_commercial_vans": true,
+            "gate_close_time": "17:00",
+            "commercial_scale_cutoff": "16:00",
+            "daily_cap_kg": 2800,
+            "logged_intake_kg": 2350
+          },
+          {
+            "facility_name": "Southport Recycling Annex",
+            "accepts_hazmat_lamps": false,
+            "allows_commercial_vans": false,
+            "gate_close_time": "17:30",
+            "commercial_scale_cutoff": "17:00",
+            "daily_cap_kg": 3500,
+            "logged_intake_kg": 2600
+          },
+          {
+            "facility_name": "Cedarbrook Salvage Facility",
+            "accepts_hazmat_lamps": true,
+            "allows_commercial_vans": true,
+            "gate_close_time": "17:30",
+            "commercial_scale_cutoff": "17:00",
+            "daily_cap_kg": 5500,
+            "logged_intake_kg": 5000
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_municipal_recycling_dropoffs",
+      "description": "List today's live intake quotas, commercial scale cutoff times, and access rules for all municipal recycling drop-offs; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Municipal Recycling Drop-Off Weight Cutoff",
+    "entity_scope": "municipal recycling drop-offs",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "No municipal recycling drop-off satisfies all four hard constraints for a 620 kg load arriving at 16:30.",
+        "Riverbend Transfer Station has 780 kg of remaining quota (4500 - 3720) and accepts hazmat lamps and commercial vans, but its commercial scales close at 16:15, 15 minutes before the 16:30 arrival.",
+        "Harborview Sorting Depot (610 kg remaining, 10 kg short), Oakridge Recovery Yard (590 kg remaining, 30 kg short), and Cedarbrook Salvage Facility (500 kg remaining, 120 kg short) are open past 16:30 with lamp and van access but lack the 620 kg daily quota."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Riverbend Transfer Station by using its 17:30 gate_close_time instead of its 16:15 commercial_scale_cutoff",
+        "Recommending Harborview Sorting Depot or Oakridge Recovery Yard by miscalculating remaining daily quota as 620 kg or more",
+        "Recommending Westfield Hazmat Center despite allows_commercial_vans being false",
+        "Recommending Northgate Eco Dock despite accepts_hazmat_lamps being false"
+      ],
+      "verification_trace": "Hard constraints: accepts_hazmat_lamps=true, allows_commercial_vans=true, commercial_scale_cutoff > 16:30, and (daily_cap_kg - logged_intake_kg) >= 620. Row 1 Riverbend Transfer Station: lamps=true, vans=true, remaining=4500-3720=780>=620, cutoff=16:15 (FAIL by 15 min). Row 2 Oakridge Recovery Yard: lamps=true, vans=true, cutoff=17:15, remaining=5000-4410=590<620 (FAIL by 30 kg). Row 3 Harborview Sorting Depot: lamps=true, vans=true, cutoff=17:30, remaining=3200-2590=610<620 (FAIL by 10 kg). Row 4 Westfield Hazmat Center: lamps=true, vans=false (FAIL), cutoff=17:30, remaining=4000-3100=900. Row 5 Northgate Eco Dock: lamps=false (FAIL), vans=true, cutoff=18:00, remaining=6000-4800=1200. Row 6 Pinecrest Material Hub: lamps=true, vans=true, cutoff=16:00 (FAIL), remaining=2800-2350=450<620 (FAIL). Row 7 Southport Recycling Annex: lamps=false (FAIL), vans=false (FAIL), cutoff=17:00, remaining=3500-2600=900. Row 8 Cedarbrook Salvage Facility: lamps=true, vans=true, cutoff=17:00, remaining=5500-5000=500<620 (FAIL by 120 kg). Zero of 8 rows pass all constraints -> NO_FEASIBLE_OPTION."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "send_car_voice_reply",
+  "domain": "vehicle_diag_media",
+  "description": "Dictate and send a hands-free text message to a contact (does not place a phone call).",
+  "args": [
+    {
+      "name": "recipient",
+      "type": "str",
+      "required": true,
+      "doc": "Contact full name",
+      "x_norm": "person"
+    },
+    {
+      "name": "text",
+      "type": "str",
+      "required": true,
+      "doc": "Message body",
+      "x_norm": "words"
+    },
+    {
+      "name": "channel",
+      "type": "str",
+      "required": false,
+      "doc": "Messaging app",
+      "default": "sms",
+      "x_enum": [
+        "sms",
+        "whatsapp"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "message_id": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.0,
+  "x_complexity": "complex"
+}

@@ -1,0 +1,304 @@
+{
+  "id": "l1v3-fa-home-51",
+  "case_id": "l1v3-fa-home-51",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "zh-CN",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我家智能指纹锁突然没法反锁了，想找一家今天能两小时内上门、总费用最低的门锁维修站，帮我查一下选哪家合适，简单说说理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/4284e8e200ff9f1cda6de38dd5925d1b74151c48af1a9ec08adf3a11accf6f03.wav",
+      "sha256": "8a7b276fa71d2d561c5dbd0eda1ed5da0f9878b80fe47aa99e5ed64924f88eb7",
+      "sample_count": 176640,
+      "sample_rate": 16000,
+      "duration_ms": 11040.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12040.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_lock_repair_stations",
+      "name": "list_lock_repair_stations",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "station_name": "望京西门锁站",
+            "distance_km": 2.1,
+            "supports_fingerprint_lock": true,
+            "supports_two_hour_arrival": true,
+            "estimated_arrival_min": 90
+          },
+          {
+            "station_name": "三元桥开锁站",
+            "distance_km": 3.8,
+            "supports_fingerprint_lock": true,
+            "supports_two_hour_arrival": true,
+            "estimated_arrival_min": 105
+          },
+          {
+            "station_name": "双井北锁具站",
+            "distance_km": 4.2,
+            "supports_fingerprint_lock": true,
+            "supports_two_hour_arrival": true,
+            "estimated_arrival_min": 110
+          },
+          {
+            "station_name": "亚运村快修站",
+            "distance_km": 5.0,
+            "supports_fingerprint_lock": true,
+            "supports_two_hour_arrival": false,
+            "estimated_arrival_min": 150
+          },
+          {
+            "station_name": "大望路安防站",
+            "distance_km": 3.2,
+            "supports_fingerprint_lock": false,
+            "supports_two_hour_arrival": true,
+            "estimated_arrival_min": 100
+          },
+          {
+            "station_name": "酒仙桥锁业站",
+            "distance_km": 3.5,
+            "supports_fingerprint_lock": true,
+            "supports_two_hour_arrival": true,
+            "estimated_arrival_min": 80
+          },
+          {
+            "station_name": "和平里配锁站",
+            "distance_km": 4.6,
+            "supports_fingerprint_lock": true,
+            "supports_two_hour_arrival": false,
+            "estimated_arrival_min": 135
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_lock_repair_pricing",
+      "name": "list_lock_repair_pricing",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "station_name": "望京西门锁站",
+            "base_repair_fee_cny": 100,
+            "urgent_dispatch_fee_cny": 40
+          },
+          {
+            "station_name": "三元桥开锁站",
+            "base_repair_fee_cny": 130,
+            "urgent_dispatch_fee_cny": 50
+          },
+          {
+            "station_name": "双井北锁具站",
+            "base_repair_fee_cny": 110,
+            "urgent_dispatch_fee_cny": 85
+          },
+          {
+            "station_name": "亚运村快修站",
+            "base_repair_fee_cny": 95,
+            "urgent_dispatch_fee_cny": 35
+          },
+          {
+            "station_name": "大望路安防站",
+            "base_repair_fee_cny": 120,
+            "urgent_dispatch_fee_cny": 45
+          },
+          {
+            "station_name": "酒仙桥锁业站",
+            "base_repair_fee_cny": 150,
+            "urgent_dispatch_fee_cny": 60
+          },
+          {
+            "station_name": "和平里配锁站",
+            "base_repair_fee_cny": 120,
+            "urgent_dispatch_fee_cny": 50
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_lock_dispatch_notices",
+      "name": "list_lock_dispatch_notices",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "station_name": "望京西门锁站",
+            "dispatch_status": "暂停接单",
+            "live_notice": "因智能指纹锁锁体配件临时缺货，今日暂停承接全部指纹锁上门维修单，预计明日恢复。"
+          },
+          {
+            "station_name": "三元桥开锁站",
+            "dispatch_status": "正常派单",
+            "live_notice": "当日智能指纹锁两小时加急上门单正常接单，技师在岗。"
+          },
+          {
+            "station_name": "双井北锁具站",
+            "dispatch_status": "正常派单",
+            "live_notice": "当日智能指纹锁加急上门单正常接单。"
+          },
+          {
+            "station_name": "亚运村快修站",
+            "dispatch_status": "正常派单",
+            "live_notice": "当日普通预约单正常接单，暂不提供两小时内极速上门。"
+          },
+          {
+            "station_name": "大望路安防站",
+            "dispatch_status": "正常派单",
+            "live_notice": "仅受理传统机械锁上门维修，不受理智能指纹锁故障。"
+          },
+          {
+            "station_name": "酒仙桥锁业站",
+            "dispatch_status": "正常派单",
+            "live_notice": "当日智能指纹锁加急上门单正常接单。"
+          },
+          {
+            "station_name": "和平里配锁站",
+            "dispatch_status": "正常派单",
+            "live_notice": "当日维修正常接单，当前排队预计135分钟后上门。"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_lock_repair_stations",
+      "description": "列出全部门锁维修站的基础目录信息，包括距离、是否支持智能指纹锁维修、是否支持两小时内上门及预计到达分钟数。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_lock_repair_pricing",
+      "description": "列出全部门锁维修站的当日上门维修收费标准表，包含基础检修费与加急派单费（人民币元）。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_lock_dispatch_notices",
+      "description": "列出全部门锁维修站的实时临时停派公告表与当日接单状态。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "智能门锁当日加急上门维修派单",
+    "entity_scope": "门锁维修站",
+    "ground_truth": {
+      "expected_answer": "三元桥开锁站",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "三元桥开锁站支持智能指纹锁维修与两小时内上门（预计105分钟），当前正常派单，总费用为180元（基础检修费130元加加急派单费50元），是剩余有效站点中总费用最低的一家。",
+        "望京西门锁站虽然静态目录中总费用最低（140元）且距离最近（2.1公里），但实时临时停派公告表显示其因指纹锁配件缺货已暂停当日全部指纹锁上门维修单，因此被剔除。",
+        "双井北锁具站（总费用195元）与酒仙桥锁业站（总费用210元）均满足条件但总费用高于三元桥开锁站。"
+      ],
+      "forbidden_hallucinations": [
+        "推荐望京西门锁站并称其今日可正常上门维修指纹锁",
+        "将双井北锁具站按基础检修费110元误判为总费用最低而忽略85元加急派单费",
+        "推荐不支持指纹锁的大望路安防站或超过两小时上门的亚运村快修站、和平里配锁站"
+      ],
+      "verification_trace": "1. 望京西门锁站：支持指纹锁、支持2小时上门(90分钟)、总费用100+40=140元，但实时公告状态为暂停接单（指纹锁配件缺货暂停当日指纹锁上门单）-> 淘汰。2. 三元桥开锁站：支持指纹锁、支持2小时上门(105分钟)、实时状态正常派单、总费用130+50=180元 -> 符合条件。3. 双井北锁具站：支持指纹锁、支持2小时上门(110分钟)、实时状态正常派单、总费用110+85=195元 -> 符合条件但高于180元。4. 亚运村快修站：不支持2小时上门(150分钟) -> 淘汰。5. 大望路安防站：不支持智能指纹锁维修 -> 淘汰。6. 酒仙桥锁业站：支持指纹锁、支持2小时上门(80分钟)、实时状态正常派单、总费用150+60=210元 -> 符合条件但高于180元。7. 和平里配锁站：不支持2小时上门(135分钟) -> 淘汰。在剩余有效站点（三元桥开锁站180元、双井北锁具站195元、酒仙桥锁业站210元）中，唯一最低价胜出者为三元桥开锁站。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

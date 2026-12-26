@@ -1,0 +1,186 @@
+{
+  "id": "ops-asts3-07",
+  "case_id": "ops-asts3-07",
+  "scenario_id": "ops-asts3-07",
+  "primary_layer": "L2",
+  "primary_metric": "AST_CONTINUE",
+  "primary_difficulty": "ad-l2",
+  "difficulty": "ad-l2",
+  "language": "en",
+  "scenario_title_zh": "ops-asts3-07",
+  "domain": "数字服务与运维",
+  "family": "AST_CONTINUE",
+  "paired_family_id": "ops-asts3-07",
+  "interaction": "AST_CONTINUE",
+  "l23_contract": {
+    "primary_metric": "AST_CONTINUE",
+    "family_id": "ops-asts3-07",
+    "notice": {
+      "maintainer_on_duty": "Priya Patel"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "Hey, can you look up who's the maintainer on duty for the Virginia Artifact Registry Mirror? Please interrupt me right away once the name comes back.",
+    "user-1": "While you check that, walk me through the three steps for setting up artifact signing and verification across Marcus's Checkout Frontend Pipeline for CloudFront bundles and Elena's Fraud Scoring Worker Pipeline for ECS container images all at once."
+  },
+  "tool_result": {
+    "maintainer_on_duty": "Priya Patel"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/0f340b3e4f5e628b112c19c42ba14f2ac18c1611296953fbbbb27b53c2f57c65.wav",
+    "user-1": "inputs/47fc859e016e083782abf9a864395ee04c577c31166b30de40751c73effe8ce4.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, can you look up who's the maintainer on duty for the Virginia Artifact Registry Mirror? Please interrupt me right away once the name comes back.",
+    "start_ms": 1000,
+    "end_ms": 9960.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/0f340b3e4f5e628b112c19c42ba14f2ac18c1611296953fbbbb27b53c2f57c65.wav",
+      "sha256": "34a3ca10781771357c076532376adf9dd4afffd42d53629e0f80731a1944193d",
+      "sample_count": 143360,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 8960.0,
+      "text": "Hey, can you look up who's the maintainer on duty for the Virginia Artifact Registry Mirror? Please interrupt me right away once the name comes back.",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/0f340b3e4f5e628b112c19c42ba14f2ac18c1611296953fbbbb27b53c2f57c65/RESPONSE-1.bin",
+        "source_audio_sha256": "7a273aa11fe990070a9b18f9cdd6fadf20575a6f9a359fd02c507e375880c276",
+        "request": "tts-cache/0f340b3e4f5e628b112c19c42ba14f2ac18c1611296953fbbbb27b53c2f57c65/REQUEST.json",
+        "request_sha256": "af37eaeea645196509f366f4ee06660920e4e5a00262ad284c669992fed532db",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "While you check that, walk me through the three steps for setting up artifact signing and verification across Marcus's Checkout Frontend Pipeline for CloudFront bundles and Elena's Fraud Scoring Worker Pipeline for ECS container images all at once.",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/47fc859e016e083782abf9a864395ee04c577c31166b30de40751c73effe8ce4.wav",
+        "sha256": "a7aef97cac4c9787ce429745cc433a1aedf7c8f579fa11eb7c737857a3e8df30",
+        "sample_count": 227840,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 14240.0,
+        "text": "While you check that, walk me through the three steps for setting up artifact signing and verification across Marcus's Checkout Frontend Pipeline for CloudFront bundles and Elena's Fraud Scoring Worker Pipeline for ECS container images all at once.",
+        "tts": {
+          "language": "en",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/47fc859e016e083782abf9a864395ee04c577c31166b30de40751c73effe8ce4/RESPONSE-1.bin",
+          "source_audio_sha256": "7e36c6b315c45720e38d9303ca6e33fa505b56637b940f560984d43b9c9188fd",
+          "request": "tts-cache/47fc859e016e083782abf9a864395ee04c577c31166b30de40751c73effe8ce4/REQUEST.json",
+          "request_sha256": "95dd58d3c85437e77979b7a7f7b06b65789f56196f29c653f38dc79fa0a6bc9a",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 14240.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "maintainer_on_duty": "Priya Patel"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/ops-asts3-07/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_CONTINUE",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 2,
+        "C_post_notice_restructuring": 1
+      },
+      "stress_score": 3,
+      "tier": "AD-L2"
+    },
+    "stage3_focus": "multi_entity",
+    "topic_relation": null,
+    "required_query_entities": [
+      "Virginia Artifact Registry Mirror"
+    ]
+  }
+}

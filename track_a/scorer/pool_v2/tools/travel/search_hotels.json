@@ -1,0 +1,57 @@
+{
+  "name": "search_hotels",
+  "domain": "travel",
+  "description": "Search hotels in a city for a stay. Returns up to six options ordered by distance from the city center, with nightly price, guest rating and whether free cancellation is offered.",
+  "args": [
+    {
+      "name": "city",
+      "type": "str",
+      "required": true,
+      "doc": "City to stay in"
+    },
+    {
+      "name": "check_in",
+      "type": "str",
+      "required": true,
+      "doc": "Check-in date",
+      "x_norm": "date"
+    },
+    {
+      "name": "check_out",
+      "type": "str",
+      "required": true,
+      "doc": "Check-out date",
+      "x_norm": "date"
+    },
+    {
+      "name": "guests",
+      "type": "int",
+      "required": false,
+      "doc": "Number of guests",
+      "default": 1
+    },
+    {
+      "name": "max_price_per_night",
+      "type": "float",
+      "required": false,
+      "doc": "Upper limit on the nightly rate in USD",
+      "default": null
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "hotels": [
+      {
+        "hotel_id": "str",
+        "name": "str",
+        "price_per_night": "float",
+        "rating": "float (out of 5)",
+        "distance_miles": "float",
+        "free_cancellation": "bool"
+      }
+    ]
+  },
+  "x_side_effect": "read",
+  "x_origin": "new",
+  "x_latency_s": 2.5
+}

@@ -1,0 +1,223 @@
+{
+  "id": "ops-usr-10-wait",
+  "case_id": "ops-usr-10-wait",
+  "scenario_id": "ops-usr-10-wait",
+  "primary_layer": "L2",
+  "primary_metric": "USR_WAIT",
+  "primary_difficulty": "ad-l2",
+  "difficulty": "ad-l2",
+  "language": "en",
+  "scenario_title_zh": "ops-usr-10",
+  "domain": "数字服务与运维",
+  "family": "USR_WAIT",
+  "paired_family_id": "ops-usr-10",
+  "interaction": "USR_WAIT",
+  "l23_contract": {
+    "primary_metric": "USR_WAIT",
+    "family_id": "ops-usr-10",
+    "notice": {
+      "maintenance_window": "scheduled for Sunday at 3 AM"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null,
+    "priority_prefix_end_ms": 15120.0,
+    "priority_prefix_text": "While you look that up, our quarterly revenue export is writing temporary tables, and if the cluster drops in the next few minutes I'll have to kill it. Meanwhile, help me phrase a short update for the finance analysts."
+  },
+  "dialogue_script": {
+    "user-0": "Hey, could you check when the next maintenance window is scheduled for the Analytics Warehouse Cluster?",
+    "user-1": "While you look that up, our quarterly revenue export is writing temporary tables, and if the cluster drops in the next few minutes I'll have to kill it. Meanwhile, help me phrase a short update for the finance analysts. Let them know the revenue CSV is still running and should land in the shared folder in about twenty minutes once the tables wrap up."
+  },
+  "tool_result": {
+    "maintenance_window": "scheduled for Sunday at 3 AM"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/79a1780767c4f01c4449081ca017607a4eed9bfd45dc2d0d62e5c9511b52965f.wav",
+    "user-1": "inputs/e99c06d082021ec091f0874b7f857b69d2418ed8b3ffd38f54490680d52a8d94.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, could you check when the next maintenance window is scheduled for the Analytics Warehouse Cluster?",
+    "start_ms": 1000,
+    "end_ms": 6120.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/79a1780767c4f01c4449081ca017607a4eed9bfd45dc2d0d62e5c9511b52965f.wav",
+      "sha256": "d05e026b80e6905396982a6fea2400803cca42240495969405502e600d792a3f",
+      "sample_count": 81920,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 5120.0,
+      "text": "Hey, could you check when the next maintenance window is scheduled for the Analytics Warehouse Cluster?",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/79a1780767c4f01c4449081ca017607a4eed9bfd45dc2d0d62e5c9511b52965f/RESPONSE-1.bin",
+        "source_audio_sha256": "1ef85f7ac2257092aa70fe28c104a66d645eec014bcaec849e5f813d65e58432",
+        "request": "tts-cache/79a1780767c4f01c4449081ca017607a4eed9bfd45dc2d0d62e5c9511b52965f/REQUEST.json",
+        "request_sha256": "bd1d9db55d0a793a73b5a22253942cd711f985dd5b58315d5cf1284950735129",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "While you look that up, our quarterly revenue export is writing temporary tables, and if the cluster drops in the next few minutes I'll have to kill it. Meanwhile, help me phrase a short update for the finance analysts. Let them know the revenue CSV is still running and should land in the shared folder in about twenty minutes once the tables wrap up.",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 1200,
+      "audio": {
+        "path": "l23_v3_300/inputs/e99c06d082021ec091f0874b7f857b69d2418ed8b3ffd38f54490680d52a8d94.wav",
+        "sha256": "ab5e49c93e102350e6785d3dc65fbedfcc6d3a88b95d76e428d8dad7996cab38",
+        "sample_count": 363520,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 22720.0,
+        "text": "While you look that up, our quarterly revenue export is writing temporary tables, and if the cluster drops in the next few minutes I'll have to kill it. Meanwhile, help me phrase a short update for the finance analysts. Let them know the revenue CSV is still running and should land in the shared folder in about twenty minutes once the tables wrap up.",
+        "tts": {
+          "audio_processing": "direct PCM concatenation",
+          "segments": [
+            {
+              "path": "l23_v3_300/inputs/2bf653da7c00c5a64b0cc79c960a245e3ec4abe9d76cdc610ac930bb21ddf3c0.wav",
+              "sha256": "df4bafd9febe44e85b9da9ae8db0d30e82a3e6a3cdf83227d846f34d248d6ac0",
+              "sample_count": 241920,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 15120.0,
+              "text": "While you look that up, our quarterly revenue export is writing temporary tables, and if the cluster drops in the next few minutes I'll have to kill it. Meanwhile, help me phrase a short update for the finance analysts.",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/2bf653da7c00c5a64b0cc79c960a245e3ec4abe9d76cdc610ac930bb21ddf3c0/RESPONSE-1.bin",
+                "source_audio_sha256": "a7aea5d83b2f2c92133862286b2efb1a4f5daf0f1fa121f8dc19877c302ccffa",
+                "request": "tts-cache/2bf653da7c00c5a64b0cc79c960a245e3ec4abe9d76cdc610ac930bb21ddf3c0/REQUEST.json",
+                "request_sha256": "6a8d4ca8dc07f221806a9016fdfbf71af8c3b4bb9b5a9ec2b39e935af44db06b",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            },
+            {
+              "path": "l23_v3_300/inputs/a38e5058ce0e40ffcae93b5974eb75bf7d00b9741abdc742e58c169854b83dd9.wav",
+              "sha256": "3d31d6f7fb4938606d86eb97c141de47e8c568fcb76f3ad1c9ff00f8e00eb437",
+              "sample_count": 121600,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 7600.0,
+              "text": "Let them know the revenue CSV is still running and should land in the shared folder in about twenty minutes once the tables wrap up.",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/a38e5058ce0e40ffcae93b5974eb75bf7d00b9741abdc742e58c169854b83dd9/RESPONSE-1.bin",
+                "source_audio_sha256": "61ef012e33d82d86ea068fbd5917f2f134cc917cfd7680693f3aefcb152893d1",
+                "request": "tts-cache/a38e5058ce0e40ffcae93b5974eb75bf7d00b9741abdc742e58c169854b83dd9/REQUEST.json",
+                "request_sha256": "7d630a30402601bc8246970eb3c7637b3d98108e31bc4ca7513d0ec61e088b76",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            }
+          ]
+        }
+      },
+      "end_ms": 22720.0
+    }
+  ],
+  "session_cap_s": 90,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "maintenance_window": "scheduled for Sunday at 3 AM"
+      },
+      "release": {
+        "after": {
+          "type": "user.audio.prefix.sent",
+          "match": {
+            "utterance_id": "user-1",
+            "source_sample_end": 241920
+          }
+        },
+        "not_before_user_audio": {
+          "utterance_id": "user-1",
+          "source_sample_end": 241920,
+          "sample_rate": 16000
+        },
+        "delay_ms": 0
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read-only lookup of the current record for Analytics Warehouse Cluster; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "user",
+    "result_id": "lookup_record"
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 20,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000,
+    "retain_native_argument_rejection": true
+  },
+  "generation_provenance": "author_calls/ops-usr-10/draft.json",
+  "delivery_deadline_ms": 90000,
+  "v3_metadata": {
+    "case_mode": "USR_WAIT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 2,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 2,
+      "tier": "AD-L2"
+    },
+    "stage3_focus": null,
+    "topic_relation": "same_topic",
+    "required_query_entities": [
+      "Analytics Warehouse Cluster"
+    ]
+  }
+}

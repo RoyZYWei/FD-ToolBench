@@ -1,0 +1,37 @@
+{
+  "name": "toggle_do_not_disturb",
+  "domain": "comms_messaging",
+  "description": "Turn phone Do Not Disturb mode on or off, optionally for a set duration or allowing favorites.",
+  "args": [
+    {
+      "name": "enabled",
+      "type": "bool",
+      "required": true,
+      "doc": "True to turn DND on, False to turn off",
+      "x_norm": "exact"
+    },
+    {
+      "name": "duration_minutes",
+      "type": "int",
+      "required": false,
+      "doc": "Optional auto-off duration in minutes",
+      "x_norm": "exact"
+    },
+    {
+      "name": "allow_favorites",
+      "type": "bool",
+      "required": false,
+      "doc": "Allow favorite contacts to ring through",
+      "x_norm": "exact",
+      "default": true
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "enabled": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.4,
+  "x_complexity": "simple"
+}

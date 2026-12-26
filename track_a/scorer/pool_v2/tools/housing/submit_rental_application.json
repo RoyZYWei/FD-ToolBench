@@ -1,0 +1,42 @@
+{
+  "name": "submit_rental_application",
+  "domain": "housing",
+  "description": "Submit a rental application for an apartment. Runs a credit check and pays the application fee.",
+  "args": [
+    {
+      "name": "apartment_id",
+      "type": "str",
+      "required": true,
+      "doc": "Apartment ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "move_in_date",
+      "type": "str",
+      "required": true,
+      "doc": "Requested move-in date",
+      "x_norm": "date"
+    },
+    {
+      "name": "lease_months",
+      "type": "int",
+      "required": true,
+      "doc": "Lease length in months"
+    },
+    {
+      "name": "occupants",
+      "type": "int",
+      "required": false,
+      "doc": "Number of people who will live there",
+      "default": 1
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "application_id": "str",
+    "fee_charged": "float"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "new",
+  "x_latency_s": 1.2
+}

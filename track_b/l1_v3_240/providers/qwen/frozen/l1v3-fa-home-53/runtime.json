@@ -1,0 +1,316 @@
+{
+  "id": "l1v3-fa-home-53",
+  "case_id": "l1v3-fa-home-53",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to get rid of an old mattress at the curb. Which curbside bulk waste pickup slot is the earliest one that accepts mattresses completely free of charge and is actually running, and briefly why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/a135c86cab68e0e31f5058fd4ed50ca11094b1ca0237b9651f9d2d8bd7d5e82f.wav",
+      "sha256": "61ca792bbfcd61fcddd08ba9e7b7f6e19936f2ff3ceff706df1386b7bf0aa6b8",
+      "sample_count": 170240,
+      "sample_rate": 16000,
+      "duration_ms": 10640.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 11640.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_bulk_pickup_windows",
+      "name": "list_bulk_pickup_windows",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "route_code": "BW-101",
+            "slot_name": "Maple Ridge Route",
+            "pickup_date": "2026-12-10",
+            "window_start": "07:30",
+            "window_end": "09:30",
+            "fee_usd": 0
+          },
+          {
+            "route_code": "BW-102",
+            "slot_name": "Cedar Creek Route",
+            "pickup_date": "2026-12-10",
+            "window_start": "10:00",
+            "window_end": "12:00",
+            "fee_usd": 0
+          },
+          {
+            "route_code": "BW-103",
+            "slot_name": "Harbor Point Route",
+            "pickup_date": "2026-12-10",
+            "window_start": "13:00",
+            "window_end": "15:00",
+            "fee_usd": 0
+          },
+          {
+            "route_code": "BW-104",
+            "slot_name": "Summit Park Route",
+            "pickup_date": "2026-12-11",
+            "window_start": "08:00",
+            "window_end": "10:00",
+            "fee_usd": 15
+          },
+          {
+            "route_code": "BW-105",
+            "slot_name": "Meadow Brook Route",
+            "pickup_date": "2026-12-11",
+            "window_start": "11:00",
+            "window_end": "13:00",
+            "fee_usd": 0
+          },
+          {
+            "route_code": "BW-106",
+            "slot_name": "Oakwood Terrace Route",
+            "pickup_date": "2026-12-12",
+            "window_start": "09:00",
+            "window_end": "11:00",
+            "fee_usd": 0
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_bulk_item_eligibility",
+      "name": "list_bulk_item_eligibility",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "route_code": "BW-101",
+            "slot_name": "Maple Ridge Route",
+            "accepts_mattress": false,
+            "mattress_surcharge_usd": 0,
+            "notes": "Yard trimmings and cardboard only; mattresses are not accepted"
+          },
+          {
+            "route_code": "BW-102",
+            "slot_name": "Cedar Creek Route",
+            "accepts_mattress": true,
+            "mattress_surcharge_usd": 0,
+            "notes": "Standard curbside mattress pickup eligible with no surcharge"
+          },
+          {
+            "route_code": "BW-103",
+            "slot_name": "Harbor Point Route",
+            "accepts_mattress": true,
+            "mattress_surcharge_usd": 25,
+            "notes": "Mattress accepted with mandatory 25 USD disposal surcharge"
+          },
+          {
+            "route_code": "BW-104",
+            "slot_name": "Summit Park Route",
+            "accepts_mattress": true,
+            "mattress_surcharge_usd": 0,
+            "notes": "Standard curbside mattress pickup eligible with no surcharge"
+          },
+          {
+            "route_code": "BW-105",
+            "slot_name": "Meadow Brook Route",
+            "accepts_mattress": true,
+            "mattress_surcharge_usd": 0,
+            "notes": "Standard curbside mattress pickup eligible with no surcharge"
+          },
+          {
+            "route_code": "BW-106",
+            "slot_name": "Oakwood Terrace Route",
+            "accepts_mattress": true,
+            "mattress_surcharge_usd": 0,
+            "notes": "Standard curbside mattress pickup eligible with no surcharge"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_live_route_overrides",
+      "name": "list_live_route_overrides",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "route_code": "BW-101",
+            "slot_name": "Maple Ridge Route",
+            "status": "active",
+            "reason": "Operating on normal schedule",
+            "updated_at": "2026-12-09 09:00"
+          },
+          {
+            "route_code": "BW-102",
+            "slot_name": "Cedar Creek Route",
+            "status": "suspended",
+            "reason": "Hydraulic lift truck maintenance; route suspended for 2026-12-10",
+            "updated_at": "2026-12-09 08:45"
+          },
+          {
+            "route_code": "BW-103",
+            "slot_name": "Harbor Point Route",
+            "status": "active",
+            "reason": "Operating on normal schedule",
+            "updated_at": "2026-12-09 09:00"
+          },
+          {
+            "route_code": "BW-104",
+            "slot_name": "Summit Park Route",
+            "status": "active",
+            "reason": "Operating on normal schedule",
+            "updated_at": "2026-12-09 09:00"
+          },
+          {
+            "route_code": "BW-105",
+            "slot_name": "Meadow Brook Route",
+            "status": "active",
+            "reason": "Operating on normal schedule",
+            "updated_at": "2026-12-09 09:00"
+          },
+          {
+            "route_code": "BW-106",
+            "slot_name": "Oakwood Terrace Route",
+            "status": "active",
+            "reason": "Operating on normal schedule",
+            "updated_at": "2026-12-09 09:00"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_bulk_pickup_windows",
+      "description": "List all municipal curbside bulk waste pickups with route codes, dates, time windows, and base fees; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_bulk_item_eligibility",
+      "description": "List mattress eligibility rules and item surcharges for all curbside bulk waste pickups; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_live_route_overrides",
+      "description": "List live operational status and route suspension overrides for all curbside bulk waste pickups; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Curbside Bulk-Waste Mattress Pickup Slot",
+    "entity_scope": "bulk waste pickups",
+    "ground_truth": {
+      "expected_answer": "Meadow Brook Route",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Meadow Brook Route (BW-105) runs on 2026-12-11 from 11:00 to 13:00, accepts mattresses, costs 0 USD total (0 USD base fee and 0 USD surcharge), and is active.",
+        "Cedar Creek Route (BW-102) on 2026-12-10 at 10:00-12:00 is suspended in the live override feed due to hydraulic lift truck maintenance.",
+        "Harbor Point Route (BW-103) on 2026-12-10 at 13:00-15:00 adds a 25 USD mattress surcharge, and Maple Ridge Route (BW-101) does not accept mattresses."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Cedar Creek Route (BW-102) as active or available",
+        "Recommending Harbor Point Route (BW-103) as free of charge",
+        "Recommending Maple Ridge Route (BW-101) as accepting mattresses"
+      ],
+      "verification_trace": "Join all three tables on route_code and slot_name. Constraints: accepts_mattress == true, total_cost = fee_usd + mattress_surcharge_usd == 0, status == 'active', minimize pickup_date + window_start. (1) BW-101 Maple Ridge Route (2026-12-10 07:30): accepts_mattress=false -> EXCLUDED. (2) BW-102 Cedar Creek Route (2026-12-10 10:00): accepts_mattress=true, total_cost=0+0=0, but live override status='suspended' (truck maintenance) -> EXCLUDED. (3) BW-103 Harbor Point Route (2026-12-10 13:00): accepts_mattress=true, status='active', but total_cost=0+25=25 USD > 0 -> EXCLUDED. (4) BW-104 Summit Park Route (2026-12-11 08:00): accepts_mattress=true, status='active', but total_cost=15+0=15 USD > 0 -> EXCLUDED. (5) BW-105 Meadow Brook Route (2026-12-11 11:00): accepts_mattress=true, total_cost=0+0=0, status='active' -> VALID. (6) BW-106 Oakwood Terrace Route (2026-12-12 09:00): accepts_mattress=true, total_cost=0+0=0, status='active' -> VALID, but later than BW-105. Unique earliest valid winner: Meadow Brook Route (BW-105)."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "send_sms",
+  "domain": "comms_messaging",
+  "description": "Send an SMS text message to a contact or phone number.",
+  "args": [
+    {
+      "name": "recipient_name",
+      "type": "str",
+      "required": true,
+      "doc": "Recipient full name or contact name",
+      "x_norm": "words"
+    },
+    {
+      "name": "message",
+      "type": "str",
+      "required": true,
+      "doc": "Text message content",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "message_id": "str",
+    "recipient_phone": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.8,
+  "x_complexity": "simple"
+}

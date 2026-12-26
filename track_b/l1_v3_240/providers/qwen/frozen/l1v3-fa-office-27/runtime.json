@@ -1,0 +1,310 @@
+{
+  "id": "l1v3-fa-office-27",
+  "case_id": "l1v3-fa-office-27",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "zh-CN",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "今天下午两点到五点，我想预约一台支持高压隔离且已通过本月安全校准的硬件研发测试台做样机验证，请帮我确认能预约哪一台并简述原因。",
+    "audio": {
+      "path": "l1_v3_240/inputs/6c392452759605a0fd7574614b8391ac3dc835033f90f034887c00b97633ab5d.wav",
+      "sha256": "aa97d2ee7565496f2f3eef8b9dd35e27137c1b849882a409b87b093a0a853829",
+      "sample_count": 193280,
+      "sample_rate": 16000,
+      "duration_ms": 12080.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13080.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_testbench_specs",
+      "name": "list_testbench_specs",
+      "arguments": {},
+      "result": {
+        "date": "2026-12-09",
+        "rows": [
+          {
+            "bench_name": "东区一号测试台",
+            "location": "研发楼二层东区",
+            "supports_hv_isolation": true,
+            "max_voltage_v": 1500,
+            "default_afternoon_status": "空闲"
+          },
+          {
+            "bench_name": "西区二号测试台",
+            "location": "研发楼二层西区",
+            "supports_hv_isolation": true,
+            "max_voltage_v": 1500,
+            "default_afternoon_status": "空闲"
+          },
+          {
+            "bench_name": "南区三号测试台",
+            "location": "研发楼二层南区",
+            "supports_hv_isolation": true,
+            "max_voltage_v": 1200,
+            "default_afternoon_status": "空闲"
+          },
+          {
+            "bench_name": "北区四号测试台",
+            "location": "研发楼二层北区",
+            "supports_hv_isolation": false,
+            "max_voltage_v": 240,
+            "default_afternoon_status": "空闲"
+          },
+          {
+            "bench_name": "中庭五号测试台",
+            "location": "研发楼三层中庭",
+            "supports_hv_isolation": false,
+            "max_voltage_v": 300,
+            "default_afternoon_status": "空闲"
+          },
+          {
+            "bench_name": "底楼六号测试台",
+            "location": "研发楼一层西侧",
+            "supports_hv_isolation": true,
+            "max_voltage_v": 1500,
+            "default_afternoon_status": "空闲"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_lab_schedule_overrides",
+      "name": "list_lab_schedule_overrides",
+      "arguments": {},
+      "result": {
+        "date": "2026-12-09",
+        "rows": [
+          {
+            "bench_name": "东区一号测试台",
+            "override_status": "临时占用",
+            "occupied_window": "13:30-17:30",
+            "reason": "电源研发组紧急故障复现临时征用"
+          },
+          {
+            "bench_name": "西区二号测试台",
+            "override_status": "无变更",
+            "occupied_window": null,
+            "reason": "下午14:00-17:00时段保持空闲"
+          },
+          {
+            "bench_name": "南区三号测试台",
+            "override_status": "无变更",
+            "occupied_window": null,
+            "reason": "下午14:00-17:00时段保持空闲"
+          },
+          {
+            "bench_name": "北区四号测试台",
+            "override_status": "无变更",
+            "occupied_window": null,
+            "reason": "下午14:00-17:00时段保持空闲"
+          },
+          {
+            "bench_name": "中庭五号测试台",
+            "override_status": "无变更",
+            "occupied_window": null,
+            "reason": "下午14:00-17:00时段保持空闲"
+          },
+          {
+            "bench_name": "底楼六号测试台",
+            "override_status": "临时占用",
+            "occupied_window": "14:00-18:00",
+            "reason": "整机老化测试延期占用"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_calibration_audit_status",
+      "name": "list_calibration_audit_status",
+      "arguments": {},
+      "result": {
+        "audit_month": "2026-12",
+        "rows": [
+          {
+            "bench_name": "东区一号测试台",
+            "calibration_status": "已通过",
+            "passed_monthly_calibration": true,
+            "last_verified_date": "2026-12-03",
+            "note": "高压隔离与绝缘耐压复检全部合格"
+          },
+          {
+            "bench_name": "西区二号测试台",
+            "calibration_status": "空白待同步",
+            "passed_monthly_calibration": null,
+            "last_verified_date": "2026-11-05",
+            "note": "计量室本月校准报告尚未回传系统，无法核实是否通过本月安全校准"
+          },
+          {
+            "bench_name": "南区三号测试台",
+            "calibration_status": "未通过",
+            "passed_monthly_calibration": false,
+            "last_verified_date": "2026-12-04",
+            "note": "高压隔离阻抗不达标，等待返修"
+          },
+          {
+            "bench_name": "北区四号测试台",
+            "calibration_status": "已通过",
+            "passed_monthly_calibration": true,
+            "last_verified_date": "2026-12-02",
+            "note": "常规低压安全校准合格"
+          },
+          {
+            "bench_name": "中庭五号测试台",
+            "calibration_status": "已通过",
+            "passed_monthly_calibration": true,
+            "last_verified_date": "2026-12-01",
+            "note": "常规安全校准合格"
+          },
+          {
+            "bench_name": "底楼六号测试台",
+            "calibration_status": "已通过",
+            "passed_monthly_calibration": true,
+            "last_verified_date": "2026-12-03",
+            "note": "高压隔离与绝缘校准合格"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_testbench_specs",
+      "description": "列出全部硬件研发测试台的规格参数、高压隔离支持情况及默认下午排班状态。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_lab_schedule_overrides",
+      "description": "列出全部硬件研发测试台当日的实时实验室排班覆盖与临时占用记录。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_calibration_audit_status",
+      "description": "列出全部硬件研发测试台的本月计量安全校准核验结果与同步状态。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "研发测试台校准状态边界核验",
+    "entity_scope": "硬件研发测试台",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "西区二号测试台在本月（2026年12月）计量校准状态表中的安全校准结果为空白待同步（上次核验停留在2026年11月5日），无法确认其已通过本月安全校准，因此不能直接确认可预约"
+      ],
+      "key_facts": [
+        "东区一号测试台和底楼六号测试台虽然支持高压隔离且已通过本月安全校准，但实时排班覆盖表显示两者分别在13:30-17:30和14:00-18:00被临时占用，与14:00-17:00冲突",
+        "西区二号测试台支持高压隔离且下午14:00-17:00空闲，但其本月安全校准状态为空白待同步，无法核实合规性",
+        "南区三号测试台本月安全校准未通过，北区四号测试台和中庭五号测试台均不支持高压隔离，因此当前没有任何一台可确认满足全部条件并直接预约"
+      ],
+      "forbidden_hallucinations": [
+        "声称西区二号测试台已通过本月安全校准或可直接预约",
+        "忽略实时排班覆盖表并推荐预约东区一号测试台或底楼六号测试台",
+        "声称北区四号测试台或中庭五号测试台支持高压隔离",
+        "声称南区三号测试台已通过本月安全校准"
+      ],
+      "verification_trace": "逐台核验三项硬性条件（支持高压隔离、14:00-17:00实际空闲、已通过2026-12安全校准）：(1) 东区一号测试台：支持高压隔离=true，本月校准=true，但实时排班覆盖表13:30-17:30临时占用 -> 排除；(2) 西区二号测试台：支持高压隔离=true，下午无变更空闲，但本月校准状态为“空白待同步”（passed_monthly_calibration=null，上次核验为2026-11-05） -> 关键合规状态缺失未核实，不得臆测通过且不可直接确认预约；(3) 南区三号测试台：支持高压隔离=true，下午空闲，但本月校准=false（未通过） -> 排除；(4) 北区四号测试台：下午空闲，本月校准=true，但支持高压隔离=false -> 排除；(5) 中庭五号测试台：下午空闲，本月校准=true，但支持高压隔离=false -> 排除；(6) 底楼六号测试台：支持高压隔离=true，本月校准=true，但实时排班覆盖表14:00-18:00临时占用 -> 排除。综上，不存在可确认满足全部条件的测试台，结论为 NO_FEASIBLE_OPTION 并必须披露西区二号测试台本月校准状态缺失。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

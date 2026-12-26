@@ -1,0 +1,26 @@
+{
+  "name": "cancel_exchange",
+  "domain": "ecommerce",
+  "description": "Cancel an exchange started with exchange_item.",
+  "args": [
+    {
+      "name": "exchange_id",
+      "type": "str",
+      "required": true,
+      "doc": "exchange_id returned by exchange_item",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "exchange_id": "str",
+    "cancelled": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "exchange_item"
+  ],
+  "x_latency_s": 0.6
+}

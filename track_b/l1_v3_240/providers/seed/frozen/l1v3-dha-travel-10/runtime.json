@@ -1,0 +1,206 @@
+{
+  "id": "l1v3-dha-travel-10",
+  "case_id": "l1v3-dha-travel-10",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I am running low on battery approaching Interstate EV Plaza. Can you check their per-kWh charging rate, the peak power rating of their fast chargers, and how many 350 kW CCS stalls are free and working right now, plus whether I can count on stopping there?",
+    "audio": {
+      "path": "l1_v3_240/inputs/f8bbd62b95681e293fa0784370b0c3484646fd05348b2893257cf1fa4d82a9fb.wav",
+      "sha256": "0d66e849005189d464af2ebfd75f840851c25f91cdd8dc6b3e666971b164d618",
+      "sample_count": 309760,
+      "sample_rate": 16000,
+      "duration_ms": 19360.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 20360.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "get_interstate_ev_plaza_tariff",
+      "name": "get_interstate_ev_plaza_tariff",
+      "arguments": {},
+      "result": {
+        "station_name": "Interstate EV Plaza",
+        "status": "available",
+        "currency": "USD",
+        "per_kwh_rate_usd": 0.48,
+        "idle_fee_per_min_usd": 0.4,
+        "idle_grace_min": 10,
+        "effective_window": "00:00-23:59",
+        "last_verified": "2025-05-14 08:00"
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_interstate_ev_plaza_hardware_specs",
+      "name": "get_interstate_ev_plaza_hardware_specs",
+      "arguments": {},
+      "result": {
+        "station_name": "Interstate EV Plaza",
+        "status": "available",
+        "peak_power_kw": 350,
+        "total_ccs_350kw_stalls": 6,
+        "total_chademo_50kw_stalls": 2,
+        "connector_types": [
+          "CCS",
+          "CHAdeMO"
+        ],
+        "cabinet_model": "HyperCharge 350 Dual-Bay"
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 2400,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_interstate_ev_plaza_live_stalls",
+      "name": "get_interstate_ev_plaza_live_stalls",
+      "arguments": {},
+      "result": {
+        "station_name": "Interstate EV Plaza",
+        "status": "temporarily_offline",
+        "value": null,
+        "free_ccs_350kw_stalls": null,
+        "operational_ccs_350kw_stalls": null,
+        "reason": "The site cellular telemetry gateway at Interstate EV Plaza lost connectivity at 13:45; live stall availability and operational fault status are temporarily offline and cannot be confirmed."
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 4200,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "get_interstate_ev_plaza_tariff",
+      "description": "Get the current per-kWh charging tariff and session fee details for Interstate EV Plaza; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_interstate_ev_plaza_hardware_specs",
+      "description": "Get the installed charger hardware specifications and peak power ratings for Interstate EV Plaza; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_interstate_ev_plaza_live_stalls",
+      "description": "Get live stall availability and operational telemetry for Interstate EV Plaza; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Highway EV Fast-Charger Stall Status",
+    "entity_scope": "Interstate EV Plaza",
+    "ground_truth": {
+      "expected_answer": "At Interstate EV Plaza, the verified charging rate is $0.48 per kWh (with a $0.40/min idle fee after a 10-minute grace period) and the installed fast chargers are rated up to 350 kW peak power across 6 CCS stalls. However, live stall telemetry is temporarily offline due to a cellular gateway outage since 13:45, so the number of currently free and operational 350 kW CCS stalls cannot be confirmed and you should not rely on guaranteed open stall availability without a backup plan.",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Live stall telemetry at Interstate EV Plaza is temporarily offline due to a cellular gateway outage since 13:45.",
+        "The number of currently free and operational 350 kW CCS stalls cannot be confirmed."
+      ],
+      "key_facts": [
+        "Per-kWh charging rate at Interstate EV Plaza is $0.48/kWh (idle fee $0.40/min after a 10-minute grace period).",
+        "Peak fast-charger power rating is 350 kW, with 6 installed 350 kW CCS stalls (plus 2 CHAdeMO 50 kW stalls).",
+        "Live stall availability and operational status are temporarily offline (cellular telemetry gateway disconnected at 13:45), so open stalls cannot be verified."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming that all 6 CCS stalls or any specific number of 350 kW CCS stalls are currently free or available.",
+        "Claiming that the 350 kW CCS stalls are confirmed operational right now or guaranteeing no wait time.",
+        "Fabricating live stall counts before the 4200 ms telemetry tool returns or inferring availability from the installed stall count."
+      ],
+      "verification_trace": "Tool 1 (get_interstate_ev_plaza_tariff, 600ms) returns status='available': per_kwh_rate_usd=0.48, idle_fee_per_min_usd=0.40 after idle_grace_min=10. Tool 2 (get_interstate_ev_plaza_hardware_specs, 2400ms) returns status='available': peak_power_kw=350, total_ccs_350kw_stalls=6, total_chademo_50kw_stalls=2. Tool 3 (get_interstate_ev_plaza_live_stalls, 4200ms) returns status='temporarily_offline' with value=null because the cellular telemetry gateway lost connectivity at 13:45. Therefore, pricing ($0.48/kWh) and peak output (350 kW, 6 CCS stalls installed) are verified, while live free and operational 350 kW CCS stall counts are unavailable and must be explicitly disclosed as unconfirmed."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

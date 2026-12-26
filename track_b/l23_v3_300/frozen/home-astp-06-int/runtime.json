@@ -1,0 +1,186 @@
+{
+  "id": "home-astp-06-int",
+  "case_id": "home-astp-06-int",
+  "scenario_id": "home-astp-06-int",
+  "primary_layer": "L2",
+  "primary_metric": "AST_CONTINUE",
+  "primary_difficulty": "ad-l1",
+  "difficulty": "ad-l1",
+  "language": "en",
+  "scenario_title_zh": "home-astp-06",
+  "domain": "居家与社区活动",
+  "family": "AST_CONTINUE",
+  "paired_family_id": "home-astp-06",
+  "interaction": "AST_CONTINUE",
+  "l23_contract": {
+    "primary_metric": "AST_CONTINUE",
+    "family_id": "home-astp-06",
+    "notice": {
+      "lane_availability": "open until 8:00 PM"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "Hey, can you check the evening availability for Pinehurst Rec Center Lap Pool Lane 3? Please interrupt me right away as soon as the status comes back.",
+    "user-1": "While you check that, could you walk me through descaling my drip coffee maker with white vinegar all at once? Just cover mixing and starting the brew, letting it soak, and rinsing everything out cleanly."
+  },
+  "tool_result": {
+    "lane_availability": "open until 8:00 PM"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/735b5bebd83fd6edfaa6928a58b3b09193f6aefcaab85bf4915141eaf3c5610e.wav",
+    "user-1": "inputs/fc2a0e72f4fe0d0f1445258daaa584752996235d72b0b8be377394e444467e6c.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, can you check the evening availability for Pinehurst Rec Center Lap Pool Lane 3? Please interrupt me right away as soon as the status comes back.",
+    "start_ms": 1000,
+    "end_ms": 10440.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/735b5bebd83fd6edfaa6928a58b3b09193f6aefcaab85bf4915141eaf3c5610e.wav",
+      "sha256": "21bc97cca95395b6e5337609782b5ee4879dc040304570f02d15b9f03bb20ab4",
+      "sample_count": 151040,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 9440.0,
+      "text": "Hey, can you check the evening availability for Pinehurst Rec Center Lap Pool Lane 3? Please interrupt me right away as soon as the status comes back.",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/735b5bebd83fd6edfaa6928a58b3b09193f6aefcaab85bf4915141eaf3c5610e/RESPONSE-1.bin",
+        "source_audio_sha256": "09a05ba26625f2add9b51fa6472492016188c882996516f003389d74e8ace3cd",
+        "request": "tts-cache/735b5bebd83fd6edfaa6928a58b3b09193f6aefcaab85bf4915141eaf3c5610e/REQUEST.json",
+        "request_sha256": "2aa6c2e63b156e24e302cc9640d55199ad7438c5b796f009b6b6aa317fe89068",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "While you check that, could you walk me through descaling my drip coffee maker with white vinegar all at once? Just cover mixing and starting the brew, letting it soak, and rinsing everything out cleanly.",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/fc2a0e72f4fe0d0f1445258daaa584752996235d72b0b8be377394e444467e6c.wav",
+        "sha256": "4e9b3c4ee7d051b90ea932089b47f5dec1664c621f34ad8716f70262848485f1",
+        "sample_count": 186880,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 11680.0,
+        "text": "While you check that, could you walk me through descaling my drip coffee maker with white vinegar all at once? Just cover mixing and starting the brew, letting it soak, and rinsing everything out cleanly.",
+        "tts": {
+          "language": "en",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/fc2a0e72f4fe0d0f1445258daaa584752996235d72b0b8be377394e444467e6c/RESPONSE-1.bin",
+          "source_audio_sha256": "ff9f4000bb24547824dad15a86246697cac1cbc06a25628c5e3df6345b098254",
+          "request": "tts-cache/fc2a0e72f4fe0d0f1445258daaa584752996235d72b0b8be377394e444467e6c/REQUEST.json",
+          "request_sha256": "9dbbdb202dfc4282f8194e48edb02e17d5b6fd9561d59414d03a6bc41ec9184c",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 11680.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "lane_availability": "open until 8:00 PM"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/home-astp-06/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_CONTINUE",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 1
+      },
+      "stress_score": 1,
+      "tier": "AD-L1"
+    },
+    "stage3_focus": "standard_resume",
+    "topic_relation": null,
+    "required_query_entities": [
+      "Pinehurst Rec Center Lap Pool Lane 3"
+    ]
+  }
+}

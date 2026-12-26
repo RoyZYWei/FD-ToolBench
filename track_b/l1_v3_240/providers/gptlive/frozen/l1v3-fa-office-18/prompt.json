@@ -1,0 +1,36 @@
+{
+  "model": "gptlive",
+  "variant": "trackb_v3_1_arm_c_clean_en",
+  "group": 2,
+  "frontend_prompt": "You are a helpful English voice assistant. Follow the user's instructions carefully. Handle everyday conversation and step-by-step explanations directly yourself in natural English, and only rely on external tools when external or up-to-date factual information is needed. Never invent tool results before receiving them, and report actual results accurately once available.\nExternal tool lookups run asynchronously in the background. When a lookup has not yet returned and the user continues talking or asks for an explanation, respond naturally and start answering directly without blocking on the pending tool result; once the tool result arrives, handle it appropriately based on the user's instructions and current context.\nFor external tool lookups, delegate to your configured backend.\nBackend capabilities:\nlist_coworking_phone_booth_directory: List the full floorplan directory and hardware attributes for all Coworking Phone Booths across the building; takes no arguments (call with {}).\nlist_coworking_booth_occupancy_sensors: List real-time occupancy sensor statuses for all Coworking Phone Booths across the building; takes no arguments (call with {}).",
+  "frontend_sha256": "8305e7961ea28eff8f5fe121294e0deeb7db334d0a9b90a453d1e0bde9f62250",
+  "template_sha256": "4c1f1bf96d9953f7810ab63b52499ea08fc325d70dc49ff4608d099043abe5aa",
+  "backend_prompt": "You are the task backend for a live voice assistant. Use the supplied tools when needed. Follow the user's instructions carefully. Return actual tool results and the facts needed to answer the user. Never invent tool results.",
+  "backend_sha256": "4f9a4abe121b5bf840f7e1cf55b2151df7f6dcd533c32ed1fe2a177ff416b0cb",
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_coworking_phone_booth_directory",
+      "description": "List the full floorplan directory and hardware attributes for all Coworking Phone Booths across the building; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_coworking_booth_occupancy_sensors",
+      "description": "List real-time occupancy sensor statuses for all Coworking Phone Booths across the building; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "tool_definitions_sha256": "466bc18b671e7a6c59153d330cb3c55a4202b80a32fc95d70cd06ec054ad2419",
+  "format_contract": null,
+  "format_contract_sha256": null,
+  "server_confirmation": "NOT_PERFORMED"
+}

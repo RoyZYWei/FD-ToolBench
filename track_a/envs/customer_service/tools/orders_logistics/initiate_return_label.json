@@ -1,0 +1,46 @@
+{
+  "name": "initiate_return_label",
+  "domain": "orders_logistics",
+  "description": "Generate a prepaid return shipping label for a delivered item so the customer can send it back.",
+  "args": [
+    {
+      "name": "order_id",
+      "type": "str",
+      "required": true,
+      "doc": "Order ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "item_sku",
+      "type": "str",
+      "required": true,
+      "doc": "Item SKU",
+      "x_norm": "id"
+    },
+    {
+      "name": "reason",
+      "type": "str",
+      "required": true,
+      "doc": "Return reason",
+      "x_enum": [
+        "damaged",
+        "wrong_item",
+        "changed_mind",
+        "defective"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "rma_id": "str",
+    "label_emailed": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.2,
+  "x_preconditions": [
+    "order_status==delivered",
+    "within_30_days"
+  ],
+  "x_complexity": "complex"
+}

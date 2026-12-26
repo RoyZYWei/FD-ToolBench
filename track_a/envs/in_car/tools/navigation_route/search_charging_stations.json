@@ -1,0 +1,52 @@
+{
+  "name": "search_charging_stations",
+  "domain": "navigation_route",
+  "description": "Search EV charging stations along the current route or near a location. Returns up to 6 stations with charger speed (kW), available stalls, network, detour minutes, and price per kWh.",
+  "args": [
+    {
+      "name": "near",
+      "type": "str",
+      "required": true,
+      "doc": "City, highway exit, or 'along_route'",
+      "x_norm": "place"
+    },
+    {
+      "name": "min_power_kw",
+      "type": "int",
+      "required": false,
+      "doc": "Minimum charging power in kW, e.g. 150",
+      "default": null
+    },
+    {
+      "name": "network",
+      "type": "str",
+      "required": false,
+      "doc": "Charging network filter",
+      "default": "any",
+      "x_enum": [
+        "supercharger",
+        "electrify_america",
+        "evgo",
+        "chargepoint",
+        "any"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "stations": [
+      {
+        "station_id": "str",
+        "name": "str",
+        "power_kw": "int",
+        "available_stalls": "int",
+        "detour_min": "int",
+        "price_per_kwh": "float"
+      }
+    ]
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.8,
+  "x_complexity": "complex"
+}

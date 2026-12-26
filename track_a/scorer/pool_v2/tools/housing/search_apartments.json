@@ -1,0 +1,65 @@
+{
+  "name": "search_apartments",
+  "domain": "housing",
+  "description": "Search rental listings right now. Returns up to six listings ordered by how recently they were posted, with rent, neighborhood, pet policy, laundry and available date.",
+  "args": [
+    {
+      "name": "city",
+      "type": "str",
+      "required": true,
+      "doc": "City"
+    },
+    {
+      "name": "bedrooms",
+      "type": "int",
+      "required": true,
+      "doc": "Number of bedrooms"
+    },
+    {
+      "name": "max_rent",
+      "type": "float",
+      "required": true,
+      "doc": "Highest monthly rent in USD"
+    },
+    {
+      "name": "pets_allowed",
+      "type": "bool",
+      "required": false,
+      "doc": "Only listings that allow pets",
+      "default": null
+    },
+    {
+      "name": "neighborhood",
+      "type": "str",
+      "required": false,
+      "doc": "Only this neighborhood",
+      "default": null
+    },
+    {
+      "name": "move_in_date",
+      "type": "str",
+      "required": false,
+      "doc": "Earliest move-in date",
+      "default": null,
+      "x_norm": "date"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "apartments": [
+      {
+        "apartment_id": "str",
+        "address": "str",
+        "neighborhood": "str",
+        "rent": "float",
+        "bedrooms": "int",
+        "pets_allowed": "bool",
+        "laundry": "in_unit|shared|none",
+        "available_from": "str"
+      }
+    ]
+  },
+  "x_side_effect": "read",
+  "x_origin": "fdbv3_extended",
+  "x_latency_s": 2.0
+}

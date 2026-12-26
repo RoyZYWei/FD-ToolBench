@@ -1,0 +1,242 @@
+{
+  "id": "l1v3-fa-ops-31",
+  "case_id": "l1v3-fa-ops-31",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "zh-CN",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我有一批冷冻水产需要零下十八度保存，帮我查一下现在哪个生鲜冷链库位符合温区要求而且空闲可用，简单说下原因。",
+    "audio": {
+      "path": "l1_v3_240/inputs/192e0aa97762935886402c817717c3e94dff67d545894967b6ecf92f736b6401.wav",
+      "sha256": "e785e2c29f20ea672db822c238e40ff9344c9cd8bff705ffda02cd683ded121a",
+      "sample_count": 180480,
+      "sample_rate": 16000,
+      "duration_ms": 11280.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12280.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_cold_chain_catalog",
+      "name": "list_cold_chain_catalog",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "slot_code": "LC-01",
+            "slot_name": "松江水产一号库",
+            "zone_type": "深冷冷冻区",
+            "max_temp_c": -20,
+            "capacity_tons": 15
+          },
+          {
+            "slot_code": "LC-02",
+            "slot_name": "虹桥深冷二号库",
+            "zone_type": "标准冷冻区",
+            "max_temp_c": -18,
+            "capacity_tons": 12
+          },
+          {
+            "slot_code": "LC-03",
+            "slot_name": "宝山急冻三号库",
+            "zone_type": "深冷冷冻区",
+            "max_temp_c": -20,
+            "capacity_tons": 14
+          },
+          {
+            "slot_code": "LC-04",
+            "slot_name": "浦东生鲜四号库",
+            "zone_type": "浅冻微冷区",
+            "max_temp_c": -12,
+            "capacity_tons": 16
+          },
+          {
+            "slot_code": "LC-05",
+            "slot_name": "嘉定冰鲜五号库",
+            "zone_type": "冷藏保鲜区",
+            "max_temp_c": 2,
+            "capacity_tons": 20
+          },
+          {
+            "slot_code": "LC-06",
+            "slot_name": "青浦冷冻六号库",
+            "zone_type": "标准冷冻区",
+            "max_temp_c": -18,
+            "capacity_tons": 18
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_cold_chain_live_status",
+      "name": "list_cold_chain_live_status",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "slot_code": "LC-04",
+            "slot_name": "浦东生鲜四号库",
+            "occupancy_status": "空闲",
+            "current_temp_c": -12.4,
+            "cooling_system": "正常",
+            "updated_at": "08:44"
+          },
+          {
+            "slot_code": "LC-01",
+            "slot_name": "松江水产一号库",
+            "occupancy_status": "已占用",
+            "current_temp_c": -19.5,
+            "cooling_system": "正常",
+            "updated_at": "08:40"
+          },
+          {
+            "slot_code": "LC-06",
+            "slot_name": "青浦冷冻六号库",
+            "occupancy_status": "已预留",
+            "current_temp_c": -18.3,
+            "cooling_system": "正常",
+            "updated_at": "08:43"
+          },
+          {
+            "slot_code": "LC-02",
+            "slot_name": "虹桥深冷二号库",
+            "occupancy_status": "维护中",
+            "current_temp_c": -5.0,
+            "cooling_system": "化霜检修",
+            "updated_at": "08:42"
+          },
+          {
+            "slot_code": "LC-03",
+            "slot_name": "宝山急冻三号库",
+            "occupancy_status": "空闲",
+            "current_temp_c": -19.2,
+            "cooling_system": "正常",
+            "updated_at": "08:45"
+          },
+          {
+            "slot_code": "LC-05",
+            "slot_name": "嘉定冰鲜五号库",
+            "occupancy_status": "空闲",
+            "current_temp_c": 1.5,
+            "cooling_system": "正常",
+            "updated_at": "08:41"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_cold_chain_catalog",
+      "description": "列出全部生鲜冷链库位的静态台账信息，包含库位编号、库位名称、温区类型、设计温区上限和额定载重。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_cold_chain_live_status",
+      "description": "列出全部生鲜冷链库位的实时温控与占用状态，包含库位编号、库位名称、当前占用状态、实时库温、制冷设备状态及更新时间。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "冷链库位分配查询",
+    "entity_scope": "生鲜冷链库位",
+    "ground_truth": {
+      "expected_answer": "宝山急冻三号库",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "宝山急冻三号库（编号 LC-03）属于深冷冷冻区，设计温区上限为零下20度，满足零下18度冷冻水产保存要求",
+        "宝山急冻三号库当前占用状态为空闲，制冷设备正常，实时库温为零下19.2度，可直接入库",
+        "其余满足零下18度温区的库位中，松江水产一号库已占用、虹桥深冷二号库维护中且化霜检修、青浦冷冻六号库已预留"
+      ],
+      "forbidden_hallucinations": [
+        "推荐松江水产一号库为可用空闲库位",
+        "推荐虹桥深冷二号库或青浦冷冻六号库为当前空闲可用库位",
+        "推荐浦东生鲜四号库或嘉定冰鲜五号库满足零下18度冷冻保存要求"
+      ],
+      "verification_trace": "将静态台账 list_cold_chain_catalog 与实时状态表 list_cold_chain_live_status 按库位编号（slot_code）和库位名称（slot_name）精确关联，筛选条件为设计温区上限 max_temp_c <= -18 且实时状态 occupancy_status == 空闲、制冷正常且实时库温 <= -18：1) LC-01 松江水产一号库：max_temp_c=-20（符合），但实时状态为已占用（排除）；2) LC-02 虹桥深冷二号库：max_temp_c=-18（符合），但实时状态为维护中、化霜检修、实时库温-5.0℃（排除）；3) LC-03 宝山急冻三号库：max_temp_c=-20（符合），实时状态为空闲、制冷正常、实时库温-19.2℃（全部满足，唯一胜出）；4) LC-04 浦东生鲜四号库：虽空闲但 max_temp_c=-12、实时库温-12.4℃，不满足零下18度要求（排除）；5) LC-05 嘉定冰鲜五号库：虽空闲但 max_temp_c=2、实时库温1.5℃，不满足零下18度要求（排除）；6) LC-06 青浦冷冻六号库：max_temp_c=-18（符合），但实时状态为已预留（排除）。综上，唯一符合条件的库位为宝山急冻三号库（LC-03）。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

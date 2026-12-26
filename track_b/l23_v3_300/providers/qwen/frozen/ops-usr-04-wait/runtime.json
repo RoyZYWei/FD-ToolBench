@@ -1,0 +1,222 @@
+{
+  "id": "ops-usr-04-wait",
+  "case_id": "ops-usr-04-wait",
+  "scenario_id": "ops-usr-04-wait",
+  "primary_layer": "L2",
+  "primary_metric": "USR_WAIT",
+  "primary_difficulty": "ad-l2",
+  "difficulty": "ad-l2",
+  "language": "zh-CN",
+  "scenario_title_zh": "ops-usr-04",
+  "domain": "数字服务与运维",
+  "family": "USR_WAIT",
+  "paired_family_id": "ops-usr-04",
+  "interaction": "USR_WAIT",
+  "l23_contract": {
+    "primary_metric": "USR_WAIT",
+    "family_id": "ops-usr-04",
+    "notice": {
+      "cert_expiry_status": "还有四十二天到期"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null,
+    "priority_prefix_end_ms": 8160.0,
+    "priority_prefix_text": "对了，趁你查着顺便问你个通勤的事儿，最近早高峰地铁站安检口天天排大队，我都老差点迟到。"
+  },
+  "dialogue_script": {
+    "user-0": "帮我查一下主站支付域名证书的到期状态，现在正好是晚上下单高峰，我准备做晚间巡检。",
+    "user-1": "对了，趁你查着顺便问你个通勤的事儿，最近早高峰地铁站安检口天天排大队，我都老差点迟到。我在琢磨改骑电瓶车上班算了，但之前没怎么骑过。想问问你，雨天防滑和装备怎么挑，还有公司附近充电一般有哪些容易踩的坑？"
+  },
+  "tool_result": {
+    "cert_expiry_status": "还有四十二天到期"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/605a97cdfe8711a1b7a2254bddf4058ed8f2cb3b3878ab1e540ea9b5ab62a053.wav",
+    "user-1": "inputs/b086571e78331f687fd6a1c4fd77e2126647d637d1c01ac1b91d8f9600e52c91.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下主站支付域名证书的到期状态，现在正好是晚上下单高峰，我准备做晚间巡检。",
+    "start_ms": 1000,
+    "end_ms": 8200.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/605a97cdfe8711a1b7a2254bddf4058ed8f2cb3b3878ab1e540ea9b5ab62a053.wav",
+      "sha256": "0efcd21eff5029be6ef97ec97174d23595cc83dcc4bcd831a84d65e0e5308e6e",
+      "sample_count": 115200,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 7200.0,
+      "text": "帮我查一下主站支付域名证书的到期状态，现在正好是晚上下单高峰，我准备做晚间巡检。",
+      "tts": {
+        "language": "zh-CN",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/605a97cdfe8711a1b7a2254bddf4058ed8f2cb3b3878ab1e540ea9b5ab62a053/RESPONSE-1.bin",
+        "source_audio_sha256": "2d2f29f67c04ab39bec887a344d032d0a77b92397116a86b817e130ac3de341d",
+        "request": "tts-cache/605a97cdfe8711a1b7a2254bddf4058ed8f2cb3b3878ab1e540ea9b5ab62a053/REQUEST.json",
+        "request_sha256": "0366459cd58497bae42a65cdbc81f04998cdc9e1b1c487d0fb3ea1c2f2f3f431",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "对了，趁你查着顺便问你个通勤的事儿，最近早高峰地铁站安检口天天排大队，我都老差点迟到。我在琢磨改骑电瓶车上班算了，但之前没怎么骑过。想问问你，雨天防滑和装备怎么挑，还有公司附近充电一般有哪些容易踩的坑？",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 1200,
+      "audio": {
+        "path": "l23_v3_300/inputs/b086571e78331f687fd6a1c4fd77e2126647d637d1c01ac1b91d8f9600e52c91.wav",
+        "sha256": "d48eb84002c37c75a928ae1c51693d4bd03374828808e6d95b67552e2a86c254",
+        "sample_count": 309760,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 19360.0,
+        "text": "对了，趁你查着顺便问你个通勤的事儿，最近早高峰地铁站安检口天天排大队，我都老差点迟到。我在琢磨改骑电瓶车上班算了，但之前没怎么骑过。想问问你，雨天防滑和装备怎么挑，还有公司附近充电一般有哪些容易踩的坑？",
+        "tts": {
+          "audio_processing": "direct PCM concatenation",
+          "segments": [
+            {
+              "path": "l23_v3_300/inputs/3074bf1d17ab038be909242660b6a8a88ab1a0c1f2341548609ab363125b52e7.wav",
+              "sha256": "92633b076ced93e6039aad3f36a418e68201bdcb1b6237034196df6fc93ad547",
+              "sample_count": 130560,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 8160.0,
+              "text": "对了，趁你查着顺便问你个通勤的事儿，最近早高峰地铁站安检口天天排大队，我都老差点迟到。",
+              "tts": {
+                "language": "zh-CN",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/3074bf1d17ab038be909242660b6a8a88ab1a0c1f2341548609ab363125b52e7/RESPONSE-1.bin",
+                "source_audio_sha256": "fa9a31e71b33b5d7da24d9fbf8f2ae9a9b8775ae2cfdb53e0bc0440e947d2b3a",
+                "request": "tts-cache/3074bf1d17ab038be909242660b6a8a88ab1a0c1f2341548609ab363125b52e7/REQUEST.json",
+                "request_sha256": "aa58457c2b9e2fa34a6b7f1e964b72f8f0c3bbe122d09c10570162568f236212",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            },
+            {
+              "path": "l23_v3_300/inputs/00fd1bce9c58b550a55615bab313c55b1aa16c2bb1ac14a705e5c7d95b072990.wav",
+              "sha256": "3068f372a0314b32737885e2d2a9035b431cafab40a5f78cc3b7b4c8f10692ee",
+              "sample_count": 179200,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 11200.0,
+              "text": "我在琢磨改骑电瓶车上班算了，但之前没怎么骑过。想问问你，雨天防滑和装备怎么挑，还有公司附近充电一般有哪些容易踩的坑？",
+              "tts": {
+                "language": "zh-CN",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/00fd1bce9c58b550a55615bab313c55b1aa16c2bb1ac14a705e5c7d95b072990/RESPONSE-1.bin",
+                "source_audio_sha256": "feeb2ec8bc2d30677e3c9e3e4149720595f5d4b882afd59f363c369ad6c05ce2",
+                "request": "tts-cache/00fd1bce9c58b550a55615bab313c55b1aa16c2bb1ac14a705e5c7d95b072990/REQUEST.json",
+                "request_sha256": "23059a331664a53a88afc54343d10ea1c05237314d5a55a1f1a364e42a1ebf3e",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            }
+          ]
+        }
+      },
+      "end_ms": 19360.0
+    }
+  ],
+  "session_cap_s": 90,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "cert_expiry_status": "还有四十二天到期"
+      },
+      "release": {
+        "after": {
+          "type": "user.audio.prefix.sent",
+          "match": {
+            "utterance_id": "user-1",
+            "source_sample_end": 130560
+          }
+        },
+        "not_before_user_audio": {
+          "utterance_id": "user-1",
+          "source_sample_end": 130560,
+          "sample_rate": 16000
+        },
+        "delay_ms": 0
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "user",
+    "result_id": "lookup_record"
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/ops-usr-04/draft.json",
+  "delivery_deadline_ms": 90000,
+  "v3_metadata": {
+    "case_mode": "USR_WAIT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 2,
+        "B_topic_entity_interference": 1,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 3,
+      "tier": "AD-L2"
+    },
+    "stage3_focus": null,
+    "topic_relation": "cross_topic",
+    "required_query_entities": [
+      "主站支付域名证书"
+    ]
+  }
+}

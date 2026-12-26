@@ -1,0 +1,238 @@
+{
+  "id": "l1v3-fa-ops-33",
+  "case_id": "l1v3-fa-ops-33",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "We have a 53-foot refrigerated trailer pulling in now that needs a hydraulic dock leveler. Which freight loading dock is currently vacant and compatible, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/a87a70455d20f4b1b0c0f09e95d70269856a0f73b4cdbc1f8a2de1a484976d83.wav",
+      "sha256": "90a238745084fb92498a782602fdc7b524372da9690ec8f24843abd51cdf0e2d",
+      "sample_count": 168960,
+      "sample_rate": 16000,
+      "duration_ms": 10560.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 11560.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_freight_dock_specs",
+      "name": "list_freight_dock_specs",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "dock_code": "DOCK-101",
+            "dock_name": "Northbound Cold Bay",
+            "max_trailer_length_ft": 53,
+            "reefer_power_hookup": true,
+            "has_hydraulic_leveler": true
+          },
+          {
+            "dock_code": "DOCK-102",
+            "dock_name": "Eastgate Freight Bay",
+            "max_trailer_length_ft": 53,
+            "reefer_power_hookup": true,
+            "has_hydraulic_leveler": false
+          },
+          {
+            "dock_code": "DOCK-103",
+            "dock_name": "Midtown Express Dock",
+            "max_trailer_length_ft": 40,
+            "reefer_power_hookup": true,
+            "has_hydraulic_leveler": true
+          },
+          {
+            "dock_code": "DOCK-104",
+            "dock_name": "Riverfront Reefer Dock",
+            "max_trailer_length_ft": 53,
+            "reefer_power_hookup": true,
+            "has_hydraulic_leveler": true
+          },
+          {
+            "dock_code": "DOCK-105",
+            "dock_name": "Harborline Cargo Bay",
+            "max_trailer_length_ft": 53,
+            "reefer_power_hookup": false,
+            "has_hydraulic_leveler": true
+          },
+          {
+            "dock_code": "DOCK-106",
+            "dock_name": "Westside Cold Dock",
+            "max_trailer_length_ft": 53,
+            "reefer_power_hookup": true,
+            "has_hydraulic_leveler": true
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_freight_dock_occupancy",
+      "name": "list_freight_dock_occupancy",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "dock_code": "DOCK-101",
+            "dock_name": "Northbound Cold Bay",
+            "occupancy_status": "occupied",
+            "current_trailer_id": "TRL-882",
+            "estimated_clear_time": "05:45"
+          },
+          {
+            "dock_code": "DOCK-102",
+            "dock_name": "Eastgate Freight Bay",
+            "occupancy_status": "vacant",
+            "current_trailer_id": null,
+            "estimated_clear_time": null
+          },
+          {
+            "dock_code": "DOCK-103",
+            "dock_name": "Midtown Express Dock",
+            "occupancy_status": "vacant",
+            "current_trailer_id": null,
+            "estimated_clear_time": null
+          },
+          {
+            "dock_code": "DOCK-104",
+            "dock_name": "Riverfront Reefer Dock",
+            "occupancy_status": "vacant",
+            "current_trailer_id": null,
+            "estimated_clear_time": null
+          },
+          {
+            "dock_code": "DOCK-105",
+            "dock_name": "Harborline Cargo Bay",
+            "occupancy_status": "vacant",
+            "current_trailer_id": null,
+            "estimated_clear_time": null
+          },
+          {
+            "dock_code": "DOCK-106",
+            "dock_name": "Westside Cold Dock",
+            "occupancy_status": "maintenance_blocked",
+            "current_trailer_id": null,
+            "estimated_clear_time": "08:00"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_freight_dock_specs",
+      "description": "List static equipment specifications and trailer compatibility for all freight loading docks; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_freight_dock_occupancy",
+      "description": "List real-time bay occupancy status and estimated clear times for all freight loading docks; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Freight Loading Dock Assignment",
+    "entity_scope": "freight loading dock",
+    "ground_truth": {
+      "expected_answer": "Riverfront Reefer Dock",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Riverfront Reefer Dock (DOCK-104) supports 53-foot trailers, has a reefer power hookup for refrigerated trailers, and is equipped with a hydraulic dock leveler.",
+        "Riverfront Reefer Dock (DOCK-104) is currently vacant.",
+        "Northbound Cold Bay (DOCK-101) and Westside Cold Dock (DOCK-106) match the equipment specs but are unavailable (occupied until 05:45 and blocked for maintenance until 08:00, respectively)."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Northbound Cold Bay (DOCK-101) as vacant when it is occupied by TRL-882 until 05:45",
+        "Recommending Eastgate Freight Bay (DOCK-102) despite lacking a hydraulic dock leveler",
+        "Recommending Midtown Express Dock (DOCK-103) despite its 40-foot maximum trailer length",
+        "Recommending Harborline Cargo Bay (DOCK-105) despite lacking a reefer power hookup",
+        "Recommending Westside Cold Dock (DOCK-106) as vacant when it is maintenance_blocked until 08:00"
+      ],
+      "verification_trace": "Join list_freight_dock_specs and list_freight_dock_occupancy on dock_code (and dock_name), filtering for max_trailer_length_ft >= 53, reefer_power_hookup == true, has_hydraulic_leveler == true, and occupancy_status == 'vacant'. DOCK-101 (Northbound Cold Bay): 53 ft, reefer true, leveler true, but occupancy_status is 'occupied' -> FAIL. DOCK-102 (Eastgate Freight Bay): 53 ft, reefer true, vacant, but has_hydraulic_leveler is false -> FAIL. DOCK-103 (Midtown Express Dock): reefer true, leveler true, vacant, but max_trailer_length_ft is 40 (< 53) -> FAIL. DOCK-104 (Riverfront Reefer Dock): max_trailer_length_ft 53, reefer_power_hookup true, has_hydraulic_leveler true, occupancy_status 'vacant' -> PASS. DOCK-105 (Harborline Cargo Bay): 53 ft, leveler true, vacant, but reefer_power_hookup is false -> FAIL. DOCK-106 (Westside Cold Dock): 53 ft, reefer true, leveler true, but occupancy_status is 'maintenance_blocked' -> FAIL. Unique winner: Riverfront Reefer Dock (DOCK-104)."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

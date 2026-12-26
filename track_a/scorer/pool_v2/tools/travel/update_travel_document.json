@@ -1,0 +1,41 @@
+{
+  "name": "update_travel_document",
+  "domain": "travel",
+  "description": "Save or replace a travel document on the user's travel profile.",
+  "args": [
+    {
+      "name": "doc_type",
+      "type": "str",
+      "required": true,
+      "doc": "Document type",
+      "x_enum": [
+        "passport",
+        "drivers_license",
+        "known_traveler_number"
+      ]
+    },
+    {
+      "name": "number",
+      "type": "str",
+      "required": true,
+      "doc": "Document number",
+      "x_norm": "id"
+    },
+    {
+      "name": "expiry_date",
+      "type": "str",
+      "required": false,
+      "doc": "Expiry date if the document has one",
+      "default": null,
+      "x_norm": "date"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "doc_type": "str",
+    "masked_number": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "fdbv3_extended",
+  "x_latency_s": 0.8
+}

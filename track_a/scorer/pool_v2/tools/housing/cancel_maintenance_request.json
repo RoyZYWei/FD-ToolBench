@@ -1,0 +1,26 @@
+{
+  "name": "cancel_maintenance_request",
+  "domain": "housing",
+  "description": "Cancel a maintenance request.",
+  "args": [
+    {
+      "name": "ticket_id",
+      "type": "str",
+      "required": true,
+      "doc": "ticket_id returned by request_maintenance",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "ticket_id": "str",
+    "cancelled": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "request_maintenance"
+  ],
+  "x_latency_s": 0.6
+}

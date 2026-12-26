@@ -1,0 +1,20 @@
+{
+  "name": "list_saved_listings",
+  "domain": "housing",
+  "description": "List apartment listings the user has saved.",
+  "args": [],
+  "returns": {
+    "status": "success",
+    "listings": [
+      {
+        "apartment_id": "str",
+        "address": "str",
+        "rent": "float",
+        "bedrooms": "int"
+      }
+    ]
+  },
+  "x_side_effect": "read",
+  "x_origin": "new",
+  "x_latency_s": 1.5
+}

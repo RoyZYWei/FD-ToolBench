@@ -1,0 +1,44 @@
+{
+  "name": "set_humidifier",
+  "domain": "lighting_climate",
+  "description": "Turn on/off or set target humidity percentage on a room humidifier (does not purify air).",
+  "args": [
+    {
+      "name": "room",
+      "type": "str",
+      "required": true,
+      "doc": "Room",
+      "x_enum": [
+        "bedroom",
+        "nursery",
+        "living_room"
+      ]
+    },
+    {
+      "name": "power",
+      "type": "str",
+      "required": true,
+      "doc": "Power state",
+      "x_enum": [
+        "on",
+        "off"
+      ]
+    },
+    {
+      "name": "target_humidity_pct",
+      "type": "int",
+      "required": false,
+      "doc": "Target humidity 35-65%",
+      "default": null
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "room": "str",
+    "target_humidity_pct": "int"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.5,
+  "x_complexity": "complex"
+}

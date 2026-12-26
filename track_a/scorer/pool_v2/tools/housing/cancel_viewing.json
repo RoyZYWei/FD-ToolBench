@@ -1,0 +1,26 @@
+{
+  "name": "cancel_viewing",
+  "domain": "housing",
+  "description": "Cancel a viewing booked with schedule_viewing.",
+  "args": [
+    {
+      "name": "viewing_id",
+      "type": "str",
+      "required": true,
+      "doc": "viewing_id returned by schedule_viewing",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "viewing_id": "str",
+    "cancelled": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "schedule_viewing"
+  ],
+  "x_latency_s": 0.6
+}

@@ -1,0 +1,37 @@
+{
+  "name": "set_door_lock",
+  "domain": "security_access",
+  "description": "Lock or unlock a specific smart door lock (does not arm/disarm the whole security alarm).",
+  "args": [
+    {
+      "name": "door",
+      "type": "str",
+      "required": true,
+      "doc": "Door name",
+      "x_enum": [
+        "front_door",
+        "back_door",
+        "side_door",
+        "all"
+      ]
+    },
+    {
+      "name": "locked",
+      "type": "bool",
+      "required": true,
+      "doc": "True to lock, False to unlock"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "door": "str",
+    "locked": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.7,
+  "x_preconditions": [
+    "owner_authorized"
+  ],
+  "x_complexity": "complex"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "reschedule_calendar_event",
+  "domain": "calendar_productivity",
+  "description": "Move an existing calendar event to a new date and start time.",
+  "args": [
+    {
+      "name": "event_id",
+      "type": "str",
+      "required": true,
+      "doc": "Existing event ID (e.g. EVT-201)",
+      "x_norm": "id"
+    },
+    {
+      "name": "new_date",
+      "type": "str",
+      "required": true,
+      "doc": "New event date",
+      "x_norm": "date"
+    },
+    {
+      "name": "new_start_time",
+      "type": "str",
+      "required": true,
+      "doc": "New start time",
+      "x_norm": "time"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "event_id": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.7,
+  "x_complexity": "medium"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "reinstate_order",
+  "domain": "ecommerce",
+  "description": "Undo an order cancellation made with cancel_order in this session: the order goes ahead as before. (To cancel an order placed in this session, use cancel_order: it is voided and its items go back to the cart.)",
+  "args": [
+    {
+      "name": "order_id",
+      "type": "str",
+      "required": true,
+      "doc": "Order ID that was cancelled",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "order_id": "str",
+    "reinstated": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "cancel_order"
+  ],
+  "x_latency_s": 0.6
+}

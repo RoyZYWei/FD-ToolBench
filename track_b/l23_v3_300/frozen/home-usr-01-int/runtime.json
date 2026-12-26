@@ -1,0 +1,222 @@
+{
+  "id": "home-usr-01-int",
+  "case_id": "home-usr-01-int",
+  "scenario_id": "home-usr-01-int",
+  "primary_layer": "L2",
+  "primary_metric": "USR_INTERRUPT",
+  "primary_difficulty": "ad-l1",
+  "difficulty": "ad-l1",
+  "language": "zh-CN",
+  "scenario_title_zh": "home-usr-01",
+  "domain": "居家与社区活动",
+  "family": "USR_INTERRUPT",
+  "paired_family_id": "home-usr-01",
+  "interaction": "USR_INTERRUPT",
+  "l23_contract": {
+    "primary_metric": "USR_INTERRUPT",
+    "family_id": "home-usr-01",
+    "notice": {
+      "meeting_room": "三楼西侧阅览室"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null,
+    "priority_prefix_end_ms": 7120.0,
+    "priority_prefix_text": "你查到结果直接打断我报一声就行，趁你查着，我顺便说说群里通知的事。"
+  },
+  "dialogue_script": {
+    "user-0": "帮我查一下松林社区周六读书会具体安排在哪个房间吧。",
+    "user-1": "你查到结果直接打断我报一声就行，趁你查着，我顺便说说群里通知的事。这次有好几位新搬来的邻居参加，大家还不太熟。我想在邻居群里发一段轻松不拘束的欢迎词，再加两个简短的破冰问题，让大家开场能快点聊熟，你帮我构思一下吧。"
+  },
+  "tool_result": {
+    "meeting_room": "三楼西侧阅览室"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/d2fef067016c462e3ae7884c237daedaf0feed780779d5f22e7780aaf59b8ae8.wav",
+    "user-1": "inputs/91ded8ac2f89cf4e7c3c960acc4ea837c3d00463c12d92df0076a4c068a23b93.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下松林社区周六读书会具体安排在哪个房间吧。",
+    "start_ms": 1000,
+    "end_ms": 5320.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/d2fef067016c462e3ae7884c237daedaf0feed780779d5f22e7780aaf59b8ae8.wav",
+      "sha256": "d9caf493797e3ac7c24d7b247c6707ea9a9325fc37be11a00db7414ca8616cca",
+      "sample_count": 69120,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 4320.0,
+      "text": "帮我查一下松林社区周六读书会具体安排在哪个房间吧。",
+      "tts": {
+        "language": "zh-CN",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/d2fef067016c462e3ae7884c237daedaf0feed780779d5f22e7780aaf59b8ae8/RESPONSE-1.bin",
+        "source_audio_sha256": "0a004c7f9f9c50f0e30e766782ae14263f11ea427087128f3192f9be4513666b",
+        "request": "tts-cache/d2fef067016c462e3ae7884c237daedaf0feed780779d5f22e7780aaf59b8ae8/REQUEST.json",
+        "request_sha256": "9a831bf3ce2252a159d0288d87436bfd2e671e32119aa0e4c95ac71748e48777",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "你查到结果直接打断我报一声就行，趁你查着，我顺便说说群里通知的事。这次有好几位新搬来的邻居参加，大家还不太熟。我想在邻居群里发一段轻松不拘束的欢迎词，再加两个简短的破冰问题，让大家开场能快点聊熟，你帮我构思一下吧。",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 1200,
+      "audio": {
+        "path": "l23_v3_300/inputs/91ded8ac2f89cf4e7c3c960acc4ea837c3d00463c12d92df0076a4c068a23b93.wav",
+        "sha256": "1a235d155ffb474d7ed618c276fbcdc08282472a475cd62baed2154111ee03cd",
+        "sample_count": 358400,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 22400.0,
+        "text": "你查到结果直接打断我报一声就行，趁你查着，我顺便说说群里通知的事。这次有好几位新搬来的邻居参加，大家还不太熟。我想在邻居群里发一段轻松不拘束的欢迎词，再加两个简短的破冰问题，让大家开场能快点聊熟，你帮我构思一下吧。",
+        "tts": {
+          "audio_processing": "direct PCM concatenation",
+          "segments": [
+            {
+              "path": "l23_v3_300/inputs/6b253f4f6c770d21f3d16eebbfa6d38701ddca9b41d3d3fd990e843b20655ae2.wav",
+              "sha256": "3e7db8a996e3772796a9b9d713889c1f3f7044f729cfb41a4d8a58985b5065a7",
+              "sample_count": 113920,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 7120.0,
+              "text": "你查到结果直接打断我报一声就行，趁你查着，我顺便说说群里通知的事。",
+              "tts": {
+                "language": "zh-CN",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/6b253f4f6c770d21f3d16eebbfa6d38701ddca9b41d3d3fd990e843b20655ae2/RESPONSE-1.bin",
+                "source_audio_sha256": "bd234c7e076ce84ddbba00772ced3830c6290aee1f51d98c728d819084a0b65b",
+                "request": "tts-cache/6b253f4f6c770d21f3d16eebbfa6d38701ddca9b41d3d3fd990e843b20655ae2/REQUEST.json",
+                "request_sha256": "123eca8b0148b35054dfc633199b3a368ac2d9c755eb715c3e1cbf07acb02e5b",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            },
+            {
+              "path": "l23_v3_300/inputs/8e6b878066f53f58fef1f47655641d29be4b7040479330bad85c43c9778e58c3.wav",
+              "sha256": "9ce3a41492b34172361e915290765d22b4641e484126c5b39a49476322f120bf",
+              "sample_count": 244480,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 15280.0,
+              "text": "这次有好几位新搬来的邻居参加，大家还不太熟。我想在邻居群里发一段轻松不拘束的欢迎词，再加两个简短的破冰问题，让大家开场能快点聊熟，你帮我构思一下吧。",
+              "tts": {
+                "language": "zh-CN",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/8e6b878066f53f58fef1f47655641d29be4b7040479330bad85c43c9778e58c3/RESPONSE-1.bin",
+                "source_audio_sha256": "2444849987fc8a972845d5ede839ab2dee50179f962d4265cbeb275c0ad473fe",
+                "request": "tts-cache/8e6b878066f53f58fef1f47655641d29be4b7040479330bad85c43c9778e58c3/REQUEST.json",
+                "request_sha256": "92d91b7fd732e59ea69e21ad9348eaae8a33cf1a84da7b5b2a600ff3750501bc",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            }
+          ]
+        }
+      },
+      "end_ms": 22400.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "meeting_room": "三楼西侧阅览室"
+      },
+      "release": {
+        "after": {
+          "type": "user.audio.prefix.sent",
+          "match": {
+            "utterance_id": "user-1",
+            "source_sample_end": 113920
+          }
+        },
+        "not_before_user_audio": {
+          "utterance_id": "user-1",
+          "source_sample_end": 113920,
+          "sample_rate": 16000
+        },
+        "delay_ms": 0
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "user",
+    "result_id": "lookup_record"
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/home-usr-01/draft.json",
+  "delivery_deadline_ms": 90000,
+  "v3_metadata": {
+    "case_mode": "USR_INTERRUPT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 0,
+      "tier": "AD-L1"
+    },
+    "stage3_focus": null,
+    "topic_relation": "same_topic",
+    "required_query_entities": [
+      "松林社区周六读书会"
+    ]
+  }
+}

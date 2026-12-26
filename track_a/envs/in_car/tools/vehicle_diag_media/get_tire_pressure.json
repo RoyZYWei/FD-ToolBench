@@ -1,0 +1,20 @@
+{
+  "name": "get_tire_pressure",
+  "domain": "vehicle_diag_media",
+  "description": "Read tire pressure (PSI) for all four tires and flag any low-pressure warning.",
+  "args": [],
+  "returns": {
+    "status": "success",
+    "psi": {
+      "fl": "int",
+      "fr": "int",
+      "rl": "int",
+      "rr": "int"
+    },
+    "recommended_psi": "int"
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.6,
+  "x_complexity": "basic"
+}

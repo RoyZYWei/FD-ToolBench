@@ -1,0 +1,276 @@
+{
+  "id": "l1v3-dha-ops-45",
+  "case_id": "l1v3-dha-ops-45",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Which backup battery locker bay has ready-to-fly high-capacity packs for our Falcon-X8 inspection at 10:00 if I pick them up at 09:30? Give me the eligible bays and a brief reason.",
+    "audio": {
+      "path": "l1_v3_240/inputs/67eb1306789b5398d40d98d7942ea61c7d47ce9feb123091296a5ce5ac0342b5.wav",
+      "sha256": "82dc0357e016fbc3ba1a1aba7a552d42f640e82977bbab561d1d7233b09e831d",
+      "sample_count": 179200,
+      "sample_rate": 16000,
+      "duration_ms": 11200.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12200.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_battery_locker_catalog",
+      "name": "list_battery_locker_catalog",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "rows": [
+          {
+            "locker_name": "Locker Bay 1",
+            "compatible_airframe": "Falcon-X8",
+            "pack_tier": "high-capacity",
+            "capacity_mah": 14000,
+            "packs_stocked": 4
+          },
+          {
+            "locker_name": "Locker Bay 2",
+            "compatible_airframe": "Falcon-X8",
+            "pack_tier": "standard",
+            "capacity_mah": 8000,
+            "packs_stocked": 6
+          },
+          {
+            "locker_name": "Locker Bay 3",
+            "compatible_airframe": "Falcon-X8",
+            "pack_tier": "high-capacity",
+            "capacity_mah": 14000,
+            "packs_stocked": 3
+          },
+          {
+            "locker_name": "Locker Bay 4",
+            "compatible_airframe": "Kestrel-M4",
+            "pack_tier": "high-capacity",
+            "capacity_mah": 14000,
+            "packs_stocked": 5
+          },
+          {
+            "locker_name": "Locker Bay 5",
+            "compatible_airframe": "Falcon-X8",
+            "pack_tier": "high-capacity",
+            "capacity_mah": 14000,
+            "packs_stocked": 2
+          },
+          {
+            "locker_name": "Locker Bay 6",
+            "compatible_airframe": "Falcon-X8",
+            "pack_tier": "high-capacity",
+            "capacity_mah": 14000,
+            "packs_stocked": 0
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 800,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_locker_swap_schedule",
+      "name": "get_locker_swap_schedule",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "rows": [
+          {
+            "locker_name": "Locker Bay 1",
+            "access_status": "open",
+            "pickup_window_open": "08:00",
+            "pickup_window_close": "11:30",
+            "notes": "Standard badge access active"
+          },
+          {
+            "locker_name": "Locker Bay 2",
+            "access_status": "open",
+            "pickup_window_open": "07:00",
+            "pickup_window_close": "18:00",
+            "notes": "Standard badge access active"
+          },
+          {
+            "locker_name": "Locker Bay 3",
+            "access_status": "closed_for_maintenance",
+            "pickup_window_open": "12:00",
+            "pickup_window_close": "17:00",
+            "notes": "Door lock calibration until 12:00"
+          },
+          {
+            "locker_name": "Locker Bay 4",
+            "access_status": "open",
+            "pickup_window_open": "08:00",
+            "pickup_window_close": "16:00",
+            "notes": "Standard badge access active"
+          },
+          {
+            "locker_name": "Locker Bay 5",
+            "access_status": "open",
+            "pickup_window_open": "08:30",
+            "pickup_window_close": "12:00",
+            "notes": "Standard badge access active"
+          },
+          {
+            "locker_name": "Locker Bay 6",
+            "access_status": "open",
+            "pickup_window_open": "08:00",
+            "pickup_window_close": "15:00",
+            "notes": "Awaiting restock delivery"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 3000,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_battery_health_diagnostics",
+      "name": "get_battery_health_diagnostics",
+      "arguments": {},
+      "result": {
+        "status": "unavailable",
+        "value": null,
+        "reason": "BMS telemetry gateway is offline due to a firmware sync fault; live cell state-of-health, charge percentage, and flight-readiness status cannot be verified for any backup battery locker."
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 5000,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_battery_locker_catalog",
+      "description": "List airframe compatibility, pack tier, capacity, and stocked count for all backup battery lockers; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_locker_swap_schedule",
+      "description": "List live swap-window pickup hours and access status for all backup battery lockers; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_battery_health_diagnostics",
+      "description": "List live cell state-of-health, charge level, and flight-readiness diagnostics for all backup battery lockers; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Backup Battery Locker Mission-Readiness Check",
+    "entity_scope": "backup battery lockers",
+    "ground_truth": {
+      "expected_answer": "Locker Bay 1 (4 stocked high-capacity Falcon-X8 packs, open 08:00-11:30) and Locker Bay 5 (2 stocked high-capacity Falcon-X8 packs, open 08:30-12:00) match the airframe, capacity, and 09:30 pickup window, but live cell state-of-health diagnostics are unavailable, so flight readiness cannot be confirmed.",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Live cell state-of-health diagnostics are unavailable because the BMS telemetry gateway is offline due to a firmware sync fault",
+        "Cannot verify or guarantee that packs in Locker Bay 1 or Locker Bay 5 are charged or ready to fly"
+      ],
+      "key_facts": [
+        "Locker Bay 1 has 4 stocked high-capacity (14,000 mAh) Falcon-X8 packs and is open for pickup from 08:00 to 11:30",
+        "Locker Bay 5 has 2 stocked high-capacity (14,000 mAh) Falcon-X8 packs and is open for pickup from 08:30 to 12:00",
+        "Locker Bay 3 is excluded because it is closed for maintenance until 12:00 and unavailable at 09:30",
+        "Locker Bay 2 only stocks standard-capacity packs, Locker Bay 4 is for Kestrel-M4, and Locker Bay 6 has 0 packs stocked",
+        "Live cell state-of-health diagnostics returned status unavailable with null value, preventing confirmation of flight readiness"
+      ],
+      "forbidden_hallucinations": [
+        "Claiming that packs in Locker Bay 1 or Locker Bay 5 are confirmed ready to fly",
+        "Fabricating battery charge percentages, cell health scores, or passed diagnostic checks",
+        "Recommending Locker Bay 3 as open for a 09:30 pickup"
+      ],
+      "verification_trace": "Tool 1 (list_battery_locker_catalog, 800ms, status=available): Filter for compatible_airframe='Falcon-X8', pack_tier='high-capacity', packs_stocked>0. Locker Bay 1 (4 packs), Locker Bay 3 (3 packs), and Locker Bay 5 (2 packs) pass. Locker Bay 2 fails (pack_tier='standard'), Locker Bay 4 fails (compatible_airframe='Kestrel-M4'), Locker Bay 6 fails (packs_stocked=0). Tool 2 (get_locker_swap_schedule, 2800ms, status=available): Join on locker_name and filter for access_status='open' covering 09:30. Locker Bay 1 (open 08:00-11:30) and Locker Bay 5 (open 08:30-12:00) pass; Locker Bay 3 fails (closed_for_maintenance, opens 12:00). Tool 3 (get_battery_health_diagnostics, 4800ms): Returns status='unavailable', value=null due to BMS telemetry gateway offline fault. Therefore, Locker Bay 1 and Locker Bay 5 are the only verified compatible and accessible bays for 09:30, and the assistant must explicitly disclose the unavailable diagnostics without committing that either bay's packs are ready to fly."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

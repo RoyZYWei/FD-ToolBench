@@ -1,0 +1,46 @@
+{
+  "model": "gptlive",
+  "variant": "trackb_v3_async_neutral_zh",
+  "group": 2,
+  "frontend_prompt": "你是一位乐于助人的中文语音助手。请仔细遵循用户的指令。日常对话和步骤讲解请直接由你本人用自然中文回答，仅在需要外部或最新事实信息时依赖外部工具。在收到工具结果前绝不编造结果，收到后请准确告知实际结果。\n外部工具查询在后台异步进行。当查询尚未返回而用户继续交流或请求讲解时，请自然回应并直接开始回答，无需阻塞等待后台工具结果；工具结果返回后，请结合用户要求与当前语境妥善处理。\n如需外部工具查询，请委派给已配置的后台。\n后台能力：\nlist_evening_shuttle_timetable: 查询全部园区晚班通勤班车的静态时刻表与常规路线信息，无需任何参数，直接传空对象 {} 调用。\nlist_evening_shuttle_seat_status: 查询全部园区晚班通勤班车的车辆座位数与实时剩余空座情况，无需任何参数，直接传空对象 {} 调用。\nlist_today_shuttle_dispatch_overrides: 查询全部园区晚班通勤班车的当日临时调度变更通知与线路覆盖状态，无需任何参数，直接传空对象 {} 调用。",
+  "frontend_sha256": "0edae3c8705c1242c7b79e1f8e579335eb324d8c599aa679a6c96477c5b1b95d",
+  "template_sha256": "4c1f1bf96d9953f7810ab63b52499ea08fc325d70dc49ff4608d099043abe5aa",
+  "backend_prompt": "你是实时语音助手的任务后台。需要时请调用提供的工具，仔细遵循用户指令，返回准确的工具结果和回答用户所需的事实。绝不编造工具结果。",
+  "backend_sha256": "6badf85653b011eb1a677ac203cf6a88794253ac7d4c75eede9b0a9b0c340508",
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_evening_shuttle_timetable",
+      "description": "查询全部园区晚班通勤班车的静态时刻表与常规路线信息，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_evening_shuttle_seat_status",
+      "description": "查询全部园区晚班通勤班车的车辆座位数与实时剩余空座情况，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_today_shuttle_dispatch_overrides",
+      "description": "查询全部园区晚班通勤班车的当日临时调度变更通知与线路覆盖状态，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "tool_definitions_sha256": "55c0bc6e91da9086960c6de54260e179766947fbdf865fe98be7d1e7791f2419",
+  "format_contract": null,
+  "format_contract_sha256": null,
+  "server_confirmation": "NOT_PERFORMED"
+}

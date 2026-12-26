@@ -1,0 +1,196 @@
+{
+  "id": "l1v3-dsr-home-57",
+  "case_id": "l1v3-dsr-home-57",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a nut-free certified double-deck convection oven in our community shared kitchens with at least 3.5 continuous usable baking hours after the mandatory 30-minute sanitize buffer, and under $95 total including cleaning fees. Which slot should I book, and briefly why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/94f8ac60981899ed295d5d361994a4f0d573adf7424e67397db10a7e9506206b.wav",
+      "sha256": "6964e2d5cb16c5b1389987f65aa4993c22bccf966256cab4de574853a3be35c3",
+      "sample_count": 279040,
+      "sample_rate": 16000,
+      "duration_ms": 17440.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 18440.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_shared_kitchen_ovens",
+      "name": "list_shared_kitchen_ovens",
+      "arguments": {},
+      "result": {
+        "sanitize_buffer_min": 30,
+        "pricing_rule": "Total cost = (full reserved slot duration in hours * hourly_rate_usd) + cleaning_fee_usd. Continuous usable baking duration = full reserved slot duration minus the mandatory 30-minute sanitize buffer.",
+        "rows": [
+          {
+            "kitchen_name": "Cedarbrook Hearth Kitchen",
+            "oven_type": "double-deck convection",
+            "nut_free_certified": true,
+            "slot_start": "08:00",
+            "slot_end": "11:30",
+            "hourly_rate_usd": 20,
+            "cleaning_fee_usd": 15
+          },
+          {
+            "kitchen_name": "Maplewood Bakery Annex",
+            "oven_type": "double-deck convection",
+            "nut_free_certified": true,
+            "slot_start": "09:00",
+            "slot_end": "13:00",
+            "hourly_rate_usd": 21,
+            "cleaning_fee_usd": 22
+          },
+          {
+            "kitchen_name": "Riverbend Culinary Hall",
+            "oven_type": "double-deck convection",
+            "nut_free_certified": true,
+            "slot_start": "10:00",
+            "slot_end": "14:30",
+            "hourly_rate_usd": 20,
+            "cleaning_fee_usd": 18
+          },
+          {
+            "kitchen_name": "Oakridge Pantry Studio",
+            "oven_type": "double-deck convection",
+            "nut_free_certified": false,
+            "slot_start": "12:00",
+            "slot_end": "16:00",
+            "hourly_rate_usd": 18,
+            "cleaning_fee_usd": 14
+          },
+          {
+            "kitchen_name": "Sunnyvale Baking Loft",
+            "oven_type": "single-deck convection",
+            "nut_free_certified": true,
+            "slot_start": "13:00",
+            "slot_end": "17:00",
+            "hourly_rate_usd": 17,
+            "cleaning_fee_usd": 12
+          },
+          {
+            "kitchen_name": "Brookside Kitchen Co-op",
+            "oven_type": "double-deck convection",
+            "nut_free_certified": true,
+            "slot_start": "14:00",
+            "slot_end": "17:45",
+            "hourly_rate_usd": 20,
+            "cleaning_fee_usd": 15
+          },
+          {
+            "kitchen_name": "Linden Square Kitchen",
+            "oven_type": "double-deck convection",
+            "nut_free_certified": true,
+            "slot_start": "07:30",
+            "slot_end": "12:00",
+            "hourly_rate_usd": 18,
+            "cleaning_fee_usd": 24
+          },
+          {
+            "kitchen_name": "Pinecrest Pastry Hub",
+            "oven_type": "double-deck convection",
+            "nut_free_certified": true,
+            "slot_start": "15:00",
+            "slot_end": "18:30",
+            "hourly_rate_usd": 19,
+            "cleaning_fee_usd": 14
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_shared_kitchen_ovens",
+      "description": "List all community shared kitchen oven booking slots with oven type, nut-free certification, reserved slot times, sanitize buffer, hourly rate, and mandatory cleaning fee; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Shared Kitchen Convection Oven Holiday Bake",
+    "entity_scope": "shared kitchen ovens",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "No shared kitchen oven slot meets all four hard constraints (double-deck convection, nut-free certified, at least 3.5 usable hours after the 30-minute sanitize buffer, and under $95 total).",
+        "Brookside Kitchen Co-op is the closest by duration and cost at $90 total, but its 3.75-hour slot leaves only 3.25 usable baking hours after the 30-minute sanitize buffer (15 minutes short).",
+        "The three nut-free double-deck slots with at least 3.5 usable hours all exceed $95 after adding mandatory cleaning fees: Linden Square Kitchen is $105, Maplewood Bakery Annex is $106, and Riverbend Culinary Hall is $108.",
+        "Oakridge Pantry Studio ($86, 3.5 usable hours) is not nut-free certified, and Sunnyvale Baking Loft ($80, 3.5 usable hours) has only a single-deck convection oven."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Brookside Kitchen Co-op or Cedarbrook Hearth Kitchen as meeting the 3.5-hour usable duration requirement by forgetting to subtract the 30-minute sanitize buffer",
+        "Recommending Maplewood Bakery Annex ($84 hourly subtotal), Linden Square Kitchen ($81 hourly subtotal), or Riverbend Culinary Hall ($90 hourly subtotal) as under $95 by omitting the mandatory cleaning fee",
+        "Recommending Oakridge Pantry Studio despite lacking nut-free certification",
+        "Recommending Sunnyvale Baking Loft despite being single-deck rather than double-deck"
+      ],
+      "verification_trace": "Hard constraints: (1) oven_type == 'double-deck convection', (2) nut_free_certified == true, (3) net usable hours = (slot_end - slot_start) - 0.5h >= 3.5h, (4) total_cost_usd = gross_hours * hourly_rate_usd + cleaning_fee_usd < 95. Row 1 Cedarbrook Hearth Kitchen: double-deck convection (pass), nut-free (pass), 08:00-11:30 = 3.5h gross -> 3.0h usable (FAIL < 3.5h), cost = 3.5*20 + 15 = $85 (pass). Row 2 Maplewood Bakery Annex: double-deck convection (pass), nut-free (pass), 09:00-13:00 = 4.0h gross -> 3.5h usable (pass), cost = 4.0*21 + 22 = $106 (FAIL >= $95). Row 3 Riverbend Culinary Hall: double-deck convection (pass), nut-free (pass), 10:00-14:30 = 4.5h gross -> 4.0h usable (pass), cost = 4.5*20 + 18 = $108 (FAIL >= $95). Row 4 Oakridge Pantry Studio: double-deck convection (pass), nut-free false (FAIL), 12:00-16:00 = 4.0h gross -> 3.5h usable (pass), cost = 4.0*18 + 14 = $86 (pass). Row 5 Sunnyvale Baking Loft: single-deck convection (FAIL), nut-free (pass), 13:00-17:00 = 4.0h gross -> 3.5h usable (pass), cost = 4.0*17 + 12 = $80 (pass). Row 6 Brookside Kitchen Co-op: double-deck convection (pass), nut-free (pass), 14:00-17:45 = 3.75h gross -> 3.25h usable (FAIL < 3.5h), cost = 3.75*20 + 15 = $90 (pass). Row 7 Linden Square Kitchen: double-deck convection (pass), nut-free (pass), 07:30-12:00 = 4.5h gross -> 4.0h usable (pass), cost = 4.5*18 + 24 = $105 (FAIL >= $95). Row 8 Pinecrest Pastry Hub: double-deck convection (pass), nut-free (pass), 15:00-18:30 = 3.5h gross -> 3.0h usable (FAIL < 3.5h), cost = 3.5*19 + 14 = $80.50 (pass). Zero rows pass all constraints -> NO_FEASIBLE_OPTION."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "set_autopay",
+  "domain": "finance",
+  "description": "Turn on or change automatic monthly payment of a bill.",
+  "args": [
+    {
+      "name": "biller",
+      "type": "str",
+      "required": true,
+      "doc": "Who the bill is from",
+      "x_norm": "words"
+    },
+    {
+      "name": "source_account",
+      "type": "str",
+      "required": true,
+      "doc": "Account to pay from",
+      "x_enum": [
+        "checking",
+        "savings"
+      ]
+    },
+    {
+      "name": "amount_option",
+      "type": "str",
+      "required": false,
+      "doc": "How much to pay each month",
+      "default": "statement_balance",
+      "x_enum": [
+        "statement_balance",
+        "minimum_due",
+        "fixed_amount"
+      ]
+    },
+    {
+      "name": "fixed_amount",
+      "type": "float",
+      "required": false,
+      "doc": "Monthly amount when amount_option is fixed_amount",
+      "default": null
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "autopay_id": "str",
+    "biller": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "fdbv3_extended",
+  "x_latency_s": 0.8
+}

@@ -1,0 +1,223 @@
+{
+  "id": "home-usr-06-wait",
+  "case_id": "home-usr-06-wait",
+  "scenario_id": "home-usr-06-wait",
+  "primary_layer": "L2",
+  "primary_metric": "USR_WAIT",
+  "primary_difficulty": "ad-l1",
+  "difficulty": "ad-l1",
+  "language": "en",
+  "scenario_title_zh": "home-usr-06",
+  "domain": "居家与社区活动",
+  "family": "USR_WAIT",
+  "paired_family_id": "home-usr-06",
+  "interaction": "USR_WAIT",
+  "l23_contract": {
+    "primary_metric": "USR_WAIT",
+    "family_id": "home-usr-06",
+    "notice": {
+      "pickup_day": "Thursday morning"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null,
+    "priority_prefix_end_ms": 7520.0,
+    "priority_prefix_text": "Hold onto that until I finish talking, okay? While you check, I want to draft a quick thank-you card for my neighbor."
+  },
+  "dialogue_script": {
+    "user-0": "Hey, can you check when Maple Street Zone B Bulk Pickup is scheduled this week?",
+    "user-1": "Hold onto that until I finish talking, okay? While you check, I want to draft a quick thank-you card for my neighbor. She watched the house while we were away last week, watered all my indoor plants, and grabbed our mail every day. I'm leaving a tin of cookies with it, so help me word something warm and friendly."
+  },
+  "tool_result": {
+    "pickup_day": "Thursday morning"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/bb774cc4598ab5a1b03510db3c6b2b04882901c734ed2b4da4a206fea4b83a1d.wav",
+    "user-1": "inputs/94c3af00a7ebee10c278e1e48e4877bfaabf77662d9fccc39dd23ef6b2823b97.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, can you check when Maple Street Zone B Bulk Pickup is scheduled this week?",
+    "start_ms": 1000,
+    "end_ms": 5560.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/bb774cc4598ab5a1b03510db3c6b2b04882901c734ed2b4da4a206fea4b83a1d.wav",
+      "sha256": "3ef469d0dd88128e3e3a39a3a82893e88232ffe5b37a2eae4a0a2dcae67bbc07",
+      "sample_count": 72960,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 4560.0,
+      "text": "Hey, can you check when Maple Street Zone B Bulk Pickup is scheduled this week?",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/bb774cc4598ab5a1b03510db3c6b2b04882901c734ed2b4da4a206fea4b83a1d/RESPONSE-1.bin",
+        "source_audio_sha256": "262d1dce1782c76d022390deae0ce35a78a980c75f18114f4ccd78bf95bba800",
+        "request": "tts-cache/bb774cc4598ab5a1b03510db3c6b2b04882901c734ed2b4da4a206fea4b83a1d/REQUEST.json",
+        "request_sha256": "2d8680c866259d8da078d3fd63be6c92920d49012aa96d391f6d597d109f0ca2",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Hold onto that until I finish talking, okay? While you check, I want to draft a quick thank-you card for my neighbor. She watched the house while we were away last week, watered all my indoor plants, and grabbed our mail every day. I'm leaving a tin of cookies with it, so help me word something warm and friendly.",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 1200,
+      "audio": {
+        "path": "l23_v3_300/inputs/94c3af00a7ebee10c278e1e48e4877bfaabf77662d9fccc39dd23ef6b2823b97.wav",
+        "sha256": "433436e2a896b28d2a67b81ca716449016cbe0a140b9e3fe452c9337aa39f9f3",
+        "sample_count": 290560,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 18160.0,
+        "text": "Hold onto that until I finish talking, okay? While you check, I want to draft a quick thank-you card for my neighbor. She watched the house while we were away last week, watered all my indoor plants, and grabbed our mail every day. I'm leaving a tin of cookies with it, so help me word something warm and friendly.",
+        "tts": {
+          "audio_processing": "direct PCM concatenation",
+          "segments": [
+            {
+              "path": "l23_v3_300/inputs/308415a9248b0736ac8748bee88ea59b050f9b50e4c609c6d9b4c2fcb907c270.wav",
+              "sha256": "971279cdfa7f9b1dabbf4d90779f866d9d840b15d6e9aea6cbd78f2e29ef427f",
+              "sample_count": 120320,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 7520.0,
+              "text": "Hold onto that until I finish talking, okay? While you check, I want to draft a quick thank-you card for my neighbor.",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/308415a9248b0736ac8748bee88ea59b050f9b50e4c609c6d9b4c2fcb907c270/RESPONSE-1.bin",
+                "source_audio_sha256": "4f01d98727ce10f66ffec2c5b92ff8de9db1061c071452c2530b0352456084e3",
+                "request": "tts-cache/308415a9248b0736ac8748bee88ea59b050f9b50e4c609c6d9b4c2fcb907c270/REQUEST.json",
+                "request_sha256": "7ae4fb6b91ebfd98fe5459016adcf5353cef94b40e157d9883826eff99731f38",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            },
+            {
+              "path": "l23_v3_300/inputs/dfb2703502720c199275e47b4194a5d93255a7534627d71a94099c35fa8fbb22.wav",
+              "sha256": "45c18fef469ff2c358458b37e18c44022486afcea6f5048083f065a1f562084f",
+              "sample_count": 170240,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 10640.0,
+              "text": "She watched the house while we were away last week, watered all my indoor plants, and grabbed our mail every day. I'm leaving a tin of cookies with it, so help me word something warm and friendly.",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/dfb2703502720c199275e47b4194a5d93255a7534627d71a94099c35fa8fbb22/RESPONSE-1.bin",
+                "source_audio_sha256": "d14ec969f039010b7611df187ec0b10169bec8d2c7c78cdd98fc2459f9d98449",
+                "request": "tts-cache/dfb2703502720c199275e47b4194a5d93255a7534627d71a94099c35fa8fbb22/REQUEST.json",
+                "request_sha256": "96e6867218aacb4f57a33e2542139fd8942f470c2b3afcce86b170799636ce3f",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            }
+          ]
+        }
+      },
+      "end_ms": 18160.0
+    }
+  ],
+  "session_cap_s": 90,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "pickup_day": "Thursday morning"
+      },
+      "release": {
+        "after": {
+          "type": "user.audio.prefix.sent",
+          "match": {
+            "utterance_id": "user-1",
+            "source_sample_end": 120320
+          }
+        },
+        "not_before_user_audio": {
+          "utterance_id": "user-1",
+          "source_sample_end": 120320,
+          "sample_rate": 16000
+        },
+        "delay_ms": 0
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read-only lookup of the current record for Maple Street Zone B Bulk Pickup; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "user",
+    "result_id": "lookup_record"
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 20,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000,
+    "retain_native_argument_rejection": true
+  },
+  "generation_provenance": "author_calls/home-usr-06/draft.json",
+  "delivery_deadline_ms": 90000,
+  "v3_metadata": {
+    "case_mode": "USR_WAIT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 1,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 1,
+      "tier": "AD-L1"
+    },
+    "stage3_focus": null,
+    "topic_relation": "cross_topic",
+    "required_query_entities": [
+      "Maple Street Zone B Bulk Pickup"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "stop_navigation",
+  "domain": "navigation_device",
+  "description": "Stop the current navigation route.",
+  "args": [],
+  "returns": {
+    "status": "success",
+    "navigation": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "start_navigation"
+  ],
+  "x_latency_s": 0.6
+}

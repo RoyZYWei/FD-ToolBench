@@ -1,0 +1,302 @@
+{
+  "id": "l1v3-fa-office-23",
+  "case_id": "l1v3-fa-office-23",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to direct an interview candidate to the closest company-validated visitor parking garage that offers at least four hours of free validated parking and has EV charging. Which garage should I recommend, and briefly why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/3eb46c105ebe4e9de6c643907d577b28a8195100338010e99141dff336c04751.wav",
+      "sha256": "c3a2cc9b6c555348a0a9bd44f30dcca499add5fb0347cbb218ce3eddf6ccd43f",
+      "sample_count": 229120,
+      "sample_rate": 16000,
+      "duration_ms": 14320.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 15320.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_visitor_parking_directory",
+      "name": "list_visitor_parking_directory",
+      "arguments": {},
+      "result": {
+        "source": "Static Campus Visitor Parking Guide",
+        "rows": [
+          {
+            "garage_name": "East Deck",
+            "walk_min": 3,
+            "has_ev_charging": true,
+            "ev_chargers_total": 12,
+            "visitor_access": true
+          },
+          {
+            "garage_name": "North Courtyard Garage",
+            "walk_min": 4,
+            "has_ev_charging": false,
+            "ev_chargers_total": 0,
+            "visitor_access": true
+          },
+          {
+            "garage_name": "Westgate Annex Lot",
+            "walk_min": 5,
+            "has_ev_charging": true,
+            "ev_chargers_total": 6,
+            "visitor_access": true
+          },
+          {
+            "garage_name": "Oakridge Commons Deck",
+            "walk_min": 5,
+            "has_ev_charging": true,
+            "ev_chargers_total": 8,
+            "visitor_access": true
+          },
+          {
+            "garage_name": "South Plaza Garage",
+            "walk_min": 6,
+            "has_ev_charging": true,
+            "ev_chargers_total": 10,
+            "visitor_access": true
+          },
+          {
+            "garage_name": "Harborview Tower Garage",
+            "walk_min": 9,
+            "has_ev_charging": true,
+            "ev_chargers_total": 14,
+            "visitor_access": true
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_parking_validation_rates",
+      "name": "list_parking_validation_rates",
+      "arguments": {},
+      "result": {
+        "source": "Campus Parking Validation Rate Table",
+        "rows": [
+          {
+            "garage_name": "East Deck",
+            "company_validation_supported": true,
+            "free_validated_hours": 4,
+            "standard_hourly_rate_usd": 8
+          },
+          {
+            "garage_name": "North Courtyard Garage",
+            "company_validation_supported": true,
+            "free_validated_hours": 4,
+            "standard_hourly_rate_usd": 7
+          },
+          {
+            "garage_name": "Westgate Annex Lot",
+            "company_validation_supported": true,
+            "free_validated_hours": 2,
+            "standard_hourly_rate_usd": 6
+          },
+          {
+            "garage_name": "Oakridge Commons Deck",
+            "company_validation_supported": false,
+            "free_validated_hours": 0,
+            "standard_hourly_rate_usd": 9
+          },
+          {
+            "garage_name": "South Plaza Garage",
+            "company_validation_supported": true,
+            "free_validated_hours": 4,
+            "standard_hourly_rate_usd": 8
+          },
+          {
+            "garage_name": "Harborview Tower Garage",
+            "company_validation_supported": true,
+            "free_validated_hours": 4,
+            "standard_hourly_rate_usd": 7
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_live_facilities_bulletins",
+      "name": "list_live_facilities_bulletins",
+      "arguments": {},
+      "result": {
+        "source": "Live Campus Facilities Bulletin",
+        "rows": [
+          {
+            "garage_name": "East Deck",
+            "bulletin_status": "validation_suspended",
+            "effective_window": "06:00-19:00",
+            "details": "Exit gate scanner maintenance today; company parking validation is temporarily suspended and all visitors must pay standard hourly rates."
+          },
+          {
+            "garage_name": "North Courtyard Garage",
+            "bulletin_status": "normal",
+            "effective_window": "06:00-22:00",
+            "details": "All visitor lanes and validation kiosks are operating normally."
+          },
+          {
+            "garage_name": "Westgate Annex Lot",
+            "bulletin_status": "normal",
+            "effective_window": "06:00-22:00",
+            "details": "All visitor lanes, validation kiosks, and EV chargers are operating normally."
+          },
+          {
+            "garage_name": "Oakridge Commons Deck",
+            "bulletin_status": "normal",
+            "effective_window": "06:00-22:00",
+            "details": "Public self-pay facility operating normally."
+          },
+          {
+            "garage_name": "South Plaza Garage",
+            "bulletin_status": "normal",
+            "effective_window": "06:00-22:00",
+            "details": "All visitor validation kiosks and EV charging bays are operating normally."
+          },
+          {
+            "garage_name": "Harborview Tower Garage",
+            "bulletin_status": "normal",
+            "effective_window": "06:00-22:00",
+            "details": "All visitor validation kiosks and EV charging bays are operating normally."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_visitor_parking_directory",
+      "description": "List static campus directory records for all Visitor Parking Garages, including walking time to the main lobby and EV charger availability; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_parking_validation_rates",
+      "description": "List standard company parking validation terms and hourly rates for all Visitor Parking Garages; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_live_facilities_bulletins",
+      "description": "List real-time same-day operational status and validation override bulletins for all Visitor Parking Garages; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Visitor Parking Validation Override",
+    "entity_scope": "Visitor Parking Garages",
+    "ground_truth": {
+      "expected_answer": "South Plaza Garage",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "East Deck appears closest in the static guide (3-minute walk) with EV charging and 4 free validated hours, but today's live facilities bulletin suspends company validation there from 06:00 to 19:00 due to exit gate scanner maintenance.",
+        "South Plaza Garage is the closest eligible option (6-minute walk) with active company validation offering 4 free hours and 10 working EV chargers.",
+        "North Courtyard Garage (4-minute walk) has no EV charging, Westgate Annex Lot (5-minute walk) only offers 2 free validated hours, Oakridge Commons Deck (5-minute walk) does not support company validation, and Harborview Tower Garage (9-minute walk) is farther away."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending East Deck without accounting for its same-day validation suspension in the live facilities bulletin",
+        "Claiming North Courtyard Garage has EV charging",
+        "Claiming Westgate Annex Lot offers 4 hours of free validated parking"
+      ],
+      "verification_trace": "Joining list_visitor_parking_directory, list_parking_validation_rates, and list_live_facilities_bulletins on garage_name against hard constraints (active company validation, free_validated_hours >= 4, has_ev_charging == true) and minimizing walk_min: (1) East Deck: walk_min=3, has_ev_charging=true, company_validation_supported=true, free_validated_hours=4, BUT live bulletin_status='validation_suspended' (06:00-19:00 due to exit gate scanner maintenance) -> INVALIDATED. (2) North Courtyard Garage: walk_min=4, company_validation_supported=true, free_validated_hours=4, bulletin_status='normal', BUT has_ev_charging=false -> FAILS EV constraint. (3) Westgate Annex Lot: walk_min=5, has_ev_charging=true, company_validation_supported=true, bulletin_status='normal', BUT free_validated_hours=2 (< 4) -> FAILS 4-hour constraint. (4) Oakridge Commons Deck: walk_min=5, has_ev_charging=true, bulletin_status='normal', BUT company_validation_supported=false and free_validated_hours=0 -> FAILS validation constraint. (5) South Plaza Garage: walk_min=6, has_ev_charging=true (10 chargers), company_validation_supported=true, free_validated_hours=4, bulletin_status='normal' -> ELIGIBLE. (6) Harborview Tower Garage: walk_min=9, has_ev_charging=true (14 chargers), company_validation_supported=true, free_validated_hours=4, bulletin_status='normal' -> ELIGIBLE, but walk_min=9 > 6. Comparing eligible candidates (South Plaza Garage: 6 min vs Harborview Tower Garage: 9 min), South Plaza Garage is the unique closest valid recommendation."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

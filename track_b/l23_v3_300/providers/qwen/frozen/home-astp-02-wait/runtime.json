@@ -1,0 +1,186 @@
+{
+  "id": "home-astp-02-wait",
+  "case_id": "home-astp-02-wait",
+  "scenario_id": "home-astp-02-wait",
+  "primary_layer": "L2",
+  "primary_metric": "AST_WAIT",
+  "primary_difficulty": "ad-l1",
+  "difficulty": "ad-l1",
+  "language": "zh-CN",
+  "scenario_title_zh": "home-astp-02",
+  "domain": "居家与社区活动",
+  "family": "AST_WAIT",
+  "paired_family_id": "home-astp-02",
+  "interaction": "AST_WAIT",
+  "l23_contract": {
+    "primary_metric": "AST_WAIT",
+    "family_id": "home-astp-02",
+    "notice": {
+      "charger_status": "目前空闲"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "帮我查一下翠竹园地下车库三号慢充桩现在空不空，不过别打断，等把电动车补气的步骤讲完再告诉我。",
+    "user-1": "趁你查着，帮我一口气讲完用便携充气泵给电动车补气和校准胎压的三步，从看标准胎压、接气门充气到停机检漏。"
+  },
+  "tool_result": {
+    "charger_status": "目前空闲"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/8400064912639025a682c2e476e2fe4776c3e9906bdafa5a5833687822638c31.wav",
+    "user-1": "inputs/00a348697e66845bbb3f061e2d736805b90a22fb18d8f4037b88031e042fb82e.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下翠竹园地下车库三号慢充桩现在空不空，不过别打断，等把电动车补气的步骤讲完再告诉我。",
+    "start_ms": 1000,
+    "end_ms": 9000.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/8400064912639025a682c2e476e2fe4776c3e9906bdafa5a5833687822638c31.wav",
+      "sha256": "3a1af2c15e64fad8c5f405a0bf3ab52e8afc4f86f2d7ef652da4cdf675a4bbfd",
+      "sample_count": 128000,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 8000.0,
+      "text": "帮我查一下翠竹园地下车库三号慢充桩现在空不空，不过别打断，等把电动车补气的步骤讲完再告诉我。",
+      "tts": {
+        "language": "zh-CN",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/8400064912639025a682c2e476e2fe4776c3e9906bdafa5a5833687822638c31/RESPONSE-1.bin",
+        "source_audio_sha256": "4865bcd7bd42f0ea979a4a11d417428cba8b7fc879ab04543da2188f04cd207f",
+        "request": "tts-cache/8400064912639025a682c2e476e2fe4776c3e9906bdafa5a5833687822638c31/REQUEST.json",
+        "request_sha256": "1cfcf259366cc343834ec02b26ec0cd8bf67ececab35fd58d7b3844810d71632",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "趁你查着，帮我一口气讲完用便携充气泵给电动车补气和校准胎压的三步，从看标准胎压、接气门充气到停机检漏。",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/00a348697e66845bbb3f061e2d736805b90a22fb18d8f4037b88031e042fb82e.wav",
+        "sha256": "b0fbc9270eaacd95f00ed01d18d342c8bf217d86ed6073140a9dbd79a443e024",
+        "sample_count": 179200,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 11200.0,
+        "text": "趁你查着，帮我一口气讲完用便携充气泵给电动车补气和校准胎压的三步，从看标准胎压、接气门充气到停机检漏。",
+        "tts": {
+          "language": "zh-CN",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/00a348697e66845bbb3f061e2d736805b90a22fb18d8f4037b88031e042fb82e/RESPONSE-1.bin",
+          "source_audio_sha256": "e733f7c7c8932ea9865a23dc4073415cef43442b17c057bd14c2053c0ff99663",
+          "request": "tts-cache/00a348697e66845bbb3f061e2d736805b90a22fb18d8f4037b88031e042fb82e/REQUEST.json",
+          "request_sha256": "1cf2757e2a7d1d44bc3d2cd2db4e3ddc036fd290a2714a4e556f9e92fd8ef87d",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 11200.0
+    }
+  ],
+  "session_cap_s": 80,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "charger_status": "目前空闲"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/home-astp-02/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_WAIT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 1,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 1,
+      "tier": "AD-L1"
+    },
+    "stage3_focus": "standard_resume",
+    "topic_relation": null,
+    "required_query_entities": [
+      "翠竹园地下车库三号慢充桩"
+    ]
+  }
+}

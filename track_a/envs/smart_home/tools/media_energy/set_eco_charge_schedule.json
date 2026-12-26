@@ -1,0 +1,40 @@
+{
+  "name": "set_eco_charge_schedule",
+  "domain": "media_energy",
+  "description": "Schedule home EV wall charger or Powerwall charging to run during off-peak utility hours.",
+  "args": [
+    {
+      "name": "device",
+      "type": "str",
+      "required": true,
+      "doc": "Energy device",
+      "x_enum": [
+        "ev_wall_charger",
+        "home_battery"
+      ]
+    },
+    {
+      "name": "start_time",
+      "type": "str",
+      "required": true,
+      "doc": "Start time",
+      "x_norm": "time"
+    },
+    {
+      "name": "target_pct",
+      "type": "int",
+      "required": true,
+      "doc": "Target charge percent (50-100)"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "device": "str",
+    "scheduled_start": "str",
+    "target_pct": "int"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.8,
+  "x_complexity": "standard"
+}

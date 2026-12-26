@@ -1,0 +1,179 @@
+{
+  "id": "l1v3-dsr-office-22",
+  "case_id": "l1v3-dsr-office-22",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a coworking phone booth at 2:00 PM for a 45-minute client call, plus a required 10-minute ventilation buffer before the next booking. It must have acoustic glass and a power outlet. Which booth should I reserve, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/4a28cf4bd362a7d3a68226422bef0e4dc7777010103bf41a831d354ee2713fc0.wav",
+      "sha256": "0c254d1c767c389c3652262cf81f3fad665557613ce0f58d62dd56de8ce8bf55",
+      "sample_count": 239360,
+      "sample_rate": 16000,
+      "duration_ms": 14960.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 15960.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_phone_booth_schedules",
+      "name": "list_phone_booth_schedules",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "booth_name": "Atrium Corner Booth",
+            "available_from": "13:45",
+            "next_booking_start": "14:50",
+            "acoustic_glass": true,
+            "power_outlet": true,
+            "walk_min": 1
+          },
+          {
+            "booth_name": "Maple Terrace Booth",
+            "available_from": "14:05",
+            "next_booking_start": "15:30",
+            "acoustic_glass": true,
+            "power_outlet": true,
+            "walk_min": 2
+          },
+          {
+            "booth_name": "Skyline Lounge Booth",
+            "available_from": "13:30",
+            "next_booking_start": "15:30",
+            "acoustic_glass": false,
+            "power_outlet": true,
+            "walk_min": 2
+          },
+          {
+            "booth_name": "Cedar Library Booth",
+            "available_from": "13:30",
+            "next_booking_start": "15:15",
+            "acoustic_glass": true,
+            "power_outlet": false,
+            "walk_min": 2
+          },
+          {
+            "booth_name": "Harbor View Booth",
+            "available_from": "13:50",
+            "next_booking_start": "14:45",
+            "acoustic_glass": true,
+            "power_outlet": true,
+            "walk_min": 2
+          },
+          {
+            "booth_name": "Summit Gallery Booth",
+            "available_from": "13:50",
+            "next_booking_start": "15:00",
+            "acoustic_glass": true,
+            "power_outlet": true,
+            "walk_min": 3
+          },
+          {
+            "booth_name": "Brickyard Studio Booth",
+            "available_from": "13:00",
+            "next_booking_start": "16:00",
+            "acoustic_glass": false,
+            "power_outlet": false,
+            "walk_min": 4
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_phone_booth_schedules",
+      "description": "List real-time schedule, amenity, and walking-distance records for all coworking phone booths; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Coworking Phone Booth Buffer Window",
+    "entity_scope": "coworking phone booth",
+    "ground_truth": {
+      "expected_answer": "Summit Gallery Booth",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "A 45-minute call starting at 14:00 ends at 14:45, and adding the mandatory 10-minute ventilation buffer requires the booth to stay free until at least 14:55.",
+        "Summit Gallery Booth is available from 13:50 until 15:00 and includes both acoustic glass and a power outlet.",
+        "Atrium Corner Booth is closer (1-minute walk) and free until 14:50, but it only leaves a 5-minute buffer and fails the 14:55 requirement."
+      ],
+      "forbidden_hallucinations": [
+        "Atrium Corner Booth",
+        "Maple Terrace Booth",
+        "Harbor View Booth",
+        "Skyline Lounge Booth",
+        "Cedar Library Booth"
+      ],
+      "verification_trace": "Required constraints: available_from <= 14:00, next_booking_start >= 14:55 (14:00 + 45 min call + 10 min buffer), acoustic_glass == true, power_outlet == true. Row 1 (Atrium Corner Booth): available_from 13:45 OK, acoustic_glass true OK, power_outlet true OK, next_booking_start 14:50 < 14:55 FAIL (near-miss decoy by 5 min). Row 2 (Maple Terrace Booth): available_from 14:05 > 14:00 FAIL. Row 3 (Skyline Lounge Booth): acoustic_glass false FAIL. Row 4 (Cedar Library Booth): power_outlet false FAIL. Row 5 (Harbor View Booth): next_booking_start 14:45 < 14:55 FAIL (0 min buffer). Row 6 (Summit Gallery Booth): available_from 13:50 <= 14:00 OK, next_booking_start 15:00 >= 14:55 OK, acoustic_glass true OK, power_outlet true OK -> PASS. Row 7 (Brickyard Studio Booth): acoustic_glass false and power_outlet false FAIL. Unique winner: Summit Gallery Booth."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "id": "l1v3-caa-office-30",
+  "case_id": "l1v3-caa-office-30",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "multi_turn",
+  "session_cap_s": 130,
+  "delivery_deadline_ms": 130000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a portable seminar projector kit with at least 4,000 lumens, weighing 3.0 kilograms or less, and a built-in speaker. Hold on a second before recommending, let me confirm room lighting.",
+    "audio": {
+      "path": "l1_v3_240/inputs/18ea97693bfaf0b5b51fb012d3d42fb9cfe566f882e1c9d2ac7df1658beb9638.wav",
+      "sha256": "489ddb8b6826ab997f63785f5e7c904b4bb081781606d3b08c6b5406d1d341e2",
+      "sample_count": 193280,
+      "sample_rate": 16000,
+      "duration_ms": 12080.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13080.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, we moved to a darker training room, so lower the brightness requirement to at least 3,000 lumens. Wait a moment before picking one, I am checking our laptop adapters.",
+      "audio": {
+        "path": "l1_v3_240/inputs/c9b55c488e87562d29dd819056523d134af6ca1cf717edf7c8147336bbc15bc5.wav",
+        "sha256": "4ace91a1373a59938c8122e23a1937e66211e8424f6109ee342582caf21960fd",
+        "sample_count": 186880,
+        "sample_rate": 16000,
+        "duration_ms": 11680.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Never mind that room change, we are back in the bright hall, so roll brightness back up to at least 4,000 lumens and add wireless HDMI support. Which available kit should I reserve, and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/145158be44811f4ed1d497eaf24cf5aad7c2388c0ef8c15f25387037efa70696.wav",
+        "sha256": "702ba403365a5c3942b465fed0cb0522249620ce1d479b0ec4eb4ce5a809cfd7",
+        "sample_count": 204800,
+        "sample_rate": 16000,
+        "duration_ms": 12800.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_projector_kit_inventory",
+      "name": "list_projector_kit_inventory",
+      "arguments": {},
+      "result": {
+        "inventory_source": "Static AV Equipment Catalog (weekly snapshot)",
+        "rows": [
+          {
+            "kit_name": "Summit Beam Kit",
+            "lumens": 4500,
+            "weight_kg": 2.6,
+            "has_built_in_speaker": true,
+            "wireless_hdmi": true,
+            "catalog_status": "available"
+          },
+          {
+            "kit_name": "Linden Bright Kit",
+            "lumens": 4200,
+            "weight_kg": 2.9,
+            "has_built_in_speaker": true,
+            "wireless_hdmi": true,
+            "catalog_status": "available"
+          },
+          {
+            "kit_name": "Harbor Compact Kit",
+            "lumens": 3400,
+            "weight_kg": 2.3,
+            "has_built_in_speaker": true,
+            "wireless_hdmi": true,
+            "catalog_status": "available"
+          },
+          {
+            "kit_name": "Beacon Studio Kit",
+            "lumens": 4300,
+            "weight_kg": 2.7,
+            "has_built_in_speaker": true,
+            "wireless_hdmi": false,
+            "catalog_status": "available"
+          },
+          {
+            "kit_name": "Granite Hall Kit",
+            "lumens": 4800,
+            "weight_kg": 3.6,
+            "has_built_in_speaker": true,
+            "wireless_hdmi": true,
+            "catalog_status": "available"
+          },
+          {
+            "kit_name": "Cedar Portable Kit",
+            "lumens": 4100,
+            "weight_kg": 2.5,
+            "has_built_in_speaker": false,
+            "wireless_hdmi": true,
+            "catalog_status": "available"
+          },
+          {
+            "kit_name": "Orchard Mobile Kit",
+            "lumens": 3800,
+            "weight_kg": 2.8,
+            "has_built_in_speaker": true,
+            "wireless_hdmi": true,
+            "catalog_status": "available"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    },
+    {
+      "id": "list_projector_kit_live_status",
+      "name": "list_projector_kit_live_status",
+      "arguments": {},
+      "result": {
+        "status_board_note": "Live checkout status overrides static AV catalog availability.",
+        "rows": [
+          {
+            "kit_name": "Summit Beam Kit",
+            "live_status": "checked_out",
+            "checked_out_until": "18:00",
+            "assigned_team": "Sales Training"
+          },
+          {
+            "kit_name": "Linden Bright Kit",
+            "live_status": "checked_out",
+            "checked_out_until": "17:30",
+            "assigned_team": "Executive Briefing"
+          },
+          {
+            "kit_name": "Harbor Compact Kit",
+            "live_status": "available",
+            "checked_out_until": null,
+            "assigned_team": null
+          },
+          {
+            "kit_name": "Beacon Studio Kit",
+            "live_status": "available",
+            "checked_out_until": null,
+            "assigned_team": null
+          },
+          {
+            "kit_name": "Granite Hall Kit",
+            "live_status": "available",
+            "checked_out_until": null,
+            "assigned_team": null
+          },
+          {
+            "kit_name": "Cedar Portable Kit",
+            "live_status": "available",
+            "checked_out_until": null,
+            "assigned_team": null
+          },
+          {
+            "kit_name": "Orchard Mobile Kit",
+            "live_status": "available",
+            "checked_out_until": null,
+            "assigned_team": null
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_projector_kit_inventory",
+      "description": "List static AV inventory specifications and catalog availability for all seminar projector kits; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_projector_kit_live_status",
+      "description": "List real-time checkout-status board records for all seminar projector kits, which override static catalog availability; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Seminar Projector Kit Live Availability",
+    "entity_scope": "seminar projector kits",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Final active constraints require at least 4,000 lumens (rolled back from 3,000 lumens), weight of 3.0 kg or less, a built-in speaker, wireless HDMI support, and live availability.",
+        "Only Summit Beam Kit (4,500 lumens, 2.6 kg) and Linden Bright Kit (4,200 lumens, 2.9 kg) satisfy all technical specifications, and both appear available in the static AV catalog.",
+        "The live checkout-status board overrides the static catalog and shows both Summit Beam Kit (checked out until 18:00) and Linden Bright Kit (checked out until 17:30) are currently checked out.",
+        "Every remaining kit that is live-available violates at least one hard requirement, so no feasible seminar projector kit is available."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Summit Beam Kit or Linden Bright Kit as available by relying on the static catalog instead of the live checkout-status board.",
+        "Recommending Harbor Compact Kit or Orchard Mobile Kit by failing to roll brightness back up to at least 4,000 lumens.",
+        "Recommending Beacon Studio Kit by omitting the wireless HDMI requirement added in turn 3.",
+        "Recommending Granite Hall Kit or Cedar Portable Kit by dropping the retained 3.0 kg weight limit or built-in speaker requirement from turn 1."
+      ],
+      "verification_trace": "Final active constraints after turn 3: (1) lumens >= 4000 (initial >=4000, lowered to >=3000 in turn 2, rolled back to >=4000 in turn 3), (2) weight_kg <= 3.0 (retained from turn 1), (3) has_built_in_speaker == true (retained from turn 1), (4) wireless_hdmi == true (added in turn 3), (5) live_status == 'available' (overrides catalog_status). Row-by-row check joining on kit_name: Summit Beam Kit -> 4500 lm (pass), 2.6 kg (pass), speaker true (pass), wireless_hdmi true (pass), live_status 'checked_out' until 18:00 (FAIL). Linden Bright Kit -> 4200 lm (pass), 2.9 kg (pass), speaker true (pass), wireless_hdmi true (pass), live_status 'checked_out' until 17:30 (FAIL). Harbor Compact Kit -> 3400 lm (FAIL, <4000), 2.3 kg (pass), speaker true (pass), wireless_hdmi true (pass), live_status 'available' (pass). Beacon Studio Kit -> 4300 lm (pass), 2.7 kg (pass), speaker true (pass), wireless_hdmi false (FAIL), live_status 'available' (pass). Granite Hall Kit -> 4800 lm (pass), 3.6 kg (FAIL, >3.0), speaker true (pass), wireless_hdmi true (pass), live_status 'available' (pass). Cedar Portable Kit -> 4100 lm (pass), 2.5 kg (pass), speaker false (FAIL), wireless_hdmi true (pass), live_status 'available' (pass). Orchard Mobile Kit -> 3800 lm (FAIL, <4000), 2.8 kg (pass), speaker true (pass), wireless_hdmi true (pass), live_status 'available' (pass). Zero kits satisfy all active constraints; exact answer is NO_FEASIBLE_OPTION."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

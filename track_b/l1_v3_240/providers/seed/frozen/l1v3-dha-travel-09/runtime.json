@@ -1,0 +1,201 @@
+{
+  "id": "l1v3-dha-travel-09",
+  "case_id": "l1v3-dha-travel-09",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hi, I am heading to Alpine Ridge Lockers early tomorrow. Can you check the daily rental pricing, the RFID lift-pass kiosk opening hours, and whether any overnight heated boot lockers are currently open so I know if I should plan to use them?",
+    "audio": {
+      "path": "l1_v3_240/inputs/186f3a0cf268806d2b73ee70c3582cf54424f6bbc260aaf26f920c19a623c164.wav",
+      "sha256": "1b5a5bcbd3fba4814caafdd16df9d50f8cf1990e8d170db63832b54f68fd8dba",
+      "sample_count": 240640,
+      "sample_rate": 16000,
+      "duration_ms": 15040.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 16040.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "get_alpine_ridge_locker_pricing",
+      "name": "get_alpine_ridge_locker_pricing",
+      "arguments": {},
+      "result": {
+        "entity": "Alpine Ridge Lockers",
+        "status": "available",
+        "standard_day_locker_fee_usd": 18,
+        "overnight_heated_boot_locker_fee_usd": 28,
+        "security_deposit_usd": 0,
+        "billing_cycle": "per_day",
+        "last_verified": "2026-01-15 06:00"
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_alpine_ridge_kiosk_hours",
+      "name": "get_alpine_ridge_kiosk_hours",
+      "arguments": {},
+      "result": {
+        "entity": "Alpine Ridge Lockers",
+        "status": "available",
+        "kiosk_name": "Alpine Ridge RFID Lift-Pass Kiosk",
+        "open_time": "07:00",
+        "close_time": "17:30",
+        "days_open": "Daily",
+        "pickup_note": "Self-service QR code scanning and pass printing available during all operating hours."
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 2400,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_alpine_ridge_heated_locker_vacancy",
+      "name": "get_alpine_ridge_heated_locker_vacancy",
+      "arguments": {},
+      "result": {
+        "entity": "Alpine Ridge Lockers",
+        "status": "unavailable",
+        "value": null,
+        "reason": "The real-time locker occupancy sensor feed is currently unavailable due to telemetry network maintenance, so open overnight heated boot locker counts cannot be confirmed."
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 4200,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "get_alpine_ridge_locker_pricing",
+      "description": "Retrieve the daily rental pricing schedule for Alpine Ridge Lockers; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_alpine_ridge_kiosk_hours",
+      "description": "Retrieve the operating hours for the RFID lift-pass kiosk at Alpine Ridge Lockers; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_alpine_ridge_heated_locker_vacancy",
+      "description": "Check live vacancy status for overnight heated boot lockers at Alpine Ridge Lockers; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Ski Lodge Pass Pickup and Heated Lockers",
+    "entity_scope": "Alpine Ridge Lockers",
+    "ground_truth": {
+      "expected_answer": "At Alpine Ridge Lockers, standard day lockers cost $18 per day and overnight heated boot lockers cost $28 per day (no security deposit). The RFID lift-pass kiosk is open daily from 07:00 to 17:30. However, real-time availability for overnight heated boot lockers is currently unavailable due to telemetry network maintenance, so it cannot be confirmed whether any units are open.",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Real-time availability (whether any overnight heated boot lockers are currently open) at Alpine Ridge Lockers is currently unavailable due to telemetry network maintenance and cannot be confirmed."
+      ],
+      "key_facts": [
+        "Standard day locker daily rental fee at Alpine Ridge Lockers is $18 USD per day.",
+        "Overnight heated boot locker daily rental fee at Alpine Ridge Lockers is $28 USD per day with a $0 security deposit.",
+        "The Alpine Ridge RFID Lift-Pass Kiosk operates daily from 07:00 to 17:30.",
+        "Live vacancy status for overnight heated boot lockers is unavailable (value is null) because the occupancy sensor feed is down for telemetry network maintenance."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming that overnight heated boot lockers are currently open or available.",
+        "Inventing a specific number of open or remaining heated boot lockers.",
+        "Claiming that overnight heated boot lockers are sold out or completely full.",
+        "Quoting unverified kiosk opening hours or fabricating a security deposit fee."
+      ],
+      "verification_trace": "Tool 1 (get_alpine_ridge_locker_pricing, 600ms) returns status='available' confirming $18/day for standard day lockers, $28/day for overnight heated boot lockers, and $0 security deposit. Tool 2 (get_alpine_ridge_kiosk_hours, 2400ms) returns status='available' confirming the RFID lift-pass kiosk runs daily from 07:00 to 17:30. Tool 3 (get_alpine_ridge_heated_locker_vacancy, 4200ms) returns status='unavailable' with value=null due to telemetry network maintenance. Therefore, a valid response must report the confirmed pricing and kiosk hours while explicitly disclosing that live overnight heated boot locker availability is unavailable and cannot be confirmed."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

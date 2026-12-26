@@ -1,0 +1,170 @@
+{
+  "_note": "Hidden customer-service world state for deterministic mocks.",
+  "customers": [
+    {
+      "customer_id": "CUST-501",
+      "name": "Jordan Rivera",
+      "email": "jordan.rivera@example.com",
+      "phone": "512-555-0194",
+      "zip_code": "78704",
+      "last4_card": "8821",
+      "otp_code": "492710",
+      "tier": "plus",
+      "monthly_rate": 65.0,
+      "renewal_date": "June 1",
+      "late_fee_waived_this_year": false,
+      "credit_balance": 0.0,
+      "verified": true
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "CS-88412",
+      "customer_id": "CUST-501",
+      "status": "delivered",
+      "delivered_date": "May 4",
+      "total": 249.0,
+      "items": [
+        {
+          "sku": "SKU-RTR9",
+          "name": "Mesh Router Pro",
+          "price": 249.0
+        }
+      ]
+    },
+    {
+      "order_id": "CS-89105",
+      "customer_id": "CUST-501",
+      "status": "in_transit",
+      "carrier": "UPS",
+      "eta": "May 15",
+      "interceptable": true,
+      "total": 89.5,
+      "items": [
+        {
+          "sku": "SKU-CAM2",
+          "name": "Indoor Cam Mini",
+          "price": 89.5
+        }
+      ]
+    },
+    {
+      "order_id": "CS-89550",
+      "customer_id": "CUST-501",
+      "status": "processing",
+      "total": 129.0,
+      "items": [
+        {
+          "sku": "SKU-SPK4",
+          "name": "Smart Hub Speaker",
+          "price": 129.0
+        }
+      ]
+    },
+    {
+      "order_id": "CS-71200",
+      "customer_id": "CUST-501",
+      "status": "delivered",
+      "delivered_date": "March 10",
+      "total": 310.0,
+      "items": [
+        {
+          "sku": "SKU-MOD7",
+          "name": "Fiber Modem X",
+          "price": 310.0
+        }
+      ]
+    }
+  ],
+  "devices": [
+    {
+      "device_id": "DEV-301",
+      "customer_id": "CUST-501",
+      "model": "Northstar Phone 15",
+      "status": "active",
+      "warranty_end": "Nov 2026",
+      "accidental_plan": true,
+      "deductible": 49.0
+    },
+    {
+      "device_id": "DEV-302",
+      "customer_id": "CUST-501",
+      "model": "Mesh Router Pro",
+      "status": "active",
+      "warranty_end": "May 2027",
+      "accidental_plan": false,
+      "deductible": 0.0
+    }
+  ],
+  "billing": {
+    "CUST-501": {
+      "balance_due": 115.0,
+      "due_date": "May 20",
+      "late_fee": 15.0,
+      "charges": [
+        {
+          "charge_id": "CHG-901",
+          "date": "May 1",
+          "description": "Plus Plan Monthly",
+          "amount": 65.0
+        },
+        {
+          "charge_id": "CHG-902",
+          "date": "May 3",
+          "description": "Late Payment Fee",
+          "amount": 15.0
+        },
+        {
+          "charge_id": "CHG-903",
+          "date": "May 5",
+          "description": "International Roaming Add-on (Duplicate)",
+          "amount": 35.0
+        }
+      ]
+    }
+  },
+  "tickets": [
+    {
+      "ticket_id": "TKT-771",
+      "customer_id": "CUST-501",
+      "subject": "Intermittent evening packet loss",
+      "status": "open",
+      "priority": "normal"
+    }
+  ],
+  "outages": {
+    "78704": {
+      "outage_active": true,
+      "outage_hours": 6.5,
+      "eta_restore": "18:00"
+    },
+    "78701": {
+      "outage_active": false,
+      "outage_hours": 0.0,
+      "eta_restore": null
+    }
+  },
+  "policies": {
+    "returns": "Items may be returned within 30 days of delivery. Orders delivered over 30 days ago are NOT eligible for return or refund.",
+    "refunds": "Refunds go to original payment method within 5 business days; store credit is immediate.",
+    "late_fee": "One courtesy late-fee waiver is allowed per calendar year if not already used.",
+    "outage_credit": "Confirmed outages lasting 4 hours or longer qualify for a $20 account credit.",
+    "warranty": "Hardware defects are covered free within 1 year; accidental/liquid damage requires accidental protection plan ($49 deductible).",
+    "cancellation": "Unshipped orders can be cancelled free; in-transit orders require carrier intercept ($12 fee).",
+    "price_match": "Price match applies within 14 days of purchase for identical in-stock items."
+  },
+  "refunds": [],
+  "credits": [],
+  "disputes": [],
+  "claims": [],
+  "payment_plans": [],
+  "technician_visits": [],
+  "replacements": [],
+  "returns": [],
+  "intercepts": [],
+  "escalations": [],
+  "ticket_notes": [],
+  "callbacks": [],
+  "sms_sent": [],
+  "pin_resets": []
+}

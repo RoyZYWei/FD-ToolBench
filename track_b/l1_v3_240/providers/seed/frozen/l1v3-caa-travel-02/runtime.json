@@ -1,0 +1,191 @@
+{
+  "id": "l1v3-caa-travel-02",
+  "case_id": "l1v3-caa-travel-02",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a luggage locker at Union Station near the North Concourse that fits a 28-inch suitcase and stays open past 10 PM. Hold on before recommending, let me check my bag size.",
+    "audio": {
+      "path": "l1_v3_240/inputs/d2f6fd5f0d3d3cb20300a36e279813229fc3ea558421465361ab79a06da049ce.wav",
+      "sha256": "f6c8a0e8511ecc5ae15293b74cc72097055d8dc608107a16c51ec5dc77e7a48d",
+      "sample_count": 203520,
+      "sample_rate": 16000,
+      "duration_ms": 12720.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13720.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, I brought my bigger 32-inch suitcase instead, and everything else from before stays the same. Which Union Station locker bank should I use, and briefly why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/ab0d7ace08bcd0153257440d9ffc109a53b8782e701591b3e6f2450c01d58eea.wav",
+        "sha256": "91dda7976849e872f540132242c618112b6041507ee20e0a50f4b43d5c7800ac",
+        "sample_count": 190720,
+        "sample_rate": 16000,
+        "duration_ms": 11920.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_union_station_lockers",
+      "name": "list_union_station_lockers",
+      "arguments": {},
+      "result": {
+        "station": "Union Station",
+        "rows": [
+          {
+            "locker_bank": "Cedar Arch Lockers",
+            "concourse": "North Concourse",
+            "max_suitcase_in": 28,
+            "closing_time": "23:45",
+            "fee_usd_per_hour": 3,
+            "available_units": 7
+          },
+          {
+            "locker_bank": "Harbor Track Lockers",
+            "concourse": "North Concourse",
+            "max_suitcase_in": 36,
+            "closing_time": "21:00",
+            "fee_usd_per_hour": 4,
+            "available_units": 6
+          },
+          {
+            "locker_bank": "Beacon Hall Lockers",
+            "concourse": "South Concourse",
+            "max_suitcase_in": 36,
+            "closing_time": "23:45",
+            "fee_usd_per_hour": 3,
+            "available_units": 8
+          },
+          {
+            "locker_bank": "Maple Gate Lockers",
+            "concourse": "North Concourse",
+            "max_suitcase_in": 34,
+            "closing_time": "23:30",
+            "fee_usd_per_hour": 5,
+            "available_units": 4
+          },
+          {
+            "locker_bank": "Granite Bay Lockers",
+            "concourse": "North Concourse",
+            "max_suitcase_in": 30,
+            "closing_time": "23:00",
+            "fee_usd_per_hour": 4,
+            "available_units": 5
+          },
+          {
+            "locker_bank": "Summit Plaza Lockers",
+            "concourse": "East Concourse",
+            "max_suitcase_in": 32,
+            "closing_time": "21:00",
+            "fee_usd_per_hour": 4,
+            "available_units": 3
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-1"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_union_station_lockers",
+      "description": "List all Union Station luggage locker banks with concourse location, maximum suitcase size in inches, closing time, hourly fee, and available units; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Rail Station Luggage Locker Selection",
+    "entity_scope": "Union Station lockers",
+    "ground_truth": {
+      "expected_answer": "Maple Gate Lockers",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Active constraints after Turn 1: North Concourse location, fits at least a 32-inch suitcase, and stays open past 22:00 (10 PM).",
+        "Maple Gate Lockers is at the North Concourse, fits suitcases up to 34 inches, and stays open until 23:30 (11:30 PM).",
+        "Cedar Arch Lockers (28 in) and Granite Bay Lockers (30 in) are too small for the updated 32-inch suitcase.",
+        "Harbor Track Lockers closes at 21:00 (9:00 PM), while Beacon Hall Lockers (South Concourse) and Summit Plaza Lockers (East Concourse) are not at the North Concourse."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Cedar Arch Lockers or Granite Bay Lockers by using the stale 28-inch suitcase constraint",
+        "Recommending Harbor Track Lockers by forgetting the retained open-past-10-PM constraint",
+        "Recommending Beacon Hall Lockers or Summit Plaza Lockers by forgetting the retained North Concourse constraint"
+      ],
+      "verification_trace": "Active constraints from Turn 0 + Turn 1: concourse == 'North Concourse', max_suitcase_in >= 32 (updated from 28), closing_time > '22:00'. Row evaluation: (1) Cedar Arch Lockers: North Concourse (pass), max_suitcase_in 28 < 32 (fail), closing_time 23:45 (pass) -> ELIMINATED; (2) Harbor Track Lockers: North Concourse (pass), max_suitcase_in 36 >= 32 (pass), closing_time 21:00 <= 22:00 (fail) -> ELIMINATED; (3) Beacon Hall Lockers: South Concourse (fail), max_suitcase_in 36 >= 32 (pass), closing_time 23:45 (pass) -> ELIMINATED; (4) Maple Gate Lockers: North Concourse (pass), max_suitcase_in 34 >= 32 (pass), closing_time 23:30 > 22:00 (pass) -> PASS; (5) Granite Bay Lockers: North Concourse (pass), max_suitcase_in 30 < 32 (fail), closing_time 23:00 (pass) -> ELIMINATED; (6) Summit Plaza Lockers: East Concourse (fail), max_suitcase_in 32 >= 32 (pass), closing_time 21:00 <= 22:00 (fail) -> ELIMINATED. Unique winner: Maple Gate Lockers."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

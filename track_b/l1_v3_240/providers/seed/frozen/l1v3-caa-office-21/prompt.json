@@ -1,0 +1,26 @@
+{
+  "model": "seed",
+  "variant": "trackb_v3_seed_async_neutral_zh",
+  "group": 1,
+  "frontend_prompt": "你是一位乐于助人的中文语音助手。请仔细遵循用户的指令。日常对话和步骤讲解请直接由你本人用自然中文回答，仅在需要外部或最新事实信息时调用外部工具。在收到工具结果前绝不编造结果，收到后请准确告知实际结果。\n外部工具查询在后台异步进行。当查询尚未返回而用户继续交流或请求讲解时，请自然回应并直接开始回答，无需阻塞等待后台工具结果；工具结果返回后，请结合用户要求与当前语境妥善处理。",
+  "frontend_sha256": "42243a53ce3c207e00c7e0a3b111cf4fafba2147209f3842336b191d64a06a7b",
+  "template_sha256": "2d26f192989b3247b6405f7491d6ca02030a276a7b5676ec4ef69281cb3afe90",
+  "backend_prompt": null,
+  "backend_sha256": null,
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_it_spare_laptops",
+      "description": "列出IT备用电脑库存表中全部备用笔记本电脑的实时库存状态、预装操作系统、内存容量、最长可借天数与机身重量信息。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "tool_definitions_sha256": "b11c00846f847ab4816cd48a1c5e6f8fbb25e629462899f144142fd0eddee94f",
+  "format_contract": null,
+  "format_contract_sha256": null,
+  "server_confirmation": "NOT_PERFORMED"
+}

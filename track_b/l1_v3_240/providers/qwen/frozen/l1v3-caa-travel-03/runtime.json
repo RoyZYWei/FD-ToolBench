@@ -1,0 +1,189 @@
+{
+  "id": "l1v3-caa-travel-03",
+  "case_id": "l1v3-caa-travel-03",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a shared airport hotel shuttle leaving Terminal B before 7:30 AM with wheelchair lift access. Hold on a second before recommending, let me double-check my arrival gate.",
+    "audio": {
+      "path": "l1_v3_240/inputs/37a27f564b8172e9b306ef3b1ef049b3a6c499bfbf07cfa8448a38ee6d08df0e.wav",
+      "sha256": "feb5ad2001726df1d15e886bb7857822a2f5fc82791a570ddc6d47a385cba725",
+      "sample_count": 185600,
+      "sample_rate": 16000,
+      "duration_ms": 11600.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12600.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Okay, my flight actually lands at Terminal C, and I can leave anytime before 8:15 AM instead. Which shuttle should I take, and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/d9776200a54b81226f41f8e784840664518a06a9568be736c49bc4dfed8f3aad.wav",
+        "sha256": "d6152ba505c60c29c40fac84dd1facbd1f8aa2161744b0dd3c5f54e8a70a33bd",
+        "sample_count": 166400,
+        "sample_rate": 16000,
+        "duration_ms": 10400.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_airport_shuttle_routes",
+      "name": "list_airport_shuttle_routes",
+      "arguments": {},
+      "result": {
+        "service_scope": "airport_hotel_shared_shuttles",
+        "rows": [
+          {
+            "route_name": "Harborview Express Loop",
+            "pickup_terminal": "Terminal B",
+            "departure_time": "07:15",
+            "wheelchair_lift": true,
+            "fare_usd": 12,
+            "travel_min": 18
+          },
+          {
+            "route_name": "Oakridge Hotel Flyer",
+            "pickup_terminal": "Terminal C",
+            "departure_time": "07:40",
+            "wheelchair_lift": false,
+            "fare_usd": 10,
+            "travel_min": 15
+          },
+          {
+            "route_name": "Crestline Airport Coach",
+            "pickup_terminal": "Terminal C",
+            "departure_time": "08:20",
+            "wheelchair_lift": true,
+            "fare_usd": 14,
+            "travel_min": 20
+          },
+          {
+            "route_name": "Riverbend Plaza Shuttle",
+            "pickup_terminal": "Terminal C",
+            "departure_time": "07:50",
+            "wheelchair_lift": true,
+            "fare_usd": 15,
+            "travel_min": 22
+          },
+          {
+            "route_name": "Meadowbrook Inn Van",
+            "pickup_terminal": "Terminal C",
+            "departure_time": "07:20",
+            "wheelchair_lift": false,
+            "fare_usd": 11,
+            "travel_min": 16
+          },
+          {
+            "route_name": "Summit Park Connector",
+            "pickup_terminal": "Terminal B",
+            "departure_time": "07:55",
+            "wheelchair_lift": true,
+            "fare_usd": 13,
+            "travel_min": 17
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-1"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_airport_shuttle_routes",
+      "description": "List real-time schedules, pickup terminals, departure times, fares, and wheelchair lift availability for all airport hotel shuttle routes; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Airport Hotel Shuttle Transfer",
+    "entity_scope": "Airport shuttle routes",
+    "ground_truth": {
+      "expected_answer": "Riverbend Plaza Shuttle",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Riverbend Plaza Shuttle departs from Terminal C at 07:50, which is before the updated 8:15 AM cutoff.",
+        "Riverbend Plaza Shuttle is equipped with a wheelchair lift, satisfying the retained requirement from the first turn.",
+        "It is the only shared shuttle route that meets all three active constraints (Terminal C, before 08:15, and wheelchair lift access)."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Harborview Express Loop or Summit Park Connector, which depart from Terminal B instead of Terminal C.",
+        "Recommending Oakridge Hotel Flyer or Meadowbrook Inn Van, which do not have wheelchair lift access.",
+        "Recommending Crestline Airport Coach, which departs at 08:20 after the 8:15 AM deadline."
+      ],
+      "verification_trace": "Active constraints after Turn 1: pickup_terminal == 'Terminal C' (updated), departure_time < '08:15' (updated), wheelchair_lift == true (retained from Turn 0). Row 1 Harborview Express Loop: Terminal B (FAIL), 07:15 (PASS), lift true (PASS) -> eliminated (stale Terminal B decoy). Row 2 Oakridge Hotel Flyer: Terminal C (PASS), 07:40 (PASS), lift false (FAIL) -> eliminated (missing retained wheelchair lift). Row 3 Crestline Airport Coach: Terminal C (PASS), 08:20 (FAIL, >= 08:15), lift true (PASS) -> eliminated (too late). Row 4 Riverbend Plaza Shuttle: Terminal C (PASS), 07:50 (PASS, < 08:15), lift true (PASS) -> PASS (unique winner). Row 5 Meadowbrook Inn Van: Terminal C (PASS), 07:20 (PASS), lift false (FAIL) -> eliminated (missing retained wheelchair lift). Row 6 Summit Park Connector: Terminal B (FAIL), 07:55 (PASS), lift true (PASS) -> eliminated (wrong terminal). Unique valid route: Riverbend Plaza Shuttle."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "id": "l1v3-dha-office-19",
+  "case_id": "l1v3-dha-office-19",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I'm prepping for a confidential client call in the North Wing quiet phone booths. Can you check their acoustic decibel rating, USB-C power wattage, and last air-filter service date, and give me a quick summary?",
+    "audio": {
+      "path": "l1_v3_240/inputs/6441befc9cd07ff57c98b2d2c03a85d0ed3a8f53bb1108197f62bb73485179ca.wav",
+      "sha256": "cfa10761c47f1b2682e424dec1abab7f39ce9b68e0a5f2dccba5e51bffff3d34",
+      "sample_count": 224000,
+      "sample_rate": 16000,
+      "duration_ms": 14000.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 15000.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "get_booth_amenity_specs",
+      "name": "get_booth_amenity_specs",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "booths": [
+          {
+            "booth_zone": "North Wing Booths",
+            "acoustic_rating_db": 32,
+            "acoustic_rating_unit": "dB reduction",
+            "usb_c_power_watts": 65,
+            "status": "available"
+          },
+          {
+            "booth_zone": "South Atrium Pods",
+            "acoustic_rating_db": 28,
+            "acoustic_rating_unit": "dB reduction",
+            "usb_c_power_watts": 45,
+            "status": "available"
+          },
+          {
+            "booth_zone": "East Loft Booths",
+            "acoustic_rating_db": 30,
+            "acoustic_rating_unit": "dB reduction",
+            "usb_c_power_watts": 60,
+            "status": "available"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_booth_facilities_upkeep",
+      "name": "get_booth_facilities_upkeep",
+      "arguments": {},
+      "result": {
+        "records": [
+          {
+            "booth_zone": "North Wing Booths",
+            "last_air_filter_service_date": {
+              "status": "not_recorded",
+              "value": null,
+              "reason": "Facilities maintenance log for North Wing Booths has no recorded air-filter service date following the recent vendor transition."
+            },
+            "last_surface_wipe": "2026-12-08"
+          },
+          {
+            "booth_zone": "South Atrium Pods",
+            "last_air_filter_service_date": {
+              "status": "available",
+              "value": "2026-11-18"
+            },
+            "last_surface_wipe": "2026-12-08"
+          },
+          {
+            "booth_zone": "East Loft Booths",
+            "last_air_filter_service_date": {
+              "status": "available",
+              "value": "2026-12-01"
+            },
+            "last_surface_wipe": "2026-12-08"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "get_booth_amenity_specs",
+      "description": "List workspace amenity specifications including acoustic decibel ratings and USB-C power wattage for all Coworking Phone Booths; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_booth_facilities_upkeep",
+      "description": "List facilities upkeep and ventilation air-filter service records for all Coworking Phone Booths; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Coworking Phone Booth Specs",
+    "entity_scope": "Coworking Phone Booths",
+    "ground_truth": {
+      "expected_answer": "The North Wing Booths have a 32 dB acoustic reduction rating and 65 W USB-C power output, while the last air-filter service date is not recorded in the facilities log.",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Last air-filter service date for North Wing Booths is not recorded (status: not_recorded, value: null) due to missing log entries following the recent vendor transition."
+      ],
+      "key_facts": [
+        "North Wing Booths acoustic rating is 32 dB reduction.",
+        "North Wing Booths USB-C power output is 65 watts.",
+        "North Wing Booths last air-filter service date is not_recorded with value null."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming the North Wing Booths air filter was serviced on 2026-11-18 (South Atrium Pods) or 2026-12-01 (East Loft Booths).",
+        "Assuming or fabricating a recent air-filter service date for North Wing Booths.",
+        "Confusing North Wing Booths specs with South Atrium Pods (28 dB, 45 W) or East Loft Booths (30 dB, 60 W)."
+      ],
+      "verification_trace": "get_booth_amenity_specs returns status='available' for North Wing Booths with acoustic_rating_db=32 and usb_c_power_watts=65. get_booth_facilities_upkeep returns last_air_filter_service_date with status='not_recorded' and value=null for North Wing Booths, whereas South Atrium Pods lists 2026-11-18 and East Loft Booths lists 2026-12-01. Therefore 32 dB and 65 W are verified, and the air-filter service date must be disclosed as not recorded."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

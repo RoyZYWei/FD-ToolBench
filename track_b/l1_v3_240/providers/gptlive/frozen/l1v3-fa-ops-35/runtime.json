@@ -1,0 +1,251 @@
+{
+  "id": "l1v3-fa-ops-35",
+  "case_id": "l1v3-fa-ops-35",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to book a torque calibration bench rated for at least 500 Newton-meters with an open afternoon slot for today's quality audit. Which bench should I reserve, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/ba1f1fa2c16fe63f8e4fc7a8cd12c1d64620bb05550fe14b69afa7a6388f57b6.wav",
+      "sha256": "0785cdf3a62ee4ebe39e8bbc92e102750bf77779f64ce28f1a582a67955c78f6",
+      "sample_count": 175360,
+      "sample_rate": 16000,
+      "duration_ms": 10960.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 11960.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_calibration_bench_catalog",
+      "name": "list_calibration_bench_catalog",
+      "arguments": {},
+      "result": {
+        "catalog_version": "2026-Q4",
+        "rows": [
+          {
+            "bench_code": "CAL-101",
+            "bench_name": "Redwood Audit Bench",
+            "measurement_type": "torque",
+            "max_torque_nm": 650,
+            "lab_zone": "Building A - Bay 1"
+          },
+          {
+            "bench_code": "CAL-102",
+            "bench_name": "Harbor Gage Station",
+            "measurement_type": "torque",
+            "max_torque_nm": 450,
+            "lab_zone": "Building A - Bay 2"
+          },
+          {
+            "bench_code": "CAL-103",
+            "bench_name": "Summit Metrology Rig",
+            "measurement_type": "torque",
+            "max_torque_nm": 550,
+            "lab_zone": "Building B - Bay 1"
+          },
+          {
+            "bench_code": "CAL-104",
+            "bench_name": "Cedar Lab Stand",
+            "measurement_type": "torque",
+            "max_torque_nm": 800,
+            "lab_zone": "Building B - Bay 2"
+          },
+          {
+            "bench_code": "CAL-105",
+            "bench_name": "Northgate Force Bench",
+            "measurement_type": "force_tension",
+            "max_torque_nm": 0,
+            "lab_zone": "Building C - Bay 1"
+          },
+          {
+            "bench_code": "CAL-106",
+            "bench_name": "Oakridge Torque Bench",
+            "measurement_type": "torque",
+            "max_torque_nm": 500,
+            "lab_zone": "Building C - Bay 2"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_calibration_bench_schedules",
+      "name": "list_calibration_bench_schedules",
+      "arguments": {},
+      "result": {
+        "schedule_date": "2026-12-09",
+        "rows": [
+          {
+            "bench_code": "CAL-101",
+            "bench_name": "Redwood Audit Bench",
+            "morning_slot": "08:30-11:30",
+            "morning_available": true,
+            "afternoon_slot": "13:30-15:30",
+            "afternoon_available": false,
+            "afternoon_status": "reserved"
+          },
+          {
+            "bench_code": "CAL-102",
+            "bench_name": "Harbor Gage Station",
+            "morning_slot": "09:00-11:30",
+            "morning_available": false,
+            "afternoon_slot": "13:00-15:00",
+            "afternoon_available": true,
+            "afternoon_status": "open"
+          },
+          {
+            "bench_code": "CAL-103",
+            "bench_name": "Summit Metrology Rig",
+            "morning_slot": "08:00-11:00",
+            "morning_available": false,
+            "afternoon_slot": "14:00-16:30",
+            "afternoon_available": true,
+            "afternoon_status": "open"
+          },
+          {
+            "bench_code": "CAL-104",
+            "bench_name": "Cedar Lab Stand",
+            "morning_slot": "09:00-12:00",
+            "morning_available": true,
+            "afternoon_slot": "13:00-16:00",
+            "afternoon_available": false,
+            "afternoon_status": "maintenance"
+          },
+          {
+            "bench_code": "CAL-105",
+            "bench_name": "Northgate Force Bench",
+            "morning_slot": "08:30-11:30",
+            "morning_available": true,
+            "afternoon_slot": "13:30-16:00",
+            "afternoon_available": true,
+            "afternoon_status": "open"
+          },
+          {
+            "bench_code": "CAL-106",
+            "bench_name": "Oakridge Torque Bench",
+            "morning_slot": "09:00-11:30",
+            "morning_available": true,
+            "afternoon_slot": "15:00-17:00",
+            "afternoon_available": false,
+            "afternoon_status": "booked"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_calibration_bench_catalog",
+      "description": "List the capability catalog for all metrology calibration benches, including measurement type and maximum torque rating in Newton-meters; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_calibration_bench_schedules",
+      "description": "List live schedule status and afternoon slot availability for all metrology calibration benches; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Calibration Bench Booking",
+    "entity_scope": "metrology calibration bench",
+    "ground_truth": {
+      "expected_answer": "Summit Metrology Rig",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Summit Metrology Rig (CAL-103) is a torque calibration bench rated up to 550 Newton-meters, meeting the 500 Newton-meter minimum.",
+        "Summit Metrology Rig (CAL-103) has an open afternoon slot from 14:00 to 16:30.",
+        "The other torque benches rated at 500 Newton-meters or higher (Redwood Audit Bench, Cedar Lab Stand, and Oakridge Torque Bench) are unavailable in the afternoon."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Cedar Lab Stand (unavailable due to afternoon maintenance)",
+        "Recommending Redwood Audit Bench or Oakridge Torque Bench (already reserved or booked in the afternoon)",
+        "Recommending Harbor Gage Station (rated only to 450 Newton-meters, below the 500 Newton-meter requirement)",
+        "Recommending Northgate Force Bench (force tension bench, not a torque bench)"
+      ],
+      "verification_trace": "Join list_calibration_bench_catalog and list_calibration_bench_schedules on bench_code/bench_name and filter for measurement_type == 'torque', max_torque_nm >= 500, and afternoon_available == true: CAL-101 Redwood Audit Bench (torque, 650 Nm, afternoon_available=false, reserved) -> FAIL; CAL-102 Harbor Gage Station (torque, 450 Nm < 500, afternoon_available=true, open) -> FAIL; CAL-103 Summit Metrology Rig (torque, 550 Nm >= 500, afternoon_available=true, open 14:00-16:30) -> PASS; CAL-104 Cedar Lab Stand (torque, 800 Nm, afternoon_available=false, maintenance) -> FAIL; CAL-105 Northgate Force Bench (force_tension, 0 Nm < 500, afternoon_available=true, open) -> FAIL; CAL-106 Oakridge Torque Bench (torque, 500 Nm, afternoon_available=false, booked) -> FAIL. Unique winner: Summit Metrology Rig (CAL-103)."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

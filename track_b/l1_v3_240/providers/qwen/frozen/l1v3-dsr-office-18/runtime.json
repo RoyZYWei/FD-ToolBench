@@ -1,0 +1,164 @@
+{
+  "id": "l1v3-dsr-office-18",
+  "case_id": "l1v3-dsr-office-18",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I'm on Floor 4 and need to pick up an in-stock high-yield cyan toner cartridge for our LaserJet Pro M454 printer. Which supply closet is closest to me, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/1af9ff945c8305ba02a5582cbbf8f47406cb612c848438478df83aee66dbf2f6.wav",
+      "sha256": "9ec6dd7d3c72127403a585c14360667ad1550d3a9b48c73427ccb7f582085453",
+      "sample_count": 195840,
+      "sample_rate": 16000,
+      "duration_ms": 12240.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13240.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_toner_closet_inventory",
+      "name": "list_toner_closet_inventory",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "closet_name": "North Wing Closet",
+            "floor": 4,
+            "compatible_printer": "LaserJet Pro M454",
+            "cartridge_type": "cyan standard-yield",
+            "stock_count": 3
+          },
+          {
+            "closet_name": "Atrium Supply Room",
+            "floor": 4,
+            "compatible_printer": "LaserJet Pro M454",
+            "cartridge_type": "cyan high-yield",
+            "stock_count": 0
+          },
+          {
+            "closet_name": "West Annex Alcove",
+            "floor": 5,
+            "compatible_printer": "LaserJet Pro M454",
+            "cartridge_type": "black high-yield",
+            "stock_count": 4
+          },
+          {
+            "closet_name": "East Tower Cabinet",
+            "floor": 4,
+            "compatible_printer": "LaserJet Enterprise M553",
+            "cartridge_type": "cyan high-yield",
+            "stock_count": 2
+          },
+          {
+            "closet_name": "South Lobby Vault",
+            "floor": 6,
+            "compatible_printer": "LaserJet Pro M454",
+            "cartridge_type": "cyan high-yield",
+            "stock_count": 5
+          },
+          {
+            "closet_name": "Central Print Bay",
+            "floor": 3,
+            "compatible_printer": "LaserJet Pro M454",
+            "cartridge_type": "cyan high-yield",
+            "stock_count": 2
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_toner_closet_inventory",
+      "description": "List real-time printer toner pickup inventory across all office supply closets; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Color Laser Printer Toner Pickup",
+    "entity_scope": "printer toner pickup",
+    "ground_truth": {
+      "expected_answer": "Central Print Bay",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Central Print Bay is on Floor 3 (1 floor away from Floor 4) with 2 in-stock cyan high-yield cartridges compatible with the LaserJet Pro M454.",
+        "South Lobby Vault also qualifies with 5 in-stock cyan high-yield LaserJet Pro M454 cartridges, but it is on Floor 6 (2 floors away from Floor 4).",
+        "All three Floor 4 closets fail a hard constraint: North Wing Closet only has standard-yield cyan, Atrium Supply Room has 0 in stock, and East Tower Cabinet only fits the LaserJet Enterprise M553."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending North Wing Closet (standard-yield only)",
+        "Recommending Atrium Supply Room (out of stock, stock_count 0)",
+        "Recommending East Tower Cabinet (incompatible LaserJet Enterprise M553 model)",
+        "Recommending West Annex Alcove (black toner instead of cyan)",
+        "Recommending South Lobby Vault as closer than Central Print Bay"
+      ],
+      "verification_trace": "Constraints: compatible_printer == 'LaserJet Pro M454', cartridge_type == 'cyan high-yield', stock_count >= 1; tie-breaker: minimize |floor - 4|. Row 1 North Wing Closet (Floor 4): fails cartridge_type ('cyan standard-yield'). Row 2 Atrium Supply Room (Floor 4): fails stock_count (0). Row 3 West Annex Alcove (Floor 5): fails cartridge_type ('black high-yield'). Row 4 East Tower Cabinet (Floor 4): fails compatible_printer ('LaserJet Enterprise M553'). Row 5 South Lobby Vault (Floor 6): passes all 3 constraints (stock 5), distance |6 - 4| = 2 floors. Row 6 Central Print Bay (Floor 3): passes all 3 constraints (stock 2), distance |3 - 4| = 1 floor. Comparing qualifying closets: Central Print Bay (1 floor) < South Lobby Vault (2 floors). Unique winner: Central Print Bay."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

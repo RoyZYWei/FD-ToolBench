@@ -1,0 +1,928 @@
+{
+  "version": "e2e_ab50_v4.2",
+  "scenarios": 50,
+  "wav_count": 184,
+  "total_bytes": 177287456,
+  "files": [
+    {
+      "rel_path": "audio/E2E50-01/input.clean.wav",
+      "bytes": 1029164,
+      "sha256": "20e6da436c1976fb9505d22a2b69a52546bde12ae05845e07c2a849a7d7155be"
+    },
+    {
+      "rel_path": "audio/E2E50-01/input.wav",
+      "bytes": 1029164,
+      "sha256": "0786cf6f4eba2076d00e372c40fad0785a265d9e8e8affaf8df2c28d209a93f0"
+    },
+    {
+      "rel_path": "audio/E2E50-02/input.clean.wav",
+      "bytes": 1081004,
+      "sha256": "74561013ab929f8e1cd9f63441074c0de996c98f5e244e2973b4c707b1e175c4"
+    },
+    {
+      "rel_path": "audio/E2E50-02/input.wav",
+      "bytes": 1081004,
+      "sha256": "782d93f054eafe3e2b9d001e30ec00a615f72da736dfad147bb4325023501010"
+    },
+    {
+      "rel_path": "audio/E2E50-03/input.clean.wav",
+      "bytes": 1200044,
+      "sha256": "6b3391466adde31caf00a57fed92c93c80dda06c73e36a3e255e8f17a4cd4d50"
+    },
+    {
+      "rel_path": "audio/E2E50-03/input.wav",
+      "bytes": 1200044,
+      "sha256": "6b3391466adde31caf00a57fed92c93c80dda06c73e36a3e255e8f17a4cd4d50"
+    },
+    {
+      "rel_path": "audio/E2E50-04/input.clean.wav",
+      "bytes": 937004,
+      "sha256": "a662e83505494b19d3bb9f5da843f5ff599d9de2b0d4fb52ca9ec3fe94c1a61c"
+    },
+    {
+      "rel_path": "audio/E2E50-04/input.wav",
+      "bytes": 937004,
+      "sha256": "b99da006b5fc59db568d23165c5ca603a06cbdcfa4cc7bbce5672fd6076ef68c"
+    },
+    {
+      "rel_path": "audio/E2E50-05/input.clean.wav",
+      "bytes": 1225004,
+      "sha256": "817eec2249b1abe2666f9a112b5feaf119d42ecf65c7cca21bd597673c2fefc8"
+    },
+    {
+      "rel_path": "audio/E2E50-05/input.wav",
+      "bytes": 1225004,
+      "sha256": "4379eb13ce4ec987578784d567faf03d4e34a1e602a26b1a474f1022787a7adf"
+    },
+    {
+      "rel_path": "audio/E2E50-06/input.clean.wav",
+      "bytes": 1336364,
+      "sha256": "b9efa48f403d06399c9b26603ab464b9de8d4277012073aea695d4ca774498a8"
+    },
+    {
+      "rel_path": "audio/E2E50-06/input.wav",
+      "bytes": 1336364,
+      "sha256": "49f6b4afb2fd13b2d4de2f732061ce01886df38c510cd0cd7df212f7cb050185"
+    },
+    {
+      "rel_path": "audio/E2E50-07/input.clean.wav",
+      "bytes": 1136684,
+      "sha256": "5e02466eff59824a6eaa874dc830ea0e6180e07e6f441a6e103f9ca3d7add5d5"
+    },
+    {
+      "rel_path": "audio/E2E50-07/input.wav",
+      "bytes": 1136684,
+      "sha256": "faaa4ae23b05b3a53fe4bfc4a832fc58ec2dbcccb9c7eea3217635957b6c0b22"
+    },
+    {
+      "rel_path": "audio/E2E50-08/input.clean.wav",
+      "bytes": 1370924,
+      "sha256": "0952ec638ea02fecde44cb916e57ca46c32ac9627db696eeb0be213ba445c80b"
+    },
+    {
+      "rel_path": "audio/E2E50-08/input.wav",
+      "bytes": 1370924,
+      "sha256": "8f210e1df3c524860045e40d90515058292dd9bbf7cf0f713f2050dc7ab72237"
+    },
+    {
+      "rel_path": "audio/E2E50-09/followup_0.clean.wav",
+      "bytes": 245804,
+      "sha256": "5502af1c472cf2582751fcd5ccc598dcbad8aadd8b5d5b4fb0e02b69c05ce17b"
+    },
+    {
+      "rel_path": "audio/E2E50-09/followup_0.wav",
+      "bytes": 245804,
+      "sha256": "affe077ee71cbecec3bd1ea80c9e84260a8b46cd73f33e3069c295d459ebb6db"
+    },
+    {
+      "rel_path": "audio/E2E50-09/followup_1.clean.wav",
+      "bytes": 549164,
+      "sha256": "e2ff3a5d5c46033e48b09633b745ed591e0b6b19fed58fb609b795af9b7af4bd"
+    },
+    {
+      "rel_path": "audio/E2E50-09/followup_1.wav",
+      "bytes": 549164,
+      "sha256": "e41de8e9de53f4e26ac6a0438a8e7a9d8409a49f270944ddeb1c83b9a95ee855"
+    },
+    {
+      "rel_path": "audio/E2E50-09/input.clean.wav",
+      "bytes": 591404,
+      "sha256": "deb2adcdb84383af580989d78325eb6e3a3a315a1767c306aefbe4ba384d152c"
+    },
+    {
+      "rel_path": "audio/E2E50-09/input.wav",
+      "bytes": 591404,
+      "sha256": "084113b90160b2a4b915ba145085cb6b053a434de9dbf80e3d214838cd2d9221"
+    },
+    {
+      "rel_path": "audio/E2E50-10/followup_0.clean.wav",
+      "bytes": 422444,
+      "sha256": "cff6e0c6523b6981dcb1e4fc64b41751bdb15f3dd15db868b91d2a064d153048"
+    },
+    {
+      "rel_path": "audio/E2E50-10/followup_0.wav",
+      "bytes": 422444,
+      "sha256": "bfba0b4f1b7631e3727e7771a6eb00c4d6395e16a4f48ad66d0ed01a53d1a5bd"
+    },
+    {
+      "rel_path": "audio/E2E50-10/followup_1.clean.wav",
+      "bytes": 445484,
+      "sha256": "d2ca1e68913da8a3c7c23a301020c7f03c0ddc7ab7c658cc05257a73fd3dc11f"
+    },
+    {
+      "rel_path": "audio/E2E50-10/followup_1.wav",
+      "bytes": 445484,
+      "sha256": "2b5453a2cd9f68b09f5fec8f036c8814ba743ed54717345e01fa7b086a9597cc"
+    },
+    {
+      "rel_path": "audio/E2E50-10/input.clean.wav",
+      "bytes": 737324,
+      "sha256": "b8bf452febc8040a2fcf92bd44aa40c3e6c38b8309979f5f77467ff9549ae22b"
+    },
+    {
+      "rel_path": "audio/E2E50-10/input.wav",
+      "bytes": 737324,
+      "sha256": "9e822fe2d16a401c73753a17762b016f745ffd2f710f09585aca0835be1b289f"
+    },
+    {
+      "rel_path": "audio/E2E50-11/followup_0.clean.wav",
+      "bytes": 349484,
+      "sha256": "8d608b95504389f41093a038c3c752fc3cf03b740ea12edd20c029c29ff522f2"
+    },
+    {
+      "rel_path": "audio/E2E50-11/followup_0.wav",
+      "bytes": 349484,
+      "sha256": "8d608b95504389f41093a038c3c752fc3cf03b740ea12edd20c029c29ff522f2"
+    },
+    {
+      "rel_path": "audio/E2E50-11/followup_1.clean.wav",
+      "bytes": 698924,
+      "sha256": "92b8bf03619b1cc20a39c80d663e949bd992bdcce7f2d88469fd38893e96ceb0"
+    },
+    {
+      "rel_path": "audio/E2E50-11/followup_1.wav",
+      "bytes": 698924,
+      "sha256": "92b8bf03619b1cc20a39c80d663e949bd992bdcce7f2d88469fd38893e96ceb0"
+    },
+    {
+      "rel_path": "audio/E2E50-11/input.clean.wav",
+      "bytes": 768044,
+      "sha256": "7be9af3ef1383f27b14c46eb437f348796d3552e45d9d84178178200564ef717"
+    },
+    {
+      "rel_path": "audio/E2E50-11/input.wav",
+      "bytes": 768044,
+      "sha256": "7be9af3ef1383f27b14c46eb437f348796d3552e45d9d84178178200564ef717"
+    },
+    {
+      "rel_path": "audio/E2E50-12/followup_0.clean.wav",
+      "bytes": 349484,
+      "sha256": "79c6bb44809110623e4730bd7d9a76f13c8cf390aaf04110e2ff8f9765d2aaf4"
+    },
+    {
+      "rel_path": "audio/E2E50-12/followup_0.wav",
+      "bytes": 349484,
+      "sha256": "6e922a2cdddf038bdcecc9e359c43af865dbc5a6e3ca86db8927ab14fba07744"
+    },
+    {
+      "rel_path": "audio/E2E50-12/followup_1.clean.wav",
+      "bytes": 483884,
+      "sha256": "4c598c116fd482f737b5b861e4696b8eda8cdc2ea2e68c3f434425b27189d4bb"
+    },
+    {
+      "rel_path": "audio/E2E50-12/followup_1.wav",
+      "bytes": 483884,
+      "sha256": "5d47a2151e974f91ff0ea0015955d276df9a6f1b913d7d51546b9d517d97fe0e"
+    },
+    {
+      "rel_path": "audio/E2E50-12/input.clean.wav",
+      "bytes": 756524,
+      "sha256": "3d39cf1905b58b691298cac1b2213dd45aa4a8bdbf1a31458b190da5abdfeed3"
+    },
+    {
+      "rel_path": "audio/E2E50-12/input.wav",
+      "bytes": 756524,
+      "sha256": "94e17aee05e5cee44d4efb02ce4460143d66052d9661424d15251f4170d807ed"
+    },
+    {
+      "rel_path": "audio/E2E50-13/input.clean.wav",
+      "bytes": 1006124,
+      "sha256": "87fad82d739d2c634b7e9446f2f5cf2d3ed259b0ab0885697b1aaa6e20a831ee"
+    },
+    {
+      "rel_path": "audio/E2E50-13/input.wav",
+      "bytes": 1006124,
+      "sha256": "aa5e15beef0a4d393e4956349d27803846b8e35b40c995059b78885f567959ba"
+    },
+    {
+      "rel_path": "audio/E2E50-14/input.clean.wav",
+      "bytes": 1100204,
+      "sha256": "7674009ab771711277e4be1e2ec2c6351146ae83e701b48a24d28900ed8826df"
+    },
+    {
+      "rel_path": "audio/E2E50-14/input.wav",
+      "bytes": 1100204,
+      "sha256": "73b157f6cf2bba4fdba24234f3be41d1f989d004a4fd707474b03c7a231bc5a3"
+    },
+    {
+      "rel_path": "audio/E2E50-15/input.clean.wav",
+      "bytes": 1017644,
+      "sha256": "bf96ae6a34873fa21cee725c1bc818feeac4441650199a9396d71b4b1f0b7d93"
+    },
+    {
+      "rel_path": "audio/E2E50-15/input.wav",
+      "bytes": 1017644,
+      "sha256": "bf96ae6a34873fa21cee725c1bc818feeac4441650199a9396d71b4b1f0b7d93"
+    },
+    {
+      "rel_path": "audio/E2E50-16/input.clean.wav",
+      "bytes": 1225004,
+      "sha256": "6cfb3dce56a57e51ed03f40a14871efe35b4091a7dcaae9ef849fdb7943e8832"
+    },
+    {
+      "rel_path": "audio/E2E50-16/input.wav",
+      "bytes": 1225004,
+      "sha256": "1257b20eb38c5b70c0028515674d87f60363581dadfa8147e4c7f63c41859d64"
+    },
+    {
+      "rel_path": "audio/E2E50-17/followup_0.clean.wav",
+      "bytes": 794924,
+      "sha256": "be6cab413f385ed608a2de67dbcde96b292326c4602e72c8bcb2537a923a92c2"
+    },
+    {
+      "rel_path": "audio/E2E50-17/followup_0.wav",
+      "bytes": 794924,
+      "sha256": "8aec7dbfa92a1250453a5045089fdca5f4121d975858062dac3718655ee70969"
+    },
+    {
+      "rel_path": "audio/E2E50-17/input.clean.wav",
+      "bytes": 1191404,
+      "sha256": "753e17231ee72d425d502b1d9d20a84b91229b70d8faf54a0c8b9be6405d9fcc"
+    },
+    {
+      "rel_path": "audio/E2E50-17/input.wav",
+      "bytes": 1191404,
+      "sha256": "1d7cf571308e08ea02f4c6d34d32ca4cc97fb2b1443812cea33f189324c855bc"
+    },
+    {
+      "rel_path": "audio/E2E50-18/followup_0.clean.wav",
+      "bytes": 794924,
+      "sha256": "be6cab413f385ed608a2de67dbcde96b292326c4602e72c8bcb2537a923a92c2"
+    },
+    {
+      "rel_path": "audio/E2E50-18/followup_0.wav",
+      "bytes": 794924,
+      "sha256": "8aec7dbfa92a1250453a5045089fdca5f4121d975858062dac3718655ee70969"
+    },
+    {
+      "rel_path": "audio/E2E50-18/input.clean.wav",
+      "bytes": 1202924,
+      "sha256": "130409a7c5f9a670564a1662a66b1aa2052b6d2b6dc6ba7566af6582ca8dfb4a"
+    },
+    {
+      "rel_path": "audio/E2E50-18/input.wav",
+      "bytes": 1202924,
+      "sha256": "6efbea4b3e42f22a2c22c7ece8456d7eb30a23a04fe9dc68bf2f15a0352a09ea"
+    },
+    {
+      "rel_path": "audio/E2E50-19/followup_0.clean.wav",
+      "bytes": 948524,
+      "sha256": "163d612b4b238143645990aa9bcf0fba6766bcdf60eff084430e0fd2a6f9644b"
+    },
+    {
+      "rel_path": "audio/E2E50-19/followup_0.wav",
+      "bytes": 948524,
+      "sha256": "694bb935e260141fc6605597317457ef43642cba2f4aca7f023f8bdbfb267a83"
+    },
+    {
+      "rel_path": "audio/E2E50-19/input.clean.wav",
+      "bytes": 1379564,
+      "sha256": "a1f82d4f8bb6a342c8c1b03f97bf9fe03a5805934ea5fdfa1e4d29ad2af4f0dc"
+    },
+    {
+      "rel_path": "audio/E2E50-19/input.wav",
+      "bytes": 1379564,
+      "sha256": "5dc11f8b845223f2eabb35f7b2a1e95c6ee8f70da29194999d8e92beca311467"
+    },
+    {
+      "rel_path": "audio/E2E50-20/followup_0.clean.wav",
+      "bytes": 948524,
+      "sha256": "163d612b4b238143645990aa9bcf0fba6766bcdf60eff084430e0fd2a6f9644b"
+    },
+    {
+      "rel_path": "audio/E2E50-20/followup_0.wav",
+      "bytes": 948524,
+      "sha256": "694bb935e260141fc6605597317457ef43642cba2f4aca7f023f8bdbfb267a83"
+    },
+    {
+      "rel_path": "audio/E2E50-20/input.clean.wav",
+      "bytes": 1379564,
+      "sha256": "a1f82d4f8bb6a342c8c1b03f97bf9fe03a5805934ea5fdfa1e4d29ad2af4f0dc"
+    },
+    {
+      "rel_path": "audio/E2E50-20/input.wav",
+      "bytes": 1379564,
+      "sha256": "5dc11f8b845223f2eabb35f7b2a1e95c6ee8f70da29194999d8e92beca311467"
+    },
+    {
+      "rel_path": "audio/E2E50-21/followup_0.clean.wav",
+      "bytes": 1086764,
+      "sha256": "92771e3675bbd190547b036faf90ee4abbff59f3c88961f50c42f81e7161d6f6"
+    },
+    {
+      "rel_path": "audio/E2E50-21/followup_0.wav",
+      "bytes": 1086764,
+      "sha256": "01669d87008dbdb594faab1b264c5c453842f3025dbf0dbc08c472d5f630a275"
+    },
+    {
+      "rel_path": "audio/E2E50-21/input.clean.wav",
+      "bytes": 1176044,
+      "sha256": "abaeec4bec139ed6f921db638b23bd2628096f575362a0ecc8d428db14f37702"
+    },
+    {
+      "rel_path": "audio/E2E50-21/input.wav",
+      "bytes": 1176044,
+      "sha256": "58515198f5574593ff6d47ee7c01567b18e9eddacc27652af409169c3997e85c"
+    },
+    {
+      "rel_path": "audio/E2E50-22/followup_0.clean.wav",
+      "bytes": 1086764,
+      "sha256": "92771e3675bbd190547b036faf90ee4abbff59f3c88961f50c42f81e7161d6f6"
+    },
+    {
+      "rel_path": "audio/E2E50-22/followup_0.wav",
+      "bytes": 1086764,
+      "sha256": "01669d87008dbdb594faab1b264c5c453842f3025dbf0dbc08c472d5f630a275"
+    },
+    {
+      "rel_path": "audio/E2E50-22/input.clean.wav",
+      "bytes": 1176044,
+      "sha256": "abaeec4bec139ed6f921db638b23bd2628096f575362a0ecc8d428db14f37702"
+    },
+    {
+      "rel_path": "audio/E2E50-22/input.wav",
+      "bytes": 1176044,
+      "sha256": "58515198f5574593ff6d47ee7c01567b18e9eddacc27652af409169c3997e85c"
+    },
+    {
+      "rel_path": "audio/E2E50-23/followup_0.clean.wav",
+      "bytes": 1136684,
+      "sha256": "276aca4d6041bcda61eb71762eb449f17482c8bbdb3daa3f4406efdaa154be0a"
+    },
+    {
+      "rel_path": "audio/E2E50-23/followup_0.wav",
+      "bytes": 1136684,
+      "sha256": "deaace8a7d038101f8d17cf3f1a79feab69d9d4c4f6817d9a315fee9809228fd"
+    },
+    {
+      "rel_path": "audio/E2E50-23/input.clean.wav",
+      "bytes": 1128044,
+      "sha256": "1e6834d4a69e56a3c32c7bc04fc8d3309584399e05da42d27405f2521409f831"
+    },
+    {
+      "rel_path": "audio/E2E50-23/input.wav",
+      "bytes": 1128044,
+      "sha256": "60af97557f9192bd9c9ae7da75d5134eeceb32873be224a07c20cdf3516b0d53"
+    },
+    {
+      "rel_path": "audio/E2E50-24/followup_0.clean.wav",
+      "bytes": 1136684,
+      "sha256": "276aca4d6041bcda61eb71762eb449f17482c8bbdb3daa3f4406efdaa154be0a"
+    },
+    {
+      "rel_path": "audio/E2E50-24/followup_0.wav",
+      "bytes": 1136684,
+      "sha256": "deaace8a7d038101f8d17cf3f1a79feab69d9d4c4f6817d9a315fee9809228fd"
+    },
+    {
+      "rel_path": "audio/E2E50-24/input.clean.wav",
+      "bytes": 1128044,
+      "sha256": "1e6834d4a69e56a3c32c7bc04fc8d3309584399e05da42d27405f2521409f831"
+    },
+    {
+      "rel_path": "audio/E2E50-24/input.wav",
+      "bytes": 1128044,
+      "sha256": "60af97557f9192bd9c9ae7da75d5134eeceb32873be224a07c20cdf3516b0d53"
+    },
+    {
+      "rel_path": "audio/E2E50-25/followup_0.clean.wav",
+      "bytes": 898604,
+      "sha256": "c36823fbf0233e356bc848135e4df3d99a365eeba7756534eafe0faafe474044"
+    },
+    {
+      "rel_path": "audio/E2E50-25/followup_0.wav",
+      "bytes": 898604,
+      "sha256": "7631fb87818890be950352ab134e14fe5d6619441b5546c84b2343d14a3b9001"
+    },
+    {
+      "rel_path": "audio/E2E50-25/input.clean.wav",
+      "bytes": 1324844,
+      "sha256": "e0faaa700a6a7d09e1ea7a15420164bda9179e80f77334da2b440ab5905d63e9"
+    },
+    {
+      "rel_path": "audio/E2E50-25/input.wav",
+      "bytes": 1324844,
+      "sha256": "0fb72c55413c05021dbcaddd84776e36e48162f74b43e8048f9a5a4fc5d0d6a9"
+    },
+    {
+      "rel_path": "audio/E2E50-26/followup_0.clean.wav",
+      "bytes": 898604,
+      "sha256": "c36823fbf0233e356bc848135e4df3d99a365eeba7756534eafe0faafe474044"
+    },
+    {
+      "rel_path": "audio/E2E50-26/followup_0.wav",
+      "bytes": 898604,
+      "sha256": "7631fb87818890be950352ab134e14fe5d6619441b5546c84b2343d14a3b9001"
+    },
+    {
+      "rel_path": "audio/E2E50-26/input.clean.wav",
+      "bytes": 956204,
+      "sha256": "45a6e3aef478bc6987986b43cdac757cbb96ed72d095f318ebad6b72403f185f"
+    },
+    {
+      "rel_path": "audio/E2E50-26/input.wav",
+      "bytes": 956204,
+      "sha256": "5603690b82f4b777f36d30727e096d933626e6105dcac2c310241e36ef96bfd5"
+    },
+    {
+      "rel_path": "audio/E2E50-27/followup_0.clean.wav",
+      "bytes": 207404,
+      "sha256": "35b70871009fd57c0380e6e0484b133a53907852b89277f2151573b5153007a3"
+    },
+    {
+      "rel_path": "audio/E2E50-27/followup_0.wav",
+      "bytes": 207404,
+      "sha256": "ab87d8b4d1f0c31795c6604ac10fc25ded2f7378c5636cd6b86239938d408c7f"
+    },
+    {
+      "rel_path": "audio/E2E50-27/input.clean.wav",
+      "bytes": 1881644,
+      "sha256": "304986f366e12aa8e229d3741affe8fb430ef223bf0939e2e678af37c7fb6f0d"
+    },
+    {
+      "rel_path": "audio/E2E50-27/input.wav",
+      "bytes": 1881644,
+      "sha256": "764823449963a969c2a2188b10024ccb41fff31c80475221d668c1d6e65e519b"
+    },
+    {
+      "rel_path": "audio/E2E50-28/followup_0.clean.wav",
+      "bytes": 207404,
+      "sha256": "35b70871009fd57c0380e6e0484b133a53907852b89277f2151573b5153007a3"
+    },
+    {
+      "rel_path": "audio/E2E50-28/followup_0.wav",
+      "bytes": 207404,
+      "sha256": "ab87d8b4d1f0c31795c6604ac10fc25ded2f7378c5636cd6b86239938d408c7f"
+    },
+    {
+      "rel_path": "audio/E2E50-28/input.clean.wav",
+      "bytes": 1605164,
+      "sha256": "f5c0e1533d568d40acc22e6b5e73883e6555f4ce2bc094c0bc4100daee8c5274"
+    },
+    {
+      "rel_path": "audio/E2E50-28/input.wav",
+      "bytes": 1605164,
+      "sha256": "c480dfabd0ba354eff9e18a5a05b1a36caa35a1eb9c6fe2b35e066f4173695da"
+    },
+    {
+      "rel_path": "audio/E2E50-29/followup_0.clean.wav",
+      "bytes": 195884,
+      "sha256": "ebf23b4352b4a2c064a657afcb8543f4b25502e056af7b9553f7fb9da7c099fd"
+    },
+    {
+      "rel_path": "audio/E2E50-29/followup_0.wav",
+      "bytes": 195884,
+      "sha256": "dcf8e9ae1deab4003b0467576cec9eef7f15402e04bae35fd5ba998588c3e244"
+    },
+    {
+      "rel_path": "audio/E2E50-29/input.clean.wav",
+      "bytes": 2101484,
+      "sha256": "9d5a8381d9ceb83eef0e937de28195b83b0cf34c507ada91cdb5d912a5257239"
+    },
+    {
+      "rel_path": "audio/E2E50-29/input.wav",
+      "bytes": 2101484,
+      "sha256": "8b14bc06200e3b9b120c95c163025ead20c2803296463212e6678f545c571bde"
+    },
+    {
+      "rel_path": "audio/E2E50-30/followup_0.clean.wav",
+      "bytes": 195884,
+      "sha256": "ebf23b4352b4a2c064a657afcb8543f4b25502e056af7b9553f7fb9da7c099fd"
+    },
+    {
+      "rel_path": "audio/E2E50-30/followup_0.wav",
+      "bytes": 195884,
+      "sha256": "dcf8e9ae1deab4003b0467576cec9eef7f15402e04bae35fd5ba998588c3e244"
+    },
+    {
+      "rel_path": "audio/E2E50-30/input.clean.wav",
+      "bytes": 1863404,
+      "sha256": "7f188baa18f0f3a1af3b1214fb3298f845a771b2b96477ba0201435e5754e182"
+    },
+    {
+      "rel_path": "audio/E2E50-30/input.wav",
+      "bytes": 1863404,
+      "sha256": "be6dc4acbd449683ab617f4aacb53f1af5bc721fb94319e8b99286055c112f5b"
+    },
+    {
+      "rel_path": "audio/E2E50-31/followup_0.clean.wav",
+      "bytes": 172844,
+      "sha256": "fdc7427b81e86b2e6af713289d40ba4aafa67d4a133fcee395492be05de452ca"
+    },
+    {
+      "rel_path": "audio/E2E50-31/followup_0.wav",
+      "bytes": 172844,
+      "sha256": "fdc7427b81e86b2e6af713289d40ba4aafa67d4a133fcee395492be05de452ca"
+    },
+    {
+      "rel_path": "audio/E2E50-31/input.clean.wav",
+      "bytes": 1986284,
+      "sha256": "620f31e04b37df2d5e8e472864f44c8a2ca5b9ab78ad929bbd18962ce14a9edf"
+    },
+    {
+      "rel_path": "audio/E2E50-31/input.wav",
+      "bytes": 1986284,
+      "sha256": "4fff09afa67209ab681c4a5dfb06ae1d21825ab8f3f12f56be63acca89403cc6"
+    },
+    {
+      "rel_path": "audio/E2E50-32/followup_0.clean.wav",
+      "bytes": 172844,
+      "sha256": "fdc7427b81e86b2e6af713289d40ba4aafa67d4a133fcee395492be05de452ca"
+    },
+    {
+      "rel_path": "audio/E2E50-32/followup_0.wav",
+      "bytes": 172844,
+      "sha256": "fdc7427b81e86b2e6af713289d40ba4aafa67d4a133fcee395492be05de452ca"
+    },
+    {
+      "rel_path": "audio/E2E50-32/input.clean.wav",
+      "bytes": 1986284,
+      "sha256": "620f31e04b37df2d5e8e472864f44c8a2ca5b9ab78ad929bbd18962ce14a9edf"
+    },
+    {
+      "rel_path": "audio/E2E50-32/input.wav",
+      "bytes": 1986284,
+      "sha256": "4fff09afa67209ab681c4a5dfb06ae1d21825ab8f3f12f56be63acca89403cc6"
+    },
+    {
+      "rel_path": "audio/E2E50-33/followup_0.clean.wav",
+      "bytes": 176684,
+      "sha256": "3d2af5b927e382207cd3f0261c81d617cdc0a17cdd9075d98c718be0485d27a7"
+    },
+    {
+      "rel_path": "audio/E2E50-33/followup_0.wav",
+      "bytes": 176684,
+      "sha256": "fff4f6438188bd8068fed6f914b1d1f3cc347530072499b5b8902d7641b50bff"
+    },
+    {
+      "rel_path": "audio/E2E50-33/input.clean.wav",
+      "bytes": 1969964,
+      "sha256": "5767cda2d4000924b2843ab5f26a65a153b95853bd1d2d21372ed991a3a6e99f"
+    },
+    {
+      "rel_path": "audio/E2E50-33/input.wav",
+      "bytes": 1969964,
+      "sha256": "a1d05926891c951d2d75dd4188bc07f20222697eac6e075dbd4bfe9339c61425"
+    },
+    {
+      "rel_path": "audio/E2E50-34/followup_0.clean.wav",
+      "bytes": 176684,
+      "sha256": "3d2af5b927e382207cd3f0261c81d617cdc0a17cdd9075d98c718be0485d27a7"
+    },
+    {
+      "rel_path": "audio/E2E50-34/followup_0.wav",
+      "bytes": 176684,
+      "sha256": "fff4f6438188bd8068fed6f914b1d1f3cc347530072499b5b8902d7641b50bff"
+    },
+    {
+      "rel_path": "audio/E2E50-34/input.clean.wav",
+      "bytes": 1701164,
+      "sha256": "35266abca3333e58c544b4b73e741184f987e133ea86c6237e4e4360b9aae46e"
+    },
+    {
+      "rel_path": "audio/E2E50-34/input.wav",
+      "bytes": 1701164,
+      "sha256": "62d619b1e65134fc7156b0df4050ef4ae00facdea8595687296771ab84c11801"
+    },
+    {
+      "rel_path": "audio/E2E50-35/followup_0.clean.wav",
+      "bytes": 199724,
+      "sha256": "cc62c5405bf08f1e1d639a5521e1d4d507c50ad716b5366308664962344b91b3"
+    },
+    {
+      "rel_path": "audio/E2E50-35/followup_0.wav",
+      "bytes": 199724,
+      "sha256": "f4e21d5a189878b5d6f9c3103aebbfad823b76f9ef25195eec4b1c3ac29f71c7"
+    },
+    {
+      "rel_path": "audio/E2E50-35/input.clean.wav",
+      "bytes": 2048684,
+      "sha256": "cb7a7d492eb8580efefd9ccb31f25577a912b08b1fb3606839efeef1c90f2ccc"
+    },
+    {
+      "rel_path": "audio/E2E50-35/input.wav",
+      "bytes": 2048684,
+      "sha256": "9178f2bb00867de884ce983427373c7d6083af7f33b904efc118058cca83b02e"
+    },
+    {
+      "rel_path": "audio/E2E50-36/followup_0.clean.wav",
+      "bytes": 199724,
+      "sha256": "cc62c5405bf08f1e1d639a5521e1d4d507c50ad716b5366308664962344b91b3"
+    },
+    {
+      "rel_path": "audio/E2E50-36/followup_0.wav",
+      "bytes": 199724,
+      "sha256": "f4e21d5a189878b5d6f9c3103aebbfad823b76f9ef25195eec4b1c3ac29f71c7"
+    },
+    {
+      "rel_path": "audio/E2E50-36/input.clean.wav",
+      "bytes": 1814444,
+      "sha256": "d6e685d55c5eb4e8a10daf92306a8f3d2291a7708448b28fb5c4f94e74d54327"
+    },
+    {
+      "rel_path": "audio/E2E50-36/input.wav",
+      "bytes": 1814444,
+      "sha256": "203faefc03d1bc279391395f12dcf4b20913a6f666dc7c65ae008a3adb00151e"
+    },
+    {
+      "rel_path": "audio/E2E50-37/followup_0.clean.wav",
+      "bytes": 149804,
+      "sha256": "97a457e25e113219ef2ec45a131d3562391f2ec1021a22ecfb8b8c9bf0eddafe"
+    },
+    {
+      "rel_path": "audio/E2E50-37/followup_0.wav",
+      "bytes": 149804,
+      "sha256": "ca1f55b496761bcba8dc92789c74d5d83b7db7dc7ad560ec4bcfcd6045ae9b7d"
+    },
+    {
+      "rel_path": "audio/E2E50-37/input.clean.wav",
+      "bytes": 1733804,
+      "sha256": "8f6e78148d26c9ac2dc82ea143e9f730283b1a960e9c82b9672bcdba587f2971"
+    },
+    {
+      "rel_path": "audio/E2E50-37/input.wav",
+      "bytes": 1733804,
+      "sha256": "b9bb4e19ba8b28908599befc730a5d3a9ce82d821f953258b5b4c3eb9d0c559e"
+    },
+    {
+      "rel_path": "audio/E2E50-38/followup_0.clean.wav",
+      "bytes": 188204,
+      "sha256": "419fb4588e41985f39ed386a2fa65dcb3a61a1555a13385d49ecd28060c5715d"
+    },
+    {
+      "rel_path": "audio/E2E50-38/followup_0.wav",
+      "bytes": 188204,
+      "sha256": "569a49011c090e788a9f638a15068dec853f605f82aea0f90b0d5ec3f39f9b4a"
+    },
+    {
+      "rel_path": "audio/E2E50-38/input.clean.wav",
+      "bytes": 1935404,
+      "sha256": "5e967e07b16ec3074962f6d00b1bbf14c73429577c44dafa02ac4bae454fca0f"
+    },
+    {
+      "rel_path": "audio/E2E50-38/input.wav",
+      "bytes": 1935404,
+      "sha256": "b90deec22fc2a6b7f171b0d07ff298a43df304ac622ddebf2fc93ecffb2b33c5"
+    },
+    {
+      "rel_path": "audio/E2E50-39/followup_0.clean.wav",
+      "bytes": 203564,
+      "sha256": "77bf2c7ef03f433e8242a2bfdfdc26a8b543e40b42ccc6c3541dc3e32772a75d"
+    },
+    {
+      "rel_path": "audio/E2E50-39/followup_0.wav",
+      "bytes": 203564,
+      "sha256": "5c653a96015776dcc9f35e67b0b8128426541b2a61396a04363dc294f0f767ba"
+    },
+    {
+      "rel_path": "audio/E2E50-39/input.clean.wav",
+      "bytes": 1616684,
+      "sha256": "25d0147c5cc82129e91eebe1de98153b997b79c674b0ced4d1d78a88d4babda1"
+    },
+    {
+      "rel_path": "audio/E2E50-39/input.wav",
+      "bytes": 1616684,
+      "sha256": "8343533732bb6d3ad4fb2d3b25588dafb043563d5a7b982c2d828be68476e5ed"
+    },
+    {
+      "rel_path": "audio/E2E50-40/followup_0.clean.wav",
+      "bytes": 226604,
+      "sha256": "f0ee87c8c4bd8d3ad63820e960ef5d3012e00378814fd6b708f74e93a1b98ae5"
+    },
+    {
+      "rel_path": "audio/E2E50-40/followup_0.wav",
+      "bytes": 226604,
+      "sha256": "f0ee87c8c4bd8d3ad63820e960ef5d3012e00378814fd6b708f74e93a1b98ae5"
+    },
+    {
+      "rel_path": "audio/E2E50-40/input.clean.wav",
+      "bytes": 1582124,
+      "sha256": "8063f061fcbd0d833b063d6c716907447a7e1d467b82b960d9624056fe07b86f"
+    },
+    {
+      "rel_path": "audio/E2E50-40/input.wav",
+      "bytes": 1582124,
+      "sha256": "8063f061fcbd0d833b063d6c716907447a7e1d467b82b960d9624056fe07b86f"
+    },
+    {
+      "rel_path": "audio/E2E50-41/followup_0.clean.wav",
+      "bytes": 176684,
+      "sha256": "ad813450c3f8bed6532666f2a8306ad2cec5a2152cf8a1527de4362c119890f5"
+    },
+    {
+      "rel_path": "audio/E2E50-41/followup_0.wav",
+      "bytes": 176684,
+      "sha256": "31f520179e8ea79e8f37c6c5d41f4617390738bd809506488c4100ab2936139a"
+    },
+    {
+      "rel_path": "audio/E2E50-41/input.clean.wav",
+      "bytes": 1981484,
+      "sha256": "c1a47e165afd1d7576027b42c4b4b8b83b4835523cd708ac05dfc91aa833eae5"
+    },
+    {
+      "rel_path": "audio/E2E50-41/input.wav",
+      "bytes": 1981484,
+      "sha256": "5650c5716fc939f7025b43e85dd09e1f29a39735b38ba3d1fe822ad66789bdd3"
+    },
+    {
+      "rel_path": "audio/E2E50-42/followup_0.clean.wav",
+      "bytes": 245804,
+      "sha256": "ef50bdef8c6b2ba3377d86e039c3cd50ca77d81bb8b5c416cb67421f5c3960ce"
+    },
+    {
+      "rel_path": "audio/E2E50-42/followup_0.wav",
+      "bytes": 245804,
+      "sha256": "88827da380ace7e063173b179d74114603f04e65a11ab7e12b11942e69b9619e"
+    },
+    {
+      "rel_path": "audio/E2E50-42/input.clean.wav",
+      "bytes": 1958444,
+      "sha256": "b0fd5cbaa3cb497aff92da3e722d0f817f32865fe30441f288ca14745cfe86ad"
+    },
+    {
+      "rel_path": "audio/E2E50-42/input.wav",
+      "bytes": 1958444,
+      "sha256": "6e6b6bc730f6b68e6048d451a175e095392b6fc63ebab5b47d4a556b7c7876db"
+    },
+    {
+      "rel_path": "audio/E2E50-43/followup_0.clean.wav",
+      "bytes": 180524,
+      "sha256": "cf0ead2f43a665749090e2429730315a78c2153873521f5ce2fc691acca2df59"
+    },
+    {
+      "rel_path": "audio/E2E50-43/followup_0.wav",
+      "bytes": 180524,
+      "sha256": "486c97a601699789dd3263625e1c3515a79ea1401c7dead7ad1c67a0668664b9"
+    },
+    {
+      "rel_path": "audio/E2E50-43/input.clean.wav",
+      "bytes": 1920044,
+      "sha256": "361740304b233a7fb4d5d29278c6f6cfb09ef39f639fda88d9a5c6de49c135e0"
+    },
+    {
+      "rel_path": "audio/E2E50-43/input.wav",
+      "bytes": 1920044,
+      "sha256": "5f10cf1ad982425313d2448e03bcec3a4052381fc3766db1250274a8394bad71"
+    },
+    {
+      "rel_path": "audio/E2E50-44/followup_0.clean.wav",
+      "bytes": 222764,
+      "sha256": "4a1708f57ba3f5316d4d0a2a6510c7dd93dd49f25c562096bea037cbad307c9d"
+    },
+    {
+      "rel_path": "audio/E2E50-44/followup_0.wav",
+      "bytes": 222764,
+      "sha256": "4a1708f57ba3f5316d4d0a2a6510c7dd93dd49f25c562096bea037cbad307c9d"
+    },
+    {
+      "rel_path": "audio/E2E50-44/input.clean.wav",
+      "bytes": 1605164,
+      "sha256": "553de74bc9d6770837f14b815bdbdad94346fb6ca25fe71e385a0a9625beaec6"
+    },
+    {
+      "rel_path": "audio/E2E50-44/input.wav",
+      "bytes": 1605164,
+      "sha256": "553de74bc9d6770837f14b815bdbdad94346fb6ca25fe71e385a0a9625beaec6"
+    },
+    {
+      "rel_path": "audio/E2E50-45/followup_0.clean.wav",
+      "bytes": 192044,
+      "sha256": "6b1650b15191c33dc142f20972db3d282bf80f8dd98f36b87c2f500601a4a845"
+    },
+    {
+      "rel_path": "audio/E2E50-45/followup_0.wav",
+      "bytes": 192044,
+      "sha256": "a6ad861c84b5e4ab48e5f8e832d22997cb4fd52d37a0455185348fd8161b1114"
+    },
+    {
+      "rel_path": "audio/E2E50-45/input.clean.wav",
+      "bytes": 2154284,
+      "sha256": "2bf841842410a7fe12323d6a9d3096f1ea0b483c95aa9a7371fbb5b2c92122f2"
+    },
+    {
+      "rel_path": "audio/E2E50-45/input.wav",
+      "bytes": 2154284,
+      "sha256": "8d42ad39ef0cea2089f2154582648d64880f9352eed015d808381b55736007af"
+    },
+    {
+      "rel_path": "audio/E2E50-46/followup_0.clean.wav",
+      "bytes": 253484,
+      "sha256": "0841750c82aac9e29113aa4a4547bcee64792a4d7f06d1703ad48176e866b67a"
+    },
+    {
+      "rel_path": "audio/E2E50-46/followup_0.wav",
+      "bytes": 253484,
+      "sha256": "aa5c39a4f7929cdcef20f3bb30fe8708aae04438aea2211e61bb53570a5a5445"
+    },
+    {
+      "rel_path": "audio/E2E50-46/input.clean.wav",
+      "bytes": 2251244,
+      "sha256": "0415df74961901e81440ce4ba0b88696be8049297ba40ca4a79d935ca401bad8"
+    },
+    {
+      "rel_path": "audio/E2E50-46/input.wav",
+      "bytes": 2251244,
+      "sha256": "97c060e94a70de47c05ace70e5f44e39a2aa20b80bed31ea3433441c557c7f81"
+    },
+    {
+      "rel_path": "audio/E2E50-47/followup_0.clean.wav",
+      "bytes": 986924,
+      "sha256": "2d745875ffc94032207f9b4f07bcdf56d705e4c094e9647a2a97aa54a7ade507"
+    },
+    {
+      "rel_path": "audio/E2E50-47/followup_0.wav",
+      "bytes": 986924,
+      "sha256": "fa89d3497e8d381fe05b02e271849a094ec07f9292c3a07e8fdd618d86a6bf5d"
+    },
+    {
+      "rel_path": "audio/E2E50-47/input.clean.wav",
+      "bytes": 341804,
+      "sha256": "6897ea7eedecfe41e43bea767ab0b12947e213381c88ee2886ec42797dca9907"
+    },
+    {
+      "rel_path": "audio/E2E50-47/input.wav",
+      "bytes": 341804,
+      "sha256": "9c934db27331e593a8ab1d1d640fd225a728197a699d81272b2fdbd48feeae05"
+    },
+    {
+      "rel_path": "audio/E2E50-48/followup_0.clean.wav",
+      "bytes": 841004,
+      "sha256": "302eced0b507342e294ee98898cd9b17cc85286928ab4fd2f629a86e7e05babf"
+    },
+    {
+      "rel_path": "audio/E2E50-48/followup_0.wav",
+      "bytes": 841004,
+      "sha256": "a9260ef77a47fa33a43df275d7ee2883b789a188c1b36b76b7273fa0c76b912f"
+    },
+    {
+      "rel_path": "audio/E2E50-48/input.clean.wav",
+      "bytes": 322604,
+      "sha256": "d08842cde5e1b44fb4b6a0018fd832a798990c3dc0aa4d53a4fe8b815d0f03b7"
+    },
+    {
+      "rel_path": "audio/E2E50-48/input.wav",
+      "bytes": 322604,
+      "sha256": "c8b3ff4c05c5a36b9e9af84a875f3985130841bd695a803f922683386872ef5d"
+    },
+    {
+      "rel_path": "audio/E2E50-49/followup_0.clean.wav",
+      "bytes": 652844,
+      "sha256": "5be54cfa9f2cbb85c73c6e9a93ec676fa2a23b793af511478c1aa05b194925ba"
+    },
+    {
+      "rel_path": "audio/E2E50-49/followup_0.wav",
+      "bytes": 652844,
+      "sha256": "5be54cfa9f2cbb85c73c6e9a93ec676fa2a23b793af511478c1aa05b194925ba"
+    },
+    {
+      "rel_path": "audio/E2E50-49/input.clean.wav",
+      "bytes": 318764,
+      "sha256": "0cc8629c6734c36a99be18901f17ce4170078721d1e2d7ae40207cc1618953ea"
+    },
+    {
+      "rel_path": "audio/E2E50-49/input.wav",
+      "bytes": 318764,
+      "sha256": "0cc8629c6734c36a99be18901f17ce4170078721d1e2d7ae40207cc1618953ea"
+    },
+    {
+      "rel_path": "audio/E2E50-50/followup_0.clean.wav",
+      "bytes": 1186604,
+      "sha256": "cd7a2910b0d155bbba062865666d96ce33d749fffc867e00d5d35d945865e338"
+    },
+    {
+      "rel_path": "audio/E2E50-50/followup_0.wav",
+      "bytes": 1186604,
+      "sha256": "3a14a8145ea76f94054d00b1b19f6154eed84e5c4421e22d095041f96cd8020b"
+    },
+    {
+      "rel_path": "audio/E2E50-50/input.clean.wav",
+      "bytes": 514604,
+      "sha256": "928634f8a49395a5d5ef0b274cc59b4027f41ee4ec185bc0eeea415764c31806"
+    },
+    {
+      "rel_path": "audio/E2E50-50/input.wav",
+      "bytes": 514604,
+      "sha256": "c02843a9950bc1bbc45c7d1db3111ab141464b7aab3e5097458df21154bd5742"
+    }
+  ]
+}

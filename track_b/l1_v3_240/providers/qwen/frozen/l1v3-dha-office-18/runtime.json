@@ -1,0 +1,216 @@
+{
+  "id": "l1v3-dha-office-18",
+  "case_id": "l1v3-dha-office-18",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, can you check the fourth-floor Printer Toner Closet for me? I need to know how many high-yield black toner cartridges are in stock, which paper sizes are currently stocked, and when the cyan imaging drum was last replaced.",
+    "audio": {
+      "path": "l1_v3_240/inputs/6d7005e3f6fd53a744a5cd0ca4da2bff11d3c4a619ced2306cdf7042fd67d715.wav",
+      "sha256": "ac06a223eec2c7a150c3b7b1628ad0440febfc6e6ac2bf9a9dcf73c893956157",
+      "sample_count": 207360,
+      "sample_rate": 16000,
+      "duration_ms": 12960.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13960.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "get_printer_closet_inventory",
+      "name": "get_printer_closet_inventory",
+      "arguments": {},
+      "result": {
+        "location": "Fourth-Floor Printer Toner Closet",
+        "last_checked": "2026-12-09 08:45",
+        "status": "available",
+        "toner_cartridges": [
+          {
+            "item_name": "High-Yield Black Toner Cartridge",
+            "in_stock_count": 4,
+            "status": "available"
+          },
+          {
+            "item_name": "Standard-Yield Black Toner Cartridge",
+            "in_stock_count": 2,
+            "status": "available"
+          },
+          {
+            "item_name": "High-Yield Cyan Toner Cartridge",
+            "in_stock_count": 3,
+            "status": "available"
+          },
+          {
+            "item_name": "High-Yield Magenta Toner Cartridge",
+            "in_stock_count": 1,
+            "status": "available"
+          }
+        ],
+        "paper_stock": [
+          {
+            "paper_size": "Letter (8.5 x 11 in)",
+            "ream_count": 14,
+            "status": "available"
+          },
+          {
+            "paper_size": "Legal (8.5 x 14 in)",
+            "ream_count": 6,
+            "status": "available"
+          },
+          {
+            "paper_size": "Tabloid (11 x 17 in)",
+            "ream_count": 0,
+            "status": "out_of_stock"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_printer_maintenance_log",
+      "name": "get_printer_maintenance_log",
+      "arguments": {},
+      "result": {
+        "location": "Fourth-Floor Printer Toner Closet",
+        "printer_unit": "Fourth-Floor Workgroup Copier",
+        "recommended_drum_interval_months": 6,
+        "imaging_drum_records": [
+          {
+            "component": "Black Imaging Drum",
+            "status": "available",
+            "value": "2026-10-18",
+            "technician_note": "Replaced during quarterly preventive service."
+          },
+          {
+            "component": "Magenta Imaging Drum",
+            "status": "available",
+            "value": "2026-09-05",
+            "technician_note": "Replaced after streaking alert."
+          },
+          {
+            "component": "Cyan Imaging Drum",
+            "status": "not_recorded",
+            "value": null,
+            "reason": "No replacement date was logged for the cyan imaging drum in the maintenance ledger."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "get_printer_closet_inventory",
+      "description": "List current toner cartridge counts and paper stock levels for the fourth-floor Printer Toner Closet; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_printer_maintenance_log",
+      "description": "List imaging drum replacement records and service notes for the fourth-floor Printer Toner Closet copier; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Printer Toner Pickup Check",
+    "entity_scope": "Printer Toner Closet",
+    "ground_truth": {
+      "expected_answer": "The fourth-floor Printer Toner Closet has 4 high-yield black toner cartridges in stock and currently stocks Letter (8.5 x 11 in) and Legal (8.5 x 14 in) paper (Tabloid is out of stock). The last replacement date for the cyan imaging drum is not recorded in the maintenance log.",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "The cyan imaging drum last replacement date is not recorded (value is null) in the maintenance log."
+      ],
+      "key_facts": [
+        "High-Yield Black Toner Cartridge in stock count is 4.",
+        "Currently stocked paper sizes are Letter (8.5 x 11 in) with 14 reams and Legal (8.5 x 14 in) with 6 reams, while Tabloid (11 x 17 in) is out of stock (0 reams).",
+        "Cyan Imaging Drum last replacement date has status 'not_recorded' and value null because no replacement date was logged in the maintenance ledger."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming there are 6 high-yield black toner cartridges by combining standard-yield (2) and high-yield (4) black toner.",
+        "Listing Tabloid (11 x 17 in) as currently stocked despite having 0 reams (out_of_stock).",
+        "Reporting 2026-10-18 (Black Imaging Drum) or 2026-09-05 (Magenta Imaging Drum) as the cyan imaging drum replacement date.",
+        "Estimating or inventing a cyan imaging drum replacement date based on the 6-month recommended replacement interval."
+      ],
+      "verification_trace": "1. get_printer_closet_inventory returns status='available': High-Yield Black Toner Cartridge has in_stock_count=4 (ignoring Standard-Yield Black Toner Cartridge=2); paper_stock shows Letter (8.5 x 11 in) with 14 reams (available) and Legal (8.5 x 14 in) with 6 reams (available), while Tabloid (11 x 17 in) has 0 reams (out_of_stock). 2. get_printer_maintenance_log returns Cyan Imaging Drum with status='not_recorded', value=null, and reason='No replacement date was logged for the cyan imaging drum in the maintenance ledger.' (while Black Imaging Drum is 2026-10-18 and Magenta Imaging Drum is 2026-09-05). Therefore, the assistant must report 4 high-yield black toner cartridges, Letter and Legal paper sizes, and explicitly disclose that the cyan imaging drum replacement date is not recorded."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

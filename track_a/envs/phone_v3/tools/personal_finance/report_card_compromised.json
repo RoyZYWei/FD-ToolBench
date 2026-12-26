@@ -1,0 +1,34 @@
+{
+  "name": "report_card_compromised",
+  "domain": "personal_finance",
+  "description": "Permanently cancel a lost, stolen, or fraudulent card and issue a replacement card.",
+  "args": [
+    {
+      "name": "card_id",
+      "type": "str",
+      "required": true,
+      "doc": "Card ID (e.g. CARD-VISA-4821)",
+      "x_norm": "id"
+    },
+    {
+      "name": "reason",
+      "type": "str",
+      "required": true,
+      "doc": "Reason for cancellation",
+      "x_norm": "exact",
+      "x_enum": [
+        "lost",
+        "stolen",
+        "fraud"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "replacement_id": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.3,
+  "x_complexity": "complex"
+}

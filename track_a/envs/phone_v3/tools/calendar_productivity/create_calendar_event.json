@@ -1,0 +1,58 @@
+{
+  "name": "create_calendar_event",
+  "domain": "calendar_productivity",
+  "description": "Create a new calendar event on a specific date and start time.",
+  "args": [
+    {
+      "name": "title",
+      "type": "str",
+      "required": true,
+      "doc": "Event title",
+      "x_norm": "words"
+    },
+    {
+      "name": "date",
+      "type": "str",
+      "required": true,
+      "doc": "Event date (e.g. 'May 15' or '2026-05-15')",
+      "x_norm": "date"
+    },
+    {
+      "name": "start_time",
+      "type": "str",
+      "required": true,
+      "doc": "Start time (e.g. '2:00 PM' or '14:00')",
+      "x_norm": "time"
+    },
+    {
+      "name": "duration_minutes",
+      "type": "int",
+      "required": false,
+      "doc": "Duration in minutes",
+      "x_norm": "exact",
+      "default": 60
+    },
+    {
+      "name": "attendee",
+      "type": "str",
+      "required": false,
+      "doc": "Optional attendee name",
+      "x_norm": "words"
+    },
+    {
+      "name": "location",
+      "type": "str",
+      "required": false,
+      "doc": "Optional location",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "event_id": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.7,
+  "x_complexity": "medium"
+}

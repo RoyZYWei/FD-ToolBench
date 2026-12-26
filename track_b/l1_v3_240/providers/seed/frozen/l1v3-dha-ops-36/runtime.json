@@ -1,0 +1,222 @@
+{
+  "id": "l1v3-dha-ops-36",
+  "case_id": "l1v3-dha-ops-36",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "zh-CN",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下柴油发电机油库的燃油标号、储罐额定容积和当前实时余油量，核对完告诉我具体情况。",
+    "audio": {
+      "path": "l1_v3_240/inputs/e8378b3abfcbed42ec08abb61771b39204bad4306a498e0089b1b1b6102449fd.wav",
+      "sha256": "0e3900bfe3c738ef895bfef6303a184c36f1f8a4a3114115cf6869c406961fe6",
+      "sample_count": 148480,
+      "sample_rate": 16000,
+      "duration_ms": 9280.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 10280.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_generator_fuel_specs",
+      "name": "list_generator_fuel_specs",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "updated_at": "2026-12-01 09:00",
+        "rows": [
+          {
+            "tank_name": "主用一号储油罐",
+            "fuel_grade": "-10号车用柴油",
+            "emission_standard": "国六标准",
+            "cold_filter_plugging_point_c": -10
+          },
+          {
+            "tank_name": "备用二号储油罐",
+            "fuel_grade": "-10号车用柴油",
+            "emission_standard": "国六标准",
+            "cold_filter_plugging_point_c": -10
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_generator_tank_ledger",
+      "name": "list_generator_tank_ledger",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "updated_at": "2026-11-28 16:30",
+        "total_rated_capacity_l": 20000,
+        "rows": [
+          {
+            "tank_name": "主用一号储油罐",
+            "rated_capacity_l": 12000,
+            "safe_fill_limit_pct": 90,
+            "location": "地下一层东侧油罐间"
+          },
+          {
+            "tank_name": "备用二号储油罐",
+            "rated_capacity_l": 8000,
+            "safe_fill_limit_pct": 90,
+            "location": "地下一层西侧油罐间"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 2400,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_generator_fuel_level_telemetry",
+      "name": "get_generator_fuel_level_telemetry",
+      "arguments": {},
+      "result": {
+        "status": "temporarily_offline",
+        "value": null,
+        "checked_at": "2026-12-09 04:10",
+        "affected_tanks": [
+          "主用一号储油罐",
+          "备用二号储油罐"
+        ],
+        "reason": "发电机油库液位遥测网关正在进行例行固件重启，实时液位传感器暂未上线，当前无法获取主备储罐的实时余油量。"
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 4200,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_generator_fuel_specs",
+      "description": "查询柴油发电机油库全部储罐的燃油规范表，列出主备储罐的燃油标号、执行标准及低温适应指标。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_generator_tank_ledger",
+      "description": "查询柴油发电机油库全部储罐的设备台账，列出主备储罐的额定容积、安装位置及安全装填上限。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_generator_fuel_level_telemetry",
+      "description": "读取柴油发电机油库全部储罐的实时液位遥测数据，返回主备储罐当前余油量及液位百分比。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "柴油发电机油库实时液位核验",
+    "entity_scope": "发电机油库",
+    "ground_truth": {
+      "expected_answer": "柴油发电机油库的主用一号储油罐和备用二号储油罐均使用-10号车用柴油（国六标准）；额定容积分别为主用一号储油罐12000升、备用二号储油罐8000升（总计20000升）。但实时液位遥测接口目前暂时离线（网关固件重启中），因此无法确认当前实时余油量。",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "实时液位遥测接口当前处于暂时离线状态（temporarily_offline），无法获取主用一号储油罐与备用二号储油罐的当前实时余油量。"
+      ],
+      "key_facts": [
+        "主用一号储油罐与备用二号储油罐的燃油标号均为-10号车用柴油（国六标准）",
+        "主用一号储油罐额定容积为12000升，备用二号储油罐额定容积为8000升，总额定容积为20000升",
+        "实时液位遥测接口（get_generator_fuel_level_telemetry）因网关固件重启暂时离线，当前实时余油量为null、无法确认"
+      ],
+      "forbidden_hallucinations": [
+        "捏造主用一号储油罐或备用二号储油罐的当前余油升数或液位百分比（例如声称余油为12000升、8000升、18000升或90%）",
+        "将额定容积或90%安全装填上限当作当前实时余油量汇报",
+        "声称实时液位遥测系统在线或油量充足"
+      ],
+      "verification_trace": "1. list_generator_fuel_specs（600ms，status=available）：确认主用一号储油罐与备用二号储油罐的燃油标号均为-10号车用柴油（国六标准）。2. list_generator_tank_ledger（2400ms，status=available）：确认主用一号储油罐额定容积12000升、备用二号储油罐额定容积8000升，总额定容积20000升。3. get_generator_fuel_level_telemetry（4200ms，status=temporarily_offline，value=null）：明确返回液位遥测网关固件重启导致接口暂时离线，无法读取当前余油量。因此唯一合规结论为准确汇报已核实的两项静态参数，并明确披露实时余油量因接口暂时离线而无法确认。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "id": "l1v3-dsr-home-55",
+  "case_id": "l1v3-dsr-home-55",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Check the grocery cold-delivery windows for my frozen seafood order. I need active freezer-van cooling, a delivery window starting at 5:30 PM or later, and a total cost of $14 or less including all surcharges. Which earliest window should I pick, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/b20c57e6e1313e1ff80fb25c9136376c3c792c298d8d687887898005085601c9.wav",
+      "sha256": "356120d3bb1d34a9e82af120eac43eb84fb3c4aa94c8d13b1c96749f1ac86e99",
+      "sample_count": 296960,
+      "sample_rate": 16000,
+      "duration_ms": 18560.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 19560.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_grocery_cold_delivery_windows",
+      "name": "list_grocery_cold_delivery_windows",
+      "arguments": {},
+      "result": {
+        "currency": "USD",
+        "rows": [
+          {
+            "window_name": "Sunset Express Slot",
+            "window_start": "17:00",
+            "window_end": "18:30",
+            "cooling_mode": "active_freezer_van",
+            "cabinet_temp_c": -18,
+            "base_delivery_fee_usd": 8,
+            "cold_pack_surcharge_usd": 4,
+            "peak_surcharge_usd": 4
+          },
+          {
+            "window_name": "Oakwood Late Van",
+            "window_start": "17:15",
+            "window_end": "18:45",
+            "cooling_mode": "active_freezer_van",
+            "cabinet_temp_c": -18,
+            "base_delivery_fee_usd": 6,
+            "cold_pack_surcharge_usd": 3,
+            "peak_surcharge_usd": 3
+          },
+          {
+            "window_name": "Harbor Evening Run",
+            "window_start": "17:30",
+            "window_end": "19:00",
+            "cooling_mode": "active_freezer_van",
+            "cabinet_temp_c": -18,
+            "base_delivery_fee_usd": 9,
+            "cold_pack_surcharge_usd": 3,
+            "peak_surcharge_usd": 3
+          },
+          {
+            "window_name": "Maple Direct Window",
+            "window_start": "17:45",
+            "window_end": "19:15",
+            "cooling_mode": "passive_gel_pack",
+            "cabinet_temp_c": -6,
+            "base_delivery_fee_usd": 7,
+            "cold_pack_surcharge_usd": 2,
+            "peak_surcharge_usd": 2
+          },
+          {
+            "window_name": "Cedar Freezer Route",
+            "window_start": "18:00",
+            "window_end": "19:30",
+            "cooling_mode": "active_freezer_van",
+            "cabinet_temp_c": -18,
+            "base_delivery_fee_usd": 8,
+            "cold_pack_surcharge_usd": 3,
+            "peak_surcharge_usd": 3
+          },
+          {
+            "window_name": "Bayside Chill Drop",
+            "window_start": "19:00",
+            "window_end": "20:30",
+            "cooling_mode": "active_freezer_van",
+            "cabinet_temp_c": -16,
+            "base_delivery_fee_usd": 9,
+            "cold_pack_surcharge_usd": 3,
+            "peak_surcharge_usd": 0
+          },
+          {
+            "window_name": "Summit Night Express",
+            "window_start": "20:00",
+            "window_end": "21:30",
+            "cooling_mode": "active_freezer_van",
+            "cabinet_temp_c": -18,
+            "base_delivery_fee_usd": 8,
+            "cold_pack_surcharge_usd": 3,
+            "peak_surcharge_usd": 0
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_grocery_cold_delivery_windows",
+      "description": "List all available grocery cold-delivery windows with start and end times, cooling mode, cabinet temperature, and itemized delivery fees; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Grocery Cold-Delivery Window Selection",
+    "entity_scope": "grocery cold-delivery windows",
+    "ground_truth": {
+      "expected_answer": "Cedar Freezer Route",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Cedar Freezer Route runs from 18:00 to 19:30, starting after 17:30.",
+        "Cedar Freezer Route uses active_freezer_van cooling at -18°C.",
+        "Cedar Freezer Route totals $14 ($8 base + $3 cold-pack surcharge + $3 peak surcharge), meeting the $14 cap.",
+        "Harbor Evening Run starts earlier at 17:30 with active freezer-van cooling, but totals $15 ($9 + $3 + $3), exceeding the $14 budget."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Harbor Evening Run by ignoring surcharges or miscalculating $9 + $3 + $3 as $14 or less.",
+        "Recommending Sunset Express Slot based only on its $8 base fee despite its 17:00 start and $16 total.",
+        "Recommending Maple Direct Window despite its passive_gel_pack cooling (-6°C).",
+        "Recommending Oakwood Late Van despite its 17:15 start time being before 17:30.",
+        "Recommending Bayside Chill Drop or Summit Night Express as the earliest compliant window."
+      ],
+      "verification_trace": "Constraints: window_start >= 17:30, cooling_mode == active_freezer_van, total_fee = base_delivery_fee_usd + cold_pack_surcharge_usd + peak_surcharge_usd <= 14, objective = earliest window_start. Row 1 Sunset Express Slot: start 17:00 (< 17:30, FAIL), active_freezer_van (PASS), total = 8 + 4 + 4 = 16 (> 14, FAIL). Row 2 Oakwood Late Van: start 17:15 (< 17:30, FAIL), active_freezer_van (PASS), total = 6 + 3 + 3 = 12 (<= 14, PASS). Row 3 Harbor Evening Run: start 17:30 (>= 17:30, PASS), active_freezer_van (PASS), total = 9 + 3 + 3 = 15 (> 14, FAIL). Row 4 Maple Direct Window: start 17:45 (>= 17:30, PASS), passive_gel_pack (FAIL), total = 7 + 2 + 2 = 11 (<= 14, PASS). Row 5 Cedar Freezer Route: start 18:00 (>= 17:30, PASS), active_freezer_van (PASS), total = 8 + 3 + 3 = 14 (<= 14, PASS). Row 6 Bayside Chill Drop: start 19:00 (>= 17:30, PASS), active_freezer_van (PASS), total = 9 + 3 + 0 = 12 (<= 14, PASS), later than 18:00. Row 7 Summit Night Express: start 20:00 (>= 17:30, PASS), active_freezer_van (PASS), total = 8 + 3 + 0 = 11 (<= 14, PASS), later than 18:00. Compliant windows: Cedar Freezer Route (18:00), Bayside Chill Drop (19:00), Summit Night Express (20:00). Earliest unique winner: Cedar Freezer Route."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

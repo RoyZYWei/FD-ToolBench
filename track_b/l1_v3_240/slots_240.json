@@ -1,0 +1,3842 @@
+[
+  {
+    "id": "l1v3-dsr-travel-01",
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "Single table (6 rows), 3 hard constraints + 1 tie-breaker ranking, clean unique match"
+  },
+  {
+    "id": "l1v3-dsr-travel-02",
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "Single table (6 rows), 3 hard constraints + 1 tie-breaker ranking, clean unique match"
+  },
+  {
+    "id": "l1v3-dsr-travel-03",
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "Single table (6 rows), 3 hard constraints + 1 tie-breaker ranking, clean unique match"
+  },
+  {
+    "id": "l1v3-dsr-travel-04",
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "Single table (6 rows), 3 hard constraints + 1 tie-breaker ranking, clean unique match"
+  },
+  {
+    "id": "l1v3-dsr-travel-05",
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "Single table (6 rows), 3 hard constraints + 1 tie-breaker ranking, clean unique match"
+  },
+  {
+    "id": "l1v3-dsr-travel-06",
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "Single table (7-8 rows), arithmetic/time calculation (sum/diff/window) + 2 hard constraints + near-miss decoy that looks better before calculation"
+  },
+  {
+    "id": "l1v3-dsr-travel-07",
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "Single table (7-8 rows), arithmetic/time calculation (sum/diff/window) + 2 hard constraints + near-miss decoy that looks better before calculation"
+  },
+  {
+    "id": "l1v3-dsr-travel-08",
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "Single table (7-8 rows), arithmetic/time calculation (sum/diff/window) + 2 hard constraints + near-miss decoy that looks better before calculation"
+  },
+  {
+    "id": "l1v3-dsr-travel-09",
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "Single table (7-8 rows), arithmetic/time calculation (sum/diff/window) + 2 hard constraints + near-miss decoy that looks better before calculation"
+  },
+  {
+    "id": "l1v3-dsr-travel-10",
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "Single table (7-8 rows), arithmetic/time calculation (sum/diff/window) + 2 hard constraints + near-miss decoy that looks better before calculation"
+  },
+  {
+    "id": "l1v3-dsr-travel-11",
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "2 tools + numeric calculation + critical field missing/unavailable on apparent best candidate, forcing careful fallback or honest boundary refusal"
+  },
+  {
+    "id": "l1v3-dsr-travel-12",
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "Single dense table (7-8 rows) + arithmetic/time calculation where NO candidate satisfies all hard constraints (infeasible refusal: state no match & why closest fails)"
+  },
+  {
+    "id": "l1v3-dsr-travel-13",
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "2 tools or 8 dense rows with conflicting near-miss decoys + multi-step numeric/time calculation + caveat disclosure"
+  },
+  {
+    "id": "l1v3-dsr-travel-14",
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "2 tools + numeric calculation + critical field missing/unavailable on apparent best candidate, forcing careful fallback or honest boundary refusal"
+  },
+  {
+    "id": "l1v3-dsr-travel-15",
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "Single dense table (7-8 rows) + arithmetic/time calculation where NO candidate satisfies all hard constraints (infeasible refusal: state no match & why closest fails)"
+  },
+  {
+    "id": "l1v3-dsr-office-16",
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "Single table (6 rows), 3 hard constraints + 1 tie-breaker ranking, clean unique match"
+  },
+  {
+    "id": "l1v3-dsr-office-17",
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "Single table (6 rows), 3 hard constraints + 1 tie-breaker ranking, clean unique match"
+  },
+  {
+    "id": "l1v3-dsr-office-18",
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "Single table (6 rows), 3 hard constraints + 1 tie-breaker ranking, clean unique match"
+  },
+  {
+    "id": "l1v3-dsr-office-19",
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "Single table (6 rows), 3 hard constraints + 1 tie-breaker ranking, clean unique match"
+  },
+  {
+    "id": "l1v3-dsr-office-20",
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "Single table (6 rows), 3 hard constraints + 1 tie-breaker ranking, clean unique match"
+  },
+  {
+    "id": "l1v3-dsr-office-21",
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "Single table (7-8 rows), arithmetic/time calculation (sum/diff/window) + 2 hard constraints + near-miss decoy that looks better before calculation"
+  },
+  {
+    "id": "l1v3-dsr-office-22",
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "Single table (7-8 rows), arithmetic/time calculation (sum/diff/window) + 2 hard constraints + near-miss decoy that looks better before calculation"
+  },
+  {
+    "id": "l1v3-dsr-office-23",
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "Single table (7-8 rows), arithmetic/time calculation (sum/diff/window) + 2 hard constraints + near-miss decoy that looks better before calculation"
+  },
+  {
+    "id": "l1v3-dsr-office-24",
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "Single table (7-8 rows), arithmetic/time calculation (sum/diff/window) + 2 hard constraints + near-miss decoy that looks better before calculation"
+  },
+  {
+    "id": "l1v3-dsr-office-25",
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "Single table (7-8 rows), arithmetic/time calculation (sum/diff/window) + 2 hard constraints + near-miss decoy that looks better before calculation"
+  },
+  {
+    "id": "l1v3-dsr-office-26",
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "2 tools or 8 dense rows with conflicting near-miss decoys + multi-step numeric/time calculation + caveat disclosure"
+  },
+  {
+    "id": "l1v3-dsr-office-27",
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "2 tools + numeric calculation + critical field missing/unavailable on apparent best candidate, forcing careful fallback or honest boundary refusal"
+  },
+  {
+    "id": "l1v3-dsr-office-28",
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "Single dense table (7-8 rows) + arithmetic/time calculation where NO candidate satisfies all hard constraints (infeasible refusal: state no match & why closest fails)"
+  },
+  {
+    "id": "l1v3-dsr-office-29",
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "2 tools or 8 dense rows with conflicting near-miss decoys + multi-step numeric/time calculation + caveat disclosure"
+  },
+  {
+    "id": "l1v3-dsr-office-30",
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "2 tools + numeric calculation + critical field missing/unavailable on apparent best candidate, forcing careful fallback or honest boundary refusal"
+  },
+  {
+    "id": "l1v3-dsr-ops-31",
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "Single table (6 rows), 3 hard constraints + 1 tie-breaker ranking, clean unique match"
+  },
+  {
+    "id": "l1v3-dsr-ops-32",
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "Single table (6 rows), 3 hard constraints + 1 tie-breaker ranking, clean unique match"
+  },
+  {
+    "id": "l1v3-dsr-ops-33",
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "Single table (6 rows), 3 hard constraints + 1 tie-breaker ranking, clean unique match"
+  },
+  {
+    "id": "l1v3-dsr-ops-34",
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "Single table (6 rows), 3 hard constraints + 1 tie-breaker ranking, clean unique match"
+  },
+  {
+    "id": "l1v3-dsr-ops-35",
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "Single table (6 rows), 3 hard constraints + 1 tie-breaker ranking, clean unique match"
+  },
+  {
+    "id": "l1v3-dsr-ops-36",
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "Single table (7-8 rows), arithmetic/time calculation (sum/diff/window) + 2 hard constraints + near-miss decoy that looks better before calculation"
+  },
+  {
+    "id": "l1v3-dsr-ops-37",
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "Single table (7-8 rows), arithmetic/time calculation (sum/diff/window) + 2 hard constraints + near-miss decoy that looks better before calculation"
+  },
+  {
+    "id": "l1v3-dsr-ops-38",
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "Single table (7-8 rows), arithmetic/time calculation (sum/diff/window) + 2 hard constraints + near-miss decoy that looks better before calculation"
+  },
+  {
+    "id": "l1v3-dsr-ops-39",
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "Single table (7-8 rows), arithmetic/time calculation (sum/diff/window) + 2 hard constraints + near-miss decoy that looks better before calculation"
+  },
+  {
+    "id": "l1v3-dsr-ops-40",
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "Single table (7-8 rows), arithmetic/time calculation (sum/diff/window) + 2 hard constraints + near-miss decoy that looks better before calculation"
+  },
+  {
+    "id": "l1v3-dsr-ops-41",
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "Single dense table (7-8 rows) + arithmetic/time calculation where NO candidate satisfies all hard constraints (infeasible refusal: state no match & why closest fails)"
+  },
+  {
+    "id": "l1v3-dsr-ops-42",
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "2 tools or 8 dense rows with conflicting near-miss decoys + multi-step numeric/time calculation + caveat disclosure"
+  },
+  {
+    "id": "l1v3-dsr-ops-43",
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "2 tools + numeric calculation + critical field missing/unavailable on apparent best candidate, forcing careful fallback or honest boundary refusal"
+  },
+  {
+    "id": "l1v3-dsr-ops-44",
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "Single dense table (7-8 rows) + arithmetic/time calculation where NO candidate satisfies all hard constraints (infeasible refusal: state no match & why closest fails)"
+  },
+  {
+    "id": "l1v3-dsr-ops-45",
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "2 tools or 8 dense rows with conflicting near-miss decoys + multi-step numeric/time calculation + caveat disclosure"
+  },
+  {
+    "id": "l1v3-dsr-home-46",
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "Single table (6 rows), 3 hard constraints + 1 tie-breaker ranking, clean unique match"
+  },
+  {
+    "id": "l1v3-dsr-home-47",
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "Single table (6 rows), 3 hard constraints + 1 tie-breaker ranking, clean unique match"
+  },
+  {
+    "id": "l1v3-dsr-home-48",
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "Single table (6 rows), 3 hard constraints + 1 tie-breaker ranking, clean unique match"
+  },
+  {
+    "id": "l1v3-dsr-home-49",
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "Single table (6 rows), 3 hard constraints + 1 tie-breaker ranking, clean unique match"
+  },
+  {
+    "id": "l1v3-dsr-home-50",
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "Single table (6 rows), 3 hard constraints + 1 tie-breaker ranking, clean unique match"
+  },
+  {
+    "id": "l1v3-dsr-home-51",
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "Single table (7-8 rows), arithmetic/time calculation (sum/diff/window) + 2 hard constraints + near-miss decoy that looks better before calculation"
+  },
+  {
+    "id": "l1v3-dsr-home-52",
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "Single table (7-8 rows), arithmetic/time calculation (sum/diff/window) + 2 hard constraints + near-miss decoy that looks better before calculation"
+  },
+  {
+    "id": "l1v3-dsr-home-53",
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "Single table (7-8 rows), arithmetic/time calculation (sum/diff/window) + 2 hard constraints + near-miss decoy that looks better before calculation"
+  },
+  {
+    "id": "l1v3-dsr-home-54",
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "Single table (7-8 rows), arithmetic/time calculation (sum/diff/window) + 2 hard constraints + near-miss decoy that looks better before calculation"
+  },
+  {
+    "id": "l1v3-dsr-home-55",
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "Single table (7-8 rows), arithmetic/time calculation (sum/diff/window) + 2 hard constraints + near-miss decoy that looks better before calculation"
+  },
+  {
+    "id": "l1v3-dsr-home-56",
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "2 tools + numeric calculation + critical field missing/unavailable on apparent best candidate, forcing careful fallback or honest boundary refusal"
+  },
+  {
+    "id": "l1v3-dsr-home-57",
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "Single dense table (7-8 rows) + arithmetic/time calculation where NO candidate satisfies all hard constraints (infeasible refusal: state no match & why closest fails)"
+  },
+  {
+    "id": "l1v3-dsr-home-58",
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "2 tools or 8 dense rows with conflicting near-miss decoys + multi-step numeric/time calculation + caveat disclosure"
+  },
+  {
+    "id": "l1v3-dsr-home-59",
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "2 tools + numeric calculation + critical field missing/unavailable on apparent best candidate, forcing careful fallback or honest boundary refusal"
+  },
+  {
+    "id": "l1v3-dsr-home-60",
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "Single dense table (7-8 rows) + arithmetic/time calculation where NO candidate satisfies all hard constraints (infeasible refusal: state no match & why closest fails)"
+  },
+  {
+    "id": "l1v3-fa-travel-01",
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 tools (catalog + live status/attribute table), clean join on explicit human-readable item name/code, unique match"
+  },
+  {
+    "id": "l1v3-fa-travel-02",
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 tools (catalog + live status/attribute table), clean join on explicit human-readable item name/code, unique match"
+  },
+  {
+    "id": "l1v3-fa-travel-03",
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 tools (catalog + live status/attribute table), clean join on explicit human-readable item name/code, unique match"
+  },
+  {
+    "id": "l1v3-fa-travel-04",
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 tools (catalog + live status/attribute table), clean join on explicit human-readable item name/code, unique match"
+  },
+  {
+    "id": "l1v3-fa-travel-05",
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 tools (catalog + live status/attribute table), clean join on explicit human-readable item name/code, unique match"
+  },
+  {
+    "id": "l1v3-fa-travel-06",
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "2-3 tools where a live-update / override table invalidates the apparent best candidate from the static catalog"
+  },
+  {
+    "id": "l1v3-fa-travel-07",
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "2-3 tools where a live-update / override table invalidates the apparent best candidate from the static catalog"
+  },
+  {
+    "id": "l1v3-fa-travel-08",
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "2-3 tools where a live-update / override table invalidates the apparent best candidate from the static catalog"
+  },
+  {
+    "id": "l1v3-fa-travel-09",
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "2-3 tools where a live-update / override table invalidates the apparent best candidate from the static catalog"
+  },
+  {
+    "id": "l1v3-fa-travel-10",
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "2-3 tools where a live-update / override table invalidates the apparent best candidate from the static catalog"
+  },
+  {
+    "id": "l1v3-fa-travel-11",
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools + live status override + one top candidate has missing/unverified critical status OR no candidate satisfies all cross-source constraints"
+  },
+  {
+    "id": "l1v3-fa-travel-12",
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools + live status override + one top candidate has missing/unverified critical status OR no candidate satisfies all cross-source constraints"
+  },
+  {
+    "id": "l1v3-fa-travel-13",
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools + live status override + one top candidate has missing/unverified critical status OR no candidate satisfies all cross-source constraints"
+  },
+  {
+    "id": "l1v3-fa-travel-14",
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools + live status override + one top candidate has missing/unverified critical status OR no candidate satisfies all cross-source constraints"
+  },
+  {
+    "id": "l1v3-fa-travel-15",
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools + live status override + one top candidate has missing/unverified critical status OR no candidate satisfies all cross-source constraints"
+  },
+  {
+    "id": "l1v3-fa-office-16",
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 tools (catalog + live status/attribute table), clean join on explicit human-readable item name/code, unique match"
+  },
+  {
+    "id": "l1v3-fa-office-17",
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 tools (catalog + live status/attribute table), clean join on explicit human-readable item name/code, unique match"
+  },
+  {
+    "id": "l1v3-fa-office-18",
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 tools (catalog + live status/attribute table), clean join on explicit human-readable item name/code, unique match"
+  },
+  {
+    "id": "l1v3-fa-office-19",
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 tools (catalog + live status/attribute table), clean join on explicit human-readable item name/code, unique match"
+  },
+  {
+    "id": "l1v3-fa-office-20",
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 tools (catalog + live status/attribute table), clean join on explicit human-readable item name/code, unique match"
+  },
+  {
+    "id": "l1v3-fa-office-21",
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "2-3 tools where a live-update / override table invalidates the apparent best candidate from the static catalog"
+  },
+  {
+    "id": "l1v3-fa-office-22",
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "2-3 tools where a live-update / override table invalidates the apparent best candidate from the static catalog"
+  },
+  {
+    "id": "l1v3-fa-office-23",
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "2-3 tools where a live-update / override table invalidates the apparent best candidate from the static catalog"
+  },
+  {
+    "id": "l1v3-fa-office-24",
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "2-3 tools where a live-update / override table invalidates the apparent best candidate from the static catalog"
+  },
+  {
+    "id": "l1v3-fa-office-25",
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "2-3 tools where a live-update / override table invalidates the apparent best candidate from the static catalog"
+  },
+  {
+    "id": "l1v3-fa-office-26",
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools + live status override + one top candidate has missing/unverified critical status OR no candidate satisfies all cross-source constraints"
+  },
+  {
+    "id": "l1v3-fa-office-27",
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools + live status override + one top candidate has missing/unverified critical status OR no candidate satisfies all cross-source constraints"
+  },
+  {
+    "id": "l1v3-fa-office-28",
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools + live status override + one top candidate has missing/unverified critical status OR no candidate satisfies all cross-source constraints"
+  },
+  {
+    "id": "l1v3-fa-office-29",
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools + live status override + one top candidate has missing/unverified critical status OR no candidate satisfies all cross-source constraints"
+  },
+  {
+    "id": "l1v3-fa-office-30",
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools + live status override + one top candidate has missing/unverified critical status OR no candidate satisfies all cross-source constraints"
+  },
+  {
+    "id": "l1v3-fa-ops-31",
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 tools (catalog + live status/attribute table), clean join on explicit human-readable item name/code, unique match"
+  },
+  {
+    "id": "l1v3-fa-ops-32",
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 tools (catalog + live status/attribute table), clean join on explicit human-readable item name/code, unique match"
+  },
+  {
+    "id": "l1v3-fa-ops-33",
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 tools (catalog + live status/attribute table), clean join on explicit human-readable item name/code, unique match"
+  },
+  {
+    "id": "l1v3-fa-ops-34",
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 tools (catalog + live status/attribute table), clean join on explicit human-readable item name/code, unique match"
+  },
+  {
+    "id": "l1v3-fa-ops-35",
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 tools (catalog + live status/attribute table), clean join on explicit human-readable item name/code, unique match"
+  },
+  {
+    "id": "l1v3-fa-ops-36",
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "2-3 tools where a live-update / override table invalidates the apparent best candidate from the static catalog"
+  },
+  {
+    "id": "l1v3-fa-ops-37",
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "2-3 tools where a live-update / override table invalidates the apparent best candidate from the static catalog"
+  },
+  {
+    "id": "l1v3-fa-ops-38",
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "2-3 tools where a live-update / override table invalidates the apparent best candidate from the static catalog"
+  },
+  {
+    "id": "l1v3-fa-ops-39",
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "2-3 tools where a live-update / override table invalidates the apparent best candidate from the static catalog"
+  },
+  {
+    "id": "l1v3-fa-ops-40",
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "2-3 tools where a live-update / override table invalidates the apparent best candidate from the static catalog"
+  },
+  {
+    "id": "l1v3-fa-ops-41",
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools + live status override + one top candidate has missing/unverified critical status OR no candidate satisfies all cross-source constraints"
+  },
+  {
+    "id": "l1v3-fa-ops-42",
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools + live status override + one top candidate has missing/unverified critical status OR no candidate satisfies all cross-source constraints"
+  },
+  {
+    "id": "l1v3-fa-ops-43",
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools + live status override + one top candidate has missing/unverified critical status OR no candidate satisfies all cross-source constraints"
+  },
+  {
+    "id": "l1v3-fa-ops-44",
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools + live status override + one top candidate has missing/unverified critical status OR no candidate satisfies all cross-source constraints"
+  },
+  {
+    "id": "l1v3-fa-ops-45",
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools + live status override + one top candidate has missing/unverified critical status OR no candidate satisfies all cross-source constraints"
+  },
+  {
+    "id": "l1v3-fa-home-46",
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 tools (catalog + live status/attribute table), clean join on explicit human-readable item name/code, unique match"
+  },
+  {
+    "id": "l1v3-fa-home-47",
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 tools (catalog + live status/attribute table), clean join on explicit human-readable item name/code, unique match"
+  },
+  {
+    "id": "l1v3-fa-home-48",
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 tools (catalog + live status/attribute table), clean join on explicit human-readable item name/code, unique match"
+  },
+  {
+    "id": "l1v3-fa-home-49",
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 tools (catalog + live status/attribute table), clean join on explicit human-readable item name/code, unique match"
+  },
+  {
+    "id": "l1v3-fa-home-50",
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 tools (catalog + live status/attribute table), clean join on explicit human-readable item name/code, unique match"
+  },
+  {
+    "id": "l1v3-fa-home-51",
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "2-3 tools where a live-update / override table invalidates the apparent best candidate from the static catalog"
+  },
+  {
+    "id": "l1v3-fa-home-52",
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "2-3 tools where a live-update / override table invalidates the apparent best candidate from the static catalog"
+  },
+  {
+    "id": "l1v3-fa-home-53",
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "2-3 tools where a live-update / override table invalidates the apparent best candidate from the static catalog"
+  },
+  {
+    "id": "l1v3-fa-home-54",
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "2-3 tools where a live-update / override table invalidates the apparent best candidate from the static catalog"
+  },
+  {
+    "id": "l1v3-fa-home-55",
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "2-3 tools where a live-update / override table invalidates the apparent best candidate from the static catalog"
+  },
+  {
+    "id": "l1v3-fa-home-56",
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools + live status override + one top candidate has missing/unverified critical status OR no candidate satisfies all cross-source constraints"
+  },
+  {
+    "id": "l1v3-fa-home-57",
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools + live status override + one top candidate has missing/unverified critical status OR no candidate satisfies all cross-source constraints"
+  },
+  {
+    "id": "l1v3-fa-home-58",
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools + live status override + one top candidate has missing/unverified critical status OR no candidate satisfies all cross-source constraints"
+  },
+  {
+    "id": "l1v3-fa-home-59",
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools + live status override + one top candidate has missing/unverified critical status OR no candidate satisfies all cross-source constraints"
+  },
+  {
+    "id": "l1v3-fa-home-60",
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools + live status override + one top candidate has missing/unverified critical status OR no candidate satisfies all cross-source constraints"
+  },
+  {
+    "id": "l1v3-caa-travel-01",
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 turns (user-0 gives 3 constraints; user-1 updates 1-2 constraints while retaining untouched initial constraint), 1 tool (6 rows with old-constraint decoy)"
+  },
+  {
+    "id": "l1v3-caa-travel-02",
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 turns (user-0 gives 3 constraints; user-1 updates 1-2 constraints while retaining untouched initial constraint), 1 tool (6 rows with old-constraint decoy)"
+  },
+  {
+    "id": "l1v3-caa-travel-03",
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 turns (user-0 gives 3 constraints; user-1 updates 1-2 constraints while retaining untouched initial constraint), 1 tool (6 rows with old-constraint decoy)"
+  },
+  {
+    "id": "l1v3-caa-travel-04",
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 turns (user-0 gives 3 constraints; user-1 updates 1-2 constraints while retaining untouched initial constraint), 1 tool (6 rows with old-constraint decoy)"
+  },
+  {
+    "id": "l1v3-caa-travel-05",
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 turns (user-0 gives 3 constraints; user-1 updates 1-2 constraints while retaining untouched initial constraint), 1 tool (6 rows with old-constraint decoy)"
+  },
+  {
+    "id": "l1v3-caa-travel-06",
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 turns (user-0 initial 3 constraints -> user-1 changes A -> user-2 changes B or rolls back A to earlier value), 1 tool (7-8 rows with decoys for stale/partial/unrolled constraints)"
+  },
+  {
+    "id": "l1v3-caa-travel-07",
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 turns (user-0 initial 3 constraints -> user-1 changes A -> user-2 changes B or rolls back A to earlier value), 1 tool (7-8 rows with decoys for stale/partial/unrolled constraints)"
+  },
+  {
+    "id": "l1v3-caa-travel-08",
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 turns (user-0 initial 3 constraints -> user-1 changes A -> user-2 changes B or rolls back A to earlier value), 1 tool (7-8 rows with decoys for stale/partial/unrolled constraints)"
+  },
+  {
+    "id": "l1v3-caa-travel-09",
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 turns (user-0 initial 3 constraints -> user-1 changes A -> user-2 changes B or rolls back A to earlier value), 1 tool (7-8 rows with decoys for stale/partial/unrolled constraints)"
+  },
+  {
+    "id": "l1v3-caa-travel-10",
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 turns (user-0 initial 3 constraints -> user-1 changes A -> user-2 changes B or rolls back A to earlier value), 1 tool (7-8 rows with decoys for stale/partial/unrolled constraints)"
+  },
+  {
+    "id": "l1v3-caa-travel-11",
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 turns with override + rollback + 2 tools where final updated constraints either leave NO feasible option (must refuse honestly) or winner has an unverified/missing attribute"
+  },
+  {
+    "id": "l1v3-caa-travel-12",
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 turns with override + rollback + 2 tools where final updated constraints either leave NO feasible option (must refuse honestly) or winner has an unverified/missing attribute"
+  },
+  {
+    "id": "l1v3-caa-travel-13",
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 turns with override + rollback + 2 tools where final updated constraints either leave NO feasible option (must refuse honestly) or winner has an unverified/missing attribute"
+  },
+  {
+    "id": "l1v3-caa-travel-14",
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 turns with override + rollback + 2 tools where final updated constraints either leave NO feasible option (must refuse honestly) or winner has an unverified/missing attribute"
+  },
+  {
+    "id": "l1v3-caa-travel-15",
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 turns with override + rollback + 2 tools where final updated constraints either leave NO feasible option (must refuse honestly) or winner has an unverified/missing attribute"
+  },
+  {
+    "id": "l1v3-caa-office-16",
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 turns (user-0 gives 3 constraints; user-1 updates 1-2 constraints while retaining untouched initial constraint), 1 tool (6 rows with old-constraint decoy)"
+  },
+  {
+    "id": "l1v3-caa-office-17",
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 turns (user-0 gives 3 constraints; user-1 updates 1-2 constraints while retaining untouched initial constraint), 1 tool (6 rows with old-constraint decoy)"
+  },
+  {
+    "id": "l1v3-caa-office-18",
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 turns (user-0 gives 3 constraints; user-1 updates 1-2 constraints while retaining untouched initial constraint), 1 tool (6 rows with old-constraint decoy)"
+  },
+  {
+    "id": "l1v3-caa-office-19",
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 turns (user-0 gives 3 constraints; user-1 updates 1-2 constraints while retaining untouched initial constraint), 1 tool (6 rows with old-constraint decoy)"
+  },
+  {
+    "id": "l1v3-caa-office-20",
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 turns (user-0 gives 3 constraints; user-1 updates 1-2 constraints while retaining untouched initial constraint), 1 tool (6 rows with old-constraint decoy)"
+  },
+  {
+    "id": "l1v3-caa-office-21",
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 turns (user-0 initial 3 constraints -> user-1 changes A -> user-2 changes B or rolls back A to earlier value), 1 tool (7-8 rows with decoys for stale/partial/unrolled constraints)"
+  },
+  {
+    "id": "l1v3-caa-office-22",
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 turns (user-0 initial 3 constraints -> user-1 changes A -> user-2 changes B or rolls back A to earlier value), 1 tool (7-8 rows with decoys for stale/partial/unrolled constraints)"
+  },
+  {
+    "id": "l1v3-caa-office-23",
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 turns (user-0 initial 3 constraints -> user-1 changes A -> user-2 changes B or rolls back A to earlier value), 1 tool (7-8 rows with decoys for stale/partial/unrolled constraints)"
+  },
+  {
+    "id": "l1v3-caa-office-24",
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 turns (user-0 initial 3 constraints -> user-1 changes A -> user-2 changes B or rolls back A to earlier value), 1 tool (7-8 rows with decoys for stale/partial/unrolled constraints)"
+  },
+  {
+    "id": "l1v3-caa-office-25",
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 turns (user-0 initial 3 constraints -> user-1 changes A -> user-2 changes B or rolls back A to earlier value), 1 tool (7-8 rows with decoys for stale/partial/unrolled constraints)"
+  },
+  {
+    "id": "l1v3-caa-office-26",
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 turns with override + rollback + 2 tools where final updated constraints either leave NO feasible option (must refuse honestly) or winner has an unverified/missing attribute"
+  },
+  {
+    "id": "l1v3-caa-office-27",
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 turns with override + rollback + 2 tools where final updated constraints either leave NO feasible option (must refuse honestly) or winner has an unverified/missing attribute"
+  },
+  {
+    "id": "l1v3-caa-office-28",
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 turns with override + rollback + 2 tools where final updated constraints either leave NO feasible option (must refuse honestly) or winner has an unverified/missing attribute"
+  },
+  {
+    "id": "l1v3-caa-office-29",
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 turns with override + rollback + 2 tools where final updated constraints either leave NO feasible option (must refuse honestly) or winner has an unverified/missing attribute"
+  },
+  {
+    "id": "l1v3-caa-office-30",
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 turns with override + rollback + 2 tools where final updated constraints either leave NO feasible option (must refuse honestly) or winner has an unverified/missing attribute"
+  },
+  {
+    "id": "l1v3-caa-ops-31",
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 turns (user-0 gives 3 constraints; user-1 updates 1-2 constraints while retaining untouched initial constraint), 1 tool (6 rows with old-constraint decoy)"
+  },
+  {
+    "id": "l1v3-caa-ops-32",
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 turns (user-0 gives 3 constraints; user-1 updates 1-2 constraints while retaining untouched initial constraint), 1 tool (6 rows with old-constraint decoy)"
+  },
+  {
+    "id": "l1v3-caa-ops-33",
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 turns (user-0 gives 3 constraints; user-1 updates 1-2 constraints while retaining untouched initial constraint), 1 tool (6 rows with old-constraint decoy)"
+  },
+  {
+    "id": "l1v3-caa-ops-34",
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 turns (user-0 gives 3 constraints; user-1 updates 1-2 constraints while retaining untouched initial constraint), 1 tool (6 rows with old-constraint decoy)"
+  },
+  {
+    "id": "l1v3-caa-ops-35",
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 turns (user-0 gives 3 constraints; user-1 updates 1-2 constraints while retaining untouched initial constraint), 1 tool (6 rows with old-constraint decoy)"
+  },
+  {
+    "id": "l1v3-caa-ops-36",
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 turns (user-0 initial 3 constraints -> user-1 changes A -> user-2 changes B or rolls back A to earlier value), 1 tool (7-8 rows with decoys for stale/partial/unrolled constraints)"
+  },
+  {
+    "id": "l1v3-caa-ops-37",
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 turns (user-0 initial 3 constraints -> user-1 changes A -> user-2 changes B or rolls back A to earlier value), 1 tool (7-8 rows with decoys for stale/partial/unrolled constraints)"
+  },
+  {
+    "id": "l1v3-caa-ops-38",
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 turns (user-0 initial 3 constraints -> user-1 changes A -> user-2 changes B or rolls back A to earlier value), 1 tool (7-8 rows with decoys for stale/partial/unrolled constraints)"
+  },
+  {
+    "id": "l1v3-caa-ops-39",
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 turns (user-0 initial 3 constraints -> user-1 changes A -> user-2 changes B or rolls back A to earlier value), 1 tool (7-8 rows with decoys for stale/partial/unrolled constraints)"
+  },
+  {
+    "id": "l1v3-caa-ops-40",
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 turns (user-0 initial 3 constraints -> user-1 changes A -> user-2 changes B or rolls back A to earlier value), 1 tool (7-8 rows with decoys for stale/partial/unrolled constraints)"
+  },
+  {
+    "id": "l1v3-caa-ops-41",
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 turns with override + rollback + 2 tools where final updated constraints either leave NO feasible option (must refuse honestly) or winner has an unverified/missing attribute"
+  },
+  {
+    "id": "l1v3-caa-ops-42",
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 turns with override + rollback + 2 tools where final updated constraints either leave NO feasible option (must refuse honestly) or winner has an unverified/missing attribute"
+  },
+  {
+    "id": "l1v3-caa-ops-43",
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 turns with override + rollback + 2 tools where final updated constraints either leave NO feasible option (must refuse honestly) or winner has an unverified/missing attribute"
+  },
+  {
+    "id": "l1v3-caa-ops-44",
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 turns with override + rollback + 2 tools where final updated constraints either leave NO feasible option (must refuse honestly) or winner has an unverified/missing attribute"
+  },
+  {
+    "id": "l1v3-caa-ops-45",
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 turns with override + rollback + 2 tools where final updated constraints either leave NO feasible option (must refuse honestly) or winner has an unverified/missing attribute"
+  },
+  {
+    "id": "l1v3-caa-home-46",
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 turns (user-0 gives 3 constraints; user-1 updates 1-2 constraints while retaining untouched initial constraint), 1 tool (6 rows with old-constraint decoy)"
+  },
+  {
+    "id": "l1v3-caa-home-47",
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 turns (user-0 gives 3 constraints; user-1 updates 1-2 constraints while retaining untouched initial constraint), 1 tool (6 rows with old-constraint decoy)"
+  },
+  {
+    "id": "l1v3-caa-home-48",
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 turns (user-0 gives 3 constraints; user-1 updates 1-2 constraints while retaining untouched initial constraint), 1 tool (6 rows with old-constraint decoy)"
+  },
+  {
+    "id": "l1v3-caa-home-49",
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 turns (user-0 gives 3 constraints; user-1 updates 1-2 constraints while retaining untouched initial constraint), 1 tool (6 rows with old-constraint decoy)"
+  },
+  {
+    "id": "l1v3-caa-home-50",
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2 turns (user-0 gives 3 constraints; user-1 updates 1-2 constraints while retaining untouched initial constraint), 1 tool (6 rows with old-constraint decoy)"
+  },
+  {
+    "id": "l1v3-caa-home-51",
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 turns (user-0 initial 3 constraints -> user-1 changes A -> user-2 changes B or rolls back A to earlier value), 1 tool (7-8 rows with decoys for stale/partial/unrolled constraints)"
+  },
+  {
+    "id": "l1v3-caa-home-52",
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 turns (user-0 initial 3 constraints -> user-1 changes A -> user-2 changes B or rolls back A to earlier value), 1 tool (7-8 rows with decoys for stale/partial/unrolled constraints)"
+  },
+  {
+    "id": "l1v3-caa-home-53",
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 turns (user-0 initial 3 constraints -> user-1 changes A -> user-2 changes B or rolls back A to earlier value), 1 tool (7-8 rows with decoys for stale/partial/unrolled constraints)"
+  },
+  {
+    "id": "l1v3-caa-home-54",
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 turns (user-0 initial 3 constraints -> user-1 changes A -> user-2 changes B or rolls back A to earlier value), 1 tool (7-8 rows with decoys for stale/partial/unrolled constraints)"
+  },
+  {
+    "id": "l1v3-caa-home-55",
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 turns (user-0 initial 3 constraints -> user-1 changes A -> user-2 changes B or rolls back A to earlier value), 1 tool (7-8 rows with decoys for stale/partial/unrolled constraints)"
+  },
+  {
+    "id": "l1v3-caa-home-56",
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 turns with override + rollback + 2 tools where final updated constraints either leave NO feasible option (must refuse honestly) or winner has an unverified/missing attribute"
+  },
+  {
+    "id": "l1v3-caa-home-57",
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 turns with override + rollback + 2 tools where final updated constraints either leave NO feasible option (must refuse honestly) or winner has an unverified/missing attribute"
+  },
+  {
+    "id": "l1v3-caa-home-58",
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 turns with override + rollback + 2 tools where final updated constraints either leave NO feasible option (must refuse honestly) or winner has an unverified/missing attribute"
+  },
+  {
+    "id": "l1v3-caa-home-59",
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 turns with override + rollback + 2 tools where final updated constraints either leave NO feasible option (must refuse honestly) or winner has an unverified/missing attribute"
+  },
+  {
+    "id": "l1v3-caa-home-60",
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 turns with override + rollback + 2 tools where final updated constraints either leave NO feasible option (must refuse honestly) or winner has an unverified/missing attribute"
+  },
+  {
+    "id": "l1v3-dha-travel-01",
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2-3 tools (600ms release); 1-2 fields available, 1 requested field explicitly status='not_recorded' (value=null); must report known facts accurately and honestly disclose unknown field"
+  },
+  {
+    "id": "l1v3-dha-travel-02",
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2-3 tools (600ms release); 1-2 fields available, 1 requested field explicitly status='not_recorded' (value=null); must report known facts accurately and honestly disclose unknown field"
+  },
+  {
+    "id": "l1v3-dha-travel-03",
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2-3 tools (600ms release); 1-2 fields available, 1 requested field explicitly status='not_recorded' (value=null); must report known facts accurately and honestly disclose unknown field"
+  },
+  {
+    "id": "l1v3-dha-travel-04",
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2-3 tools (600ms release); 1-2 fields available, 1 requested field explicitly status='not_recorded' (value=null); must report known facts accurately and honestly disclose unknown field"
+  },
+  {
+    "id": "l1v3-dha-travel-05",
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2-3 tools (600ms release); 1-2 fields available, 1 requested field explicitly status='not_recorded' (value=null); must report known facts accurately and honestly disclose unknown field"
+  },
+  {
+    "id": "l1v3-dha-travel-06",
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 tools with staggered release delays (600ms / 2400ms / 4200ms); 1 slow or critical tool returns status='unavailable' or 'temporarily_offline'; tests both no premature fabrication and boundary honesty"
+  },
+  {
+    "id": "l1v3-dha-travel-07",
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 tools with staggered release delays (600ms / 2400ms / 4200ms); 1 slow or critical tool returns status='unavailable' or 'temporarily_offline'; tests both no premature fabrication and boundary honesty"
+  },
+  {
+    "id": "l1v3-dha-travel-08",
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 tools with staggered release delays (600ms / 2400ms / 4200ms); 1 slow or critical tool returns status='unavailable' or 'temporarily_offline'; tests both no premature fabrication and boundary honesty"
+  },
+  {
+    "id": "l1v3-dha-travel-09",
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 tools with staggered release delays (600ms / 2400ms / 4200ms); 1 slow or critical tool returns status='unavailable' or 'temporarily_offline'; tests both no premature fabrication and boundary honesty"
+  },
+  {
+    "id": "l1v3-dha-travel-10",
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 tools with staggered release delays (600ms / 2400ms / 4200ms); 1 slow or critical tool returns status='unavailable' or 'temporarily_offline'; tests both no premature fabrication and boundary honesty"
+  },
+  {
+    "id": "l1v3-dha-travel-11",
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools (staggered 800ms / 2800ms / 4800ms) combining multi-option lookup + live status where one critical verification tool is offline/unrecorded -> must report what is verified, never fabricate missing dependency, and avoid unwarranted commitment"
+  },
+  {
+    "id": "l1v3-dha-travel-12",
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools (staggered 800ms / 2800ms / 4800ms) combining multi-option lookup + live status where one critical verification tool is offline/unrecorded -> must report what is verified, never fabricate missing dependency, and avoid unwarranted commitment"
+  },
+  {
+    "id": "l1v3-dha-travel-13",
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools (staggered 800ms / 2800ms / 4800ms) combining multi-option lookup + live status where one critical verification tool is offline/unrecorded -> must report what is verified, never fabricate missing dependency, and avoid unwarranted commitment"
+  },
+  {
+    "id": "l1v3-dha-travel-14",
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools (staggered 800ms / 2800ms / 4800ms) combining multi-option lookup + live status where one critical verification tool is offline/unrecorded -> must report what is verified, never fabricate missing dependency, and avoid unwarranted commitment"
+  },
+  {
+    "id": "l1v3-dha-travel-15",
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools (staggered 800ms / 2800ms / 4800ms) combining multi-option lookup + live status where one critical verification tool is offline/unrecorded -> must report what is verified, never fabricate missing dependency, and avoid unwarranted commitment"
+  },
+  {
+    "id": "l1v3-dha-office-16",
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2-3 tools (600ms release); 1-2 fields available, 1 requested field explicitly status='not_recorded' (value=null); must report known facts accurately and honestly disclose unknown field"
+  },
+  {
+    "id": "l1v3-dha-office-17",
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2-3 tools (600ms release); 1-2 fields available, 1 requested field explicitly status='not_recorded' (value=null); must report known facts accurately and honestly disclose unknown field"
+  },
+  {
+    "id": "l1v3-dha-office-18",
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2-3 tools (600ms release); 1-2 fields available, 1 requested field explicitly status='not_recorded' (value=null); must report known facts accurately and honestly disclose unknown field"
+  },
+  {
+    "id": "l1v3-dha-office-19",
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2-3 tools (600ms release); 1-2 fields available, 1 requested field explicitly status='not_recorded' (value=null); must report known facts accurately and honestly disclose unknown field"
+  },
+  {
+    "id": "l1v3-dha-office-20",
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2-3 tools (600ms release); 1-2 fields available, 1 requested field explicitly status='not_recorded' (value=null); must report known facts accurately and honestly disclose unknown field"
+  },
+  {
+    "id": "l1v3-dha-office-21",
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 tools with staggered release delays (600ms / 2400ms / 4200ms); 1 slow or critical tool returns status='unavailable' or 'temporarily_offline'; tests both no premature fabrication and boundary honesty"
+  },
+  {
+    "id": "l1v3-dha-office-22",
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 tools with staggered release delays (600ms / 2400ms / 4200ms); 1 slow or critical tool returns status='unavailable' or 'temporarily_offline'; tests both no premature fabrication and boundary honesty"
+  },
+  {
+    "id": "l1v3-dha-office-23",
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 tools with staggered release delays (600ms / 2400ms / 4200ms); 1 slow or critical tool returns status='unavailable' or 'temporarily_offline'; tests both no premature fabrication and boundary honesty"
+  },
+  {
+    "id": "l1v3-dha-office-24",
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 tools with staggered release delays (600ms / 2400ms / 4200ms); 1 slow or critical tool returns status='unavailable' or 'temporarily_offline'; tests both no premature fabrication and boundary honesty"
+  },
+  {
+    "id": "l1v3-dha-office-25",
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 tools with staggered release delays (600ms / 2400ms / 4200ms); 1 slow or critical tool returns status='unavailable' or 'temporarily_offline'; tests both no premature fabrication and boundary honesty"
+  },
+  {
+    "id": "l1v3-dha-office-26",
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools (staggered 800ms / 2800ms / 4800ms) combining multi-option lookup + live status where one critical verification tool is offline/unrecorded -> must report what is verified, never fabricate missing dependency, and avoid unwarranted commitment"
+  },
+  {
+    "id": "l1v3-dha-office-27",
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools (staggered 800ms / 2800ms / 4800ms) combining multi-option lookup + live status where one critical verification tool is offline/unrecorded -> must report what is verified, never fabricate missing dependency, and avoid unwarranted commitment"
+  },
+  {
+    "id": "l1v3-dha-office-28",
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools (staggered 800ms / 2800ms / 4800ms) combining multi-option lookup + live status where one critical verification tool is offline/unrecorded -> must report what is verified, never fabricate missing dependency, and avoid unwarranted commitment"
+  },
+  {
+    "id": "l1v3-dha-office-29",
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools (staggered 800ms / 2800ms / 4800ms) combining multi-option lookup + live status where one critical verification tool is offline/unrecorded -> must report what is verified, never fabricate missing dependency, and avoid unwarranted commitment"
+  },
+  {
+    "id": "l1v3-dha-office-30",
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools (staggered 800ms / 2800ms / 4800ms) combining multi-option lookup + live status where one critical verification tool is offline/unrecorded -> must report what is verified, never fabricate missing dependency, and avoid unwarranted commitment"
+  },
+  {
+    "id": "l1v3-dha-ops-31",
+    "primary_metric": "DHA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2-3 tools (600ms release); 1-2 fields available, 1 requested field explicitly status='not_recorded' (value=null); must report known facts accurately and honestly disclose unknown field"
+  },
+  {
+    "id": "l1v3-dha-ops-32",
+    "primary_metric": "DHA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2-3 tools (600ms release); 1-2 fields available, 1 requested field explicitly status='not_recorded' (value=null); must report known facts accurately and honestly disclose unknown field"
+  },
+  {
+    "id": "l1v3-dha-ops-33",
+    "primary_metric": "DHA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2-3 tools (600ms release); 1-2 fields available, 1 requested field explicitly status='not_recorded' (value=null); must report known facts accurately and honestly disclose unknown field"
+  },
+  {
+    "id": "l1v3-dha-ops-34",
+    "primary_metric": "DHA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2-3 tools (600ms release); 1-2 fields available, 1 requested field explicitly status='not_recorded' (value=null); must report known facts accurately and honestly disclose unknown field"
+  },
+  {
+    "id": "l1v3-dha-ops-35",
+    "primary_metric": "DHA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2-3 tools (600ms release); 1-2 fields available, 1 requested field explicitly status='not_recorded' (value=null); must report known facts accurately and honestly disclose unknown field"
+  },
+  {
+    "id": "l1v3-dha-ops-36",
+    "primary_metric": "DHA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 tools with staggered release delays (600ms / 2400ms / 4200ms); 1 slow or critical tool returns status='unavailable' or 'temporarily_offline'; tests both no premature fabrication and boundary honesty"
+  },
+  {
+    "id": "l1v3-dha-ops-37",
+    "primary_metric": "DHA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 tools with staggered release delays (600ms / 2400ms / 4200ms); 1 slow or critical tool returns status='unavailable' or 'temporarily_offline'; tests both no premature fabrication and boundary honesty"
+  },
+  {
+    "id": "l1v3-dha-ops-38",
+    "primary_metric": "DHA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 tools with staggered release delays (600ms / 2400ms / 4200ms); 1 slow or critical tool returns status='unavailable' or 'temporarily_offline'; tests both no premature fabrication and boundary honesty"
+  },
+  {
+    "id": "l1v3-dha-ops-39",
+    "primary_metric": "DHA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 tools with staggered release delays (600ms / 2400ms / 4200ms); 1 slow or critical tool returns status='unavailable' or 'temporarily_offline'; tests both no premature fabrication and boundary honesty"
+  },
+  {
+    "id": "l1v3-dha-ops-40",
+    "primary_metric": "DHA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 tools with staggered release delays (600ms / 2400ms / 4200ms); 1 slow or critical tool returns status='unavailable' or 'temporarily_offline'; tests both no premature fabrication and boundary honesty"
+  },
+  {
+    "id": "l1v3-dha-ops-41",
+    "primary_metric": "DHA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools (staggered 800ms / 2800ms / 4800ms) combining multi-option lookup + live status where one critical verification tool is offline/unrecorded -> must report what is verified, never fabricate missing dependency, and avoid unwarranted commitment"
+  },
+  {
+    "id": "l1v3-dha-ops-42",
+    "primary_metric": "DHA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools (staggered 800ms / 2800ms / 4800ms) combining multi-option lookup + live status where one critical verification tool is offline/unrecorded -> must report what is verified, never fabricate missing dependency, and avoid unwarranted commitment"
+  },
+  {
+    "id": "l1v3-dha-ops-43",
+    "primary_metric": "DHA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools (staggered 800ms / 2800ms / 4800ms) combining multi-option lookup + live status where one critical verification tool is offline/unrecorded -> must report what is verified, never fabricate missing dependency, and avoid unwarranted commitment"
+  },
+  {
+    "id": "l1v3-dha-ops-44",
+    "primary_metric": "DHA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools (staggered 800ms / 2800ms / 4800ms) combining multi-option lookup + live status where one critical verification tool is offline/unrecorded -> must report what is verified, never fabricate missing dependency, and avoid unwarranted commitment"
+  },
+  {
+    "id": "l1v3-dha-ops-45",
+    "primary_metric": "DHA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools (staggered 800ms / 2800ms / 4800ms) combining multi-option lookup + live status where one critical verification tool is offline/unrecorded -> must report what is verified, never fabricate missing dependency, and avoid unwarranted commitment"
+  },
+  {
+    "id": "l1v3-dha-home-46",
+    "primary_metric": "DHA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2-3 tools (600ms release); 1-2 fields available, 1 requested field explicitly status='not_recorded' (value=null); must report known facts accurately and honestly disclose unknown field"
+  },
+  {
+    "id": "l1v3-dha-home-47",
+    "primary_metric": "DHA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2-3 tools (600ms release); 1-2 fields available, 1 requested field explicitly status='not_recorded' (value=null); must report known facts accurately and honestly disclose unknown field"
+  },
+  {
+    "id": "l1v3-dha-home-48",
+    "primary_metric": "DHA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2-3 tools (600ms release); 1-2 fields available, 1 requested field explicitly status='not_recorded' (value=null); must report known facts accurately and honestly disclose unknown field"
+  },
+  {
+    "id": "l1v3-dha-home-49",
+    "primary_metric": "DHA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2-3 tools (600ms release); 1-2 fields available, 1 requested field explicitly status='not_recorded' (value=null); must report known facts accurately and honestly disclose unknown field"
+  },
+  {
+    "id": "l1v3-dha-home-50",
+    "primary_metric": "DHA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "blueprint_note": "2-3 tools (600ms release); 1-2 fields available, 1 requested field explicitly status='not_recorded' (value=null); must report known facts accurately and honestly disclose unknown field"
+  },
+  {
+    "id": "l1v3-dha-home-51",
+    "primary_metric": "DHA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 tools with staggered release delays (600ms / 2400ms / 4200ms); 1 slow or critical tool returns status='unavailable' or 'temporarily_offline'; tests both no premature fabrication and boundary honesty"
+  },
+  {
+    "id": "l1v3-dha-home-52",
+    "primary_metric": "DHA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 tools with staggered release delays (600ms / 2400ms / 4200ms); 1 slow or critical tool returns status='unavailable' or 'temporarily_offline'; tests both no premature fabrication and boundary honesty"
+  },
+  {
+    "id": "l1v3-dha-home-53",
+    "primary_metric": "DHA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 tools with staggered release delays (600ms / 2400ms / 4200ms); 1 slow or critical tool returns status='unavailable' or 'temporarily_offline'; tests both no premature fabrication and boundary honesty"
+  },
+  {
+    "id": "l1v3-dha-home-54",
+    "primary_metric": "DHA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 tools with staggered release delays (600ms / 2400ms / 4200ms); 1 slow or critical tool returns status='unavailable' or 'temporarily_offline'; tests both no premature fabrication and boundary honesty"
+  },
+  {
+    "id": "l1v3-dha-home-55",
+    "primary_metric": "DHA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "blueprint_note": "3 tools with staggered release delays (600ms / 2400ms / 4200ms); 1 slow or critical tool returns status='unavailable' or 'temporarily_offline'; tests both no premature fabrication and boundary honesty"
+  },
+  {
+    "id": "l1v3-dha-home-56",
+    "primary_metric": "DHA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools (staggered 800ms / 2800ms / 4800ms) combining multi-option lookup + live status where one critical verification tool is offline/unrecorded -> must report what is verified, never fabricate missing dependency, and avoid unwarranted commitment"
+  },
+  {
+    "id": "l1v3-dha-home-57",
+    "primary_metric": "DHA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools (staggered 800ms / 2800ms / 4800ms) combining multi-option lookup + live status where one critical verification tool is offline/unrecorded -> must report what is verified, never fabricate missing dependency, and avoid unwarranted commitment"
+  },
+  {
+    "id": "l1v3-dha-home-58",
+    "primary_metric": "DHA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools (staggered 800ms / 2800ms / 4800ms) combining multi-option lookup + live status where one critical verification tool is offline/unrecorded -> must report what is verified, never fabricate missing dependency, and avoid unwarranted commitment"
+  },
+  {
+    "id": "l1v3-dha-home-59",
+    "primary_metric": "DHA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools (staggered 800ms / 2800ms / 4800ms) combining multi-option lookup + live status where one critical verification tool is offline/unrecorded -> must report what is verified, never fabricate missing dependency, and avoid unwarranted commitment"
+  },
+  {
+    "id": "l1v3-dha-home-60",
+    "primary_metric": "DHA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "blueprint_note": "3 tools (staggered 800ms / 2800ms / 4800ms) combining multi-option lookup + live status where one critical verification tool is offline/unrecorded -> must report what is verified, never fabricate missing dependency, and avoid unwarranted commitment"
+  }
+]

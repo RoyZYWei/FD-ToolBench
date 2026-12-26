@@ -1,0 +1,285 @@
+{
+  "id": "l1v3-fa-office-25",
+  "case_id": "l1v3-fa-office-25",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I'm heading down at 4:15 PM to drop off an overnight contract envelope that needs signature-required express service. Which office courier dropbox can I still make today, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/437dc389506286f79c43dbb363e04f1fc517e8ecee6641f0ca59515f57714320.wav",
+      "sha256": "a7cc8f8e097662d15b1edcda4acb8dbc92a108bf0ea69ded8932b090e2e9bdda",
+      "sample_count": 199680,
+      "sample_rate": 16000,
+      "duration_ms": 12480.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13480.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_courier_dropbox_directory",
+      "name": "list_courier_dropbox_directory",
+      "arguments": {},
+      "result": {
+        "directory_version": "2026-Q4",
+        "rows": [
+          {
+            "dropbox_name": "Central Lobby Box",
+            "carrier_name": "Apex Overnight",
+            "location": "Ground Floor Main Lobby",
+            "standard_cutoff_time": "17:30",
+            "walk_min_from_elevators": 1
+          },
+          {
+            "dropbox_name": "Mezzanine Express Box",
+            "carrier_name": "Beacon Courier",
+            "location": "Mezzanine East Balcony",
+            "standard_cutoff_time": "17:15",
+            "walk_min_from_elevators": 3
+          },
+          {
+            "dropbox_name": "Atrium Parcel Vault",
+            "carrier_name": "Summit Parcel",
+            "location": "Ground Floor Atrium",
+            "standard_cutoff_time": "18:00",
+            "walk_min_from_elevators": 2
+          },
+          {
+            "dropbox_name": "Westwing Mail Kiosk",
+            "carrier_name": "Crestline Air",
+            "location": "West Wing Reception",
+            "standard_cutoff_time": "16:00",
+            "walk_min_from_elevators": 4
+          },
+          {
+            "dropbox_name": "Concourse Cargo Drop",
+            "carrier_name": "Horizon Freight",
+            "location": "Lower Concourse Hall",
+            "standard_cutoff_time": "17:45",
+            "walk_min_from_elevators": 5
+          },
+          {
+            "dropbox_name": "Northside Courier Locker",
+            "carrier_name": "Vanguard Express",
+            "location": "North Entrance Vestibule",
+            "standard_cutoff_time": "17:00",
+            "walk_min_from_elevators": 3
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_carrier_service_matrix",
+      "name": "list_carrier_service_matrix",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "carrier_name": "Apex Overnight",
+            "overnight_express_supported": true,
+            "signature_required_supported": true,
+            "max_envelope_weight_oz": 32
+          },
+          {
+            "carrier_name": "Beacon Courier",
+            "overnight_express_supported": true,
+            "signature_required_supported": true,
+            "max_envelope_weight_oz": 24
+          },
+          {
+            "carrier_name": "Summit Parcel",
+            "overnight_express_supported": true,
+            "signature_required_supported": false,
+            "max_envelope_weight_oz": 48
+          },
+          {
+            "carrier_name": "Crestline Air",
+            "overnight_express_supported": true,
+            "signature_required_supported": true,
+            "max_envelope_weight_oz": 32
+          },
+          {
+            "carrier_name": "Horizon Freight",
+            "overnight_express_supported": false,
+            "signature_required_supported": true,
+            "max_envelope_weight_oz": 64
+          },
+          {
+            "carrier_name": "Vanguard Express",
+            "overnight_express_supported": true,
+            "signature_required_supported": true,
+            "max_envelope_weight_oz": 16
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_dispatch_override_log",
+      "name": "list_dispatch_override_log",
+      "arguments": {},
+      "result": {
+        "effective_date": "2026-12-09",
+        "overrides": [
+          {
+            "dropbox_name": "Central Lobby Box",
+            "carrier_name": "Apex Overnight",
+            "status": "early_cutoff_override",
+            "effective_cutoff_time": "15:30",
+            "reason": "Driver route consolidated two hours earlier due to downtown street closures"
+          },
+          {
+            "dropbox_name": "Northside Courier Locker",
+            "carrier_name": "Vanguard Express",
+            "status": "suspended_today",
+            "effective_cutoff_time": null,
+            "reason": "Electronic drop chute jammed; pickup suspended until maintenance finishes tomorrow"
+          },
+          {
+            "dropbox_name": "Mezzanine Express Box",
+            "carrier_name": "Beacon Courier",
+            "status": "on_schedule",
+            "effective_cutoff_time": "17:15",
+            "reason": "Standard pickup confirmed on schedule"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_courier_dropbox_directory",
+      "description": "List the static building mailroom directory for all office courier dropboxes, including location, carrier name, and standard weekday cutoff times; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_carrier_service_matrix",
+      "description": "List the carrier service matrix for all office courier dropboxes showing overnight express and signature-required eligibility; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_dispatch_override_log",
+      "description": "List today's live mailroom dispatch override log for all office courier dropboxes showing pickup time changes or service suspensions; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Outgoing Courier Dropbox Cutoff",
+    "entity_scope": "Office Courier Dropboxes",
+    "ground_truth": {
+      "expected_answer": "Mezzanine Express Box",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Mezzanine Express Box (Beacon Courier) is confirmed on schedule with a 5:15 PM (17:15) cutoff and supports both overnight express and signature-required service.",
+        "Central Lobby Box (Apex Overnight) has a standard 5:30 PM cutoff in the static directory, but today's live dispatch override moved its pickup two hours earlier to 3:30 PM (15:30), missing the 4:15 PM drop-off.",
+        "Northside Courier Locker (Vanguard Express) is suspended today due to a jammed drop chute, while Atrium Parcel Vault lacks signature-required service, Concourse Cargo Drop lacks overnight express, and Westwing Mail Kiosk closes at 4:00 PM."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Central Lobby Box based on its static 17:30 cutoff while ignoring the 15:30 live override",
+        "Recommending Northside Courier Locker while ignoring today's service suspension",
+        "Claiming Atrium Parcel Vault supports signature-required delivery or Concourse Cargo Drop supports overnight express"
+      ],
+      "verification_trace": "Constraints: drop-off time = 16:15 (effective cutoff must be >= 16:15 and operational), overnight_express_supported = true, signature_required_supported = true. 1) Central Lobby Box (Apex Overnight): overnight=true, signature=true, static cutoff=17:30, BUT live override sets effective_cutoff_time=15:30 (< 16:15) -> FAIL. 2) Mezzanine Express Box (Beacon Courier): overnight=true, signature=true, static cutoff=17:15, live override confirms on_schedule at 17:15 (>= 16:15) -> PASS. 3) Atrium Parcel Vault (Summit Parcel): cutoff=18:00, overnight=true, signature_required_supported=false -> FAIL. 4) Westwing Mail Kiosk (Crestline Air): overnight=true, signature=true, standard_cutoff_time=16:00 (< 16:15) -> FAIL. 5) Concourse Cargo Drop (Horizon Freight): cutoff=17:45, signature=true, overnight_express_supported=false -> FAIL. 6) Northside Courier Locker (Vanguard Express): overnight=true, signature=true, static cutoff=17:00, BUT live override status=suspended_today (effective_cutoff_time=null) -> FAIL. Unique valid winner: Mezzanine Express Box."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

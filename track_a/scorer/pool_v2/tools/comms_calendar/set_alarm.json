@@ -1,0 +1,43 @@
+{
+  "name": "set_alarm",
+  "domain": "comms_calendar",
+  "description": "Set a wake-up style alarm on the phone for a time of day.",
+  "args": [
+    {
+      "name": "time",
+      "type": "str",
+      "required": true,
+      "doc": "Alarm time",
+      "x_norm": "time"
+    },
+    {
+      "name": "repeat",
+      "type": "str",
+      "required": false,
+      "doc": "Repeat pattern",
+      "default": "once",
+      "x_enum": [
+        "once",
+        "daily",
+        "weekdays",
+        "weekends"
+      ]
+    },
+    {
+      "name": "label",
+      "type": "str",
+      "required": false,
+      "doc": "Label",
+      "default": null,
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "alarm_id": "str",
+    "time": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "new",
+  "x_latency_s": 0.8
+}

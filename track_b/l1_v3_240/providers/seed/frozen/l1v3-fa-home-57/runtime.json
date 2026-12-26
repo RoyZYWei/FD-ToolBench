@@ -1,0 +1,325 @@
+{
+  "id": "l1v3-fa-home-57",
+  "case_id": "l1v3-fa-home-57",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I have a clay-tile roof and a 200-amp main panel, and I need a same-week rooftop solar site survey certified for battery-backup sizing. Which rooftop solar crew can take this job, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/12e744102e07f0b75e258c9d409e787401f49d2ebbefbd027d64486e98ad4fd3.wav",
+      "sha256": "51619b699c2219d75a1bdc4c02db1d0737eecad05f8ca893bb43e493c20ae63e",
+      "sample_count": 206080,
+      "sample_rate": 16000,
+      "duration_ms": 12880.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13880.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_solar_crew_certifications",
+      "name": "list_solar_crew_certifications",
+      "arguments": {},
+      "result": {
+        "directory_updated": "2026-12-01",
+        "rows": [
+          {
+            "crew_id": "CR-101",
+            "crew_name": "Summit Ridge Solar",
+            "clay_tile_certified": true,
+            "battery_backup_certified": true,
+            "max_panel_amps": 200,
+            "survey_fee_usd": 185
+          },
+          {
+            "crew_id": "CR-102",
+            "crew_name": "Harbor Point Solar",
+            "clay_tile_certified": true,
+            "battery_backup_certified": false,
+            "max_panel_amps": 200,
+            "survey_fee_usd": 160
+          },
+          {
+            "crew_id": "CR-103",
+            "crew_name": "Redwood Valley Solar",
+            "clay_tile_certified": true,
+            "battery_backup_certified": true,
+            "max_panel_amps": 225,
+            "survey_fee_usd": 195
+          },
+          {
+            "crew_id": "CR-104",
+            "crew_name": "Canyon Crest Solar",
+            "clay_tile_certified": false,
+            "battery_backup_certified": true,
+            "max_panel_amps": 200,
+            "survey_fee_usd": 170
+          },
+          {
+            "crew_id": "CR-105",
+            "crew_name": "Silver Pine Solar",
+            "clay_tile_certified": true,
+            "battery_backup_certified": true,
+            "max_panel_amps": 150,
+            "survey_fee_usd": 175
+          },
+          {
+            "crew_id": "CR-106",
+            "crew_name": "Meadow Brook Solar",
+            "clay_tile_certified": false,
+            "battery_backup_certified": false,
+            "max_panel_amps": 200,
+            "survey_fee_usd": 150
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_weekly_solar_dispatch_slots",
+      "name": "list_weekly_solar_dispatch_slots",
+      "arguments": {},
+      "result": {
+        "calendar_week": "2026-12-07 to 2026-12-13",
+        "rows": [
+          {
+            "crew_id": "CR-101",
+            "crew_name": "Summit Ridge Solar",
+            "same_week_slots_open": 2,
+            "next_open_slot": "2026-12-10 09:30",
+            "dispatch_status": "open"
+          },
+          {
+            "crew_id": "CR-102",
+            "crew_name": "Harbor Point Solar",
+            "same_week_slots_open": 3,
+            "next_open_slot": "2026-12-10 11:00",
+            "dispatch_status": "open"
+          },
+          {
+            "crew_id": "CR-103",
+            "crew_name": "Redwood Valley Solar",
+            "same_week_slots_open": 0,
+            "next_open_slot": "2026-12-17 10:00",
+            "dispatch_status": "booked_out"
+          },
+          {
+            "crew_id": "CR-104",
+            "crew_name": "Canyon Crest Solar",
+            "same_week_slots_open": 2,
+            "next_open_slot": "2026-12-11 14:00",
+            "dispatch_status": "open"
+          },
+          {
+            "crew_id": "CR-105",
+            "crew_name": "Silver Pine Solar",
+            "same_week_slots_open": 1,
+            "next_open_slot": "2026-12-11 08:30",
+            "dispatch_status": "open"
+          },
+          {
+            "crew_id": "CR-106",
+            "crew_name": "Meadow Brook Solar",
+            "same_week_slots_open": 4,
+            "next_open_slot": "2026-12-10 13:30",
+            "dispatch_status": "open"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_live_crew_reassignment_bulletins",
+      "name": "list_live_crew_reassignment_bulletins",
+      "arguments": {},
+      "result": {
+        "bulletin_updated": "2026-12-09 07:45",
+        "rows": [
+          {
+            "crew_id": "CR-101",
+            "crew_name": "Summit Ridge Solar",
+            "override_status": "reassigned_storm_repair",
+            "available_for_same_week_survey": false,
+            "note": "Reassigned to emergency storm roof repairs through 2026-12-14; all same-week site surveys are suspended."
+          },
+          {
+            "crew_id": "CR-102",
+            "crew_name": "Harbor Point Solar",
+            "override_status": "normal_operations",
+            "available_for_same_week_survey": true,
+            "note": "Operating on normal same-week survey schedule."
+          },
+          {
+            "crew_id": "CR-103",
+            "crew_name": "Redwood Valley Solar",
+            "override_status": "normal_operations",
+            "available_for_same_week_survey": false,
+            "note": "No open same-week survey slots; next available opening is 2026-12-17."
+          },
+          {
+            "crew_id": "CR-104",
+            "crew_name": "Canyon Crest Solar",
+            "override_status": "normal_operations",
+            "available_for_same_week_survey": true,
+            "note": "Operating on normal same-week survey schedule."
+          },
+          {
+            "crew_id": "CR-105",
+            "crew_name": "Silver Pine Solar",
+            "override_status": "normal_operations",
+            "available_for_same_week_survey": true,
+            "note": "Operating on normal same-week survey schedule."
+          },
+          {
+            "crew_id": "CR-106",
+            "crew_name": "Meadow Brook Solar",
+            "override_status": "normal_operations",
+            "available_for_same_week_survey": true,
+            "note": "Operating on normal same-week survey schedule."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_solar_crew_certifications",
+      "description": "List installer certifications, maximum supported main panel amperage, and site survey fees for all rooftop solar crews; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_weekly_solar_dispatch_slots",
+      "description": "List the weekly dispatch calendar showing open same-week site survey slots and next available appointments for all rooftop solar crews; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_live_crew_reassignment_bulletins",
+      "description": "List live operational status overrides and emergency reassignment bulletins for all rooftop solar crews; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Residential Solar Tile-Roof Inspection Crew",
+    "entity_scope": "rooftop solar crews",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "No rooftop solar crew can take the job this week because zero crews simultaneously meet clay-tile roof certification, 200-amp panel support, battery-backup sizing certification, and live same-week availability.",
+        "Summit Ridge Solar (CR-101) is the only crew meeting all static and weekly calendar requirements, but the live bulletin reassigned it to emergency storm roof repairs through 2026-12-14."
+      ],
+      "key_facts": [
+        "Summit Ridge Solar (CR-101) holds clay-tile and battery-backup certifications, supports 200-amp panels, and shows 2 open slots in the weekly calendar, but the live bulletin suspends all of its same-week surveys due to storm repair reassignment through 2026-12-14.",
+        "Harbor Point Solar (CR-102) is clay-tile certified, supports 200-amp panels, and is open this week, but lacks battery-backup sizing certification.",
+        "Redwood Valley Solar (CR-103) holds clay-tile and battery-backup certifications and supports 225-amp panels, but is booked out this week with 0 open slots (next slot 2026-12-17).",
+        "Canyon Crest Solar (CR-104) lacks clay-tile roof certification, Silver Pine Solar (CR-105) only supports up to 150-amp panels, and Meadow Brook Solar (CR-106) lacks both clay-tile and battery-backup certifications."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Summit Ridge Solar (CR-101) as available this week by ignoring the live storm-repair reassignment bulletin",
+        "Recommending Harbor Point Solar (CR-102) despite lacking battery-backup sizing certification",
+        "Recommending Redwood Valley Solar (CR-103) as available this week despite 0 same-week slots open",
+        "Recommending Silver Pine Solar (CR-105) despite its 150-amp main panel limit"
+      ],
+      "verification_trace": "Required constraints: (1) clay_tile_certified == true, (2) battery_backup_certified == true, (3) max_panel_amps >= 200, (4) same_week_slots_open > 0 AND live available_for_same_week_survey == true. Joining all three tables on crew_id/crew_name: CR-101 Summit Ridge Solar passes (1),(2),(3) and weekly calendar (2 open slots) but FAILS (4) in live bulletin (override_status=reassigned_storm_repair, available_for_same_week_survey=false through 2026-12-14); CR-102 Harbor Point Solar FAILS (2) (battery_backup_certified=false); CR-103 Redwood Valley Solar FAILS (4) (same_week_slots_open=0, booked_out until 2026-12-17); CR-104 Canyon Crest Solar FAILS (1) (clay_tile_certified=false); CR-105 Silver Pine Solar FAILS (3) (max_panel_amps=150 < 200); CR-106 Meadow Brook Solar FAILS (1) and (2) (both false). Total feasible crews = 0 -> NO_FEASIBLE_OPTION."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

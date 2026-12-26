@@ -1,0 +1,31 @@
+{
+  "name": "get_product_details",
+  "domain": "ecommerce",
+  "description": "Get full details of one product: price, sizes and colors in stock, rating, delivery estimate.",
+  "args": [
+    {
+      "name": "product_id",
+      "type": "str",
+      "required": true,
+      "doc": "Product ID",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "product_id": "str",
+    "name": "str",
+    "price": "float",
+    "sizes": [
+      "str"
+    ],
+    "colors": [
+      "str"
+    ],
+    "rating": "float",
+    "delivery_days": "int"
+  },
+  "x_side_effect": "read",
+  "x_origin": "new",
+  "x_latency_s": 1.5
+}

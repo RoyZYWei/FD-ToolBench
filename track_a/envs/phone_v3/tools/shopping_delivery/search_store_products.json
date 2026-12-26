@@ -1,0 +1,37 @@
+{
+  "name": "search_store_products",
+  "domain": "shopping_delivery",
+  "description": "Search available products in the mobile shopping store.",
+  "args": [
+    {
+      "name": "query",
+      "type": "str",
+      "required": true,
+      "doc": "Product search keywords",
+      "x_norm": "words"
+    },
+    {
+      "name": "max_price",
+      "type": "float",
+      "required": false,
+      "doc": "Optional maximum price in USD",
+      "x_norm": "currency"
+    },
+    {
+      "name": "in_stock_only",
+      "type": "bool",
+      "required": false,
+      "doc": "Filter to in-stock items only",
+      "x_norm": "exact",
+      "default": false
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "products": "list"
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.5,
+  "x_complexity": "simple"
+}

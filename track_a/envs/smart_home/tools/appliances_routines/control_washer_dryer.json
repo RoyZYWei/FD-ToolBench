@@ -1,0 +1,58 @@
+{
+  "name": "control_washer_dryer",
+  "domain": "appliances_routines",
+  "description": "Start, pause, or delay-start the smart washer or dryer with a chosen cycle.",
+  "args": [
+    {
+      "name": "machine",
+      "type": "str",
+      "required": true,
+      "doc": "Washer or dryer",
+      "x_enum": [
+        "washer",
+        "dryer"
+      ]
+    },
+    {
+      "name": "action",
+      "type": "str",
+      "required": true,
+      "doc": "Action",
+      "x_enum": [
+        "start",
+        "pause",
+        "delay_start"
+      ]
+    },
+    {
+      "name": "cycle",
+      "type": "str",
+      "required": false,
+      "doc": "Wash/dry cycle",
+      "default": "normal",
+      "x_enum": [
+        "normal",
+        "delicate",
+        "heavy",
+        "quick",
+        "sanitize"
+      ]
+    },
+    {
+      "name": "delay_hours",
+      "type": "int",
+      "required": false,
+      "doc": "Hours to delay start (if delay_start)",
+      "default": null
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "machine": "str",
+    "state": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.7,
+  "x_complexity": "standard"
+}

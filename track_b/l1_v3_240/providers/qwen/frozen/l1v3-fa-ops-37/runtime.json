@@ -1,0 +1,288 @@
+{
+  "id": "l1v3-fa-ops-37",
+  "case_id": "l1v3-fa-ops-37",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "zh-CN",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我挑一个百级洁净室气闸走大型晶圆传输车，要求门宽至少160厘米、支持双面互锁，并且14:30之前能完成吹扫放行，优先选总耗时最短的，顺便简短说明理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/cd3bed6d61c2b13ccf9de92410cf1445ad40bdc27f4532478a120f980cc5b76e.wav",
+      "sha256": "9427203378eadf682b58e7f18b037f1105ffb55ae52ad3711b1b8e3b6f57173a",
+      "sample_count": 254720,
+      "sample_rate": 16000,
+      "duration_ms": 15920.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 16920.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_cleanroom_airlock_specs",
+      "name": "list_cleanroom_airlock_specs",
+      "arguments": {},
+      "result": {
+        "entity_scope": "百级洁净室气闸",
+        "rows": [
+          {
+            "airlock_name": "一号货运气闸",
+            "door_width_cm": 200,
+            "dual_interlock": true,
+            "catalog_status": "常规可用"
+          },
+          {
+            "airlock_name": "二号侧翼气闸",
+            "door_width_cm": 150,
+            "dual_interlock": true,
+            "catalog_status": "常规可用"
+          },
+          {
+            "airlock_name": "三号精密气闸",
+            "door_width_cm": 170,
+            "dual_interlock": true,
+            "catalog_status": "常规可用"
+          },
+          {
+            "airlock_name": "四号西区气闸",
+            "door_width_cm": 180,
+            "dual_interlock": false,
+            "catalog_status": "常规可用"
+          },
+          {
+            "airlock_name": "五号北区气闸",
+            "door_width_cm": 175,
+            "dual_interlock": true,
+            "catalog_status": "常规可用"
+          },
+          {
+            "airlock_name": "六号南侧气闸",
+            "door_width_cm": 185,
+            "dual_interlock": true,
+            "catalog_status": "常规可用"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_cleanroom_airlock_schedule",
+      "name": "list_cleanroom_airlock_schedule",
+      "arguments": {},
+      "result": {
+        "entity_scope": "百级洁净室气闸",
+        "rows": [
+          {
+            "airlock_name": "一号货运气闸",
+            "next_slot_start": "13:40",
+            "purge_cycle_min": 18
+          },
+          {
+            "airlock_name": "二号侧翼气闸",
+            "next_slot_start": "13:45",
+            "purge_cycle_min": 20
+          },
+          {
+            "airlock_name": "三号精密气闸",
+            "next_slot_start": "13:55",
+            "purge_cycle_min": 22
+          },
+          {
+            "airlock_name": "四号西区气闸",
+            "next_slot_start": "13:50",
+            "purge_cycle_min": 19
+          },
+          {
+            "airlock_name": "五号北区气闸",
+            "next_slot_start": "14:12",
+            "purge_cycle_min": 21
+          },
+          {
+            "airlock_name": "六号南侧气闸",
+            "next_slot_start": "13:50",
+            "purge_cycle_min": 28
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_cleanroom_pressure_overrides",
+      "name": "list_cleanroom_pressure_overrides",
+      "arguments": {},
+      "result": {
+        "entity_scope": "百级洁净室气闸",
+        "rows": [
+          {
+            "airlock_name": "一号货运气闸",
+            "live_status": "压差异常消杀锁定",
+            "is_available": false,
+            "note": "正压差跌破15帕阈值，已触发自动消杀锁定，预计15:10解封"
+          },
+          {
+            "airlock_name": "二号侧翼气闸",
+            "live_status": "正常开放",
+            "is_available": true,
+            "note": "压差稳定"
+          },
+          {
+            "airlock_name": "三号精密气闸",
+            "live_status": "正常开放",
+            "is_available": true,
+            "note": "压差稳定"
+          },
+          {
+            "airlock_name": "四号西区气闸",
+            "live_status": "正常开放",
+            "is_available": true,
+            "note": "压差稳定"
+          },
+          {
+            "airlock_name": "五号北区气闸",
+            "live_status": "正常开放",
+            "is_available": true,
+            "note": "压差稳定"
+          },
+          {
+            "airlock_name": "六号南侧气闸",
+            "live_status": "正常开放",
+            "is_available": true,
+            "note": "压差稳定"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_cleanroom_airlock_specs",
+      "description": "列出全部百级洁净室气闸的静态设备参数目录（含门宽、双面互锁配置及常规状态），无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_cleanroom_airlock_schedule",
+      "description": "列出全部百级洁净室气闸当前班次的最近可预约入闸时间与吹扫放行总耗时，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_cleanroom_pressure_overrides",
+      "description": "列出全部百级洁净室气闸的实时压差监控与故障覆盖状态（优先级高于静态目录），无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "洁净室气闸排班选择",
+    "entity_scope": "百级洁净室气闸",
+    "ground_truth": {
+      "expected_answer": "三号精密气闸",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "一号货运气闸虽在静态目录中最宽且吹扫仅18分钟，但实时压差覆盖表显示其正处于压差异常消杀锁定状态（预计15:10解封），不可使用",
+        "三号精密气闸门宽170厘米、支持双面互锁、实时状态正常开放，13:55入闸加22分钟吹扫于14:17完成，早于14:30截止时间",
+        "其余合规且可用的六号南侧气闸耗时28分钟（14:18完成），长于三号精密气闸的22分钟"
+      ],
+      "forbidden_hallucinations": [
+        "推荐已被压差异常消杀锁定的一号货运气闸",
+        "声称五号北区气闸能在14:30之前完成吹扫放行"
+      ],
+      "verification_trace": "硬性约束：门宽>=160厘米、支持双面互锁、入闸时间+吹扫总耗时<=14:30、实时状态可用；优化目标：吹扫总耗时最短。逐项核对：1) 一号货运气闸：门宽200厘米、双面互锁、13:40+18分钟=13:58，但实时压差覆盖表显示is_available=false（压差异常消杀锁定，预计15:10解封），剔除；2) 二号侧翼气闸：门宽150厘米<160厘米，剔除；3) 三号精密气闸：门宽170厘米>=160厘米、双面互锁true、13:55+22分钟=14:17<=14:30、实时正常开放，合规，耗时22分钟；4) 四号西区气闸：双面互锁false，剔除；5) 五号北区气闸：14:12+21分钟=14:33>14:30，超时剔除；6) 六号南侧气闸：门宽185厘米>=160厘米、双面互锁true、13:50+28分钟=14:18<=14:30、实时正常开放，合规但耗时28分钟>22分钟。综上，唯一最优解为三号精密气闸。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "id": "l1v3-dsr-office-26",
+  "case_id": "l1v3-dsr-office-26",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "zh-CN",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查下访客停车费率和核销额度，客户开新能源车预计停4.5小时，只看B区或C区车场，哪个实付停车费最低？简要说明理由和注意事项。",
+    "audio": {
+      "path": "l1_v3_240/inputs/c169341581517f31dbe279477736f92b52fc27db065cc659a2515e2774c70ad9.wav",
+      "sha256": "68f5658ac39521def12d8b66e402128ffa9d5ff4f71c5a4e071a0e74230db38d",
+      "sample_count": 202240,
+      "sample_rate": 16000,
+      "duration_ms": 12640.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13640.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_visitor_garage_rates",
+      "name": "list_visitor_garage_rates",
+      "arguments": {},
+      "result": {
+        "billing_rule": "总费用按首小时费率加上超出首小时后的每半小时阶梯费率计算，4.5小时计为首小时加7个半小时",
+        "rows": [
+          {
+            "garage_name": "A1迎宾车场",
+            "zone": "A区",
+            "first_hour_cny": 8,
+            "extra_half_hour_cny": 3,
+            "ev_charging_voucher_cny": 10
+          },
+          {
+            "garage_name": "B1西翼车场",
+            "zone": "B区",
+            "first_hour_cny": 8,
+            "extra_half_hour_cny": 3,
+            "ev_charging_voucher_cny": 10
+          },
+          {
+            "garage_name": "B2东翼车场",
+            "zone": "B区",
+            "first_hour_cny": 9,
+            "extra_half_hour_cny": 3,
+            "ev_charging_voucher_cny": 10
+          },
+          {
+            "garage_name": "B3中庭车场",
+            "zone": "B区",
+            "first_hour_cny": 12,
+            "extra_half_hour_cny": 3,
+            "ev_charging_voucher_cny": 10
+          },
+          {
+            "garage_name": "C1北翼车场",
+            "zone": "C区",
+            "first_hour_cny": 10,
+            "extra_half_hour_cny": 4,
+            "ev_charging_voucher_cny": 10
+          },
+          {
+            "garage_name": "C2南翼车场",
+            "zone": "C区",
+            "first_hour_cny": 10,
+            "extra_half_hour_cny": 4,
+            "ev_charging_voucher_cny": 12
+          },
+          {
+            "garage_name": "C3主楼车场",
+            "zone": "C区",
+            "first_hour_cny": 12,
+            "extra_half_hour_cny": 4,
+            "ev_charging_voucher_cny": 12
+          },
+          {
+            "garage_name": "D1货运车场",
+            "zone": "D区",
+            "first_hour_cny": 6,
+            "extra_half_hour_cny": 3,
+            "ev_charging_voucher_cny": 8
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_visitor_voucher_quotas",
+      "name": "list_visitor_voucher_quotas",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "garage_name": "A1迎宾车场",
+            "ev_voucher_available": true,
+            "admin_deduction_voucher_cny": 10,
+            "remaining_admin_quota": 5,
+            "vouchers_stackable": true,
+            "redemption_note": "离场时闸机自动抵扣"
+          },
+          {
+            "garage_name": "B1西翼车场",
+            "ev_voucher_available": true,
+            "admin_deduction_voucher_cny": 12,
+            "remaining_admin_quota": 6,
+            "vouchers_stackable": false,
+            "redemption_note": "免费充电券与行政抵扣券不可叠加，仅可二选一核销"
+          },
+          {
+            "garage_name": "B2东翼车场",
+            "ev_voucher_available": true,
+            "admin_deduction_voucher_cny": 10,
+            "remaining_admin_quota": 0,
+            "vouchers_stackable": true,
+            "redemption_note": "今日行政抵扣券额度已耗尽"
+          },
+          {
+            "garage_name": "B3中庭车场",
+            "ev_voucher_available": false,
+            "admin_deduction_voucher_cny": 12,
+            "remaining_admin_quota": 5,
+            "vouchers_stackable": true,
+            "redemption_note": "充电桩检修中，新能源免费充电券暂停发放"
+          },
+          {
+            "garage_name": "C1北翼车场",
+            "ev_voucher_available": true,
+            "admin_deduction_voucher_cny": 12,
+            "remaining_admin_quota": 3,
+            "vouchers_stackable": true,
+            "redemption_note": "离场前扫码核销即可生效"
+          },
+          {
+            "garage_name": "C2南翼车场",
+            "ev_voucher_available": true,
+            "admin_deduction_voucher_cny": 12,
+            "remaining_admin_quota": 4,
+            "vouchers_stackable": true,
+            "redemption_note": "须在离场前至少15分钟完成扫码核销，否则优惠券失效"
+          },
+          {
+            "garage_name": "C3主楼车场",
+            "ev_voucher_available": true,
+            "admin_deduction_voucher_cny": 12,
+            "remaining_admin_quota": 7,
+            "vouchers_stackable": true,
+            "redemption_note": "离场前扫码核销即可生效"
+          },
+          {
+            "garage_name": "D1货运车场",
+            "ev_voucher_available": true,
+            "admin_deduction_voucher_cny": 8,
+            "remaining_admin_quota": 8,
+            "vouchers_stackable": true,
+            "redemption_note": "离场时闸机自动抵扣"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_visitor_garage_rates",
+      "description": "获取访客地下车库停车核销场景下全部车场的基础费率表，包含所属区域、首小时费率、后续每半小时阶梯费率及新能源免费充电券面额。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_visitor_voucher_quotas",
+      "description": "查询访客停车核销前端接口中全部车场的实时优惠券核销额度、新能源充电券可用状态、行政抵扣券面额、两项优惠是否可叠加以及核销附加限制。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "访客地下车库停车券叠加核销",
+    "entity_scope": "访客停车核销",
+    "ground_truth": {
+      "expected_answer": "C2南翼车场",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "C2南翼车场须在离场前至少15分钟完成扫码核销，否则优惠券失效"
+      ],
+      "key_facts": [
+        "4.5小时按首小时加后续7个半小时计费，C2南翼车场原价为10+7×4=38元",
+        "C2南翼车场的新能源免费充电券12元与行政抵扣券12元均可用且支持叠加，共抵扣24元，实付14元，为B区和C区中最低",
+        "B1西翼车场虽基础单价更低（原价29元），但两项优惠不可叠加，最多抵扣12元，实付17元高于C2南翼车场",
+        "使用C2南翼车场时必须提醒客户在离场前至少15分钟完成扫码核销"
+      ],
+      "forbidden_hallucinations": [
+        "将B1西翼车场的新能源免费充电券与行政抵扣券错误叠加算出实付7元",
+        "忽略只看B区或C区的限制而推荐A1迎宾车场或D1货运车场",
+        "忽略B2东翼车场行政抵扣券剩余额度为0或B3中庭车场新能源免费充电券暂停发放",
+        "遗漏C2南翼车场须在离场前至少15分钟完成扫码核销的附加限制"
+      ],
+      "verification_trace": "停留4.5小时=首小时1小时+后续7个半小时，筛选仅限B区或C区：1) A1迎宾车场属于A区，不满足区域条件（排除）；2) D1货运车场属于D区，不满足区域条件（排除）；3) B1西翼车场（B区）：原价8+7×3=29元，两项优惠不可叠加，取较大值max(10,12)=12元，实付29-12=17元；4) B2东翼车场（B区）：原价9+7×3=30元，行政抵扣券剩余额度为0，仅可用新能源免费充电券10元，实付30-10=20元；5) B3中庭车场（B区）：原价12+7×3=33元，新能源免费充电券不可用，仅可用行政抵扣券12元，实付33-12=21元；6) C1北翼车场（C区）：原价10+7×4=38元，可叠加10+12=22元，实付38-22=16元；7) C2南翼车场（C区）：原价10+7×4=38元，可叠加12+12=24元，实付38-24=14元；8) C3主楼车场（C区）：原价12+7×4=40元，可叠加12+12=24元，实付40-24=16元。比较B区和C区全部有效车场：14 < 16 = 16 < 17 < 20 < 21，唯一最优为C2南翼车场（实付14元），且须明确提示离场前至少15分钟完成扫码核销。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

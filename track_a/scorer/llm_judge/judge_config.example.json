@@ -1,0 +1,27 @@
+{
+  "_comment": "Copy this file to judge_config.json (same folder) and fill in the blanks. Environment variables FDB_JUDGE_API_KEY / FDB_JUDGE_BASE_URL / FDB_JUDGE_MODEL override these values.",
+
+  "api_key": "",
+  "base_url": "",
+  "model": "gpt-4o",
+
+  "_comment_azure": "Leave azure_api_version empty for an OpenAI-compatible endpoint (POST {base_url}/chat/completions, Bearer auth). For Azure OpenAI set it, e.g. 2024-10-21, and set base_url to https://<resource>.openai.azure.com/openai/deployments/<deployment>.",
+  "azure_api_version": "",
+  "extra_headers": {},
+
+  "_comment_decoding": "Fixed decoding keeps judgments reproducible. Do not change these between runs you want to compare.",
+  "temperature": 0.0,
+  "seed": 20261129,
+  "max_tokens": 400,
+  "timeout_s": 60,
+  "max_retries": 5,
+
+  "_comment_votes": "How many times each question is asked (separately cached). Default slot_votes=3 (majority vote) for maximum reproducibility; set to 1 for single-vote fast mode.",
+  "slot_votes": 3,
+  "response_votes": 1,
+  "sna_votes": 1,
+  "floor_votes": 1,
+
+  "cache_path": "",
+  "audit_log_path": ""
+}

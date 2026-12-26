@@ -1,0 +1,56 @@
+{
+  "name": "get_transactions",
+  "domain": "finance",
+  "description": "List recent transactions on an account, optionally only from one merchant.",
+  "args": [
+    {
+      "name": "account",
+      "type": "str",
+      "required": true,
+      "doc": "Account",
+      "x_enum": [
+        "checking",
+        "savings",
+        "credit_card"
+      ]
+    },
+    {
+      "name": "merchant",
+      "type": "str",
+      "required": false,
+      "doc": "Only transactions from this merchant",
+      "default": null,
+      "x_norm": "words"
+    },
+    {
+      "name": "start_date",
+      "type": "str",
+      "required": false,
+      "doc": "Earliest date",
+      "default": null,
+      "x_norm": "date"
+    },
+    {
+      "name": "end_date",
+      "type": "str",
+      "required": false,
+      "doc": "Latest date",
+      "default": null,
+      "x_norm": "date"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "transactions": [
+      {
+        "transaction_id": "str",
+        "date": "str",
+        "merchant": "str",
+        "amount": "float"
+      }
+    ]
+  },
+  "x_side_effect": "read",
+  "x_origin": "new",
+  "x_latency_s": 1.5
+}

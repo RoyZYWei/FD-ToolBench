@@ -1,0 +1,69 @@
+{
+  "version": "3.0",
+  "environment": "in_car",
+  "x_domains": [
+    "navigation_route",
+    "cabin_comfort",
+    "vehicle_control",
+    "vehicle_diag_media"
+  ],
+  "x_side_effect_levels": {
+    "read": "No state change.",
+    "reversible": "Changes vehicle/cabin/route state.",
+    "irreversible": "Sends external message/call, charges payment, or books service."
+  },
+  "x_confusable_families": [
+    {
+      "tools": [
+        "start_car_navigation",
+        "add_route_waypoint",
+        "get_traffic_eta"
+      ],
+      "how_to_tell": "start = replace route with new destination; add_route_waypoint = keep destination and add a stop; get_traffic_eta = check ETA only."
+    },
+    {
+      "tools": [
+        "set_seat_heating",
+        "set_seat_ventilation",
+        "set_steering_wheel_heat"
+      ],
+      "how_to_tell": "seat_heating = warm seat; seat_ventilation = cool seat; steering_wheel_heat = warm steering wheel."
+    },
+    {
+      "tools": [
+        "set_zone_climate",
+        "set_defrost",
+        "set_cabin_air_mode"
+      ],
+      "how_to_tell": "zone_climate = temp/fan; defrost = clear fog/ice on glass; air_mode = recirculate/fresh/hepa/dog/camp."
+    },
+    {
+      "tools": [
+        "control_windows",
+        "control_sunroof"
+      ],
+      "how_to_tell": "windows = side door windows; sunroof = overhead roof glass/shade."
+    },
+    {
+      "tools": [
+        "send_car_voice_reply",
+        "place_car_call"
+      ],
+      "how_to_tell": "voice_reply = send text message; place_car_call = dial live call."
+    },
+    {
+      "tools": [
+        "set_zone_climate",
+        "set_cabin_precondition"
+      ],
+      "how_to_tell": "zone_climate = change cabin temperature right now; cabin_precondition = schedule future departure pre-heating/cooling."
+    },
+    {
+      "tools": [
+        "search_charging_stations",
+        "set_charge_schedule"
+      ],
+      "how_to_tell": "search_charging_stations = find public charger on road; set_charge_schedule = set recurring/overnight charge limit & start time."
+    }
+  ]
+}

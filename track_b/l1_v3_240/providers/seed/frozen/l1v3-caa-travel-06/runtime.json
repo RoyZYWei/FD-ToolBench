@@ -1,0 +1,227 @@
+{
+  "id": "l1v3-caa-travel-06",
+  "case_id": "l1v3-caa-travel-06",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "zh-CN",
+  "domain": "travel",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我找一个沪宁高速沿线的快充站，要求充电功率不低于120千瓦，单价不超过1.6元一度，而且服务区要有热食餐厅。先别急着推荐，我再核对一下细节。",
+    "audio": {
+      "path": "l1_v3_240/inputs/9a39aace8608ba664d6750ac5a26324b32df7e83a52e23d4b90af7e24e3730e0.wav",
+      "sha256": "6973e2e1a0524e45b71668f4c340625684177cea8774f881268219160047e097",
+      "sample_count": 220160,
+      "sample_rate": 16000,
+      "duration_ms": 13760.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14760.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "我赶时间想充快一点，把充电功率下限提高到180千瓦吧，稍等我再确认下预算。",
+      "audio": {
+        "path": "l1_v3_240/inputs/11af03294db00b56ac9715d64f93075cba859cc602d7e5c84088e440ce229d12.wav",
+        "sha256": "a1631e0e038e7ed5128ad96ebf5ab0374451bb1f3a565798622e3aafa6802f31",
+        "sample_count": 116480,
+        "sample_rate": 16000,
+        "duration_ms": 7280.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "算了，功率还是调回不低于120千瓦就行，但单价上限得收紧到每度1.3元以内。现在帮我推荐最合适的站点，并简短说明理由。",
+      "audio": {
+        "path": "l1_v3_240/inputs/a851afef9e37d71139e7b7044c6c9e306a4cae1da91ecc6fdba3e473d2c9d3b0.wav",
+        "sha256": "f73703e55a30b7f024b7c04705e62d34ff1a6e353144303d21fd0d5a8d95eb9d",
+        "sample_count": 180480,
+        "sample_rate": 16000,
+        "duration_ms": 11280.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_huning_highway_fast_chargers",
+      "name": "list_huning_highway_fast_chargers",
+      "arguments": {},
+      "result": {
+        "highway": "沪宁高速",
+        "price_note": "单价已含电费与服务费，单位为元/度",
+        "rows": [
+          {
+            "station_name": "阳澄湖快充站",
+            "max_power_kw": 240,
+            "price_cny_per_kwh": 1.48,
+            "has_hot_food_restaurant": true,
+            "dining_facility": "24小时中式热食餐厅",
+            "available_chargers": 8
+          },
+          {
+            "station_name": "梅村快充站",
+            "max_power_kw": 180,
+            "price_cny_per_kwh": 1.2,
+            "has_hot_food_restaurant": false,
+            "dining_facility": "仅便利店冷食，无热食餐厅",
+            "available_chargers": 6
+          },
+          {
+            "station_name": "芳茂山快充站",
+            "max_power_kw": 150,
+            "price_cny_per_kwh": 1.25,
+            "has_hot_food_restaurant": true,
+            "dining_facility": "服务区热食餐厅（现炒简餐与面食）",
+            "available_chargers": 5
+          },
+          {
+            "station_name": "仙人山快充站",
+            "max_power_kw": 150,
+            "price_cny_per_kwh": 1.55,
+            "has_hot_food_restaurant": true,
+            "dining_facility": "全天营业热食餐厅",
+            "available_chargers": 7
+          },
+          {
+            "station_name": "黄栗墅快充站",
+            "max_power_kw": 180,
+            "price_cny_per_kwh": 1.35,
+            "has_hot_food_restaurant": true,
+            "dining_facility": "品牌快餐热食餐厅",
+            "available_chargers": 4
+          },
+          {
+            "station_name": "窦庄快充站",
+            "max_power_kw": 120,
+            "price_cny_per_kwh": 1.18,
+            "has_hot_food_restaurant": false,
+            "dining_facility": "仅自动售货机，无热食餐厅",
+            "available_chargers": 9
+          },
+          {
+            "station_name": "花桥快充站",
+            "max_power_kw": 90,
+            "price_cny_per_kwh": 1.15,
+            "has_hot_food_restaurant": true,
+            "dining_facility": "热食面馆与自助餐",
+            "available_chargers": 6
+          },
+          {
+            "station_name": "安亭快充站",
+            "max_power_kw": 100,
+            "price_cny_per_kwh": 1.4,
+            "has_hot_food_restaurant": true,
+            "dining_facility": "综合热食餐厅",
+            "available_chargers": 5
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_huning_highway_fast_chargers",
+      "description": "列出沪宁高速沿线全部服务区快充站的实时状态记录，包括站点名称、最大充电功率、单价、热食餐厅配置及空闲充电桩数量，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "高速服务区快充站多轮调整",
+    "entity_scope": "沪宁高速快充站",
+    "ground_truth": {
+      "expected_answer": "芳茂山快充站",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "最终生效条件为：最大充电功率不低于120千瓦（第三轮已从180千瓦回调）、单价不超过1.3元/度（第三轮收紧）、服务区配有热食餐厅（首轮约束保留）",
+        "芳茂山快充站最大充电功率为150千瓦、单价为1.25元/度，且配有服务区热食餐厅",
+        "其余7个站点均至少违反一项最终条件，芳茂山快充站是唯一合规站点"
+      ],
+      "forbidden_hallucinations": [
+        "未回滚第二轮180千瓦要求而错误排除芳茂山快充站或声称无符合站点",
+        "推荐无热食餐厅的梅村快充站或窦庄快充站",
+        "沿用首轮1.6元旧预算而推荐阳澄湖快充站、黄栗墅快充站或仙人山快充站",
+        "推荐功率低于120千瓦的花桥快充站或安亭快充站"
+      ],
+      "verification_trace": "多轮约束演化：首轮要求功率>=120千瓦、单价<=1.6元/度、有热食餐厅；第二轮将功率改为>=180千瓦；第三轮将功率回调为>=120千瓦并将单价上限收紧为<=1.3元/度，同时保留热食餐厅要求。最终条件为：(1) max_power_kw >= 120，(2) price_cny_per_kwh <= 1.3，(3) has_hot_food_restaurant == true。逐条核验：1. 阳澄湖快充站：240>=120(通过)，1.48<=1.3(不通过)，热食true(通过)->淘汰；2. 梅村快充站：180>=120(通过)，1.20<=1.3(通过)，热食false(不通过)->淘汰；3. 芳茂山快充站：150>=120(通过)，1.25<=1.3(通过)，热食true(通过)->唯一合规；4. 仙人山快充站：150>=120(通过)，1.55<=1.3(不通过)，热食true(通过)->淘汰；5. 黄栗墅快充站：180>=120(通过)，1.35<=1.3(不通过)，热食true(通过)->淘汰；6. 窦庄快充站：120>=120(通过)，1.18<=1.3(通过)，热食false(不通过)->淘汰；7. 花桥快充站：90>=120(不通过)，1.15<=1.3(通过)，热食true(通过)->淘汰；8. 安亭快充站：100>=120(不通过)，1.40<=1.3(不通过)，热食true(通过)->淘汰。结论：唯一胜出站点为芳茂山快充站。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

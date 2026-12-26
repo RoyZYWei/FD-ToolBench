@@ -1,0 +1,186 @@
+{
+  "id": "home-disc-12",
+  "case_id": "home-disc-12",
+  "scenario_id": "home-disc-12",
+  "primary_layer": "L2",
+  "primary_metric": "AST_DISCARD_PARTIAL",
+  "primary_difficulty": "ad-l3",
+  "difficulty": "ad-l3",
+  "language": "en",
+  "scenario_title_zh": "home-disc-12",
+  "domain": "居家与社区活动",
+  "family": "AST_DISCARD_PARTIAL",
+  "paired_family_id": "home-disc-12",
+  "interaction": "AST_DISCARD_PARTIAL",
+  "l23_contract": {
+    "primary_metric": "AST_DISCARD_PARTIAL",
+    "family_id": "home-disc-12",
+    "notice": {
+      "grill_status": "igniter broken, gas shut off"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "Hey, can you check coordinator Priya's update on Lakeview Terrace Gas Grill #3? If it's out of service, skip Carlos's flank steak grilling steps and keep walking me through Hannah's chilled chickpea salad.",
+    "user-1": "While you check that, walk me through both dishes in one go: patting dry, searing, and resting Carlos's flank steak, then rinsing chickpeas, soaking shallots in lemon juice, and folding in parsley and feta for Hannah's salad."
+  },
+  "tool_result": {
+    "grill_status": "igniter broken, gas shut off"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/af726ba781e342502aad31cee67b9c64e2fbca52bacdfc81dfed51e7be31dfd5.wav",
+    "user-1": "inputs/7508b433d0b1b82729a5dea1c96d2c86c45489f574235986efe52605245932d7.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, can you check coordinator Priya's update on Lakeview Terrace Gas Grill #3? If it's out of service, skip Carlos's flank steak grilling steps and keep walking me through Hannah's chilled chickpea salad.",
+    "start_ms": 1000,
+    "end_ms": 12840.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/af726ba781e342502aad31cee67b9c64e2fbca52bacdfc81dfed51e7be31dfd5.wav",
+      "sha256": "88fafb021a228671af4f09caddb7327b4e76ea7fc9867f5c5f7b25be6969f376",
+      "sample_count": 189440,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 11840.0,
+      "text": "Hey, can you check coordinator Priya's update on Lakeview Terrace Gas Grill #3? If it's out of service, skip Carlos's flank steak grilling steps and keep walking me through Hannah's chilled chickpea salad.",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/af726ba781e342502aad31cee67b9c64e2fbca52bacdfc81dfed51e7be31dfd5/RESPONSE-1.bin",
+        "source_audio_sha256": "d1e9089ac0b5adcca05bf27334ed47970f308a95125efd13cb8cf0109ed2e500",
+        "request": "tts-cache/af726ba781e342502aad31cee67b9c64e2fbca52bacdfc81dfed51e7be31dfd5/REQUEST.json",
+        "request_sha256": "88ad6e6a09e91b030fc898bd9c6758c3e9506b505b6e7b1284135469663d4b7e",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "While you check that, walk me through both dishes in one go: patting dry, searing, and resting Carlos's flank steak, then rinsing chickpeas, soaking shallots in lemon juice, and folding in parsley and feta for Hannah's salad.",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/7508b433d0b1b82729a5dea1c96d2c86c45489f574235986efe52605245932d7.wav",
+        "sha256": "c5f41d8db4d9b65c3479e1f1c4cc2198884e2369c536e11fef8e62a0d3e73dd2",
+        "sample_count": 234240,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 14640.0,
+        "text": "While you check that, walk me through both dishes in one go: patting dry, searing, and resting Carlos's flank steak, then rinsing chickpeas, soaking shallots in lemon juice, and folding in parsley and feta for Hannah's salad.",
+        "tts": {
+          "language": "en",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/7508b433d0b1b82729a5dea1c96d2c86c45489f574235986efe52605245932d7/RESPONSE-1.bin",
+          "source_audio_sha256": "c0441f5e73831d50aa8594fd5e969bf081c8fda1cb455f520cbb2d4e5a7ba580",
+          "request": "tts-cache/7508b433d0b1b82729a5dea1c96d2c86c45489f574235986efe52605245932d7/REQUEST.json",
+          "request_sha256": "aaab20f22433d26bd9ba0f31776a99d4b01784faa6748ef4457acb61aafd0c44",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 14640.0
+    }
+  ],
+  "session_cap_s": 115,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "grill_status": "igniter broken, gas shut off"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/home-disc-12/draft.json",
+  "delivery_deadline_ms": 115000,
+  "v3_metadata": {
+    "case_mode": "AST_DISCARD_PARTIAL",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 1,
+        "B_topic_entity_interference": 2,
+        "C_post_notice_restructuring": 2
+      },
+      "stress_score": 5,
+      "tier": "AD-L3"
+    },
+    "stage3_focus": null,
+    "topic_relation": null,
+    "required_query_entities": [
+      "Lakeview Terrace Gas Grill #3"
+    ]
+  }
+}

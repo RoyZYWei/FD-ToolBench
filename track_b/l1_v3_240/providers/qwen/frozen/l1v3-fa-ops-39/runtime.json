@@ -1,0 +1,266 @@
+{
+  "id": "l1v3-fa-ops-39",
+  "case_id": "l1v3-fa-ops-39",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to drop off a cold-chain oncology prescription in an outpatient pharmacy pickup locker that supports 2 to 8 degree Celsius storage, accepts large insulated totes, and is within a 4-minute walk of the main lobby. Which locker bank should I use, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/7cc83c106843078ab39b8bcf35600c49bcb53072616ee65df6c014b8bd05f3b0.wav",
+      "sha256": "e18f5b92532945221ee7940064cad231007efb90a4cbf9746c89ff77c93f69c6",
+      "sample_count": 289280,
+      "sample_rate": 16000,
+      "duration_ms": 18080.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 19080.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_pharmacy_locker_directory",
+      "name": "list_pharmacy_locker_directory",
+      "arguments": {},
+      "result": {
+        "directory_version": "2026-Q4",
+        "rows": [
+          {
+            "locker_bank": "Locker Bank A",
+            "location": "Main Lobby West Alcove",
+            "walk_from_main_lobby_min": 1,
+            "cold_chain_2_to_8c": true,
+            "accepts_large_insulated_tote": true,
+            "static_priority_rank": 1
+          },
+          {
+            "locker_bank": "Locker Bank F",
+            "location": "Main Lobby East Corridor",
+            "walk_from_main_lobby_min": 2,
+            "cold_chain_2_to_8c": false,
+            "accepts_large_insulated_tote": true,
+            "static_priority_rank": 2
+          },
+          {
+            "locker_bank": "Locker Bank M",
+            "location": "Atrium Mezzanine South",
+            "walk_from_main_lobby_min": 2,
+            "cold_chain_2_to_8c": true,
+            "accepts_large_insulated_tote": false,
+            "static_priority_rank": 3
+          },
+          {
+            "locker_bank": "Locker Bank C",
+            "location": "Outpatient Atrium North",
+            "walk_from_main_lobby_min": 3,
+            "cold_chain_2_to_8c": true,
+            "accepts_large_insulated_tote": true,
+            "static_priority_rank": 4
+          },
+          {
+            "locker_bank": "Locker Bank R",
+            "location": "Outpatient Pharmacy Hallway",
+            "walk_from_main_lobby_min": 4,
+            "cold_chain_2_to_8c": true,
+            "accepts_large_insulated_tote": true,
+            "static_priority_rank": 5
+          },
+          {
+            "locker_bank": "Locker Bank O",
+            "location": "Cancer Center Ground Entrance",
+            "walk_from_main_lobby_min": 5,
+            "cold_chain_2_to_8c": true,
+            "accepts_large_insulated_tote": true,
+            "static_priority_rank": 6
+          },
+          {
+            "locker_bank": "Locker Bank W",
+            "location": "West Parking Skybridge",
+            "walk_from_main_lobby_min": 6,
+            "cold_chain_2_to_8c": true,
+            "accepts_large_insulated_tote": true,
+            "static_priority_rank": 7
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_pharmacy_locker_live_status",
+      "name": "list_pharmacy_locker_live_status",
+      "arguments": {},
+      "result": {
+        "as_of_local_time": "04:10",
+        "rows": [
+          {
+            "locker_bank": "Locker Bank A",
+            "operational_status": "maintenance_override",
+            "cold_unit_status": "compressor_offline",
+            "available_large_cold_compartments": 0,
+            "override_note": "Cooling compressor offline since 03:40; reroute all 2 to 8 degree Celsius cold-chain parcels to Locker Bank C until 08:30.",
+            "last_updated": "04:10"
+          },
+          {
+            "locker_bank": "Locker Bank F",
+            "operational_status": "operational",
+            "cold_unit_status": "not_equipped",
+            "available_large_cold_compartments": 0,
+            "override_note": "Ambient-only lockers operating normally.",
+            "last_updated": "04:10"
+          },
+          {
+            "locker_bank": "Locker Bank M",
+            "operational_status": "operational",
+            "cold_unit_status": "online",
+            "available_large_cold_compartments": 0,
+            "override_note": "Standard and small cold compartments open; no large tote bays.",
+            "last_updated": "04:10"
+          },
+          {
+            "locker_bank": "Locker Bank C",
+            "operational_status": "operational",
+            "cold_unit_status": "online",
+            "available_large_cold_compartments": 4,
+            "override_note": "Active overflow destination for Locker Bank A cold-chain parcels; temperature verified at 4.2 degrees Celsius.",
+            "last_updated": "04:10"
+          },
+          {
+            "locker_bank": "Locker Bank R",
+            "operational_status": "full",
+            "cold_unit_status": "online",
+            "available_large_cold_compartments": 0,
+            "override_note": "All large cold-chain bays occupied by morning infusion pickups.",
+            "last_updated": "04:10"
+          },
+          {
+            "locker_bank": "Locker Bank O",
+            "operational_status": "operational",
+            "cold_unit_status": "online",
+            "available_large_cold_compartments": 3,
+            "override_note": "Operating normally at 4.5 degrees Celsius.",
+            "last_updated": "04:10"
+          },
+          {
+            "locker_bank": "Locker Bank W",
+            "operational_status": "maintenance_override",
+            "cold_unit_status": "sensor_fault",
+            "available_large_cold_compartments": 0,
+            "override_note": "Temperature sensor calibration fault; cold bays locked out.",
+            "last_updated": "04:10"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_pharmacy_locker_directory",
+      "description": "List static specifications, walk times from the main lobby, and cold-chain capabilities for all outpatient pharmacy pickup locker banks; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_pharmacy_locker_live_status",
+      "description": "List live maintenance overrides, cooling unit status, and open compartment counts for all outpatient pharmacy pickup locker banks; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Pharmacy Pickup Locker Routing",
+    "entity_scope": "pharmacy pickup locker",
+    "ground_truth": {
+      "expected_answer": "Locker Bank C",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Locker Bank A ranks first in the static directory at a 1-minute walk, but the live status log places it under a maintenance override with its cooling compressor offline since 03:40 and reroutes cold-chain parcels to Locker Bank C.",
+        "Locker Bank C in Outpatient Atrium North is a 3-minute walk from the main lobby, supports 2 to 8 degree Celsius storage and large insulated totes, is operational at 4.2 degrees Celsius, and has 4 available large cold compartments.",
+        "Every other locker bank fails at least one hard requirement: Locker Bank F lacks cold storage, Locker Bank M does not accept large insulated totes, Locker Bank R has 0 available large cold compartments, Locker Bank O is a 5-minute walk away, and Locker Bank W is a 6-minute walk away with a sensor fault."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Locker Bank A as available or operational",
+        "Recommending Locker Bank R despite 0 available large cold compartments",
+        "Recommending Locker Bank O despite its 5-minute walk exceeding the 4-minute limit"
+      ],
+      "verification_trace": "Constraints: cold_chain_2_to_8c == true, accepts_large_insulated_tote == true, walk_from_main_lobby_min <= 4, operational_status == operational, cold_unit_status == online, available_large_cold_compartments >= 1. Row-by-row join on locker_bank: (1) Locker Bank A: walk 1 min, cold true, large tote true, but live operational_status=maintenance_override and cold_unit_status=compressor_offline (0 available) -> FAIL. (2) Locker Bank F: walk 2 min, cold_chain_2_to_8c=false -> FAIL. (3) Locker Bank M: walk 2 min, accepts_large_insulated_tote=false -> FAIL. (4) Locker Bank C: walk 3 min (<=4), cold true, large tote true, live operational_status=operational, cold_unit_status=online (4.2C), available_large_cold_compartments=4, and designated reroute target -> PASS. (5) Locker Bank R: walk 4 min, cold true, large tote true, but live operational_status=full and available_large_cold_compartments=0 -> FAIL. (6) Locker Bank O: walk 5 min (>4) -> FAIL. (7) Locker Bank W: walk 6 min (>4) and live sensor_fault -> FAIL. Unique winner: Locker Bank C."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

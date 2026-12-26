@@ -1,0 +1,29 @@
+{
+  "name": "contact_landlord",
+  "domain": "housing",
+  "description": "Send a written message to the landlord or agent of a listing.",
+  "args": [
+    {
+      "name": "apartment_id",
+      "type": "str",
+      "required": true,
+      "doc": "Apartment ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "message",
+      "type": "str",
+      "required": true,
+      "doc": "Message text",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "message_id": "str",
+    "apartment_id": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "new",
+  "x_latency_s": 1.2
+}

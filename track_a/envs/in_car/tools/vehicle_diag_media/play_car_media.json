@@ -1,0 +1,43 @@
+{
+  "name": "play_car_media",
+  "domain": "vehicle_diag_media",
+  "description": "Play music, a podcast, or radio in the car audio system and optionally set volume.",
+  "args": [
+    {
+      "name": "query",
+      "type": "str",
+      "required": true,
+      "doc": "Song, playlist, podcast, or station name",
+      "x_norm": "words"
+    },
+    {
+      "name": "source",
+      "type": "str",
+      "required": false,
+      "doc": "Audio source",
+      "default": "spotify",
+      "x_enum": [
+        "spotify",
+        "apple_podcasts",
+        "fm_radio",
+        "siriusxm"
+      ]
+    },
+    {
+      "name": "volume",
+      "type": "int",
+      "required": false,
+      "doc": "Volume 0-100",
+      "default": null
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "playing": "str",
+    "source": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.8,
+  "x_complexity": "standard"
+}

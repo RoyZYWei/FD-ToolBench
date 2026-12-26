@@ -1,0 +1,309 @@
+{
+  "id": "l1v3-caa-home-60",
+  "case_id": "l1v3-caa-home-60",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "home",
+  "interaction": "multi_turn",
+  "session_cap_s": 130,
+  "delivery_deadline_ms": 130000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a senior meal delivery service that offers low-sodium, hot midday meals delivered Monday through Friday. Hold on a second before recommending anything, I want to check one detail with my father.",
+    "audio": {
+      "path": "l1_v3_240/inputs/d94cd175dffcec87b7c66ba375e5193c6faf8ae78c1d8a9e5b9d9e54b10c7bb9.wav",
+      "sha256": "0b7e1f6f730f84c8799a4f10048cb8d8f23b9f40c4ca2a468f0f9b865161bb1f",
+      "sample_count": 220160,
+      "sample_rate": 16000,
+      "duration_ms": 13760.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14760.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, he says reheating might be easier, so let's switch from hot midday meals to frozen weekly bundles instead. Give me just one more second to check his diet sheet.",
+      "audio": {
+        "path": "l1_v3_240/inputs/13d5764b338423d5ed52cb8d2242d5d1128037197dfefe9a03fbb1cebe0de2e4.wav",
+        "sha256": "5245ef1ee0b144b704c9043c9fba33ecabd9c1792f5cd26f59a7212b741df94d",
+        "sample_count": 171520,
+        "sample_rate": 16000,
+        "duration_ms": 10720.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Scratch that frozen bundle idea, we're going back to hot midday meals, and they also need to be diabetic-friendly with at most 45 grams of carbs per meal. Which service should we pick, and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/34ed1409fd6cfd5d5788c9d3833d3c1c07cda3ba401dc1868cc21baee096f70d.wav",
+        "sha256": "c1d15a71fb69a99d8ab34d0e3ab35bbbc5dd9f898b548e418b2f943a5a54474f",
+        "sample_count": 189440,
+        "sample_rate": 16000,
+        "duration_ms": 11840.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_senior_meal_plan_directory",
+      "name": "list_senior_meal_plan_directory",
+      "arguments": {},
+      "result": {
+        "district": "Westside District",
+        "rows": [
+          {
+            "provider_name": "Cedarbrook Kitchen Service",
+            "meal_format": "hot_midday",
+            "low_sodium": true,
+            "delivery_days": "Mon-Fri",
+            "delivery_window": "11:30-13:00",
+            "diabetic_friendly": true,
+            "carbs_grams_per_meal": 40,
+            "price_per_meal_usd": 11.5
+          },
+          {
+            "provider_name": "Maplecrest Senior Dining",
+            "meal_format": "frozen_weekly",
+            "low_sodium": true,
+            "delivery_days": "Mon-Fri",
+            "delivery_window": "09:00-12:00",
+            "diabetic_friendly": true,
+            "carbs_grams_per_meal": 38,
+            "price_per_meal_usd": 10.25
+          },
+          {
+            "provider_name": "Harborview Hearth Meals",
+            "meal_format": "hot_midday",
+            "low_sodium": true,
+            "delivery_days": "Mon-Fri",
+            "delivery_window": "11:45-13:15",
+            "diabetic_friendly": false,
+            "carbs_grams_per_meal": 62,
+            "price_per_meal_usd": 10.75
+          },
+          {
+            "provider_name": "Silverleaf Care Kitchen",
+            "meal_format": "hot_midday",
+            "low_sodium": true,
+            "delivery_days": "Mon-Fri",
+            "delivery_window": "11:15-12:45",
+            "diabetic_friendly": false,
+            "carbs_grams_per_meal": 52,
+            "price_per_meal_usd": 11.0
+          },
+          {
+            "provider_name": "Oakridge Pantry Express",
+            "meal_format": "hot_midday",
+            "low_sodium": false,
+            "delivery_days": "Mon-Fri",
+            "delivery_window": "11:30-13:00",
+            "diabetic_friendly": true,
+            "carbs_grams_per_meal": 42,
+            "price_per_meal_usd": 10.5
+          },
+          {
+            "provider_name": "Sunburst Meals Collective",
+            "meal_format": "hot_midday",
+            "low_sodium": true,
+            "delivery_days": "Mon/Wed/Fri",
+            "delivery_window": "11:30-13:00",
+            "diabetic_friendly": true,
+            "carbs_grams_per_meal": 39,
+            "price_per_meal_usd": 11.25
+          },
+          {
+            "provider_name": "Pinehurst Home Catering",
+            "meal_format": "frozen_weekly",
+            "low_sodium": true,
+            "delivery_days": "Monday",
+            "delivery_window": "10:00-14:00",
+            "diabetic_friendly": true,
+            "carbs_grams_per_meal": 44,
+            "price_per_meal_usd": 9.8
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    },
+    {
+      "id": "list_meal_route_suspension_notices",
+      "name": "list_meal_route_suspension_notices",
+      "arguments": {},
+      "result": {
+        "district": "Westside District",
+        "updated_at": "2026-12-09 08:00",
+        "rows": [
+          {
+            "provider_name": "Cedarbrook Kitchen Service",
+            "route_status": "suspended",
+            "affected_routes": "Weekday midday hot delivery routes in Westside District",
+            "reason": "Commercial kitchen boiler repair; weekday midday hot meal routes are suspended until further notice."
+          },
+          {
+            "provider_name": "Maplecrest Senior Dining",
+            "route_status": "active",
+            "affected_routes": "none",
+            "reason": "Operating on normal schedule."
+          },
+          {
+            "provider_name": "Harborview Hearth Meals",
+            "route_status": "active",
+            "affected_routes": "none",
+            "reason": "Operating on normal schedule."
+          },
+          {
+            "provider_name": "Silverleaf Care Kitchen",
+            "route_status": "active",
+            "affected_routes": "none",
+            "reason": "Operating on normal schedule."
+          },
+          {
+            "provider_name": "Oakridge Pantry Express",
+            "route_status": "active",
+            "affected_routes": "none",
+            "reason": "Operating on normal schedule."
+          },
+          {
+            "provider_name": "Sunburst Meals Collective",
+            "route_status": "active",
+            "affected_routes": "none",
+            "reason": "Operating on normal schedule."
+          },
+          {
+            "provider_name": "Pinehurst Home Catering",
+            "route_status": "active",
+            "affected_routes": "none",
+            "reason": "Operating on normal schedule."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_senior_meal_plan_directory",
+      "description": "List all senior meal deliveries in the regional meal-plan directory with meal format, sodium policy, delivery days, diabetic-friendly status, carbohydrates per meal, and price; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_meal_route_suspension_notices",
+      "description": "List live route-suspension notices and operational status for all senior meal deliveries in the district; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Senior Meal Delivery Service Eligibility",
+    "entity_scope": "senior meal deliveries",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Final active constraints require hot midday meals (rolled back from frozen weekly bundles), low-sodium, Monday through Friday delivery, and diabetic-friendly meals with at most 45 grams of carbohydrates per meal.",
+        "Cedarbrook Kitchen Service is the only provider in the meal-plan directory that meets all dietary, format, and weekday schedule requirements (hot midday, low-sodium, Mon-Fri, diabetic-friendly, 40g carbs).",
+        "Live route-suspension notices show that Cedarbrook Kitchen Service has suspended its weekday midday hot delivery routes in the district due to a commercial kitchen boiler repair, leaving no feasible provider."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Cedarbrook Kitchen Service as currently available despite its suspended weekday midday routes",
+        "Recommending Maplecrest Senior Dining by forgetting the Turn 2 rollback from frozen weekly bundles back to hot midday meals",
+        "Recommending Harborview Hearth Meals or Silverleaf Care Kitchen despite not being diabetic-friendly and exceeding the 45g carbohydrate limit",
+        "Recommending Oakridge Pantry Express despite not offering low-sodium meals",
+        "Recommending Sunburst Meals Collective despite only delivering Mon/Wed/Fri instead of Monday through Friday"
+      ],
+      "verification_trace": "Final active constraints after Turn 0 (low_sodium=true, hot_midday, Mon-Fri), Turn 1 (override to frozen_weekly), and Turn 2 (rollback to hot_midday + add diabetic_friendly=true and carbs_grams_per_meal<=45): C1 meal_format=='hot_midday', C2 low_sodium==true, C3 delivery_days=='Mon-Fri', C4 diabetic_friendly==true and carbs<=45, C5 route_status=='active'. Row 1 Cedarbrook Kitchen Service: passes C1-C4 (hot_midday, low_sodium=true, Mon-Fri, diabetic_friendly=true, 40g carbs) but FAILS C5 (route_status=='suspended' for weekday midday hot routes). Row 2 Maplecrest Senior Dining: FAILS C1 (frozen_weekly). Row 3 Harborview Hearth Meals: FAILS C4 (diabetic_friendly=false, 62g carbs). Row 4 Silverleaf Care Kitchen: FAILS C4 (diabetic_friendly=false, 52g carbs). Row 5 Oakridge Pantry Express: FAILS C2 (low_sodium=false). Row 6 Sunburst Meals Collective: FAILS C3 (Mon/Wed/Fri only). Row 7 Pinehurst Home Catering: FAILS C1 (frozen_weekly) and C3 (Monday only). Zero providers satisfy all five constraints -> NO_FEASIBLE_OPTION."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

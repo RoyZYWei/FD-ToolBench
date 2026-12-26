@@ -1,0 +1,26 @@
+{
+  "name": "reinstate_booking",
+  "domain": "travel",
+  "description": "Undo a flight cancellation made with cancel_booking in this session: the booking is active again with the same seat; the refund is reversed.",
+  "args": [
+    {
+      "name": "booking_ref",
+      "type": "str",
+      "required": true,
+      "doc": "Booking reference that was cancelled",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "booking_ref": "str",
+    "reinstated": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "cancel_booking"
+  ],
+  "x_latency_s": 0.6
+}

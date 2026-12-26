@@ -1,0 +1,40 @@
+{
+  "name": "set_air_purifier",
+  "domain": "lighting_climate",
+  "description": "Turn on/off or set fan speed of the room HEPA air purifier (does not control humidity).",
+  "args": [
+    {
+      "name": "room",
+      "type": "str",
+      "required": true,
+      "doc": "Room",
+      "x_enum": [
+        "living_room",
+        "bedroom",
+        "office",
+        "nursery"
+      ]
+    },
+    {
+      "name": "mode",
+      "type": "str",
+      "required": true,
+      "doc": "Purifier mode",
+      "x_enum": [
+        "off",
+        "sleep",
+        "auto",
+        "turbo"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "room": "str",
+    "purifier_mode": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.5,
+  "x_complexity": "standard"
+}

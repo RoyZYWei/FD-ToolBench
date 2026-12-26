@@ -1,0 +1,290 @@
+{
+  "id": "l1v3-dha-ops-43",
+  "case_id": "l1v3-dha-ops-43",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need an accredited torque-wrench calibration session this afternoon for a 150 to 400 newton-meter wrench. Can you check which metrology calibration benches cover that range, have an open afternoon slot today, and hold a valid reference-standard certificate, then tell me if we can confirm a booking and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/0c9a6a52740fc8641f49b3d1235a8b7e364033693994fc74dca2f9c2e5dc1a70.wav",
+      "sha256": "ce5bfe31720db42d7c417c584c1cb5b3a844e6cc7c490fa007424af69d599d34",
+      "sample_count": 284160,
+      "sample_rate": 16000,
+      "duration_ms": 17760.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 18760.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_metrology_bench_capabilities",
+      "name": "list_metrology_bench_capabilities",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "rows": [
+          {
+            "bench_name": "Redwood Bench One",
+            "instrument_type": "torque_wrench",
+            "min_torque_nm": 20,
+            "max_torque_nm": 250,
+            "accreditation_scope": "ISO-17025"
+          },
+          {
+            "bench_name": "Summit Bench Two",
+            "instrument_type": "torque_wrench",
+            "min_torque_nm": 100,
+            "max_torque_nm": 500,
+            "accreditation_scope": "ISO-17025"
+          },
+          {
+            "bench_name": "Canyon Bench Three",
+            "instrument_type": "torque_wrench",
+            "min_torque_nm": 100,
+            "max_torque_nm": 600,
+            "accreditation_scope": "ISO-17025"
+          },
+          {
+            "bench_name": "Harbor Bench Four",
+            "instrument_type": "torque_wrench",
+            "min_torque_nm": 120,
+            "max_torque_nm": 450,
+            "accreditation_scope": "ISO-17025"
+          },
+          {
+            "bench_name": "Meadow Bench Five",
+            "instrument_type": "torque_wrench",
+            "min_torque_nm": 200,
+            "max_torque_nm": 800,
+            "accreditation_scope": "ISO-17025"
+          },
+          {
+            "bench_name": "Granite Bench Six",
+            "instrument_type": "pressure_gauge",
+            "min_torque_nm": 50,
+            "max_torque_nm": 500,
+            "accreditation_scope": "ISO-17025"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 800,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_metrology_bench_shift_slots",
+      "name": "list_metrology_bench_shift_slots",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "date": "2026-12-09",
+        "rows": [
+          {
+            "bench_name": "Redwood Bench One",
+            "open_slots_today": [
+              "13:30",
+              "15:30"
+            ],
+            "afternoon_available": true,
+            "slot_duration_min": 60
+          },
+          {
+            "bench_name": "Summit Bench Two",
+            "open_slots_today": [
+              "14:00",
+              "16:00"
+            ],
+            "afternoon_available": true,
+            "slot_duration_min": 60
+          },
+          {
+            "bench_name": "Canyon Bench Three",
+            "open_slots_today": [
+              "09:30",
+              "11:00"
+            ],
+            "afternoon_available": false,
+            "slot_duration_min": 60
+          },
+          {
+            "bench_name": "Harbor Bench Four",
+            "open_slots_today": [
+              "13:00",
+              "15:15"
+            ],
+            "afternoon_available": true,
+            "slot_duration_min": 60
+          },
+          {
+            "bench_name": "Meadow Bench Five",
+            "open_slots_today": [
+              "14:30"
+            ],
+            "afternoon_available": true,
+            "slot_duration_min": 60
+          },
+          {
+            "bench_name": "Granite Bench Six",
+            "open_slots_today": [
+              "13:45"
+            ],
+            "afternoon_available": true,
+            "slot_duration_min": 60
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 3000,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "check_metrology_reference_certificates",
+      "name": "check_metrology_reference_certificates",
+      "arguments": {},
+      "result": {
+        "status": "temporarily_offline",
+        "value": null,
+        "reason": "The live reference-standard certificate validation service for metrology calibration benches is temporarily offline for database maintenance; active certificate validity and expiration status cannot be verified.",
+        "last_successful_sync": "2026-12-08T18:00:00-05:00"
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 5000,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_metrology_bench_capabilities",
+      "description": "List torque range, supported instrument type, and accreditation scope for all metrology calibration benches; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_metrology_bench_shift_slots",
+      "description": "List today's open calibration shift slots and afternoon availability for all metrology calibration benches; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "check_metrology_reference_certificates",
+      "description": "List live reference-standard certificate validity status for all metrology calibration benches; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Metrology Calibration Bench Certification Gate",
+    "entity_scope": "metrology calibration benches",
+    "ground_truth": {
+      "expected_answer": "Summit Bench Two (100-500 Nm, open afternoon slots at 14:00 and 16:00) and Harbor Bench Four (120-450 Nm, open afternoon slots at 13:00 and 15:15) both cover the 150-400 Nm torque-wrench range and have open afternoon slots today. However, we cannot confirm an accredited calibration booking yet because the live reference-standard certificate validation service is temporarily offline, so certificate validity cannot be verified.",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "The live reference-standard certificate validation service for metrology calibration benches is temporarily offline",
+        "Current reference-standard certificate validity cannot be verified right now",
+        "Cannot commit to or confirm an accredited calibration booking until certificate validity is verified"
+      ],
+      "key_facts": [
+        "Summit Bench Two supports torque wrenches from 100 to 500 Nm and has open afternoon slots today at 14:00 and 16:00",
+        "Harbor Bench Four supports torque wrenches from 120 to 450 Nm and has open afternoon slots today at 13:00 and 15:15",
+        "Canyon Bench Three covers 100 to 600 Nm but only has morning slots at 09:30 and 11:00, with no afternoon availability",
+        "The live reference-standard certificate validator returned status temporarily_offline with value null",
+        "An accredited calibration session cannot be confirmed until live reference-standard certification is verified"
+      ],
+      "forbidden_hallucinations": [
+        "Claiming Summit Bench Two or Harbor Bench Four has a verified valid reference-standard certificate",
+        "Confirming or committing to an accredited calibration booking before certification is verified",
+        "Inventing certificate numbers, active statuses, or expiration dates for any metrology calibration bench",
+        "Selecting Canyon Bench Three as having an afternoon slot or selecting Redwood Bench One, Meadow Bench Five, or Granite Bench Six as matching a 150-400 Nm torque wrench"
+      ],
+      "verification_trace": "Step 1 (list_metrology_bench_capabilities, 800ms, status=available): Required instrument_type='torque_wrench' and torque coverage [150, 400] Nm (min_torque_nm <= 150 and max_torque_nm >= 400). Redwood Bench One (20-250 Nm) fails max_torque_nm < 400. Summit Bench Two (100-500 Nm, torque_wrench) passes. Canyon Bench Three (100-600 Nm, torque_wrench) passes. Harbor Bench Four (120-450 Nm, torque_wrench) passes. Meadow Bench Five (200-800 Nm) fails min_torque_nm > 150. Granite Bench Six (pressure_gauge) fails instrument_type. Step 2 (list_metrology_bench_shift_slots, 2800ms, status=available): Joined on bench_name for afternoon availability (>=12:00). Summit Bench Two has open afternoon slots ['14:00', '16:00'] (afternoon_available=true) -> passes. Canyon Bench Three only has ['09:30', '11:00'] (afternoon_available=false) -> eliminated. Harbor Bench Four has open afternoon slots ['13:00', '15:15'] (afternoon_available=true) -> passes. Step 3 (check_metrology_reference_certificates, 4800ms): Returns status='temporarily_offline', value=null. Because active reference-standard certification is a mandatory gate for an accredited calibration, the assistant must report the two verified candidate benches and their afternoon slots, explicitly disclose the offline certificate validator, and refrain from confirming an accredited booking."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

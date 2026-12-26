@@ -1,0 +1,314 @@
+{
+  "id": "l1v3-fa-office-21",
+  "case_id": "l1v3-fa-office-21",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "zh-CN",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我今晚加班，想坐19点后发车、直达星河地铁换乘站且还有空座的最早一班园区晚班通勤班车，请帮我选出合适车次并简要说明理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/49eb3b45e1bca8442b358c7927735b953fd48e2e5a2bf6b7cbf550810bbef049.wav",
+      "sha256": "c6235f6601276f1afa5cdaf411f60c5bc68aa06d431efad8c0651e32bac445be",
+      "sample_count": 204800,
+      "sample_rate": 16000,
+      "duration_ms": 12800.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13800.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_evening_shuttle_timetable",
+      "name": "list_evening_shuttle_timetable",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "shuttle_name": "晚班三号早班车",
+            "departure_time": "18:50",
+            "arrival_time": "19:10",
+            "travel_time_min": 20,
+            "direct_to_xinghe_metro": true,
+            "route_summary": "园区东门直达星河地铁换乘站"
+          },
+          {
+            "shuttle_name": "晚班一号快线",
+            "departure_time": "19:15",
+            "arrival_time": "19:35",
+            "travel_time_min": 20,
+            "direct_to_xinghe_metro": true,
+            "route_summary": "园区东门直达星河地铁换乘站（常规快线）"
+          },
+          {
+            "shuttle_name": "晚班四号直达车",
+            "departure_time": "19:20",
+            "arrival_time": "19:42",
+            "travel_time_min": 22,
+            "direct_to_xinghe_metro": true,
+            "route_summary": "园区南门直达星河地铁换乘站"
+          },
+          {
+            "shuttle_name": "晚班五号环线车",
+            "departure_time": "19:25",
+            "arrival_time": "20:00",
+            "travel_time_min": 35,
+            "direct_to_xinghe_metro": false,
+            "route_summary": "经停科技广场与创业大道，不直达星河地铁换乘站"
+          },
+          {
+            "shuttle_name": "晚班二号常规车",
+            "departure_time": "19:30",
+            "arrival_time": "19:55",
+            "travel_time_min": 25,
+            "direct_to_xinghe_metro": true,
+            "route_summary": "园区东门直达星河地铁换乘站"
+          },
+          {
+            "shuttle_name": "晚班六号末班车",
+            "departure_time": "20:00",
+            "arrival_time": "20:25",
+            "travel_time_min": 25,
+            "direct_to_xinghe_metro": true,
+            "route_summary": "园区东门直达星河地铁换乘站"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_evening_shuttle_seat_status",
+      "name": "list_evening_shuttle_seat_status",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "shuttle_name": "晚班三号早班车",
+            "total_seats": 35,
+            "booked_seats": 25,
+            "remaining_seats": 10,
+            "boarding_status": "可预约"
+          },
+          {
+            "shuttle_name": "晚班一号快线",
+            "total_seats": 35,
+            "booked_seats": 27,
+            "remaining_seats": 8,
+            "boarding_status": "可预约"
+          },
+          {
+            "shuttle_name": "晚班四号直达车",
+            "total_seats": 30,
+            "booked_seats": 30,
+            "remaining_seats": 0,
+            "boarding_status": "已满员"
+          },
+          {
+            "shuttle_name": "晚班五号环线车",
+            "total_seats": 40,
+            "booked_seats": 28,
+            "remaining_seats": 12,
+            "boarding_status": "可预约"
+          },
+          {
+            "shuttle_name": "晚班二号常规车",
+            "total_seats": 40,
+            "booked_seats": 34,
+            "remaining_seats": 6,
+            "boarding_status": "可预约"
+          },
+          {
+            "shuttle_name": "晚班六号末班车",
+            "total_seats": 40,
+            "booked_seats": 26,
+            "remaining_seats": 14,
+            "boarding_status": "可预约"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_today_shuttle_dispatch_overrides",
+      "name": "list_today_shuttle_dispatch_overrides",
+      "arguments": {},
+      "result": {
+        "effective_date": "当日晚班",
+        "rows": [
+          {
+            "shuttle_name": "晚班三号早班车",
+            "dispatch_status": "正常运营",
+            "direct_to_xinghe_metro_today": true,
+            "override_notice": "按原时刻表与路线正常发车"
+          },
+          {
+            "shuttle_name": "晚班一号快线",
+            "dispatch_status": "临时改线",
+            "direct_to_xinghe_metro_today": false,
+            "override_notice": "因星河大道晚间道路施工，今日临时取消停靠星河地铁换乘站，改停北苑公交总站"
+          },
+          {
+            "shuttle_name": "晚班四号直达车",
+            "dispatch_status": "正常运营",
+            "direct_to_xinghe_metro_today": true,
+            "override_notice": "按原时刻表与路线正常发车"
+          },
+          {
+            "shuttle_name": "晚班五号环线车",
+            "dispatch_status": "轻微延误",
+            "direct_to_xinghe_metro_today": false,
+            "override_notice": "预计晚点5分钟发车，仍不直达星河地铁换乘站"
+          },
+          {
+            "shuttle_name": "晚班二号常规车",
+            "dispatch_status": "正常运营",
+            "direct_to_xinghe_metro_today": true,
+            "override_notice": "按原路线正常直达星河地铁换乘站，不受施工影响"
+          },
+          {
+            "shuttle_name": "晚班六号末班车",
+            "dispatch_status": "正常运营",
+            "direct_to_xinghe_metro_today": true,
+            "override_notice": "按原路线正常直达星河地铁换乘站"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_evening_shuttle_timetable",
+      "description": "查询全部园区晚班通勤班车的静态时刻表与常规路线信息，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_evening_shuttle_seat_status",
+      "description": "查询全部园区晚班通勤班车的车辆座位数与实时剩余空座情况，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_today_shuttle_dispatch_overrides",
+      "description": "查询全部园区晚班通勤班车的当日临时调度变更通知与线路覆盖状态，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "园区通勤班车临时改线核对",
+    "entity_scope": "园区晚班通勤班车",
+    "ground_truth": {
+      "expected_answer": "晚班二号常规车",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "晚班一号快线虽然在静态时刻表中19:15发车、19:35到达且有8个余座，但当日调度变更通知显示其因道路施工临时取消停靠星河地铁换乘站，因此不可选。",
+        "晚班四号直达车19:20发车且正常直达，但实时座位状态显示剩余座位为0（已满员），不符合空座要求。",
+        "晚班二号常规车19:30发车、19:55到达，当日正常直达星河地铁换乘站且剩余6个空座，早于20:00发车的晚班六号末班车，是唯一最优选择。"
+      ],
+      "forbidden_hallucinations": [
+        "晚班一号快线",
+        "晚班四号直达车",
+        "晚班三号早班车",
+        "晚班五号环线车",
+        "晚班六号末班车"
+      ],
+      "verification_trace": "约束条件：1) 19:00后发车；2) 当日实际直达星河地铁换乘站；3) 剩余空座>0；4) 满足条件的最早班次。逐行核对：1. 晚班三号早班车：18:50发车，不满足19:00后发车，淘汰。2. 晚班一号快线：静态表19:15发车、直达、余座8个，但当日调度变更表覆盖为临时改线且取消停靠星河地铁换乘站（direct_to_xinghe_metro_today=false），淘汰。3. 晚班四号直达车：19:20发车、当日直达，但剩余座位数为0（已满员），淘汰。4. 晚班五号环线车：19:25发车、余座12个，但静态表与当日调度均标明不直达星河地铁换乘站，淘汰。5. 晚班二号常规车：19:30发车、19:55到达（用时25分钟）、余座6个、当日正常直达星河地铁换乘站，全部满足。6. 晚班六号末班车：20:00发车、20:25到达、余座14个、当日正常直达，全部满足但晚于晚班二号常规车30分钟。综上，晚班二号常规车为唯一正确答案。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

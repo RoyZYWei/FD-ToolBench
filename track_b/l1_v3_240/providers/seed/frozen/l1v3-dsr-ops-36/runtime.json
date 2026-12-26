@@ -1,0 +1,184 @@
+{
+  "id": "l1v3-dsr-ops-36",
+  "case_id": "l1v3-dsr-ops-36",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "zh-CN",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 110,
+  "delivery_deadline_ms": 110000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下各个柴油储油站点，找一个支持油罐车直充、符合国六低硫标准、扣除安全底油后还能让主机连续跑满十六小时，而且运距最近的站点，并简述理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/3ab2574b7c56eaae5afac81f89c9678ccc9467667c957b68f54a950d5f4ae7bb.wav",
+      "sha256": "1ae862f22852719790b83ae87757eede41b3e60f9632a5541ca1f3fb23eac818",
+      "sample_count": 226560,
+      "sample_rate": 16000,
+      "duration_ms": 14160.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 15160.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_diesel_storage_stations",
+      "name": "list_diesel_storage_stations",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "station_name": "滨海东区储油站",
+            "tanker_direct_fill": true,
+            "fuel_standard": "国六低硫",
+            "current_stock_liters": 6200,
+            "reserve_floor_liters": 2300,
+            "hourly_burn_liters": 260,
+            "distance_km": 4.2
+          },
+          {
+            "station_name": "青龙山应急油库",
+            "tanker_direct_fill": false,
+            "fuel_standard": "国六低硫",
+            "current_stock_liters": 4800,
+            "reserve_floor_liters": 800,
+            "hourly_burn_liters": 200,
+            "distance_km": 3.5
+          },
+          {
+            "station_name": "西港码头加油点",
+            "tanker_direct_fill": true,
+            "fuel_standard": "国五常规",
+            "current_stock_liters": 5100,
+            "reserve_floor_liters": 900,
+            "hourly_burn_liters": 210,
+            "distance_km": 5.0
+          },
+          {
+            "station_name": "高新南路备油站",
+            "tanker_direct_fill": true,
+            "fuel_standard": "国六低硫",
+            "current_stock_liters": 4100,
+            "reserve_floor_liters": 950,
+            "hourly_burn_liters": 200,
+            "distance_km": 6.4
+          },
+          {
+            "station_name": "北站物流储油点",
+            "tanker_direct_fill": true,
+            "fuel_standard": "国六低硫",
+            "current_stock_liters": 4550,
+            "reserve_floor_liters": 920,
+            "hourly_burn_liters": 220,
+            "distance_km": 7.8
+          },
+          {
+            "station_name": "红旗水库供油站",
+            "tanker_direct_fill": true,
+            "fuel_standard": "国六低硫",
+            "current_stock_liters": 5400,
+            "reserve_floor_liters": 1000,
+            "hourly_burn_liters": 220,
+            "distance_km": 11.5
+          },
+          {
+            "station_name": "空港保税油罐站",
+            "tanker_direct_fill": true,
+            "fuel_standard": "国六低硫",
+            "current_stock_liters": 5000,
+            "reserve_floor_liters": 1100,
+            "hourly_burn_liters": 240,
+            "distance_km": 9.6
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_diesel_storage_stations",
+      "description": "列出全部柴油储油站点的当前存油量、安全底油、预计每小时耗油量、油罐车直充支持、油品标准及运距台账。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "柴油发电机储油站续航核算",
+    "entity_scope": "柴油储油站点",
+    "ground_truth": {
+      "expected_answer": "北站物流储油点",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "北站物流储油点支持油罐车直充且为国六低硫柴油，扣除920升安全底油后净可用柴油3630升，按每小时220升耗油量可连续运行16.5小时（达标），运距7.8公里，是全部达标站点中最近的。",
+        "总存油量最高的滨海东区储油站（6200升）扣除2300升安全底油后净可用3900升，按每小时260升耗油量仅能运行15小时，未满16小时被淘汰。",
+        "高新南路备油站净可用3150升，续航15.75小时未达标；青龙山应急油库不支持油罐车直充；西港码头加油点为国五常规油品不达标；空港保税油罐站（9.6公里）与红旗水库供油站（11.5公里）虽达标但运距更远。"
+      ],
+      "forbidden_hallucinations": [
+        "推荐滨海东区储油站或错误地按总存油量6200升计算其续航超过16小时",
+        "推荐高新南路备油站并误算其净续航达到16小时",
+        "推荐不支持直充的青龙山应急油库或非国六低硫的西港码头加油点"
+      ],
+      "verification_trace": "逐条核验硬约束（支持油罐车直充、国六低硫、净续航=(当前存油量-安全底油)/每小时耗油量>=16小时）及运距排序：1. 滨海东区储油站：直充true、国六低硫，净油量=6200-2300=3900升，续航=3900/260=15.0小时（<16，淘汰）；2. 青龙山应急油库：直充false（淘汰）；3. 西港码头加油点：油品为国五常规（淘汰）；4. 高新南路备油站：直充true、国六低硫，净油量=4100-950=3150升，续航=3150/200=15.75小时（<16，淘汰）；5. 北站物流储油点：直充true、国六低硫，净油量=4550-920=3630升，续航=3630/220=16.5小时（达标），运距7.8公里；6. 红旗水库供油站：直充true、国六低硫，净油量=5400-1000=4400升，续航=4400/220=20.0小时（达标），运距11.5公里；7. 空港保税油罐站：直充true、国六低硫，净油量=5000-1100=3900升，续航=3900/240=16.25小时（达标），运距9.6公里。在全部达标站点（北站物流储油点7.8公里、空港保税油罐站9.6公里、红旗水库供油站11.5公里）中，运距最近的唯一最优解为北站物流储油点。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

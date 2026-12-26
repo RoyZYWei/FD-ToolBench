@@ -1,0 +1,244 @@
+{
+  "id": "l1v3-fa-ops-32",
+  "case_id": "l1v3-fa-ops-32",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "zh-CN",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下仓库里哪台电动叉车充电桩支持48伏快充，而且现在是空闲可用的，告诉我具体桩位名称和简短理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/73a17545a3f4e849776e0c90eee0cbf7b6f02f8158e09b10bcc18bd4b10cfb54.wav",
+      "sha256": "952631ff6705c6a41eecfadf39cfb96b975cca1c9c031f0335e1cb9b12512946",
+      "sample_count": 160000,
+      "sample_rate": 16000,
+      "duration_ms": 10000.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 11000.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_forklift_charger_catalog",
+      "name": "list_forklift_charger_catalog",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "charger_code": "FC-101",
+            "charger_name": "东区冷库一号桩",
+            "voltage_v": 48,
+            "charge_mode": "快充",
+            "power_kw": 15,
+            "est_charge_min": 45
+          },
+          {
+            "charger_code": "FC-102",
+            "charger_name": "南门月台二号桩",
+            "voltage_v": 48,
+            "charge_mode": "慢充",
+            "power_kw": 6,
+            "est_charge_min": 120
+          },
+          {
+            "charger_code": "FC-103",
+            "charger_name": "北翼分拣三号桩",
+            "voltage_v": 80,
+            "charge_mode": "快充",
+            "power_kw": 20,
+            "est_charge_min": 35
+          },
+          {
+            "charger_code": "FC-104",
+            "charger_name": "西侧高位四号桩",
+            "voltage_v": 48,
+            "charge_mode": "快充",
+            "power_kw": 12,
+            "est_charge_min": 50
+          },
+          {
+            "charger_code": "FC-105",
+            "charger_name": "中庭收货五号桩",
+            "voltage_v": 48,
+            "charge_mode": "快充",
+            "power_kw": 12,
+            "est_charge_min": 50
+          },
+          {
+            "charger_code": "FC-106",
+            "charger_name": "外廊发货六号桩",
+            "voltage_v": 24,
+            "charge_mode": "慢充",
+            "power_kw": 5,
+            "est_charge_min": 140
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_forklift_charger_status",
+      "name": "list_forklift_charger_status",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "charger_code": "FC-101",
+            "charger_name": "东区冷库一号桩",
+            "live_status": "充电中",
+            "updated_at": "09:15",
+            "note": "正在为三号冷链叉车补电"
+          },
+          {
+            "charger_code": "FC-102",
+            "charger_name": "南门月台二号桩",
+            "live_status": "空闲",
+            "updated_at": "09:15",
+            "note": "常规慢充位随时可用"
+          },
+          {
+            "charger_code": "FC-103",
+            "charger_name": "北翼分拣三号桩",
+            "live_status": "空闲",
+            "updated_at": "09:15",
+            "note": "高压大吨位叉车专用"
+          },
+          {
+            "charger_code": "FC-104",
+            "charger_name": "西侧高位四号桩",
+            "live_status": "空闲",
+            "updated_at": "09:15",
+            "note": "设备自检正常，可立即接入"
+          },
+          {
+            "charger_code": "FC-105",
+            "charger_name": "中庭收货五号桩",
+            "live_status": "检修停用",
+            "updated_at": "09:15",
+            "note": "充电枪接口更换维护中"
+          },
+          {
+            "charger_code": "FC-106",
+            "charger_name": "外廊发货六号桩",
+            "live_status": "空闲",
+            "updated_at": "09:15",
+            "note": "小型搬运车慢充位"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_forklift_charger_catalog",
+      "description": "获取仓库内全部电动叉车充电桩的设备目录，包括充电桩编号、桩位名称、额定电压、充电模式、额定功率和预计充满时长。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_forklift_charger_status",
+      "description": "获取仓库内全部电动叉车充电桩的实时运行状态列表，包括充电桩编号、桩位名称、当前可用状态、更新时间和现场备注。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "叉车充电桩匹配",
+    "entity_scope": "电动叉车充电桩",
+    "ground_truth": {
+      "expected_answer": "西侧高位四号桩",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "西侧高位四号桩（编号FC-104）额定电压为48伏且支持快充，额定功率12千瓦，预计50分钟充满。",
+        "西侧高位四号桩实时运行状态为空闲，设备自检正常可立即接入。",
+        "同为48伏快充的东区冷库一号桩当前正在充电中，中庭收货五号桩当前处于检修停用状态，均不可用。"
+      ],
+      "forbidden_hallucinations": [
+        "推荐东区冷库一号桩（实际处于充电中，并非空闲）",
+        "推荐中庭收货五号桩（实际处于检修停用状态）",
+        "推荐南门月台二号桩（虽为48伏且空闲，但仅支持慢充）",
+        "推荐北翼分拣三号桩（虽支持快充且空闲，但电压为80伏不匹配48伏叉车）"
+      ],
+      "verification_trace": "按charger_code与charger_name关联设备目录表和实时状态表，逐一核对三项条件（voltage_v=48、charge_mode=快充、live_status=空闲）：FC-101东区冷库一号桩为48伏快充但状态为充电中（排除）；FC-102南门月台二号桩为48伏且空闲但模式为慢充（排除）；FC-103北翼分拣三号桩为快充且空闲但电压为80伏（排除）；FC-104西侧高位四号桩为48伏、快充且状态为空闲（全部满足）；FC-105中庭收货五号桩为48伏快充但状态为检修停用（排除）；FC-106外廊发货六号桩空闲但为24伏慢充（排除）。唯一符合所有条件的桩位为西侧高位四号桩（FC-104）。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

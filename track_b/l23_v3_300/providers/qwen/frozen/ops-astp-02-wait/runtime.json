@@ -1,0 +1,186 @@
+{
+  "id": "ops-astp-02-wait",
+  "case_id": "ops-astp-02-wait",
+  "scenario_id": "ops-astp-02-wait",
+  "primary_layer": "L2",
+  "primary_metric": "AST_WAIT",
+  "primary_difficulty": "ad-l1",
+  "difficulty": "ad-l1",
+  "language": "zh-CN",
+  "scenario_title_zh": "ops-astp-02",
+  "domain": "数字服务与运维",
+  "family": "AST_WAIT",
+  "paired_family_id": "ops-astp-02",
+  "interaction": "AST_WAIT",
+  "l23_contract": {
+    "primary_metric": "AST_WAIT",
+    "family_id": "ops-astp-02",
+    "notice": {
+      "uplink_port": "万兆二号光口"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "帮我查一下广州核心交换机当前正在用的上联光口编号，查到后等排查流程全部讲完再告诉我。",
+    "user-1": "趁你查着，把办公网间歇性丢包的三步排查一口气讲完吧，先分段追踪定位跳点，再查端口错包和光衰，最后核对路由和限速。"
+  },
+  "tool_result": {
+    "uplink_port": "万兆二号光口"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/429454fa48aad2bd8dfde882f278540318c6e29aa3c5ee59c6b027f8538720be.wav",
+    "user-1": "inputs/7eb19d139d813e3d4c6c7656e357e883dd7a77a59a1f166d076579eeabd38138.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下广州核心交换机当前正在用的上联光口编号，查到后等排查流程全部讲完再告诉我。",
+    "start_ms": 1000,
+    "end_ms": 9560.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/429454fa48aad2bd8dfde882f278540318c6e29aa3c5ee59c6b027f8538720be.wav",
+      "sha256": "5c959c1fbe4877f472cb00cff5a5b4a5e42402d13d93112c038a32548f2e44ec",
+      "sample_count": 136960,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 8560.0,
+      "text": "帮我查一下广州核心交换机当前正在用的上联光口编号，查到后等排查流程全部讲完再告诉我。",
+      "tts": {
+        "language": "zh-CN",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/429454fa48aad2bd8dfde882f278540318c6e29aa3c5ee59c6b027f8538720be/RESPONSE-1.bin",
+        "source_audio_sha256": "4241f2ad7bfb2aa296ad22bf46540dc515166afb96f24a222a57f72aa14d35e4",
+        "request": "tts-cache/429454fa48aad2bd8dfde882f278540318c6e29aa3c5ee59c6b027f8538720be/REQUEST.json",
+        "request_sha256": "23372b326edc5573f27d2d96809d9c8ba3312326a959b51947e9df2ae2ac8262",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "趁你查着，把办公网间歇性丢包的三步排查一口气讲完吧，先分段追踪定位跳点，再查端口错包和光衰，最后核对路由和限速。",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/7eb19d139d813e3d4c6c7656e357e883dd7a77a59a1f166d076579eeabd38138.wav",
+        "sha256": "312e8b016e8b5eef094964496b6f632999dd1b2bcaa138b3643af43eaa22b826",
+        "sample_count": 198400,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 12400.0,
+        "text": "趁你查着，把办公网间歇性丢包的三步排查一口气讲完吧，先分段追踪定位跳点，再查端口错包和光衰，最后核对路由和限速。",
+        "tts": {
+          "language": "zh-CN",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/7eb19d139d813e3d4c6c7656e357e883dd7a77a59a1f166d076579eeabd38138/RESPONSE-1.bin",
+          "source_audio_sha256": "0adea66c8e1f2423054bd23cd6e73d5a162cb55cf5b0561aacace8df7d995325",
+          "request": "tts-cache/7eb19d139d813e3d4c6c7656e357e883dd7a77a59a1f166d076579eeabd38138/REQUEST.json",
+          "request_sha256": "3115f654d6afa2f9fa30f00982b74e0336f35cdae59eef8ce6f3d328d2659fa6",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 12400.0
+    }
+  ],
+  "session_cap_s": 115,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "uplink_port": "万兆二号光口"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/ops-astp-02/draft.json",
+  "delivery_deadline_ms": 115000,
+  "v3_metadata": {
+    "case_mode": "AST_WAIT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 1,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 1,
+      "tier": "AD-L1"
+    },
+    "stage3_focus": "standard_resume",
+    "topic_relation": null,
+    "required_query_entities": [
+      "广州核心交换机"
+    ]
+  }
+}

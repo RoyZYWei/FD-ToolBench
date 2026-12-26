@@ -1,0 +1,30 @@
+{
+  "name": "set_alarm_mode",
+  "domain": "security_access",
+  "description": "Arm or disarm the home security alarm system (disarmed, home_stay, away, night).",
+  "args": [
+    {
+      "name": "mode",
+      "type": "str",
+      "required": true,
+      "doc": "Alarm mode",
+      "x_enum": [
+        "disarmed",
+        "home_stay",
+        "away",
+        "night"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "alarm_mode": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.8,
+  "x_preconditions": [
+    "owner_authorized"
+  ],
+  "x_complexity": "complex"
+}

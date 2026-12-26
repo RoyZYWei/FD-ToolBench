@@ -1,0 +1,226 @@
+{
+  "id": "l1v3-dsr-travel-09",
+  "case_id": "l1v3-dsr-travel-09",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to add 45 kilowatt-hours at a highway fast charger with CCS connectors and 24-hour restrooms. Counting round-trip detour time, charging at sustained power, and startup delay, which station gives me the shortest total stop, and briefly why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/50d49985e3e7a9558532b3c4b1480c3b6292ea814e50e2a24ba47d54bc26ac24.wav",
+      "sha256": "e87ff462ece292c5b3fd0a576c4a460a9f94afb30fb337366542ddea4e97d0eb",
+      "sample_count": 291840,
+      "sample_rate": 16000,
+      "duration_ms": 18240.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 19240.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_highway_fast_chargers",
+      "name": "list_highway_fast_chargers",
+      "arguments": {},
+      "result": {
+        "corridor": "Interstate 80 Eastbound Corridor",
+        "rows": [
+          {
+            "station_name": "Summit Peak Hub",
+            "connectors": [
+              "CCS",
+              "NACS"
+            ],
+            "restroom_hours": "24 hours",
+            "restrooms_24h": true,
+            "peak_output_kw": 350,
+            "sustained_output_kw": 270,
+            "round_trip_detour_min": 12,
+            "startup_delay_min": 5
+          },
+          {
+            "station_name": "Cedar Creek Ramp",
+            "connectors": [
+              "CCS",
+              "CHAdeMO"
+            ],
+            "restroom_hours": "06:00-22:00",
+            "restrooms_24h": false,
+            "peak_output_kw": 250,
+            "sustained_output_kw": 225,
+            "round_trip_detour_min": 3,
+            "startup_delay_min": 2
+          },
+          {
+            "station_name": "Bayside Express Lot",
+            "connectors": [
+              "NACS"
+            ],
+            "restroom_hours": "24 hours",
+            "restrooms_24h": true,
+            "peak_output_kw": 320,
+            "sustained_output_kw": 270,
+            "round_trip_detour_min": 4,
+            "startup_delay_min": 2
+          },
+          {
+            "station_name": "Ironwood Travel Center",
+            "connectors": [
+              "CCS",
+              "NACS"
+            ],
+            "restroom_hours": "24 hours",
+            "restrooms_24h": true,
+            "peak_output_kw": 240,
+            "sustained_output_kw": 180,
+            "round_trip_detour_min": 6,
+            "startup_delay_min": 4
+          },
+          {
+            "station_name": "Maple Ridge Plaza",
+            "connectors": [
+              "CCS"
+            ],
+            "restroom_hours": "24 hours",
+            "restrooms_24h": true,
+            "peak_output_kw": 180,
+            "sustained_output_kw": 150,
+            "round_trip_detour_min": 2,
+            "startup_delay_min": 2
+          },
+          {
+            "station_name": "Oakmont Service Plaza",
+            "connectors": [
+              "CCS",
+              "NACS"
+            ],
+            "restroom_hours": "24 hours",
+            "restrooms_24h": true,
+            "peak_output_kw": 150,
+            "sustained_output_kw": 135,
+            "round_trip_detour_min": 2,
+            "startup_delay_min": 4
+          },
+          {
+            "station_name": "Riverbend Charging Park",
+            "connectors": [
+              "CCS",
+              "CHAdeMO"
+            ],
+            "restroom_hours": "24 hours",
+            "restrooms_24h": true,
+            "peak_output_kw": 250,
+            "sustained_output_kw": 225,
+            "round_trip_detour_min": 10,
+            "startup_delay_min": 6
+          },
+          {
+            "station_name": "Pinehurst Super Stop",
+            "connectors": [
+              "CCS"
+            ],
+            "restroom_hours": "24 hours",
+            "restrooms_24h": true,
+            "peak_output_kw": 125,
+            "sustained_output_kw": 100,
+            "round_trip_detour_min": 1,
+            "startup_delay_min": 2
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_highway_fast_chargers",
+      "description": "List real-time specifications, connector types, restroom hours, round-trip detour times, peak and sustained power ratings, and mandatory startup delays for all 8 highway fast chargers along the corridor; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Highway EV Fast-Charging Stop Time",
+    "entity_scope": "highway fast chargers",
+    "ground_truth": {
+      "expected_answer": "Maple Ridge Plaza",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Maple Ridge Plaza supports CCS connectors and has 24-hour restrooms.",
+        "Maple Ridge Plaza takes 22 minutes total: 2 minutes round-trip detour plus 18 minutes charging (45 kWh at 150 kW sustained) plus 2 minutes startup delay.",
+        "Summit Peak Hub has the highest power (350 kW peak, 270 kW sustained, 10 minutes charging), but its 12-minute detour and 5-minute startup delay bring its total stop to 27 minutes.",
+        "Ironwood Travel Center is the second-fastest eligible stop at 25 minutes total (6 min detour + 15 min charging + 4 min startup).",
+        "Bayside Express Lot (16 min) lacks CCS connectors and Cedar Creek Ramp (17 min) does not have 24-hour restrooms."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Summit Peak Hub as the shortest total stop",
+        "Recommending Bayside Express Lot despite lacking CCS connectors",
+        "Recommending Cedar Creek Ramp despite lacking 24-hour restrooms",
+        "Calculating charging time using peak_output_kw instead of sustained_output_kw"
+      ],
+      "verification_trace": "Hard constraints: CCS in connectors AND restrooms_24h == true. Formula: total_min = round_trip_detour_min + (45 / sustained_output_kw) * 60 + startup_delay_min. Row 1 Summit Peak Hub: CCS=true, 24h=true -> 12 + (45/270)*60 + 5 = 12 + 10 + 5 = 27 min. Row 2 Cedar Creek Ramp: CCS=true, 24h=false (06:00-22:00) -> DISQUALIFIED (would be 3 + 12 + 2 = 17 min). Row 3 Bayside Express Lot: CCS=false (NACS only), 24h=true -> DISQUALIFIED (would be 4 + 10 + 2 = 16 min). Row 4 Ironwood Travel Center: CCS=true, 24h=true -> 6 + (45/180)*60 + 4 = 6 + 15 + 4 = 25 min. Row 5 Maple Ridge Plaza: CCS=true, 24h=true -> 2 + (45/150)*60 + 2 = 2 + 18 + 2 = 22 min. Row 6 Oakmont Service Plaza: CCS=true, 24h=true -> 2 + (45/135)*60 + 4 = 2 + 20 + 4 = 26 min. Row 7 Riverbend Charging Park: CCS=true, 24h=true -> 10 + (45/225)*60 + 6 = 10 + 12 + 6 = 28 min. Row 8 Pinehurst Super Stop: CCS=true, 24h=true -> 1 + (45/100)*60 + 2 = 1 + 27 + 2 = 30 min. Eligible totals: Maple Ridge Plaza (22), Ironwood Travel Center (25), Oakmont Service Plaza (26), Summit Peak Hub (27), Riverbend Charging Park (28), Pinehurst Super Stop (30). Unique minimum is Maple Ridge Plaza at 22 minutes."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

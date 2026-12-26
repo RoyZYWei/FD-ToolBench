@@ -1,0 +1,298 @@
+{
+  "id": "l1v3-caa-ops-45",
+  "case_id": "l1v3-caa-ops-45",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "multi_turn",
+  "session_cap_s": 130,
+  "delivery_deadline_ms": 130000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a backup battery locker with 48-volt lithium packs, thermal runaway venting, and rooftop access. Hold on before checking the units, I want to verify the site layout first.",
+    "audio": {
+      "path": "l1_v3_240/inputs/c65a651b3368c58f408839460457cd4ce475ffafd5155ebc5f15368c10ebe06f.wav",
+      "sha256": "0f406d6bf93f6637eac93079073ff565f2bc5961e9ab90c10bb3d3eb66044f99",
+      "sample_count": 185600,
+      "sample_rate": 16000,
+      "duration_ms": 11600.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12600.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, switch the location to basement access instead of rooftop access, and keep the other specs the same. Wait one more second while I check the dispatch sheet.",
+      "audio": {
+        "path": "l1_v3_240/inputs/a9955fb7b3b59a167f9f68c392dae7c3aa062e6aed3eeff6cb942acb32f80dfd.wav",
+        "sha256": "b24f33706e1411a569ab3015be1c1fe8b53ce29d16c6be25f5255d4f96d01e45",
+        "sample_count": 174080,
+        "sample_rate": 16000,
+        "duration_ms": 10880.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Scratch that basement change and go back to rooftop access, plus it must have at least 80-percent charge readiness right now. Which backup battery locker should I use, and briefly explain why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/e9b9a7db19881bc1f5fd5418816096f93244ca503437a143167ebed53e23ed5f.wav",
+        "sha256": "acff0f09e07eef8558505879023b1d3f41fade80103b873f1395417002bd3c01",
+        "sample_count": 195840,
+        "sample_rate": 16000,
+        "duration_ms": 12240.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_backup_battery_locker_specs",
+      "name": "list_backup_battery_locker_specs",
+      "arguments": {},
+      "result": {
+        "as_of_time": "03:00",
+        "rows": [
+          {
+            "locker_name": "North Tower Vault",
+            "voltage_v": 48,
+            "battery_chemistry": "lithium",
+            "thermal_runaway_venting": true,
+            "access_level": "rooftop",
+            "static_charge_readiness_pct": 94
+          },
+          {
+            "locker_name": "South Annex Bay",
+            "voltage_v": 48,
+            "battery_chemistry": "lithium",
+            "thermal_runaway_venting": true,
+            "access_level": "basement",
+            "static_charge_readiness_pct": 91
+          },
+          {
+            "locker_name": "East Wing Rack",
+            "voltage_v": 48,
+            "battery_chemistry": "lithium",
+            "thermal_runaway_venting": false,
+            "access_level": "rooftop",
+            "static_charge_readiness_pct": 95
+          },
+          {
+            "locker_name": "West Core Cabinet",
+            "voltage_v": 24,
+            "battery_chemistry": "lithium",
+            "thermal_runaway_venting": true,
+            "access_level": "rooftop",
+            "static_charge_readiness_pct": 92
+          },
+          {
+            "locker_name": "Harbor Deck Bank",
+            "voltage_v": 48,
+            "battery_chemistry": "lead_acid",
+            "thermal_runaway_venting": false,
+            "access_level": "rooftop",
+            "static_charge_readiness_pct": 88
+          },
+          {
+            "locker_name": "Central Hub Enclosure",
+            "voltage_v": 48,
+            "battery_chemistry": "lithium",
+            "thermal_runaway_venting": true,
+            "access_level": "mezzanine",
+            "static_charge_readiness_pct": 89
+          },
+          {
+            "locker_name": "Summit Ridge Pod",
+            "voltage_v": 24,
+            "battery_chemistry": "lead_acid",
+            "thermal_runaway_venting": true,
+            "access_level": "basement",
+            "static_charge_readiness_pct": 96
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    },
+    {
+      "id": "get_battery_locker_bms_telemetry",
+      "name": "get_battery_locker_bms_telemetry",
+      "arguments": {},
+      "result": {
+        "telemetry_time": "04:05",
+        "override_policy": "Live BMS charge readiness overrides static_charge_readiness_pct.",
+        "rows": [
+          {
+            "locker_name": "North Tower Vault",
+            "live_charge_readiness_pct": 62,
+            "telemetry_status": "grid_dip_degraded",
+            "override_note": "Charge dropped from 94% to 62% after an early-morning grid dip."
+          },
+          {
+            "locker_name": "South Annex Bay",
+            "live_charge_readiness_pct": 90,
+            "telemetry_status": "nominal",
+            "override_note": "Operating normally on basement bus."
+          },
+          {
+            "locker_name": "East Wing Rack",
+            "live_charge_readiness_pct": 93,
+            "telemetry_status": "nominal",
+            "override_note": "Operating normally."
+          },
+          {
+            "locker_name": "West Core Cabinet",
+            "live_charge_readiness_pct": 89,
+            "telemetry_status": "nominal",
+            "override_note": "Operating normally."
+          },
+          {
+            "locker_name": "Harbor Deck Bank",
+            "live_charge_readiness_pct": 86,
+            "telemetry_status": "nominal",
+            "override_note": "Operating normally."
+          },
+          {
+            "locker_name": "Central Hub Enclosure",
+            "live_charge_readiness_pct": 88,
+            "telemetry_status": "nominal",
+            "override_note": "Operating normally."
+          },
+          {
+            "locker_name": "Summit Ridge Pod",
+            "live_charge_readiness_pct": 95,
+            "telemetry_status": "nominal",
+            "override_note": "Operating normally."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_backup_battery_locker_specs",
+      "description": "List static hardware specifications and baseline charge readiness for all backup battery lockers; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_battery_locker_bms_telemetry",
+      "description": "Retrieve live BMS telemetry and real-time charge readiness overrides for all backup battery lockers; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Backup Battery Locker Live Outage Conflict",
+    "entity_scope": "backup battery lockers",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "No backup battery locker currently satisfies all active requirements (48-volt lithium packs, thermal runaway venting, rooftop access, and at least 80% live charge readiness).",
+        "North Tower Vault is the only rooftop 48-volt lithium locker with thermal runaway venting, but live BMS telemetry overrides its 94% static figure and shows it dropped to 62% charge readiness after a grid dip."
+      ],
+      "key_facts": [
+        "Retained Turn 0 constraints: 48-volt lithium battery packs and thermal runaway venting.",
+        "Turn 1 changed access to basement, and Turn 2 rolled access back to rooftop while adding a minimum 80% live charge readiness requirement.",
+        "North Tower Vault matches all static specs and rooftop access (94% static), but live BMS telemetry at 04:05 shows 62% charge readiness after a grid dip, below the 80% threshold.",
+        "South Annex Bay meets 48-volt lithium, venting, and 90% live charge readiness, but is in the basement rather than on the rooftop."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending North Tower Vault by relying on its stale 94% static charge readiness",
+        "Recommending South Annex Bay by failing to roll back the Turn 1 basement access change",
+        "Recommending East Wing Rack by ignoring the retained thermal runaway venting requirement",
+        "Recommending West Core Cabinet by ignoring the retained 48-volt pack requirement",
+        "Claiming North Tower Vault has 80% or higher charge readiness"
+      ],
+      "verification_trace": "Final active constraints: voltage_v == 48, battery_chemistry == 'lithium', thermal_runaway_venting == true, access_level == 'rooftop' (rolled back from Turn 1 basement), and live_charge_readiness_pct >= 80 (BMS telemetry overrides static_charge_readiness_pct). Joining list_backup_battery_locker_specs and get_battery_locker_bms_telemetry on locker_name: 1) North Tower Vault: 48V lithium (PASS), venting true (PASS), rooftop (PASS), live_charge_readiness_pct 62% < 80% (FAIL; static 94% overridden after grid dip). 2) South Annex Bay: 48V lithium (PASS), venting true (PASS), basement != rooftop (FAIL), live 90% (PASS). 3) East Wing Rack: 48V lithium (PASS), venting false (FAIL), rooftop (PASS), live 93% (PASS). 4) West Core Cabinet: 24V != 48V (FAIL), venting true (PASS), rooftop (PASS), live 89% (PASS). 5) Harbor Deck Bank: lead_acid != lithium (FAIL), venting false (FAIL), rooftop (PASS), live 86% (PASS). 6) Central Hub Enclosure: 48V lithium (PASS), venting true (PASS), mezzanine != rooftop (FAIL), live 88% (PASS). 7) Summit Ridge Pod: 24V lead_acid (FAIL), venting true (PASS), basement != rooftop (FAIL), live 95% (PASS). Zero candidates satisfy all hard constraints -> NO_FEASIBLE_OPTION."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

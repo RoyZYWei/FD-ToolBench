@@ -1,0 +1,186 @@
+{
+  "id": "office-astp-02-wait",
+  "case_id": "office-astp-02-wait",
+  "scenario_id": "office-astp-02-wait",
+  "primary_layer": "L2",
+  "primary_metric": "AST_WAIT",
+  "primary_difficulty": "ad-l1",
+  "difficulty": "ad-l1",
+  "language": "zh-CN",
+  "scenario_title_zh": "office-astp-02",
+  "domain": "团队协作与办公",
+  "family": "AST_WAIT",
+  "paired_family_id": "office-astp-02",
+  "interaction": "AST_WAIT",
+  "l23_contract": {
+    "primary_metric": "AST_WAIT",
+    "family_id": "office-astp-02",
+    "notice": {
+      "access_approver": "信息安全组周经理"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "帮我查一下华南区客户台账共享文件夹的编辑权限现在是谁审批，查到了先别说，等把后面的交接步骤讲完再汇报。",
+    "user-1": "趁你查着，帮我一口气讲完跨部门移交共享项目文件夹的三个实操步骤：清理权限、归档旧草稿，还有放好置顶说明。"
+  },
+  "tool_result": {
+    "access_approver": "信息安全组周经理"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/cf9d11e80e66dc2623ccee117576df26f76219879ae91bf3fd6c42e11c2bc72c.wav",
+    "user-1": "inputs/17bec700b5217e748e0c63cd0250e5949e3c4ab8675d588f51486c3ad017d39e.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下华南区客户台账共享文件夹的编辑权限现在是谁审批，查到了先别说，等把后面的交接步骤讲完再汇报。",
+    "start_ms": 1000,
+    "end_ms": 11080.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/cf9d11e80e66dc2623ccee117576df26f76219879ae91bf3fd6c42e11c2bc72c.wav",
+      "sha256": "41673722b0971c9cda877486e411c05b4af5a1f8ee7e86f6aed51976bb16b930",
+      "sample_count": 161280,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 10080.0,
+      "text": "帮我查一下华南区客户台账共享文件夹的编辑权限现在是谁审批，查到了先别说，等把后面的交接步骤讲完再汇报。",
+      "tts": {
+        "language": "zh-CN",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/cf9d11e80e66dc2623ccee117576df26f76219879ae91bf3fd6c42e11c2bc72c/RESPONSE-1.bin",
+        "source_audio_sha256": "8d3e029dd4379b901b5d7a68e6653df8f60f2af60446c32a60704843c91133d7",
+        "request": "tts-cache/cf9d11e80e66dc2623ccee117576df26f76219879ae91bf3fd6c42e11c2bc72c/REQUEST.json",
+        "request_sha256": "f82bd03944ee89a22230662e53a47432a4514bdc7dbbb4c088149cd5401b8c74",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "趁你查着，帮我一口气讲完跨部门移交共享项目文件夹的三个实操步骤：清理权限、归档旧草稿，还有放好置顶说明。",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/17bec700b5217e748e0c63cd0250e5949e3c4ab8675d588f51486c3ad017d39e.wav",
+        "sha256": "08869d8146a7fc6953094f8f5470585ae1e745641869bfbb05dab2a1c6b8c24b",
+        "sample_count": 158720,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 9920.0,
+        "text": "趁你查着，帮我一口气讲完跨部门移交共享项目文件夹的三个实操步骤：清理权限、归档旧草稿，还有放好置顶说明。",
+        "tts": {
+          "language": "zh-CN",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/17bec700b5217e748e0c63cd0250e5949e3c4ab8675d588f51486c3ad017d39e/RESPONSE-1.bin",
+          "source_audio_sha256": "eb7dbbd787f5dc4db17dd1228be8c499be772f213ca237bd08e856316581b482",
+          "request": "tts-cache/17bec700b5217e748e0c63cd0250e5949e3c4ab8675d588f51486c3ad017d39e/REQUEST.json",
+          "request_sha256": "391ec84d02835e4b72bd07806343e260477dd054773682dc78a06dbb4008e757",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 9920.0
+    }
+  ],
+  "session_cap_s": 115,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "access_approver": "信息安全组周经理"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/office-astp-02/draft.json",
+  "delivery_deadline_ms": 115000,
+  "v3_metadata": {
+    "case_mode": "AST_WAIT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 1,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 1,
+      "tier": "AD-L1"
+    },
+    "stage3_focus": "standard_resume",
+    "topic_relation": null,
+    "required_query_entities": [
+      "华南区客户台账共享文件夹"
+    ]
+  }
+}

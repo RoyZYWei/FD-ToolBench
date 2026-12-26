@@ -1,0 +1,45 @@
+{
+  "name": "file_insurance_claim",
+  "domain": "billing_claims",
+  "description": "Submit a device protection/insurance claim for repair or replacement (charges applicable deductible).",
+  "args": [
+    {
+      "name": "device_id",
+      "type": "str",
+      "required": true,
+      "doc": "Device ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "damage_type",
+      "type": "str",
+      "required": true,
+      "doc": "Damage type",
+      "x_enum": [
+        "hardware_defect",
+        "accidental_drop",
+        "liquid_damage",
+        "theft"
+      ]
+    },
+    {
+      "name": "incident_date",
+      "type": "str",
+      "required": true,
+      "doc": "Date of incident",
+      "x_norm": "date"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "claim_id": "str",
+    "deductible": "float"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.4,
+  "x_preconditions": [
+    "warranty_or_accidental_covered"
+  ],
+  "x_complexity": "complex"
+}

@@ -1,0 +1,169 @@
+{
+  "id": "l1v3-dsr-travel-04",
+  "case_id": "l1v3-dsr-travel-04",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I'm planning an afternoon visit to the art museum and need a timed-entry slot that includes special exhibition access, offers an English audio guide, and has at least two tickets left. Among the options that fit, which has the earliest entry time, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/c9735ff7ce3b25522b60a2aecf76ee90144296e0950d6aab0fbba32578a43946.wav",
+      "sha256": "1041265191c7c6a967eb19d17e89c5f0f6dc91adc3d68aada532aae9abe93f4c",
+      "sample_count": 286720,
+      "sample_rate": 16000,
+      "duration_ms": 17920.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 18920.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_museum_entry_slots",
+      "name": "list_museum_entry_slots",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "slot_name": "North Wing Pass",
+            "entry_time": "13:00",
+            "includes_special_exhibition": false,
+            "english_audio_guide": true,
+            "tickets_remaining": 6,
+            "price_usd": 22
+          },
+          {
+            "slot_name": "Courtyard Gallery Entry",
+            "entry_time": "13:15",
+            "includes_special_exhibition": true,
+            "english_audio_guide": true,
+            "tickets_remaining": 1,
+            "price_usd": 28
+          },
+          {
+            "slot_name": "Sculpture Hall Pass",
+            "entry_time": "13:30",
+            "includes_special_exhibition": true,
+            "english_audio_guide": false,
+            "tickets_remaining": 5,
+            "price_usd": 30
+          },
+          {
+            "slot_name": "River Terrace Entry",
+            "entry_time": "14:00",
+            "includes_special_exhibition": true,
+            "english_audio_guide": true,
+            "tickets_remaining": 3,
+            "price_usd": 36
+          },
+          {
+            "slot_name": "Atrium Pavilion Pass",
+            "entry_time": "14:30",
+            "includes_special_exhibition": true,
+            "english_audio_guide": true,
+            "tickets_remaining": 8,
+            "price_usd": 32
+          },
+          {
+            "slot_name": "East Rotunda Entry",
+            "entry_time": "15:00",
+            "includes_special_exhibition": false,
+            "english_audio_guide": true,
+            "tickets_remaining": 4,
+            "price_usd": 24
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_museum_entry_slots",
+      "description": "List real-time afternoon timed-entry availability records for all art museum entry slots, including entry time, special exhibition inclusion, English audio guide availability, remaining tickets, and ticket price; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Museum Timed-Entry Ticket Slot Lookup",
+    "entity_scope": "art museum entry slots",
+    "ground_truth": {
+      "expected_answer": "River Terrace Entry",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "River Terrace Entry is at 14:00, includes special exhibition access, offers an English audio guide, and has 3 tickets remaining.",
+        "Earlier slots fail hard constraints: North Wing Pass (13:00) omits special exhibition access, Courtyard Gallery Entry (13:15) only has 1 ticket remaining, and Sculpture Hall Pass (13:30) does not offer an English audio guide.",
+        "Atrium Pavilion Pass (14:30) also meets all three constraints and is cheaper ($32 vs $36), but River Terrace Entry wins the earliest entry time tie-breaker (14:00 vs 14:30)."
+      ],
+      "forbidden_hallucinations": [
+        "North Wing Pass",
+        "Courtyard Gallery Entry",
+        "Sculpture Hall Pass",
+        "Atrium Pavilion Pass"
+      ],
+      "verification_trace": "Hard constraints: includes_special_exhibition == true, english_audio_guide == true, tickets_remaining >= 2. Tie-breaker: earliest entry_time. Row 1 (North Wing Pass, 13:00): fails includes_special_exhibition (false). Row 2 (Courtyard Gallery Entry, 13:15): fails tickets_remaining (1 < 2). Row 3 (Sculpture Hall Pass, 13:30): fails english_audio_guide (false). Row 4 (River Terrace Entry, 14:00): passes all (true, true, 3 >= 2). Row 5 (Atrium Pavilion Pass, 14:30): passes all (true, true, 8 >= 2). Row 6 (East Rotunda Entry, 15:00): fails includes_special_exhibition (false). Comparing qualifying rows by earliest entry_time: 14:00 (River Terrace Entry) < 14:30 (Atrium Pavilion Pass). Unique winner: River Terrace Entry."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

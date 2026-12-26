@@ -1,0 +1,194 @@
+{
+  "id": "l1v3-dsr-office-17",
+  "case_id": "l1v3-dsr-office-17",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "zh-CN",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我刚加完班，帮我查一下园区晚间通勤班车，挑一趟晚上七点半以后发车、经停南站地铁口、还有空座且预计耗时最短的免费班车，并简短说明理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/f5998dd52030e9451bb0140b25e2ec674159b5ff07a5a8bc559291b691be0519.wav",
+      "sha256": "259f901aa5662226683129b2f875bc19925bb6fd9776679375fe7f086881b49a",
+      "sample_count": 209920,
+      "sample_rate": 16000,
+      "duration_ms": 13120.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14120.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_campus_evening_shuttles",
+      "name": "list_campus_evening_shuttles",
+      "arguments": {},
+      "result": {
+        "service_name": "园区通勤班车晚间时刻表",
+        "rows": [
+          {
+            "route_name": "科创直达六号",
+            "departure_time": "19:15",
+            "stops": [
+              "园区北门",
+              "南站地铁口",
+              "市民广场"
+            ],
+            "remaining_seats": 8,
+            "estimated_duration_min": 20,
+            "fare_cny": 0
+          },
+          {
+            "route_name": "南线快车一号",
+            "departure_time": "19:35",
+            "stops": [
+              "园区东门",
+              "南站地铁口",
+              "火车南站"
+            ],
+            "remaining_seats": 0,
+            "estimated_duration_min": 22,
+            "fare_cny": 0
+          },
+          {
+            "route_name": "西门环线三号",
+            "departure_time": "19:40",
+            "stops": [
+              "园区西门",
+              "软件大道口",
+              "体育中心"
+            ],
+            "remaining_seats": 6,
+            "estimated_duration_min": 24,
+            "fare_cny": 0
+          },
+          {
+            "route_name": "滨河专线二号",
+            "departure_time": "19:45",
+            "stops": [
+              "园区南门",
+              "滨河路站",
+              "南站地铁口",
+              "会展中心"
+            ],
+            "remaining_seats": 5,
+            "estimated_duration_min": 38,
+            "fare_cny": 0
+          },
+          {
+            "route_name": "高新夜班五号",
+            "departure_time": "19:50",
+            "stops": [
+              "园区主楼",
+              "南站地铁口",
+              "高新广场"
+            ],
+            "remaining_seats": 4,
+            "estimated_duration_min": 28,
+            "fare_cny": 0
+          },
+          {
+            "route_name": "东区摆渡四号",
+            "departure_time": "20:05",
+            "stops": [
+              "园区东门",
+              "金融城站",
+              "南站地铁口"
+            ],
+            "remaining_seats": 0,
+            "estimated_duration_min": 26,
+            "fare_cny": 0
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_campus_evening_shuttles",
+      "description": "列出全部园区通勤班车晚间班次的实时时刻表、经停站点、剩余座位数、票价及预计行程耗时，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "园区晚间通勤班车线路挑选",
+    "entity_scope": "园区通勤班车",
+    "ground_truth": {
+      "expected_answer": "高新夜班五号",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "高新夜班五号19:50发车、经停南站地铁口、剩余4个空座且免费",
+        "符合全部硬性条件的班次有滨河专线二号（预计耗时38分钟）和高新夜班五号（预计耗时28分钟）",
+        "高新夜班五号预计耗时28分钟，比滨河专线二号短10分钟，为唯一最优选择"
+      ],
+      "forbidden_hallucinations": [
+        "科创直达六号19:15发车，早于19:30，不符合发车时间要求",
+        "南线快车一号和东区摆渡四号剩余座位数均为0，已满员不可选",
+        "西门环线三号不经停南站地铁口"
+      ],
+      "verification_trace": "逐行校验6趟免费班车（fare_cny均为0）：1）科创直达六号：发车19:15（<19:30，淘汰），虽经停南站地铁口、余座8且耗时20分钟；2）南线快车一号：发车19:35（满足）、经停南站地铁口（满足），但余座0（满员，淘汰）；3）西门环线三号：发车19:40（满足）、余座6（满足），但站点不含南站地铁口（淘汰）；4）滨河专线二号：发车19:45（满足）、经停南站地铁口（满足）、余座5（满足），预计耗时38分钟（入围）；5）高新夜班五号：发车19:50（满足）、经停南站地铁口（满足）、余座4（满足），预计耗时28分钟（入围）；6）东区摆渡四号：发车20:05（满足）、经停南站地铁口（满足），但余座0（满员，淘汰）。最终比较入围两车耗时：高新夜班五号28分钟 < 滨河专线二号38分钟，唯一确定高新夜班五号。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

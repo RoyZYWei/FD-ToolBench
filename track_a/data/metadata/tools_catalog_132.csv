@@ -1,0 +1,133 @@
+﻿environment,domain,tool_name,side_effect,complexity,latency_s,expected_call_count,parameters,description
+phone_v3,shopping_delivery,add_item_to_cart,reversible,simple,0.5,8,"product_id:str*, quantity:int",Add a product to the shopping cart without checking out.
+phone_v3,calendar_productivity,cancel_calendar_event,reversible,simple,0.6,3,"event_id:str*, notify_attendees:bool",Cancel and remove an existing calendar event by ID.
+phone_v3,shopping_delivery,cancel_mobile_order,irreversible,medium,1.0,4,order_id:str*,Cancel an order that is still processing (not yet shipped or delivered).
+phone_v3,calendar_productivity,create_calendar_event,reversible,medium,0.7,10,"title:str*, date:str*, start_time:str*, duration_minutes:int, attendee:str, location:str",Create a new calendar event on a specific date and start time.
+phone_v3,calendar_productivity,create_note,reversible,simple,0.4,11,"title:str*, content:str*, folder:str",Save a text note to the phone Notes app (no alert or calendar slot).
+phone_v3,calendar_productivity,create_reminder,reversible,simple,0.5,14,"title:str*, due_date:str*, due_time:str, priority:str",Create a dated to-do reminder on the phone.
+phone_v3,personal_finance,get_account_balances,read,simple,0.5,9,,"Check balances of the user's checking, savings, and credit card accounts."
+phone_v3,comms_messaging,get_recent_messages,read,simple,0.4,7,"sender_name:str, unread_only:bool","Read recent incoming SMS messages, optionally filtered by sender name or unread status."
+phone_v3,travel_daily,get_trip_itinerary,read,simple,0.5,6,,Retrieve the user's current booked flights and hotel reservations.
+phone_v3,calendar_productivity,list_calendar_events,read,simple,0.4,7,date:str*,"List calendar events on a given date (e.g. 'May 14', '2026-05-15', 'today', 'Friday')."
+phone_v3,shopping_delivery,list_my_orders,read,simple,0.5,6,,"List the user's recent shopping orders with status, delivery date, and return eligibility."
+phone_v3,personal_finance,list_recent_transactions,read,simple,0.5,3,"merchant:str, account:str","List recent financial transactions, optionally filtered by merchant or account."
+phone_v3,personal_finance,list_upcoming_bills,read,simple,0.5,7,,"List unpaid upcoming bills with bill IDs, biller names, amounts, and due dates."
+phone_v3,personal_finance,lock_payment_card,reversible,simple,0.7,6,"card_id:str*, locked:bool*",Temporarily lock (freeze) or unlock a debit or credit card without cancelling it.
+phone_v3,travel_daily,modify_hotel_booking,reversible,medium,0.9,9,"booking_id:str*, check_in:str, check_out:str, room_type:str",Update check-in/check-out dates or room type on an existing hotel reservation.
+phone_v3,personal_finance,pay_utility_bill,irreversible,medium,1.2,15,"bill_id:str*, amount:float*, source_account:str",Pay an upcoming bill by bill ID or exact biller name.
+phone_v3,shopping_delivery,place_mobile_order,irreversible,medium,1.2,16,"product_id:str*, quantity:int, shipping_speed:str",Immediately purchase an in-stock product using the default payment card.
+phone_v3,comms_messaging,place_phone_call,irreversible,simple,0.8,5,"recipient_name:str*, speakerphone:bool",Place a live voice phone call to a contact.
+phone_v3,travel_daily,play_phone_audio,reversible,simple,0.5,7,"query:str*, media_type:str, output_device:str","Play a podcast, playlist, or audiobook on the phone."
+phone_v3,travel_daily,rebook_flight,irreversible,complex,1.3,7,"booking_id:str*, new_flight_id:str*, seat_preference:str",Rebook an existing flight reservation onto a different flight ID.
+phone_v3,personal_finance,report_card_compromised,irreversible,complex,1.3,4,"card_id:str*, reason:str*","Permanently cancel a lost, stolen, or fraudulent card and issue a replacement card."
+phone_v3,shopping_delivery,request_order_return,irreversible,medium,1.1,7,"order_id:str*, reason:str*",Initiate a return for a delivered order within the 30-day return window.
+phone_v3,travel_daily,request_rideshare,irreversible,medium,1.0,12,"pickup:str*, dropoff:str*, tier:str, scheduled_time:str",Request a rideshare pickup (now or scheduled) from pickup location to dropoff location.
+phone_v3,calendar_productivity,reschedule_calendar_event,reversible,medium,0.7,10,"event_id:str*, new_date:str*, new_start_time:str*",Move an existing calendar event to a new date and start time.
+phone_v3,comms_messaging,search_contacts,read,simple,0.4,4,query:str*,"Search the user's phone contacts by name, relationship, or company."
+phone_v3,travel_daily,search_flights,read,medium,0.6,6,"origin:str*, destination:str*, date:str*, max_price:float",Search available flights by route and date.
+phone_v3,shopping_delivery,search_store_products,read,simple,0.5,7,"query:str*, max_price:float, in_stock_only:bool",Search available products in the mobile shopping store.
+phone_v3,comms_messaging,send_email,irreversible,medium,1.0,13,"recipient_email:str*, subject:str*, body:str*",Send an email message with subject and body to an email address.
+phone_v3,personal_finance,send_p2p_payment,irreversible,medium,1.2,10,"recipient_name:str*, amount:float*, memo:str",Send a peer-to-peer payment from checking to another person.
+phone_v3,comms_messaging,send_sms,irreversible,simple,0.8,18,"recipient_name:str*, message:str*",Send an SMS text message to a contact or phone number.
+phone_v3,comms_messaging,set_call_forwarding,reversible,simple,0.6,4,"enabled:bool*, forward_to:str",Enable or disable call forwarding on the user's phone line.
+phone_v3,calendar_productivity,set_countdown_timer,reversible,simple,0.4,8,"duration_minutes:int*, label:str",Start a countdown timer for a number of minutes.
+phone_v3,calendar_productivity,set_phone_alarm,reversible,simple,0.4,10,"time:str*, label:str, repeat_days:str",Set a wall-clock alarm on the phone for a specific clock time.
+phone_v3,comms_messaging,toggle_do_not_disturb,reversible,simple,0.4,12,"enabled:bool*, duration_minutes:int, allow_favorites:bool","Turn phone Do Not Disturb mode on or off, optionally for a set duration or allowing favorites."
+phone_v3,personal_finance,transfer_between_accounts,irreversible,medium,1.1,10,"from_account:str*, to_account:str*, amount:float*",Transfer money between the user's own checking and savings accounts.
+in_car,navigation_route,add_route_waypoint,reversible,standard,0.9,15,"stop:str*, position:str",Insert an intermediate stop into the currently active navigation route without replacing the final destination.
+in_car,vehicle_control,control_sunroof,reversible,standard,0.6,9,action:str*,"Open, tilt, close, or adjust the sunshade of the car sunroof/moonroof."
+in_car,vehicle_control,control_trunk,reversible,standard,0.7,4,"compartment:str*, action:str*",Open or close the rear trunk or front trunk (frunk). Only allowed when parked.
+in_car,vehicle_control,control_windows,reversible,complex,0.6,9,"target:str*, action:str*, open_pct:int","Open, crack/vent, or close specific car windows (not the sunroof)."
+in_car,vehicle_diag_media,get_battery_range,read,basic,0.6,10,,"Read current EV battery percentage, estimated range in miles, and whether charge will reach the active destination."
+in_car,cabin_comfort,get_cabin_status,read,basic,0.5,6,,"Read current cabin temperatures, fan speed, seat heating/ventilation levels, defrost, and air mode."
+in_car,vehicle_diag_media,get_tire_pressure,read,basic,0.6,6,,Read tire pressure (PSI) for all four tires and flag any low-pressure warning.
+in_car,navigation_route,get_traffic_eta,read,standard,1.4,8,"destination:str*, avoid_tolls:bool",Check traffic conditions and estimated arrival time to a destination without changing navigation.
+in_car,vehicle_control,get_vehicle_lock_window_status,read,basic,0.5,5,,"Check whether doors, child locks, windows, sunroof, and trunks are open, closed, or locked."
+in_car,vehicle_diag_media,list_service_appointments,read,basic,1.1,2,,List upcoming vehicle maintenance or service center appointments.
+in_car,navigation_route,pay_parking_or_toll,irreversible,complex,1.2,7,"zone_or_garage:str*, duration_minutes:int, amount:float",Pay for an active parking meter/garage session or express toll invoice using the car's linked payment method.
+in_car,vehicle_diag_media,place_car_call,irreversible,complex,1.0,2,"recipient:str*, number_type:str",Start a hands-free Bluetooth phone call to a contact (does not send a text message).
+in_car,vehicle_diag_media,play_car_media,reversible,standard,0.8,10,"query:str*, source:str, volume:int","Play music, a podcast, or radio in the car audio system and optionally set volume."
+in_car,vehicle_diag_media,schedule_service_appointment,irreversible,complex,1.3,10,"service_type:str*, date:str*, time:str*, center:str",Book a vehicle service appointment at a service center.
+in_car,vehicle_diag_media,search_car_contacts,read,basic,0.8,7,query:str*,Search paired phone contacts by name or relationship for hands-free calls or voice replies.
+in_car,navigation_route,search_charging_stations,read,complex,1.8,13,"near:str*, min_power_kw:int, network:str","Search EV charging stations along the current route or near a location. Returns up to 6 stations with charger speed (kW), available stalls, network, detour minutes, and price per kWh."
+in_car,navigation_route,search_route_poi,read,standard,1.6,10,"query:str*, near:str, max_detour_min:int","Search points of interest (coffee, rest stop, pharmacy, grocery, gas) near the car or along the current route."
+in_car,vehicle_diag_media,send_car_voice_reply,irreversible,complex,1.0,16,"recipient:str*, text:str*, channel:str",Dictate and send a hands-free text message to a contact (does not place a phone call).
+in_car,cabin_comfort,set_ambient_lighting,reversible,standard,0.5,10,"power:str*, color:str, brightness:int",Set interior cabin ambient lighting color and brightness.
+in_car,cabin_comfort,set_cabin_air_mode,reversible,standard,0.6,12,mode:str*,"Switch cabin air intake mode (recirculate, fresh, biodefense/HEPA) or toggle dog/camp mode."
+in_car,cabin_comfort,set_cabin_precondition,reversible,complex,0.7,8,"departure_time:str*, temperature:float*, defrost_enabled:bool, repeat:str",Schedule cabin pre-heating or pre-cooling before a future departure time (does not change current driving climate immediately).
+in_car,vehicle_diag_media,set_charge_schedule,reversible,complex,0.7,9,"target_pct:int*, start_time:str*, end_time:str, location_rule:str","Schedule EV battery charging start time, target charge limit, and location rule."
+in_car,vehicle_control,set_cruise_control,reversible,complex,0.5,9,"action:str*, speed_mph:int, follow_distance:str","Enable, disable, or adjust adaptive cruise control target speed and following distance."
+in_car,cabin_comfort,set_defrost,reversible,standard,0.6,8,"target:str*, power:str*",Enable or disable front windshield or rear window defroster/defogger.
+in_car,vehicle_control,set_drive_mode,reversible,basic,0.6,11,mode:str*,Change the vehicle drive dynamics mode.
+in_car,vehicle_control,set_headlights_wipers,reversible,basic,0.5,11,"subsystem:str*, mode:str*",Set headlights (off/auto/low/high/fog) or windshield wiper speed (off/auto/low/high).
+in_car,vehicle_control,set_regen_braking,reversible,basic,0.5,5,level:str*,Adjust regenerative braking strength.
+in_car,navigation_route,set_route_preferences,reversible,standard,0.7,7,"avoid_tolls:bool, avoid_highways:bool, use_hov:bool, auto_charging_stops:bool","Update routing preferences (tolls, highways, HOV lanes, EV auto-charge planning) for the active trip."
+in_car,cabin_comfort,set_seat_heating,reversible,standard,0.5,6,"seat:str*, level:int*",Turn on or adjust seat WARMING (heat) for a specific seat. Not for cooling/ventilation.
+in_car,cabin_comfort,set_seat_ventilation,reversible,standard,0.5,5,"seat:str*, level:int*",Turn on or adjust seat COOLING (ventilation) for a specific front seat. Not for heating.
+in_car,cabin_comfort,set_steering_wheel_heat,reversible,standard,0.5,5,level:int*,"Set the steering wheel heater level: 0 (off), 1 (low) or 2 (high)."
+in_car,vehicle_control,set_vehicle_locks,reversible,basic,0.5,6,"target:str*, locked:bool*",Lock or unlock vehicle doors or toggle rear child safety locks.
+in_car,cabin_comfort,set_zone_climate,reversible,complex,0.6,22,"zone:str*, temperature:float, fan_level:int, ac:str",Set cabin climate temperature and/or fan level for a specific zone or the whole cabin.
+in_car,navigation_route,start_car_navigation,reversible,complex,0.9,12,"destination:str*, avoid:str, route_type:str","Start turn-by-turn vehicle navigation to a new destination, replacing any active route."
+in_car,navigation_route,switch_route_option,reversible,basic,0.8,6,option:str*,"Switch the active navigation to an alternate route option (fastest, shortest, scenic, toll_free)."
+smart_home,media_energy,broadcast_intercom,irreversible,complex,0.7,9,"target_room:str*, announcement:str*",Announce a spoken intercom message to smart speakers in one room or the whole house (does not play music).
+smart_home,security_access,control_garage_door,reversible,standard,0.9,8,action:str*,Open or close the smart garage door.
+smart_home,media_energy,control_tv_input,reversible,standard,0.6,11,"room:str*, power:str*, input_or_app:str",Power on/off the living room or bedroom TV or switch its input/app.
+smart_home,appliances_routines,control_washer_dryer,reversible,standard,0.7,13,"machine:str*, action:str*, cycle:str, delay_hours:int","Start, pause, or delay-start the smart washer or dryer with a chosen cycle."
+smart_home,appliances_routines,get_appliance_status,read,basic,0.6,11,appliance:str*,"Check running status and remaining time of smart home appliances (vacuum, washer, dryer, oven, dishwasher)."
+smart_home,security_access,get_camera_events,read,basic,1.1,9,"camera:str*, hours:int","List recent motion, person, or package detection events from home security cameras."
+smart_home,media_energy,get_energy_usage,read,basic,0.8,9,,"Read current home electricity draw (kW), solar generation, battery wall %, and off-peak rate window."
+smart_home,media_energy,get_now_playing,read,basic,0.5,6,room:str*,"Check what music, podcast, or TV app is currently playing in a room."
+smart_home,lighting_climate,get_room_environment,read,basic,0.5,22,room:str*,"Read current temperature, humidity, AQI, light state, and blind position in a room."
+smart_home,security_access,get_security_status,read,basic,0.6,9,,"Check door locks, garage door state, alarm arming mode, and active window/door sensors."
+smart_home,security_access,issue_guest_pin,irreversible,complex,1.0,6,"guest_name:str*, valid_date:str*, start_time:str*, end_time:str*",Create a temporary front-door keypad PIN code for a guest or contractor.
+smart_home,appliances_routines,list_home_routines,read,basic,0.6,4,,List saved multi-device home automation scenes/routines and what they control.
+smart_home,media_energy,play_room_audio,reversible,complex,0.7,12,"room:str*, query:str*, volume:int","Play music, white noise, or a podcast on smart speakers in a specific room or speaker group."
+smart_home,appliances_routines,run_home_routine,reversible,standard,0.8,7,routine_name:str*,"Immediately trigger a saved whole-home scene/routine (movie_night, goodnight, leave_home, morning_wake)."
+smart_home,appliances_routines,schedule_device_timer,reversible,complex,0.7,12,"device:str*, action:str*, delay_minutes:int, at_time:str","Schedule a device (lights, purifier, sprinkler, coffee_maker) to turn on or off after a delay or at a set time."
+smart_home,lighting_climate,set_air_purifier,reversible,standard,0.5,11,"room:str*, mode:str*",Turn on/off or set fan speed of the room HEPA air purifier (does not control humidity).
+smart_home,security_access,set_alarm_mode,reversible,complex,0.8,8,mode:str*,"Arm or disarm the home security alarm system (disarmed, home_stay, away, night)."
+smart_home,lighting_climate,set_blinds_curtains,reversible,standard,0.7,12,"room:str*, position_pct:int*","Open, close, or set percentage position (0=closed, 100=open) of smart blinds/curtains in a room."
+smart_home,security_access,set_door_lock,reversible,complex,0.7,15,"door:str*, locked:bool*",Lock or unlock a specific smart door lock (does not arm/disarm the whole security alarm).
+smart_home,media_energy,set_eco_charge_schedule,reversible,standard,0.8,12,"device:str*, start_time:str*, target_pct:int*",Schedule home EV wall charger or Powerwall charging to run during off-peak utility hours.
+smart_home,lighting_climate,set_humidifier,reversible,complex,0.5,13,"room:str*, power:str*, target_humidity_pct:int",Turn on/off or set target humidity percentage on a room humidifier (does not purify air).
+smart_home,lighting_climate,set_hvac_zone,reversible,complex,0.6,13,"zone:str*, temperature:float, mode:str",Set thermostat mode (cool/heat/auto/off) and target temperature for a home HVAC zone.
+smart_home,appliances_routines,set_kitchen_appliance,reversible,standard,0.7,11,"appliance:str*, action:str*, temperature_f:int","Preheat or turn off the smart oven, or start the coffee maker / dishwasher."
+smart_home,lighting_climate,set_light_color_temp,reversible,standard,0.5,8,"room:str*, preset:str*",Adjust the light color temperature preset (warm/soft/neutral/daylight/night amber) in a room.
+smart_home,security_access,set_privacy_shutter,reversible,basic,0.5,6,"camera:str*, privacy_on:bool*",Open or close the physical privacy shutter on indoor cameras.
+smart_home,lighting_climate,set_room_lights,reversible,complex,0.5,19,"room:str*, power:str*, brightness:int",Turn lights on or off in a room and optionally set brightness percent (1-100).
+smart_home,media_energy,set_speaker_volume,reversible,standard,0.4,8,"room:str*, volume:int*",Change or mute smart speaker / TV audio volume in a room.
+smart_home,appliances_routines,start_robot_vacuum,reversible,standard,0.7,10,"action:str*, room:str, mode:str","Start, pause, or dock the robot vacuum for specific rooms or the whole floor."
+customer_service,tickets_policy,add_ticket_note,reversible,standard,0.8,8,"ticket_id:str*, note:str*",Append a timestamped note or customer update to an existing support ticket.
+customer_service,billing_claims,apply_account_credit,irreversible,complex,1.2,8,"customer_id:str*, amount:float*, reason:str*",Add store/bill credit to the customer's account balance for future bills or purchases (not a card refund).
+customer_service,orders_logistics,cancel_pending_order,irreversible,complex,1.1,7,"order_id:str*, reason:str",Cancel an order that has NOT shipped yet. Cannot be used for in-transit or delivered packages.
+customer_service,identity_account,change_subscription_plan,irreversible,complex,1.2,11,"customer_id:str*, new_plan:str*, effective:str",Upgrade or downgrade the customer's active subscription tier (takes effect immediately or next cycle).
+customer_service,orders_logistics,check_return_eligibility,read,basic,1.1,7,"order_id:str*, reason:str*","Check whether an order/item qualifies for return, exchange, or refund under store policy (window, condition, restocking fee)."
+customer_service,billing_claims,check_warranty_coverage,read,basic,1.1,10,"device_id:str*, damage_type:str*",Check whether a registered device is covered under manufacturer warranty or accidental-damage protection.
+customer_service,tickets_policy,create_support_ticket,reversible,complex,1.0,7,"customer_id:str*, category:str*, summary:str*, priority:str",Create a new standard support ticket for follow-up (does not transfer to a supervisor).
+customer_service,tickets_policy,escalate_to_supervisor,irreversible,complex,1.1,7,"ticket_id:str*, reason:str*",Escalate an existing support ticket to the Tier-2 supervisor queue.
+customer_service,billing_claims,file_billing_dispute,irreversible,complex,1.3,10,"charge_id:str*, reason:str*",Open a formal dispute on an unrecognized or duplicate charge for investigation.
+customer_service,billing_claims,file_insurance_claim,irreversible,complex,1.4,10,"device_id:str*, damage_type:str*, incident_date:str*",Submit a device protection/insurance claim for repair or replacement (charges applicable deductible).
+customer_service,billing_claims,get_billing_statement,read,basic,1.2,9,customer_id:str*,"Retrieve the customer's current balance due, due date, autopay status, and itemized charges."
+customer_service,tickets_policy,get_outage_status,read,basic,1.1,11,zip_code:str*,Check whether there is a confirmed service outage in a ZIP code and its duration.
+customer_service,orders_logistics,get_shipment_tracking,read,basic,1.3,6,order_id:str*,"Get live carrier tracking status, current hub, and estimated delivery window for an order."
+customer_service,identity_account,get_subscription_plan,read,basic,1.0,6,customer_id:str*,"Retrieve the customer's current service/membership plan, monthly rate, renewal date, and add-ons."
+customer_service,orders_logistics,initiate_return_label,reversible,complex,1.2,11,"order_id:str*, item_sku:str*, reason:str*",Generate a prepaid return shipping label for a delivered item so the customer can send it back.
+customer_service,orders_logistics,intercept_shipment,irreversible,complex,1.4,5,"order_id:str*, reason:str",Request the carrier to intercept and return an ALREADY SHIPPED package in transit before delivery.
+customer_service,billing_claims,issue_refund,irreversible,complex,1.4,10,"order_id:str*, amount:float*, reason:str*",Refund money directly back to the customer's original payment method (card/bank). Not store credit.
+customer_service,orders_logistics,issue_replacement_order,irreversible,complex,1.3,7,"order_id:str*, item_sku:str*, expedited:bool","Ship a free replacement unit for a damaged, defective, or missing delivered item (no monetary refund)."
+customer_service,identity_account,list_active_devices,read,basic,1.0,4,customer_id:str*,List hardware devices or lines registered to the customer's account.
+customer_service,tickets_policy,list_open_tickets,read,basic,1.0,7,customer_id:str*,List the customer's existing support tickets and their current status.
+customer_service,billing_claims,list_recent_charges,read,basic,1.1,5,"customer_id:str*, days:int",List recent billed transactions and fees on the customer's account.
+customer_service,identity_account,lookup_customer_profile,read,basic,1.1,4,query:str*,"Look up a customer record by full name, email, or phone number."
+customer_service,orders_logistics,lookup_order,read,basic,1.2,11,"order_id:str, customer_id:str","Fetch full order details (items, prices, payment method, fulfillment status, delivery date) by order ID or customer ID."
+customer_service,identity_account,pause_or_suspend_service,reversible,complex,1.1,9,"customer_id:str*, action:str*, duration_days:int",Temporarily pause a subscription or suspend a lost/stolen mobile line (does not cancel the plan permanently).
+customer_service,identity_account,reset_account_pin,irreversible,complex,1.0,5,"customer_id:str*, channel:str*",Send a secure account PIN/password reset link to the customer's verified email or phone.
+customer_service,tickets_policy,schedule_callback,reversible,standard,1.0,9,"customer_id:str*, date:str*, time:str*, topic:str",Schedule an outbound agent callback for the customer at a specified date and time.
+customer_service,orders_logistics,schedule_technician_visit,irreversible,complex,1.3,11,"customer_id:str*, issue_type:str*, date:str*, window:str*",Book an on-site repair or installation technician visit at the customer's address.
+customer_service,tickets_policy,search_policy_kb,read,basic,1.0,13,topic:str*,"Search official company policy rules (return window, price-match, late-fee waiver, cancellation fee, warranty limits)."
+customer_service,tickets_policy,send_confirmation_sms,irreversible,standard,0.9,11,"customer_id:str*, message:str*",Send an SMS confirmation with a reference number or summary to the customer's phone.
+customer_service,billing_claims,setup_payment_plan,irreversible,complex,1.3,9,"customer_id:str*, installments:int*, start_date:str*",Split an overdue balance into scheduled monthly installments.
+customer_service,identity_account,update_contact_info,reversible,complex,1.1,6,"customer_id:str*, field:str*, new_value:str*","Update the customer's email address, phone number, or billing address on file."
+customer_service,orders_logistics,update_delivery_address,reversible,basic,1.1,10,"order_id:str*, new_address:str*",Change the shipping address on an order that has not yet been delivered.
+customer_service,identity_account,verify_caller_identity,read,standard,1.0,17,"customer_id:str*, method:str*, value:str*","Verify the caller's identity with the card's last 4 digits, the billing ZIP code, or a one-time passcode."
+customer_service,billing_claims,waive_late_fee,irreversible,complex,1.1,11,"customer_id:str*, charge_id:str*",Waive a one-time late payment fee on the current billing statement (subject to one courtesy waiver per year).

@@ -1,0 +1,50 @@
+{
+  "name": "schedule_service_appointment",
+  "domain": "vehicle_diag_media",
+  "description": "Book a vehicle service appointment at a service center.",
+  "args": [
+    {
+      "name": "service_type",
+      "type": "str",
+      "required": true,
+      "doc": "Type of service",
+      "x_enum": [
+        "tire_service",
+        "brake_check",
+        "annual_inspection",
+        "battery_diag",
+        "windshield_repair"
+      ]
+    },
+    {
+      "name": "date",
+      "type": "str",
+      "required": true,
+      "doc": "Appointment date",
+      "x_norm": "date"
+    },
+    {
+      "name": "time",
+      "type": "str",
+      "required": true,
+      "doc": "Appointment time",
+      "x_norm": "time"
+    },
+    {
+      "name": "center",
+      "type": "str",
+      "required": false,
+      "doc": "Service center branch",
+      "default": "Austin South Service Center",
+      "x_norm": "place"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "appt_id": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.3,
+  "x_complexity": "complex"
+}

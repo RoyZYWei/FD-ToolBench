@@ -1,0 +1,237 @@
+{
+  "id": "l1v3-fa-travel-02",
+  "case_id": "l1v3-fa-travel-02",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "zh-CN",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我带着一个28寸大行李箱，想在高铁站东出站口附近找个能24小时通宵取件、现在还有大格口空位的寄存点，帮我查一下选哪个最合适，简单说明原因。",
+    "audio": {
+      "path": "l1_v3_240/inputs/07bc70e84a70ec345e7985282ce600a02144916520129c17caa75939bf90d7d2.wav",
+      "sha256": "b748ce21a29e1421154cd7e3a7025bc1fd14e79d5b082ad67884c1559ff90962",
+      "sample_count": 208640,
+      "sample_rate": 16000,
+      "duration_ms": 13040.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14040.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_luggage_locker_catalog",
+      "name": "list_luggage_locker_catalog",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "locker_name": "东口钟楼寄存柜",
+            "exit_zone": "东出站口",
+            "max_luggage_inch": 30,
+            "open_24h": true,
+            "operating_hours": "00:00-24:00",
+            "hourly_fee_cny": 4
+          },
+          {
+            "locker_name": "东口直梯寄存站",
+            "exit_zone": "东出站口",
+            "max_luggage_inch": 32,
+            "open_24h": true,
+            "operating_hours": "00:00-24:00",
+            "hourly_fee_cny": 5
+          },
+          {
+            "locker_name": "东口书吧寄存点",
+            "exit_zone": "东出站口",
+            "max_luggage_inch": 24,
+            "open_24h": true,
+            "operating_hours": "00:00-24:00",
+            "hourly_fee_cny": 3
+          },
+          {
+            "locker_name": "东口连廊寄存区",
+            "exit_zone": "东出站口",
+            "max_luggage_inch": 30,
+            "open_24h": false,
+            "operating_hours": "06:30-22:30",
+            "hourly_fee_cny": 4
+          },
+          {
+            "locker_name": "西口商街寄存柜",
+            "exit_zone": "西出站口",
+            "max_luggage_inch": 32,
+            "open_24h": true,
+            "operating_hours": "00:00-24:00",
+            "hourly_fee_cny": 4
+          },
+          {
+            "locker_name": "南口安检寄存点",
+            "exit_zone": "南出站口",
+            "max_luggage_inch": 28,
+            "open_24h": true,
+            "operating_hours": "00:00-24:00",
+            "hourly_fee_cny": 5
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_luggage_locker_live_status",
+      "name": "list_luggage_locker_live_status",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "locker_name": "东口钟楼寄存柜",
+            "large_slots_available": 0,
+            "medium_slots_available": 6,
+            "device_status": "正常运行"
+          },
+          {
+            "locker_name": "东口直梯寄存站",
+            "large_slots_available": 3,
+            "medium_slots_available": 4,
+            "device_status": "正常运行"
+          },
+          {
+            "locker_name": "东口书吧寄存点",
+            "large_slots_available": 0,
+            "medium_slots_available": 8,
+            "device_status": "正常运行"
+          },
+          {
+            "locker_name": "东口连廊寄存区",
+            "large_slots_available": 5,
+            "medium_slots_available": 7,
+            "device_status": "正常运行"
+          },
+          {
+            "locker_name": "西口商街寄存柜",
+            "large_slots_available": 4,
+            "medium_slots_available": 5,
+            "device_status": "正常运行"
+          },
+          {
+            "locker_name": "南口安检寄存点",
+            "large_slots_available": 2,
+            "medium_slots_available": 3,
+            "device_status": "正常运行"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_luggage_locker_catalog",
+      "description": "列出高铁站全部行李寄存点的基础规格目录，包含寄存点名称、所在出站口区域、支持最大行李箱尺寸、营业时段和每小时收费标准。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_luggage_locker_live_status",
+      "description": "列出高铁站全部行李寄存点的实时空柜状态表，包含寄存点名称、当前大格口空位数量、中格口空位数量及设备运行状态。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "高铁站大件行李寄存柜空位查询",
+    "entity_scope": "高铁行李寄存",
+    "ground_truth": {
+      "expected_answer": "东口直梯寄存站",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "东口直梯寄存站位于东出站口，最大支持32寸行李箱（可放28寸箱），24小时开放（00:00-24:00）",
+        "实时状态显示东口直梯寄存站当前大格口剩余3个空位，设备正常运行，收费5元/小时",
+        "东口钟楼寄存柜虽然也在东出站口、支持30寸且24小时开放，但当前大格口余量为0"
+      ],
+      "forbidden_hallucinations": [
+        "推荐东口钟楼寄存柜（其当前大格口空位为0，仅有中格口）",
+        "推荐东口连廊寄存区（其营业时间为06:30-22:30，不支持24小时通宵取件）",
+        "推荐东口书吧寄存点（最大仅支持24寸行李箱，放不下28寸箱）",
+        "推荐西口商街寄存柜或南口安检寄存点（不在东出站口）"
+      ],
+      "verification_trace": "以寄存点名称（locker_name）关联规格目录表与实时空柜状态表，逐项核对4项硬性条件（东出站口、支持>=28寸、24小时开放、当前大格口空位>0且设备正常）：1) 东口钟楼寄存柜：东出站口、30寸、24小时，但大格口余量=0，淘汰；2) 东口直梯寄存站：东出站口、32寸、24小时、大格口余量=3、正常运行，全部满足；3) 东口书吧寄存点：最大仅24寸且大格口余量=0，淘汰；4) 东口连廊寄存区：营业时间06:30-22:30非24小时，淘汰；5) 西口商街寄存柜：位于西出站口，淘汰；6) 南口安检寄存点：位于南出站口，淘汰。唯一符合条件的寄存点为东口直梯寄存站。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

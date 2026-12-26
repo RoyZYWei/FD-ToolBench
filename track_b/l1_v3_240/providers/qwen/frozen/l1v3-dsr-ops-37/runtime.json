@@ -1,0 +1,195 @@
+{
+  "id": "l1v3-dsr-ops-37",
+  "case_id": "l1v3-dsr-ops-37",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "zh-CN",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查下机柜维护排班表，双路供电固件升级需要允许断电切换、有现场值守，扣掉前后各20分钟回滚预留和巡检冻结时间后，净操作时长至少90分钟，选最早合规的窗口并简述理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/110776213eeff5b95b09175194f8bb8f6eff989b2d788f5bef372d20fa31d306.wav",
+      "sha256": "fbedac2612ab7ae73565293f5d709d09c10ea878535152a10cc8871be633df00",
+      "sample_count": 282880,
+      "sample_rate": 16000,
+      "duration_ms": 17680.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 18680.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_rack_maintenance_windows",
+      "name": "list_rack_maintenance_windows",
+      "arguments": {},
+      "result": {
+        "schedule_date": "2026-12-10",
+        "unit_note": "freeze_min 为窗口内固定巡检冻结分钟数",
+        "rows": [
+          {
+            "window_name": "南楼冷道窗",
+            "start_time": "01:00",
+            "end_time": "03:30",
+            "allow_power_failover": true,
+            "onsite_engineer": true,
+            "freeze_min": 25,
+            "notes": "热门夜间窗口，含例行温控巡检冻结"
+          },
+          {
+            "window_name": "东区配电窗",
+            "start_time": "00:30",
+            "end_time": "03:00",
+            "allow_power_failover": false,
+            "onsite_engineer": true,
+            "freeze_min": 10,
+            "notes": "仅支持在线不停电维护"
+          },
+          {
+            "window_name": "高密算力窗",
+            "start_time": "03:00",
+            "end_time": "05:45",
+            "allow_power_failover": true,
+            "onsite_engineer": true,
+            "freeze_min": 15,
+            "notes": "凌晨后半段维护，配备双人值守"
+          },
+          {
+            "window_name": "西翼存储窗",
+            "start_time": "01:15",
+            "end_time": "03:35",
+            "allow_power_failover": true,
+            "onsite_engineer": true,
+            "freeze_min": 20,
+            "notes": "含存储阵列快照冻结期"
+          },
+          {
+            "window_name": "主控灾备窗",
+            "start_time": "02:00",
+            "end_time": "04:30",
+            "allow_power_failover": true,
+            "onsite_engineer": true,
+            "freeze_min": 15,
+            "notes": "支持双路供电切换，现场工程师全程值守"
+          },
+          {
+            "window_name": "北馆核心窗",
+            "start_time": "01:30",
+            "end_time": "04:10",
+            "allow_power_failover": true,
+            "onsite_engineer": false,
+            "freeze_min": 15,
+            "notes": "仅提供远程值班支持，无现场值守"
+          },
+          {
+            "window_name": "边缘接入窗",
+            "start_time": "00:40",
+            "end_time": "02:40",
+            "allow_power_failover": true,
+            "onsite_engineer": true,
+            "freeze_min": 10,
+            "notes": "标准两小时夜间窗口，含链路巡检冻结"
+          },
+          {
+            "window_name": "中庭汇总窗",
+            "start_time": "01:45",
+            "end_time": "03:50",
+            "allow_power_failover": true,
+            "onsite_engineer": true,
+            "freeze_min": 0,
+            "notes": "无巡检冻结，窗口总跨度较紧"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_rack_maintenance_windows",
+      "description": "列出机房全部8个机柜维护窗口的排班记录，包含日期、起止时间、是否允许断电切换、现场值守配置及固定巡检冻结时长。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "机房机柜维护窗口净时长核对",
+    "entity_scope": "机柜维护窗口",
+    "ground_truth": {
+      "expected_answer": "主控灾备窗",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "主控灾备窗时间为 02:00 至 04:30，总跨度 150 分钟，允许断电切换且配备现场值守。",
+        "主控灾备窗扣除前后各 20 分钟回滚预留（共 40 分钟）及 15 分钟巡检冻结后，净操作时长为 95 分钟，满足不少于 90 分钟的要求。",
+        "南楼冷道窗（01:00 至 03:30）虽开始更早，但扣除 40 分钟回滚预留和 25 分钟冻结后净操作时长仅 85 分钟，不满足要求；高密算力窗（03:00 至 05:45）净操作时长 110 分钟虽合规，但开始时间晚于主控灾备窗。"
+      ],
+      "forbidden_hallucinations": [
+        "南楼冷道窗",
+        "东区配电窗",
+        "北馆核心窗",
+        "高密算力窗"
+      ],
+      "verification_trace": "计算公式：净操作时长 = (结束时间 - 开始时间) - freeze_min - 40（前后各20分钟回滚预留）；硬性条件：allow_power_failover=true、onsite_engineer=true、净操作时长>=90，合规项中选 start_time 最早者。逐行核对：1. 东区配电窗（00:30-03:00，总150分，冻结10分，净100分）：allow_power_failover=false，淘汰；2. 边缘接入窗（00:40-02:40，总120分，冻结10分，净120-10-40=70分）：净时长<90，淘汰；3. 南楼冷道窗（01:00-03:30，总150分，冻结25分，净150-25-40=85分）：净时长<90，淘汰；4. 西翼存储窗（01:15-03:35，总140分，冻结20分，净140-20-40=80分）：净时长<90，淘汰；5. 北馆核心窗（01:30-04:10，总160分，冻结15分，净105分）：onsite_engineer=false，淘汰；6. 中庭汇总窗（01:45-03:50，总125分，冻结0分，净125-0-40=85分）：净时长<90，淘汰；7. 主控灾备窗（02:00-04:30，总150分，冻结15分，净150-15-40=95分）：允许断电切换、有现场值守且净时长95>=90，合规；8. 高密算力窗（03:00-05:45，总165分，冻结15分，净165-15-40=110分）：合规但开始时间03:00晚于02:00。综上，最早合规的唯一胜出窗口为主控灾备窗。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

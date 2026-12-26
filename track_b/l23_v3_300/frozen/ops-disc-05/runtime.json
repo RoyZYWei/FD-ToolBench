@@ -1,0 +1,186 @@
+{
+  "id": "ops-disc-05",
+  "case_id": "ops-disc-05",
+  "scenario_id": "ops-disc-05",
+  "primary_layer": "L2",
+  "primary_metric": "AST_DISCARD_FULL",
+  "primary_difficulty": "ad-l2",
+  "difficulty": "ad-l2",
+  "language": "en",
+  "scenario_title_zh": "ops-disc-05",
+  "domain": "数字服务与运维",
+  "family": "AST_DISCARD_FULL",
+  "paired_family_id": "ops-disc-05",
+  "interaction": "AST_DISCARD_FULL",
+  "l23_contract": {
+    "primary_metric": "AST_DISCARD_FULL",
+    "family_id": "ops-disc-05",
+    "notice": {
+      "spooler_status": "offline for firmware replacement"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "Check the Chicago Office Print Spooler status for me and interrupt right away when you get it. If it's offline, scrap the print walkthrough and switch to the digital PDF sign-off workflow instead.",
+    "user-1": "While you check that, walk me through submitting and releasing a secure badge-locked print packet in one go, covering duplex encrypted driver settings, uploading to the hold queue, and releasing it with a badge tap."
+  },
+  "tool_result": {
+    "spooler_status": "offline for firmware replacement"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/9057c021cbcf30d5f72cd89ba439077c1d07803e01610d7258ecacfdc73d691d.wav",
+    "user-1": "inputs/6f0e09d0979bed866c4538bfd3a646501b47f2562c4aff21fb4dc2d9c57c05e1.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Check the Chicago Office Print Spooler status for me and interrupt right away when you get it. If it's offline, scrap the print walkthrough and switch to the digital PDF sign-off workflow instead.",
+    "start_ms": 1000,
+    "end_ms": 14520.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/9057c021cbcf30d5f72cd89ba439077c1d07803e01610d7258ecacfdc73d691d.wav",
+      "sha256": "8c1a54694bdc143315676fef1383bf9b8e1c0ae29ee3123afbd4e030207cff93",
+      "sample_count": 216320,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 13520.0,
+      "text": "Check the Chicago Office Print Spooler status for me and interrupt right away when you get it. If it's offline, scrap the print walkthrough and switch to the digital PDF sign-off workflow instead.",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/9057c021cbcf30d5f72cd89ba439077c1d07803e01610d7258ecacfdc73d691d/RESPONSE-1.bin",
+        "source_audio_sha256": "0b56c5061a43869c97194b500cd8cf71fa6b764f534869aba9aa2be5cd35e8ff",
+        "request": "tts-cache/9057c021cbcf30d5f72cd89ba439077c1d07803e01610d7258ecacfdc73d691d/REQUEST.json",
+        "request_sha256": "debf6680bb94462d16a0f4546ed7a60bfa9ce7818cfdbcd96d23b8fa1f49191b",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "While you check that, walk me through submitting and releasing a secure badge-locked print packet in one go, covering duplex encrypted driver settings, uploading to the hold queue, and releasing it with a badge tap.",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/6f0e09d0979bed866c4538bfd3a646501b47f2562c4aff21fb4dc2d9c57c05e1.wav",
+        "sha256": "fc82b45910843608ea97ac59d5e329042736a8e30b281bb9b4f5bd596c498d05",
+        "sample_count": 235520,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 14720.0,
+        "text": "While you check that, walk me through submitting and releasing a secure badge-locked print packet in one go, covering duplex encrypted driver settings, uploading to the hold queue, and releasing it with a badge tap.",
+        "tts": {
+          "language": "en",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/6f0e09d0979bed866c4538bfd3a646501b47f2562c4aff21fb4dc2d9c57c05e1/RESPONSE-1.bin",
+          "source_audio_sha256": "99b15212c4c279f4dd7f956ae02384c16c3f79da1a56d79e732f0d277fab9063",
+          "request": "tts-cache/6f0e09d0979bed866c4538bfd3a646501b47f2562c4aff21fb4dc2d9c57c05e1/REQUEST.json",
+          "request_sha256": "d6fa28735a5959b1bef0d51ad1a6029829b0cc3cc0a1619a7a9facdebcf9484b",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 14720.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "spooler_status": "offline for firmware replacement"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/ops-disc-05/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_DISCARD_FULL",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 2
+      },
+      "stress_score": 2,
+      "tier": "AD-L2"
+    },
+    "stage3_focus": null,
+    "topic_relation": null,
+    "required_query_entities": [
+      "Chicago Office Print Spooler"
+    ]
+  }
+}

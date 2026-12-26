@@ -1,0 +1,249 @@
+{
+  "id": "l1v3-dsr-office-29",
+  "case_id": "l1v3-dsr-office-29",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "It's 2:45 PM right now, and I need to walk over, pick up, and finish activating a FIDO2 hardware VPN token by 3:30 PM before my flight. Which open VPN token desk with FIDO2 stock should I choose, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/4cf9c2e47e8d3ae919099edbf58a6860ec198b8557dd1f4ef551946087de3762.wav",
+      "sha256": "4b2438c1544f692136a3203bd523ea45c46a1e2c81ab2d7a48c395730f6780e8",
+      "sample_count": 254720,
+      "sample_rate": 16000,
+      "duration_ms": 15920.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 16920.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_vpn_token_desks",
+      "name": "list_vpn_token_desks",
+      "arguments": {},
+      "result": {
+        "current_time": "14:45",
+        "rows": [
+          {
+            "desk_name": "West Wing Desk",
+            "open_time": "08:30",
+            "close_time": "17:00",
+            "walk_min": 5,
+            "activation_min": 18,
+            "requirements": "Employee badge only"
+          },
+          {
+            "desk_name": "East Annex Desk",
+            "open_time": "09:00",
+            "close_time": "17:00",
+            "walk_min": 12,
+            "activation_min": 25,
+            "requirements": "Manager ticket pre-approval required before arrival"
+          },
+          {
+            "desk_name": "North Tower Desk",
+            "open_time": "08:00",
+            "close_time": "17:30",
+            "walk_min": 18,
+            "activation_min": 30,
+            "requirements": "Employee badge only"
+          },
+          {
+            "desk_name": "South Atrium Desk",
+            "open_time": "08:00",
+            "close_time": "14:30",
+            "walk_min": 8,
+            "activation_min": 15,
+            "requirements": "Employee badge only"
+          },
+          {
+            "desk_name": "Central Plaza Desk",
+            "open_time": "09:00",
+            "close_time": "17:00",
+            "walk_min": 10,
+            "activation_min": 20,
+            "requirements": "Employee badge only"
+          },
+          {
+            "desk_name": "Harbor Bridge Desk",
+            "open_time": "08:30",
+            "close_time": "18:00",
+            "walk_min": 22,
+            "activation_min": 25,
+            "requirements": "Employee badge only"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_live_vpn_token_stock",
+      "name": "get_live_vpn_token_stock",
+      "arguments": {},
+      "result": {
+        "as_of_time": "14:45",
+        "rows": [
+          {
+            "desk_name": "West Wing Desk",
+            "live_status": "open",
+            "fido2_stock": 0,
+            "legacy_otp_stock": 9,
+            "status_note": "FIDO2 hardware keys out of stock; only legacy OTP fobs available"
+          },
+          {
+            "desk_name": "East Annex Desk",
+            "live_status": "open",
+            "fido2_stock": 4,
+            "legacy_otp_stock": 6,
+            "status_note": "Normal operations"
+          },
+          {
+            "desk_name": "North Tower Desk",
+            "live_status": "open",
+            "fido2_stock": 6,
+            "legacy_otp_stock": 4,
+            "status_note": "Normal operations"
+          },
+          {
+            "desk_name": "South Atrium Desk",
+            "live_status": "closed",
+            "fido2_stock": 5,
+            "legacy_otp_stock": 3,
+            "status_note": "Closed for the day at 14:30"
+          },
+          {
+            "desk_name": "Central Plaza Desk",
+            "live_status": "temporarily_closed",
+            "fido2_stock": 3,
+            "legacy_otp_stock": 5,
+            "status_note": "Temporarily closed for network maintenance until 16:00"
+          },
+          {
+            "desk_name": "Harbor Bridge Desk",
+            "live_status": "open",
+            "fido2_stock": 7,
+            "legacy_otp_stock": 8,
+            "status_note": "Normal operations"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_vpn_token_desks",
+      "description": "List directory hours, walking times, activation durations, and pickup requirements for all campus VPN token desks; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_live_vpn_token_stock",
+      "description": "List real-time FIDO2 and legacy hardware token stock counts and live operational status for all campus VPN token desks; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Hardware VPN Token Replacement Desk",
+    "entity_scope": "VPN token desk",
+    "ground_truth": {
+      "expected_answer": "East Annex Desk",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Manager ticket pre-approval is required before arriving at East Annex Desk."
+      ],
+      "key_facts": [
+        "East Annex Desk is open until 17:00 and has 4 FIDO2 tokens in live stock.",
+        "East Annex Desk takes 37 minutes total (12-minute walk plus 25-minute activation), finishing at 3:22 PM, which is 8 minutes before the 3:30 PM cutoff.",
+        "East Annex Desk requires manager ticket pre-approval before arrival.",
+        "West Wing Desk has the shortest 23-minute total time but has 0 FIDO2 tokens in stock."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending West Wing Desk as having FIDO2 tokens in stock",
+        "Claiming East Annex Desk requires only an employee badge with no pre-approval",
+        "Claiming North Tower Desk or Harbor Bridge Desk can finish by 3:30 PM",
+        "Claiming Central Plaza Desk is currently open"
+      ],
+      "verification_trace": "Current time is 14:45 and cutoff is 15:30 (45 minutes available). Join list_vpn_token_desks and get_live_vpn_token_stock on desk_name: (1) West Wing Desk: open until 17:00, 5+18=23 min (15:08), but live fido2_stock=0 -> eliminated. (2) East Annex Desk: open until 17:00, live_status=open, fido2_stock=4, 12+25=37 min -> finishes at 15:22 <= 15:30 -> QUALIFIES (caveat: manager ticket pre-approval required before arrival). (3) North Tower Desk: open, fido2_stock=6, 18+30=48 min -> finishes at 15:33 > 15:30 -> eliminated. (4) South Atrium Desk: closed at 14:30, live_status=closed -> eliminated. (5) Central Plaza Desk: fido2_stock=3, 10+20=30 min (15:15), but live_status=temporarily_closed until 16:00 -> eliminated. (6) Harbor Bridge Desk: open, fido2_stock=7, 22+25=47 min -> finishes at 15:32 > 15:30 -> eliminated. Unique winner: East Annex Desk with mandatory manager ticket pre-approval disclosure."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

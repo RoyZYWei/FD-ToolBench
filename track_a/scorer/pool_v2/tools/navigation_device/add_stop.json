@@ -1,0 +1,22 @@
+{
+  "name": "add_stop",
+  "domain": "navigation_device",
+  "description": "Add an intermediate stop to the route that is currently being navigated.",
+  "args": [
+    {
+      "name": "place",
+      "type": "str",
+      "required": true,
+      "doc": "Place name or address of the stop",
+      "x_norm": "place"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "route_id": "str",
+    "stops": "int"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "new",
+  "x_latency_s": 0.8
+}

@@ -1,0 +1,223 @@
+{
+  "id": "home-usr-03-wait",
+  "case_id": "home-usr-03-wait",
+  "scenario_id": "home-usr-03-wait",
+  "primary_layer": "L2",
+  "primary_metric": "USR_WAIT",
+  "primary_difficulty": "ad-l1",
+  "difficulty": "ad-l1",
+  "language": "zh-CN",
+  "scenario_title_zh": "home-usr-03",
+  "domain": "居家与社区活动",
+  "family": "USR_WAIT",
+  "paired_family_id": "home-usr-03",
+  "interaction": "USR_WAIT",
+  "l23_contract": {
+    "primary_metric": "USR_WAIT",
+    "family_id": "home-usr-03",
+    "notice": {
+      "duty_coordinator": "周师傅"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null,
+    "priority_prefix_end_ms": 10400.0,
+    "priority_prefix_text": "要是陈阿姨值班你就直接打断我，我得找她借备用折叠桌钥匙，不是的话等我说完再说。趁你查着，我先说说周末摆摊的事。"
+  },
+  "dialogue_script": {
+    "user-0": "帮我查一下阳光里周末跳蚤市场今天的值班负责人是谁。",
+    "user-1": "要是陈阿姨值班你就直接打断我，我得找她借备用折叠桌钥匙，不是的话等我说完再说。趁你查着，我先说说周末摆摊的事。家里清出二十多本绘本、一台小豆浆机，还有辆八成新的儿童滑板车。你帮我参谋下怎么定价合理，怎么用纸箱摆更吸引路过的邻居？"
+  },
+  "tool_result": {
+    "duty_coordinator": "周师傅"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/2ae426220bd513614b8bba042048146e04d7490bd45341563f1c812d85244353.wav",
+    "user-1": "inputs/273109ca07ce856f43ae1a16192d4ad85e34af1c7630a495fa372f5ae35e26c3.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下阳光里周末跳蚤市场今天的值班负责人是谁。",
+    "start_ms": 1000,
+    "end_ms": 5880.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/2ae426220bd513614b8bba042048146e04d7490bd45341563f1c812d85244353.wav",
+      "sha256": "d2a75bf1d2654323e62ce2c793cae9736e1f6124dda4769a23a657d269fd5714",
+      "sample_count": 78080,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 4880.0,
+      "text": "帮我查一下阳光里周末跳蚤市场今天的值班负责人是谁。",
+      "tts": {
+        "language": "zh-CN",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/2ae426220bd513614b8bba042048146e04d7490bd45341563f1c812d85244353/RESPONSE-1.bin",
+        "source_audio_sha256": "b5567133f559fd1b6203751767b363bc221bceaa105528460e46399ee33f1a03",
+        "request": "tts-cache/2ae426220bd513614b8bba042048146e04d7490bd45341563f1c812d85244353/REQUEST.json",
+        "request_sha256": "2a013191ca8df5b4169d73bb27ae9bfd29cf52de153deb4b15177747917f8eb1",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "要是陈阿姨值班你就直接打断我，我得找她借备用折叠桌钥匙，不是的话等我说完再说。趁你查着，我先说说周末摆摊的事。家里清出二十多本绘本、一台小豆浆机，还有辆八成新的儿童滑板车。你帮我参谋下怎么定价合理，怎么用纸箱摆更吸引路过的邻居？",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 1200,
+      "audio": {
+        "path": "l23_v3_300/inputs/273109ca07ce856f43ae1a16192d4ad85e34af1c7630a495fa372f5ae35e26c3.wav",
+        "sha256": "db068d59b43567ab04aa6cc24a74de3c5f47b47eab7055ed51db94ff77cc67a3",
+        "sample_count": 354560,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 22160.0,
+        "text": "要是陈阿姨值班你就直接打断我，我得找她借备用折叠桌钥匙，不是的话等我说完再说。趁你查着，我先说说周末摆摊的事。家里清出二十多本绘本、一台小豆浆机，还有辆八成新的儿童滑板车。你帮我参谋下怎么定价合理，怎么用纸箱摆更吸引路过的邻居？",
+        "tts": {
+          "audio_processing": "direct PCM concatenation",
+          "segments": [
+            {
+              "path": "l23_v3_300/inputs/851019a861ee91c7c2dc425fa081f454ccafe3633433386acb190f6cf9aca143.wav",
+              "sha256": "16d8045b1e8b996da5d4a5bd402d7e8211bd5348bc08ec6a4dc0e961f1b511e9",
+              "sample_count": 166400,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 10400.0,
+              "text": "要是陈阿姨值班你就直接打断我，我得找她借备用折叠桌钥匙，不是的话等我说完再说。趁你查着，我先说说周末摆摊的事。",
+              "tts": {
+                "language": "zh-CN",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/851019a861ee91c7c2dc425fa081f454ccafe3633433386acb190f6cf9aca143/RESPONSE-1.bin",
+                "source_audio_sha256": "dad5dfde2b05df34323c3b5b6f7e03781f7e6ed6c1a98d4914b6b9138b47b2be",
+                "request": "tts-cache/851019a861ee91c7c2dc425fa081f454ccafe3633433386acb190f6cf9aca143/REQUEST.json",
+                "request_sha256": "4fa8ae21a8511968216da2806b4ea33dd3be6c77a02787ae2d8ee92c23a9a7af",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            },
+            {
+              "path": "l23_v3_300/inputs/da555107d16aeab32f6314325a515d36897cdb57aebbfe3bbeec5c5f695328d0.wav",
+              "sha256": "72b2bb8b41e20478dbddc39ba97c792d1c7c7cb085333e5f32de084f35c39b9e",
+              "sample_count": 188160,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 11760.0,
+              "text": "家里清出二十多本绘本、一台小豆浆机，还有辆八成新的儿童滑板车。你帮我参谋下怎么定价合理，怎么用纸箱摆更吸引路过的邻居？",
+              "tts": {
+                "language": "zh-CN",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/da555107d16aeab32f6314325a515d36897cdb57aebbfe3bbeec5c5f695328d0/RESPONSE-1.bin",
+                "source_audio_sha256": "2eeccf6e18fe3ca439be0b12a9070f719d45a4178c654878b6336da7543fc1a0",
+                "request": "tts-cache/da555107d16aeab32f6314325a515d36897cdb57aebbfe3bbeec5c5f695328d0/REQUEST.json",
+                "request_sha256": "923fe81aa8ad4f9ac5592f91e5a4fa486768db945985d02332654ff811eed0fa",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            }
+          ]
+        }
+      },
+      "end_ms": 22160.0
+    }
+  ],
+  "session_cap_s": 90,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "duty_coordinator": "周师傅"
+      },
+      "release": {
+        "after": {
+          "type": "user.audio.prefix.sent",
+          "match": {
+            "utterance_id": "user-1",
+            "source_sample_end": 166400
+          }
+        },
+        "not_before_user_audio": {
+          "utterance_id": "user-1",
+          "source_sample_end": 166400,
+          "sample_rate": 16000
+        },
+        "delay_ms": 0
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "只读查询阳光里周末跳蚤市场的当前记录状态；无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "user",
+    "result_id": "lookup_record"
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 20,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000,
+    "retain_native_argument_rejection": true
+  },
+  "generation_provenance": "author_calls/home-usr-03/draft.json",
+  "delivery_deadline_ms": 90000,
+  "v3_metadata": {
+    "case_mode": "USR_WAIT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 1,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 1,
+      "tier": "AD-L1"
+    },
+    "stage3_focus": null,
+    "topic_relation": "same_topic",
+    "required_query_entities": [
+      "阳光里周末跳蚤市场"
+    ]
+  }
+}

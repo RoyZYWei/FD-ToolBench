@@ -1,0 +1,30 @@
+{
+  "name": "get_recent_messages",
+  "domain": "comms_messaging",
+  "description": "Read recent incoming SMS messages, optionally filtered by sender name or unread status.",
+  "args": [
+    {
+      "name": "sender_name",
+      "type": "str",
+      "required": false,
+      "doc": "Optional sender name filter",
+      "x_norm": "words"
+    },
+    {
+      "name": "unread_only",
+      "type": "bool",
+      "required": false,
+      "doc": "Return only unread messages",
+      "x_norm": "exact",
+      "default": false
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "messages": "list"
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.4,
+  "x_complexity": "simple"
+}

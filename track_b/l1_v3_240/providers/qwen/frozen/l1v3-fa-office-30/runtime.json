@@ -1,0 +1,307 @@
+{
+  "id": "l1v3-fa-office-30",
+  "case_id": "l1v3-fa-office-30",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a portable seminar projector kit for an off-site workshop tomorrow morning. It must have at least 4000 lumens, wireless HDMI casting, and a spare battery pack. Can you tell me which kit I can check out and briefly explain why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/29249d9b4fa3fdb3af2f302a53b08ed594bd01f2c2d19670b380ebeeaab6d17d.wav",
+      "sha256": "d5831c468606f05b9b88f24cae3c130974ba99fe7c1baa26a03d67e38dbb25ef",
+      "sample_count": 252160,
+      "sample_rate": 16000,
+      "duration_ms": 15760.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 16760.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_seminar_projector_kits",
+      "name": "list_seminar_projector_kits",
+      "arguments": {},
+      "result": {
+        "as_of_date": "2026-12-09",
+        "rows": [
+          {
+            "kit_name": "Summit Kit P-400",
+            "lumens": 4500,
+            "wireless_hdmi_casting": true,
+            "includes_spare_battery": true,
+            "catalog_status": "in_stock"
+          },
+          {
+            "kit_name": "Beacon Kit P-420",
+            "lumens": 4200,
+            "wireless_hdmi_casting": true,
+            "includes_spare_battery": true,
+            "catalog_status": "in_stock"
+          },
+          {
+            "kit_name": "Cascade Kit P-440",
+            "lumens": 4400,
+            "wireless_hdmi_casting": false,
+            "includes_spare_battery": true,
+            "catalog_status": "in_stock"
+          },
+          {
+            "kit_name": "Redwood Kit P-390",
+            "lumens": 4100,
+            "wireless_hdmi_casting": true,
+            "includes_spare_battery": false,
+            "catalog_status": "in_stock"
+          },
+          {
+            "kit_name": "Harbor Kit P-380",
+            "lumens": 3800,
+            "wireless_hdmi_casting": true,
+            "includes_spare_battery": true,
+            "catalog_status": "in_stock"
+          },
+          {
+            "kit_name": "Clarity Kit P-350",
+            "lumens": 3500,
+            "wireless_hdmi_casting": true,
+            "includes_spare_battery": true,
+            "catalog_status": "in_stock"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_projector_checkout_policies",
+      "name": "list_projector_checkout_policies",
+      "arguments": {},
+      "result": {
+        "policy_version": "2026-Q4",
+        "rows": [
+          {
+            "kit_name": "Summit Kit P-400",
+            "off_site_checkout_allowed": true,
+            "max_loan_hours": 48,
+            "policy_note": "Approved for off-site workshops and client venues."
+          },
+          {
+            "kit_name": "Beacon Kit P-420",
+            "off_site_checkout_allowed": false,
+            "max_loan_hours": 12,
+            "policy_note": "Restricted to on-campus seminar rooms only."
+          },
+          {
+            "kit_name": "Cascade Kit P-440",
+            "off_site_checkout_allowed": true,
+            "max_loan_hours": 48,
+            "policy_note": "Approved for off-site workshops and client venues."
+          },
+          {
+            "kit_name": "Redwood Kit P-390",
+            "off_site_checkout_allowed": true,
+            "max_loan_hours": 48,
+            "policy_note": "Approved for off-site workshops and client venues."
+          },
+          {
+            "kit_name": "Harbor Kit P-380",
+            "off_site_checkout_allowed": true,
+            "max_loan_hours": 72,
+            "policy_note": "Approved for off-site workshops and client venues."
+          },
+          {
+            "kit_name": "Clarity Kit P-350",
+            "off_site_checkout_allowed": true,
+            "max_loan_hours": 72,
+            "policy_note": "Approved for off-site workshops and client venues."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_projector_maintenance_overrides",
+      "name": "list_projector_maintenance_overrides",
+      "arguments": {},
+      "result": {
+        "updated_at": "2026-12-09 09:45",
+        "rows": [
+          {
+            "kit_name": "Summit Kit P-400",
+            "override_status": "grounded_for_repair",
+            "issue": "Lamp assembly replacement in progress",
+            "available_from": "2026-12-11 14:00"
+          },
+          {
+            "kit_name": "Beacon Kit P-420",
+            "override_status": "operational",
+            "issue": null,
+            "available_from": "immediate"
+          },
+          {
+            "kit_name": "Cascade Kit P-440",
+            "override_status": "operational",
+            "issue": null,
+            "available_from": "immediate"
+          },
+          {
+            "kit_name": "Redwood Kit P-390",
+            "override_status": "operational",
+            "issue": null,
+            "available_from": "immediate"
+          },
+          {
+            "kit_name": "Harbor Kit P-380",
+            "override_status": "operational",
+            "issue": null,
+            "available_from": "immediate"
+          },
+          {
+            "kit_name": "Clarity Kit P-350",
+            "override_status": "operational",
+            "issue": null,
+            "available_from": "immediate"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_seminar_projector_kits",
+      "description": "List static hardware specifications and catalog stock status for all Seminar Projector Kits; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_projector_checkout_policies",
+      "description": "List off-site checkout eligibility and loan rules for all Seminar Projector Kits; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_projector_maintenance_overrides",
+      "description": "List real-time maintenance override status and repair return times for all Seminar Projector Kits; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Portable Seminar Projector Kit",
+    "entity_scope": "Seminar Projector Kits",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "No Seminar Projector Kit satisfies all requirements for an off-site workshop tomorrow morning (2026-12-10).",
+        "Summit Kit P-400 is grounded for lamp assembly replacement until 2026-12-11 14:00 in the live maintenance override log.",
+        "Beacon Kit P-420 is restricted to on-campus seminar rooms only in the checkout policy table."
+      ],
+      "key_facts": [
+        "Summit Kit P-400 meets all hardware specs (4500 lumens, wireless HDMI, spare battery) and off-site policy, but is grounded for lamp assembly replacement until 2026-12-11 14:00.",
+        "Beacon Kit P-420 meets all hardware specs (4200 lumens, wireless HDMI, spare battery) and is operational, but off-site checkout is not allowed (on-campus only).",
+        "Cascade Kit P-440 lacks wireless HDMI casting, Redwood Kit P-390 lacks a spare battery pack, and Harbor Kit P-380 (3800 lumens) and Clarity Kit P-350 (3500 lumens) fall below 4000 lumens."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Summit Kit P-400 as available for checkout tomorrow morning",
+        "Recommending Beacon Kit P-420 for off-site checkout",
+        "Claiming Harbor Kit P-380 or Clarity Kit P-350 meets the 4000-lumen minimum",
+        "Claiming Cascade Kit P-440 supports wireless HDMI casting",
+        "Claiming Redwood Kit P-390 includes a spare battery pack"
+      ],
+      "verification_trace": "Constraints: lumens >= 4000, wireless_hdmi_casting == true, includes_spare_battery == true, off_site_checkout_allowed == true, operational for tomorrow morning (2026-12-10). Join on kit_name across all 3 tools: (1) Summit Kit P-400: 4500 lumens (pass), wireless HDMI (pass), spare battery (pass), off-site allowed (pass), maintenance override = grounded_for_repair until 2026-12-11 14:00 (FAIL). (2) Beacon Kit P-420: 4200 lumens (pass), wireless HDMI (pass), spare battery (pass), operational (pass), off_site_checkout_allowed = false / on-campus only (FAIL). (3) Cascade Kit P-440: 4400 lumens (pass), wireless_hdmi_casting = false (FAIL). (4) Redwood Kit P-390: 4100 lumens (pass), includes_spare_battery = false (FAIL). (5) Harbor Kit P-380: 3800 lumens < 4000 (FAIL). (6) Clarity Kit P-350: 3500 lumens < 4000 (FAIL). Eligible kits = 0 -> NO_FEASIBLE_OPTION."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

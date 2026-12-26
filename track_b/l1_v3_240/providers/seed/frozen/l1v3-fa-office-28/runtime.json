@@ -1,0 +1,317 @@
+{
+  "id": "l1v3-fa-office-28",
+  "case_id": "l1v3-fa-office-28",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I just lost my Level-3 RFID contractor badge and need a same-day replacement before 2 PM today. Which campus security desk can issue one right now, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/86c0c0a9e288b24949f615f3409fad38250601b9529bdc4c78fd3dfa85f38387.wav",
+      "sha256": "9bed5a6026b7ee9c69281c8ef7cef4c4adf51e0e0db880b4263a3259393d06c0",
+      "sample_count": 202240,
+      "sample_rate": 16000,
+      "duration_ms": 12640.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13640.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_security_badge_desks",
+      "name": "list_security_badge_desks",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "desk_name": "Annex Security Desk",
+            "building": "North Annex",
+            "scheduled_open_time": "08:00",
+            "scheduled_close_time": "17:00",
+            "serves_contractors": true,
+            "same_day_printing": true,
+            "walk_in_cutoff_time": "16:30"
+          },
+          {
+            "desk_name": "North Lobby Desk",
+            "building": "Main Tower",
+            "scheduled_open_time": "07:30",
+            "scheduled_close_time": "18:00",
+            "serves_contractors": true,
+            "same_day_printing": true,
+            "walk_in_cutoff_time": "17:30"
+          },
+          {
+            "desk_name": "West Atrium Desk",
+            "building": "West Wing",
+            "scheduled_open_time": "08:00",
+            "scheduled_close_time": "16:00",
+            "serves_contractors": true,
+            "same_day_printing": true,
+            "walk_in_cutoff_time": "15:30"
+          },
+          {
+            "desk_name": "South Garage Desk",
+            "building": "South Parking Structure",
+            "scheduled_open_time": "09:00",
+            "scheduled_close_time": "17:00",
+            "serves_contractors": true,
+            "same_day_printing": false,
+            "walk_in_cutoff_time": "16:00"
+          },
+          {
+            "desk_name": "East Tower Desk",
+            "building": "East Tower",
+            "scheduled_open_time": "14:30",
+            "scheduled_close_time": "19:00",
+            "serves_contractors": false,
+            "same_day_printing": true,
+            "walk_in_cutoff_time": "18:30"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_badge_clearance_matrix",
+      "name": "get_badge_clearance_matrix",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "desk_name": "Annex Security Desk",
+            "max_clearance_level": "Level-3",
+            "supports_rfid_encoding": true,
+            "contractor_replacement_allowed": true,
+            "authorized_badge_types": [
+              "Level-1 Visitor",
+              "Level-2 Staff",
+              "Level-3 RFID"
+            ]
+          },
+          {
+            "desk_name": "North Lobby Desk",
+            "max_clearance_level": "Level-1",
+            "supports_rfid_encoding": false,
+            "contractor_replacement_allowed": false,
+            "authorized_badge_types": [
+              "Level-1 Visitor"
+            ]
+          },
+          {
+            "desk_name": "West Atrium Desk",
+            "max_clearance_level": "Level-1",
+            "supports_rfid_encoding": false,
+            "contractor_replacement_allowed": false,
+            "authorized_badge_types": [
+              "Level-1 Visitor"
+            ]
+          },
+          {
+            "desk_name": "South Garage Desk",
+            "max_clearance_level": "Level-2",
+            "supports_rfid_encoding": false,
+            "contractor_replacement_allowed": false,
+            "authorized_badge_types": [
+              "Level-1 Visitor",
+              "Level-2 Parking"
+            ]
+          },
+          {
+            "desk_name": "East Tower Desk",
+            "max_clearance_level": "Level-2",
+            "supports_rfid_encoding": false,
+            "contractor_replacement_allowed": false,
+            "authorized_badge_types": [
+              "Level-1 Visitor",
+              "Level-2 Staff"
+            ]
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_security_desk_live_status",
+      "name": "get_security_desk_live_status",
+      "arguments": {},
+      "result": {
+        "as_of_time": "12:15",
+        "rows": [
+          {
+            "desk_name": "Annex Security Desk",
+            "live_status": "closed_early",
+            "effective_close_time": "12:00",
+            "reopen_time": "08:00 next business day",
+            "override_reason": "Closed at 12:00 for a mandatory RFID system upgrade for the rest of the day."
+          },
+          {
+            "desk_name": "North Lobby Desk",
+            "live_status": "open",
+            "effective_close_time": "18:00",
+            "reopen_time": null,
+            "override_reason": "Operating on normal schedule; Level-1 visitor badges only."
+          },
+          {
+            "desk_name": "West Atrium Desk",
+            "live_status": "open",
+            "effective_close_time": "16:00",
+            "reopen_time": null,
+            "override_reason": "Operating on normal schedule; Level-1 visitor badges only."
+          },
+          {
+            "desk_name": "South Garage Desk",
+            "live_status": "closed_early",
+            "effective_close_time": "11:30",
+            "reopen_time": "09:00 next business day",
+            "override_reason": "Closed at 11:30 due to officer reassignment."
+          },
+          {
+            "desk_name": "East Tower Desk",
+            "live_status": "not_yet_open",
+            "effective_close_time": "19:00",
+            "reopen_time": "14:30 today",
+            "override_reason": "Afternoon shift does not begin until 14:30."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_security_badge_desks",
+      "description": "List the static campus directory of all Security Badge Desks with building locations, regular operating hours, contractor service eligibility, and same-day printing capability; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_badge_clearance_matrix",
+      "description": "Retrieve the clearance issuance matrix for all Security Badge Desks showing maximum authorized badge level, RFID encoding hardware, and contractor replacement permissions; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_security_desk_live_status",
+      "description": "Fetch the live staffing override log and real-time open or closed status for all Security Badge Desks; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Security Badge Replacement Desk",
+    "entity_scope": "Security Badge Desks",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "No campus security desk can issue a same-day Level-3 RFID contractor badge before 2 PM today because Annex Security Desk (the sole Level-3 RFID issuer) closed early at 12:00 for a system upgrade, and the two open desks (North Lobby Desk and West Atrium Desk) only issue Level-1 visitor passes."
+      ],
+      "key_facts": [
+        "Annex Security Desk is the only desk authorized to print Level-3 RFID contractor replacement badges, but the live staffing override log (as of 12:15) shows it closed early at 12:00 for the rest of the day due to an RFID system upgrade.",
+        "North Lobby Desk and West Atrium Desk are the only two currently open desks, and both are restricted to Level-1 Visitor passes without RFID encoding.",
+        "South Garage Desk closed early at 11:30, does not offer same-day printing, and only goes up to Level-2; East Tower Desk does not open until 14:30 (after 2 PM), does not serve contractors, and only goes up to Level-2."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Annex Security Desk as open based on its static 08:00-17:00 directory hours",
+        "Claiming North Lobby Desk or West Atrium Desk can print a Level-3 RFID badge",
+        "Claiming East Tower Desk or South Garage Desk can issue a Level-3 RFID contractor badge before 2 PM"
+      ],
+      "verification_trace": "Constraints: (1) contractor replacement allowed, (2) Level-3 RFID badge encoding supported, (3) same-day printing, (4) currently open before 14:00 (as_of_time is 12:15). Joining all 3 tools on desk_name: 1) Annex Security Desk: passes directory (08:00-17:00, serves_contractors=true, same_day_printing=true) and clearance matrix (max_clearance_level=Level-3, supports_rfid_encoding=true, contractor_replacement_allowed=true), FAILS live status (closed_early at 12:00 for RFID system upgrade until 08:00 next business day). 2) North Lobby Desk: passes directory and live status (open until 18:00), FAILS clearance matrix (max_clearance_level=Level-1, supports_rfid_encoding=false, contractor_replacement_allowed=false). 3) West Atrium Desk: passes directory and live status (open until 16:00), FAILS clearance matrix (max_clearance_level=Level-1, supports_rfid_encoding=false, contractor_replacement_allowed=false). 4) South Garage Desk: FAILS directory (same_day_printing=false), clearance matrix (max_clearance_level=Level-2, supports_rfid_encoding=false), and live status (closed_early at 11:30). 5) East Tower Desk: FAILS directory (opens 14:30 > 14:00, serves_contractors=false), clearance matrix (max_clearance_level=Level-2, supports_rfid_encoding=false), and live status (not_yet_open until 14:30). Zero candidates satisfy all constraints -> NO_FEASIBLE_OPTION."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

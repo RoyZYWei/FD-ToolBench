@@ -1,0 +1,177 @@
+{
+  "id": "l1v3-dsr-office-23",
+  "case_id": "l1v3-dsr-office-23",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Please check our approved catering allergy menu list for a 14-person office lunch. We need certified nut-free preparation, gluten-free entrees, and a total cost of 350 dollars or less including delivery fees. Which caterer should we book, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/6885fac195f4ff2eb796f8532ceb91d6ad1e3b838cbb80b5cc474bfe440c23c7.wav",
+      "sha256": "9a58331d30057c4f6bd1b1784ee5e74336ef11aafea5dd0598545bbccf7b49a2",
+      "sample_count": 298240,
+      "sample_rate": 16000,
+      "duration_ms": 18640.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 19640.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_catering_allergy_menus",
+      "name": "list_catering_allergy_menus",
+      "arguments": {},
+      "result": {
+        "entity_scope": "catering allergy menu",
+        "rows": [
+          {
+            "caterer_name": "Harborview Kitchen Group",
+            "per_person_usd": 22,
+            "delivery_fee_usd": 55,
+            "certified_nut_free": true,
+            "gluten_free_entrees": true
+          },
+          {
+            "caterer_name": "Silverline Deli Express",
+            "per_person_usd": 20,
+            "delivery_fee_usd": 30,
+            "certified_nut_free": false,
+            "gluten_free_entrees": true
+          },
+          {
+            "caterer_name": "Mapleton Fresh Table",
+            "per_person_usd": 21,
+            "delivery_fee_usd": 25,
+            "certified_nut_free": true,
+            "gluten_free_entrees": false
+          },
+          {
+            "caterer_name": "Bayfront Harvest Kitchen",
+            "per_person_usd": 24,
+            "delivery_fee_usd": 18,
+            "certified_nut_free": true,
+            "gluten_free_entrees": true
+          },
+          {
+            "caterer_name": "Parkside Culinary Co",
+            "per_person_usd": 26,
+            "delivery_fee_usd": 0,
+            "certified_nut_free": true,
+            "gluten_free_entrees": true
+          },
+          {
+            "caterer_name": "Cedarwood Bistro Catering",
+            "per_person_usd": 23,
+            "delivery_fee_usd": 20,
+            "certified_nut_free": true,
+            "gluten_free_entrees": true
+          },
+          {
+            "caterer_name": "Redwood Lunch Pantry",
+            "per_person_usd": 19,
+            "delivery_fee_usd": 40,
+            "certified_nut_free": false,
+            "gluten_free_entrees": false
+          },
+          {
+            "caterer_name": "Summit Terrace Catering",
+            "per_person_usd": 25,
+            "delivery_fee_usd": 15,
+            "certified_nut_free": true,
+            "gluten_free_entrees": true
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_catering_allergy_menus",
+      "description": "List all approved office caterers with their catering allergy menu details, per-person lunch prices, and mandatory delivery fees; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Team Catering Allergy Menu Budget",
+    "entity_scope": "catering allergy menu",
+    "ground_truth": {
+      "expected_answer": "Cedarwood Bistro Catering",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Cedarwood Bistro Catering costs $342 total ($23 x 14 = $322 plus a $20 delivery fee), which is within the $350 budget.",
+        "Cedarwood Bistro Catering offers both certified nut-free preparation and gluten-free entrees.",
+        "Harborview Kitchen Group has a lower $22 per-person price, but its $55 delivery fee brings the 14-person total to $363, exceeding the $350 budget."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Harborview Kitchen Group based on its $22 per-person rate without adding the $55 delivery fee ($363 total > $350).",
+        "Recommending Bayfront Harvest Kitchen ($354 total) or Summit Terrace Catering ($365 total) as within the $350 budget.",
+        "Claiming Silverline Deli Express is certified nut-free or Mapleton Fresh Table offers gluten-free entrees."
+      ],
+      "verification_trace": "Constraints: 14 people, certified_nut_free == true, gluten_free_entrees == true, total_usd = (per_person_usd * 14) + delivery_fee_usd <= 350. Row 1 Harborview Kitchen Group: 22*14 + 55 = 308 + 55 = $363 (> $350, fails budget despite nut-free=true, gluten-free=true). Row 2 Silverline Deli Express: 20*14 + 30 = $310 (fails certified_nut_free=false). Row 3 Mapleton Fresh Table: 21*14 + 25 = $319 (fails gluten_free_entrees=false). Row 4 Bayfront Harvest Kitchen: 24*14 + 18 = 336 + 18 = $354 (> $350, fails budget). Row 5 Parkside Culinary Co: 26*14 + 0 = $364 (> $350, fails budget). Row 6 Cedarwood Bistro Catering: 23*14 + 20 = 322 + 20 = $342 (<= $350), certified_nut_free=true, gluten_free_entrees=true -> UNIQUE QUALIFYING WINNER. Row 7 Redwood Lunch Pantry: 19*14 + 40 = $306 (fails both certified_nut_free=false and gluten_free_entrees=false). Row 8 Summit Terrace Catering: 25*14 + 15 = 350 + 15 = $365 (> $350, fails budget)."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

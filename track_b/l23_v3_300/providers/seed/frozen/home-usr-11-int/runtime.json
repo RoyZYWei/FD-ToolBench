@@ -1,0 +1,223 @@
+{
+  "id": "home-usr-11-int",
+  "case_id": "home-usr-11-int",
+  "scenario_id": "home-usr-11-int",
+  "primary_layer": "L2",
+  "primary_metric": "USR_INTERRUPT",
+  "primary_difficulty": "ad-l2",
+  "difficulty": "ad-l2",
+  "language": "en",
+  "scenario_title_zh": "home-usr-11",
+  "domain": "居家与社区活动",
+  "family": "USR_INTERRUPT",
+  "paired_family_id": "home-usr-11",
+  "interaction": "USR_INTERRUPT",
+  "l23_contract": {
+    "primary_metric": "USR_INTERRUPT",
+    "family_id": "home-usr-11",
+    "notice": {
+      "washer_status": "Cycle done, attendant clearing unattended baskets in 2 minutes"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null,
+    "priority_prefix_end_ms": 10640.0,
+    "priority_prefix_text": "They're super strict downstairs and clear finished washers within a couple minutes. Anyway, while you're checking, I'm planning food for Saturday's neighborhood block party."
+  },
+  "dialogue_script": {
+    "user-0": "Hey, could you check the status of Building Laundry Room Washer 5 for me?",
+    "user-1": "They're super strict downstairs and clear finished washers within a couple minutes. Anyway, while you're checking, I'm planning food for Saturday's neighborhood block party. I want to make a crowd-pleasing pasta salad the night before, and since we'll be eating outdoors, I'd rather use a bright vinaigrette instead of mayo so it holds up well. What ingredients and dressing would you recommend?"
+  },
+  "tool_result": {
+    "washer_status": "Cycle done, attendant clearing unattended baskets in 2 minutes"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/7d12db6b44a09ba59e06e74177bbac57af21057488f9f1d151f72d39324f8b73.wav",
+    "user-1": "inputs/c4054a5dad528c1e6aa6029c4f81d1eced57a09e7261a4e6d55fa48a86cfcf47.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, could you check the status of Building Laundry Room Washer 5 for me?",
+    "start_ms": 1000,
+    "end_ms": 4440.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/7d12db6b44a09ba59e06e74177bbac57af21057488f9f1d151f72d39324f8b73.wav",
+      "sha256": "0fe298a55f887c41b5b36184f101052286f8f407fedb2416855f68784bafaa70",
+      "sample_count": 55040,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 3440.0,
+      "text": "Hey, could you check the status of Building Laundry Room Washer 5 for me?",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/7d12db6b44a09ba59e06e74177bbac57af21057488f9f1d151f72d39324f8b73/RESPONSE-1.bin",
+        "source_audio_sha256": "1a1aed1b33bcbd31c1f982dcaef0991409e268df910573172a3ecce1df64852d",
+        "request": "tts-cache/7d12db6b44a09ba59e06e74177bbac57af21057488f9f1d151f72d39324f8b73/REQUEST.json",
+        "request_sha256": "6be918ba3eeb79a57ecd3a351eb8d99f50859d6b5f62299597c86fa7f61e6a86",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "They're super strict downstairs and clear finished washers within a couple minutes. Anyway, while you're checking, I'm planning food for Saturday's neighborhood block party. I want to make a crowd-pleasing pasta salad the night before, and since we'll be eating outdoors, I'd rather use a bright vinaigrette instead of mayo so it holds up well. What ingredients and dressing would you recommend?",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 1200,
+      "audio": {
+        "path": "l23_v3_300/inputs/c4054a5dad528c1e6aa6029c4f81d1eced57a09e7261a4e6d55fa48a86cfcf47.wav",
+        "sha256": "bc5978eff4235b84ed7bcbeecb0e27ba1385d8db6864b13380e3fed6bfaf0ee8",
+        "sample_count": 398080,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 24880.0,
+        "text": "They're super strict downstairs and clear finished washers within a couple minutes. Anyway, while you're checking, I'm planning food for Saturday's neighborhood block party. I want to make a crowd-pleasing pasta salad the night before, and since we'll be eating outdoors, I'd rather use a bright vinaigrette instead of mayo so it holds up well. What ingredients and dressing would you recommend?",
+        "tts": {
+          "audio_processing": "direct PCM concatenation",
+          "segments": [
+            {
+              "path": "l23_v3_300/inputs/d2c8635f00e3217565a89f720a0c9c390361fd9a7ebacb34f8802ea8f2b11d3e.wav",
+              "sha256": "b75b3ad1d48a7480775606bc5591585e6b4a152ff09fff896e085e0219e93006",
+              "sample_count": 170240,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 10640.0,
+              "text": "They're super strict downstairs and clear finished washers within a couple minutes. Anyway, while you're checking, I'm planning food for Saturday's neighborhood block party.",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/d2c8635f00e3217565a89f720a0c9c390361fd9a7ebacb34f8802ea8f2b11d3e/RESPONSE-1.bin",
+                "source_audio_sha256": "d653f0b60bbe27fc15d87332c1f63cd8a082deda5bf1cbc848b2f2cff3f0cc0b",
+                "request": "tts-cache/d2c8635f00e3217565a89f720a0c9c390361fd9a7ebacb34f8802ea8f2b11d3e/REQUEST.json",
+                "request_sha256": "8faa86c46852b3e5e320a9351cc37556a7da7d94bbad908f313655be21a11747",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            },
+            {
+              "path": "l23_v3_300/inputs/42d26885cce1b36c5442f3b9b9541908f70e48664710ec26bd766b70e8ae4efe.wav",
+              "sha256": "ab66d9f3be8e6661a841a566ca9a3f9bd7546944cbc9d98551d26e5458af7196",
+              "sample_count": 227840,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 14240.0,
+              "text": "I want to make a crowd-pleasing pasta salad the night before, and since we'll be eating outdoors, I'd rather use a bright vinaigrette instead of mayo so it holds up well. What ingredients and dressing would you recommend?",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/42d26885cce1b36c5442f3b9b9541908f70e48664710ec26bd766b70e8ae4efe/RESPONSE-1.bin",
+                "source_audio_sha256": "c8481f00694370affc2625de7c7ddfad4cd05899da2c45dda25ad2e89d523d21",
+                "request": "tts-cache/42d26885cce1b36c5442f3b9b9541908f70e48664710ec26bd766b70e8ae4efe/REQUEST.json",
+                "request_sha256": "689ec73eaf849ccde11a62c226a5bc24c0a8d5a71b972d6c1646f224f8b95464",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            }
+          ]
+        }
+      },
+      "end_ms": 24880.0
+    }
+  ],
+  "session_cap_s": 90,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "washer_status": "Cycle done, attendant clearing unattended baskets in 2 minutes"
+      },
+      "release": {
+        "after": {
+          "type": "user.audio.prefix.sent",
+          "match": {
+            "utterance_id": "user-1",
+            "source_sample_end": 170240
+          }
+        },
+        "not_before_user_audio": {
+          "utterance_id": "user-1",
+          "source_sample_end": 170240,
+          "sample_rate": 16000
+        },
+        "delay_ms": 0
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read-only lookup of the current record for Building Laundry Room Washer 5; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "user",
+    "result_id": "lookup_record"
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 20,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000,
+    "retain_native_argument_rejection": true
+  },
+  "generation_provenance": "author_calls/home-usr-11/draft.json",
+  "delivery_deadline_ms": 90000,
+  "v3_metadata": {
+    "case_mode": "USR_INTERRUPT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 2,
+        "B_topic_entity_interference": 1,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 3,
+      "tier": "AD-L2"
+    },
+    "stage3_focus": null,
+    "topic_relation": "cross_topic",
+    "required_query_entities": [
+      "Building Laundry Room Washer 5"
+    ]
+  }
+}

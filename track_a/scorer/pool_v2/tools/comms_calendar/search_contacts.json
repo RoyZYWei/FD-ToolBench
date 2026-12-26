@@ -1,0 +1,28 @@
+{
+  "name": "search_contacts",
+  "domain": "comms_calendar",
+  "description": "Find people in the user's contacts by name or relationship.",
+  "args": [
+    {
+      "name": "query",
+      "type": "str",
+      "required": true,
+      "doc": "Name or relationship, e.g. 'Erin' or 'dentist'",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "contacts": [
+      {
+        "contact_id": "str",
+        "name": "str",
+        "relation": "str",
+        "phone": "str"
+      }
+    ]
+  },
+  "x_side_effect": "read",
+  "x_origin": "new",
+  "x_latency_s": 1.5
+}

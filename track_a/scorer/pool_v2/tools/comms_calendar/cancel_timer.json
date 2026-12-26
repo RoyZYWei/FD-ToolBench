@@ -1,0 +1,26 @@
+{
+  "name": "cancel_timer",
+  "domain": "comms_calendar",
+  "description": "Stop and delete a running timer.",
+  "args": [
+    {
+      "name": "timer_id",
+      "type": "str",
+      "required": true,
+      "doc": "timer_id returned by set_timer",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "timer_id": "str",
+    "deleted": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "set_timer"
+  ],
+  "x_latency_s": 0.6
+}

@@ -1,0 +1,34 @@
+{
+  "name": "intercept_shipment",
+  "domain": "orders_logistics",
+  "description": "Request the carrier to intercept and return an ALREADY SHIPPED package in transit before delivery.",
+  "args": [
+    {
+      "name": "order_id",
+      "type": "str",
+      "required": true,
+      "doc": "Order ID in transit",
+      "x_norm": "id"
+    },
+    {
+      "name": "reason",
+      "type": "str",
+      "required": false,
+      "doc": "Reason for intercept",
+      "default": "customer_requested",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "intercept_id": "str",
+    "fee": "float"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.4,
+  "x_preconditions": [
+    "order_status==in_transit"
+  ],
+  "x_complexity": "complex"
+}

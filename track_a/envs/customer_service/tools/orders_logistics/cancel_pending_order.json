@@ -1,0 +1,34 @@
+{
+  "name": "cancel_pending_order",
+  "domain": "orders_logistics",
+  "description": "Cancel an order that has NOT shipped yet. Cannot be used for in-transit or delivered packages.",
+  "args": [
+    {
+      "name": "order_id",
+      "type": "str",
+      "required": true,
+      "doc": "Unshipped order ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "reason",
+      "type": "str",
+      "required": false,
+      "doc": "Cancellation reason",
+      "default": "customer_requested",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "order_id": "str",
+    "status_now": "cancelled"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.1,
+  "x_preconditions": [
+    "order_status==processing"
+  ],
+  "x_complexity": "complex"
+}

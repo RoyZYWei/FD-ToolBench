@@ -1,0 +1,35 @@
+{
+  "name": "get_exchange_rate",
+  "domain": "finance",
+  "description": "Convert an amount between two currencies at today's rate.",
+  "args": [
+    {
+      "name": "amount",
+      "type": "float",
+      "required": true,
+      "doc": "Amount to convert"
+    },
+    {
+      "name": "from_currency",
+      "type": "str",
+      "required": true,
+      "doc": "Currency to convert from",
+      "x_norm": "currency"
+    },
+    {
+      "name": "to_currency",
+      "type": "str",
+      "required": true,
+      "doc": "Currency to convert to",
+      "x_norm": "currency"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "converted_amount": "float",
+    "rate": "float"
+  },
+  "x_side_effect": "read",
+  "x_origin": "fdbv3",
+  "x_latency_s": 1.5
+}

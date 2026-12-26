@@ -1,0 +1,37 @@
+{
+  "name": "send_email",
+  "domain": "comms_messaging",
+  "description": "Send an email message with subject and body to an email address.",
+  "args": [
+    {
+      "name": "recipient_email",
+      "type": "str",
+      "required": true,
+      "doc": "Recipient email address",
+      "x_norm": "email"
+    },
+    {
+      "name": "subject",
+      "type": "str",
+      "required": true,
+      "doc": "Email subject line",
+      "x_norm": "words"
+    },
+    {
+      "name": "body",
+      "type": "str",
+      "required": true,
+      "doc": "Email body text",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "email_id": "str",
+    "recipient_email": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.0,
+  "x_complexity": "medium"
+}

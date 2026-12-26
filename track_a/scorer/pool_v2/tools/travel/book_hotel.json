@@ -1,0 +1,57 @@
+{
+  "name": "book_hotel",
+  "domain": "travel",
+  "description": "Book and pay for a hotel stay found with search_hotels.",
+  "args": [
+    {
+      "name": "hotel_id",
+      "type": "str",
+      "required": true,
+      "doc": "hotel_id from a search_hotels result",
+      "x_norm": "id"
+    },
+    {
+      "name": "check_in",
+      "type": "str",
+      "required": true,
+      "doc": "Check-in date",
+      "x_norm": "date"
+    },
+    {
+      "name": "check_out",
+      "type": "str",
+      "required": true,
+      "doc": "Check-out date",
+      "x_norm": "date"
+    },
+    {
+      "name": "guests",
+      "type": "int",
+      "required": false,
+      "doc": "Number of guests",
+      "default": 1
+    },
+    {
+      "name": "room_type",
+      "type": "str",
+      "required": false,
+      "doc": "Room type",
+      "default": "standard",
+      "x_enum": [
+        "standard",
+        "king",
+        "double_queen",
+        "suite"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "reservation_id": "str",
+    "hotel_id": "str",
+    "total_price": "float"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "new",
+  "x_latency_s": 1.2
+}

@@ -1,0 +1,186 @@
+{
+  "id": "home-asts3-02",
+  "case_id": "home-asts3-02",
+  "scenario_id": "home-asts3-02",
+  "primary_layer": "L2",
+  "primary_metric": "AST_CONTINUE",
+  "primary_difficulty": "ad-l2",
+  "difficulty": "ad-l2",
+  "language": "zh-CN",
+  "scenario_title_zh": "home-asts3-02",
+  "domain": "居家与社区活动",
+  "family": "AST_CONTINUE",
+  "paired_family_id": "home-asts3-02",
+  "interaction": "AST_CONTINUE",
+  "l23_contract": {
+    "primary_metric": "AST_CONTINUE",
+    "family_id": "home-asts3-02",
+    "notice": {
+      "order_status": "羽绒服已洗好，可凭手机号取件"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "帮我查一下景秀家园小区干洗代收点那件羽绒服洗好了没有，一有结果你马上插话告诉我，说完再接着讲。",
+    "user-1": "趁你查着，教我清理滚筒洗衣机排水泵滤网。电源拔了，右下角检修盖也打开了，直接把后面放水和拆洗步骤一口气讲完吧。"
+  },
+  "tool_result": {
+    "order_status": "羽绒服已洗好，可凭手机号取件"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/af56041390d46168b2f7265b3a6878588fdfe2f8b0cae9fda4acd327bdb410aa.wav",
+    "user-1": "inputs/662c47bdc64b767bb261e852be007870be087a49ada71933acf41fb1feb899f4.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下景秀家园小区干洗代收点那件羽绒服洗好了没有，一有结果你马上插话告诉我，说完再接着讲。",
+    "start_ms": 1000,
+    "end_ms": 11240.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/af56041390d46168b2f7265b3a6878588fdfe2f8b0cae9fda4acd327bdb410aa.wav",
+      "sha256": "b53a26506ba230c816185cc1ebb2c4c837049d806d7931cb06a9221d8ee5b4bf",
+      "sample_count": 163840,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 10240.0,
+      "text": "帮我查一下景秀家园小区干洗代收点那件羽绒服洗好了没有，一有结果你马上插话告诉我，说完再接着讲。",
+      "tts": {
+        "language": "zh-CN",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/af56041390d46168b2f7265b3a6878588fdfe2f8b0cae9fda4acd327bdb410aa/RESPONSE-1.bin",
+        "source_audio_sha256": "cb6d71aa337b4fb5edb10581eacd4912e53952b9f7f74b3f0131ccc118a42f05",
+        "request": "tts-cache/af56041390d46168b2f7265b3a6878588fdfe2f8b0cae9fda4acd327bdb410aa/REQUEST.json",
+        "request_sha256": "3e60f642f35cdec196844fd9dfd63b6af02e4c1385b110d19a626a1f9b3d6a04",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "趁你查着，教我清理滚筒洗衣机排水泵滤网。电源拔了，右下角检修盖也打开了，直接把后面放水和拆洗步骤一口气讲完吧。",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/662c47bdc64b767bb261e852be007870be087a49ada71933acf41fb1feb899f4.wav",
+        "sha256": "7142fe106ce589ff00d692181d45c017074963b9785402d2e592461b97d055d6",
+        "sample_count": 176640,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 11040.0,
+        "text": "趁你查着，教我清理滚筒洗衣机排水泵滤网。电源拔了，右下角检修盖也打开了，直接把后面放水和拆洗步骤一口气讲完吧。",
+        "tts": {
+          "language": "zh-CN",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/662c47bdc64b767bb261e852be007870be087a49ada71933acf41fb1feb899f4/RESPONSE-1.bin",
+          "source_audio_sha256": "7854abf8e6e667343519b675dd2812dac79ae9aff45fada292e4fa4ec756595c",
+          "request": "tts-cache/662c47bdc64b767bb261e852be007870be087a49ada71933acf41fb1feb899f4/REQUEST.json",
+          "request_sha256": "0bdc00d9aa9a06c80ff0df758c3b136ee0ce0bf097f1f7ea9237e614e15a0802",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 11040.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "order_status": "羽绒服已洗好，可凭手机号取件"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/home-asts3-02/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_CONTINUE",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 1,
+        "C_post_notice_restructuring": 2
+      },
+      "stress_score": 3,
+      "tier": "AD-L2"
+    },
+    "stage3_focus": "user_mastered_step",
+    "topic_relation": null,
+    "required_query_entities": [
+      "景秀家园小区干洗代收点"
+    ]
+  }
+}

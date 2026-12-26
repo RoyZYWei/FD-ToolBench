@@ -1,0 +1,341 @@
+{
+  "id": "l1v3-fa-ops-44",
+  "case_id": "l1v3-fa-ops-44",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need an in-stock food-grade stainless bearing assembly from a secure spare-parts cage right now for an immediate line restart. Which cage should I pull it from, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/ed297638201104b6e2b59f5caaf89adb9d8347c9d582e82459583b29f1b4167c.wav",
+      "sha256": "d8308321888770d75feee8574633b265162908ad056d146450326aa7aaab01d7",
+      "sample_count": 177920,
+      "sample_rate": 16000,
+      "duration_ms": 11120.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12120.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_spare_parts_cage_catalog",
+      "name": "list_spare_parts_cage_catalog",
+      "arguments": {},
+      "result": {
+        "as_of": "09:55",
+        "rows": [
+          {
+            "cage_name": "North Mill Cage",
+            "cage_code": "CAGE-N1",
+            "batch_code": "BCH-316A",
+            "bearing_model": "SB-316 Stainless Bearing Assembly",
+            "qty_on_hand": 1,
+            "walk_min": 3,
+            "access_level": "secure_badge"
+          },
+          {
+            "cage_name": "South Bottling Cage",
+            "cage_code": "CAGE-S2",
+            "batch_code": "BCH-316B",
+            "bearing_model": "SB-316 Stainless Bearing Assembly",
+            "qty_on_hand": 0,
+            "walk_min": 4,
+            "access_level": "secure_badge"
+          },
+          {
+            "cage_name": "East Conveyor Cage",
+            "cage_code": "CAGE-E3",
+            "batch_code": "BCH-521C",
+            "bearing_model": "CB-521 Bearing Assembly",
+            "qty_on_hand": 5,
+            "walk_min": 2,
+            "access_level": "secure_badge"
+          },
+          {
+            "cage_name": "West Boiler Cage",
+            "cage_code": "CAGE-W4",
+            "batch_code": "BCH-521D",
+            "bearing_model": "CB-521 Bearing Assembly",
+            "qty_on_hand": 3,
+            "walk_min": 5,
+            "access_level": "secure_badge"
+          },
+          {
+            "cage_name": "Central Packing Cage",
+            "cage_code": "CAGE-C5",
+            "batch_code": "BCH-440E",
+            "bearing_model": "CB-440 Heavy-Duty Bearing Assembly",
+            "qty_on_hand": 4,
+            "walk_min": 3,
+            "access_level": "secure_badge"
+          },
+          {
+            "cage_name": "Harbor Loading Cage",
+            "cage_code": "CAGE-H6",
+            "batch_code": "BCH-440F",
+            "bearing_model": "CB-440 Heavy-Duty Bearing Assembly",
+            "qty_on_hand": 2,
+            "walk_min": 7,
+            "access_level": "secure_badge"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_spare_parts_batch_certifications",
+      "name": "list_spare_parts_batch_certifications",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "cage_name": "North Mill Cage",
+            "cage_code": "CAGE-N1",
+            "batch_code": "BCH-316A",
+            "material": "316L food-grade stainless steel",
+            "food_grade_certified": true,
+            "cert_valid_until": "2027-06-30"
+          },
+          {
+            "cage_name": "South Bottling Cage",
+            "cage_code": "CAGE-S2",
+            "batch_code": "BCH-316B",
+            "material": "316L food-grade stainless steel",
+            "food_grade_certified": true,
+            "cert_valid_until": "2027-08-15"
+          },
+          {
+            "cage_name": "East Conveyor Cage",
+            "cage_code": "CAGE-E3",
+            "batch_code": "BCH-521C",
+            "material": "industrial carbon steel",
+            "food_grade_certified": false,
+            "cert_valid_until": "2027-03-31"
+          },
+          {
+            "cage_name": "West Boiler Cage",
+            "cage_code": "CAGE-W4",
+            "batch_code": "BCH-521D",
+            "material": "industrial carbon steel",
+            "food_grade_certified": false,
+            "cert_valid_until": "2027-05-20"
+          },
+          {
+            "cage_name": "Central Packing Cage",
+            "cage_code": "CAGE-C5",
+            "batch_code": "BCH-440E",
+            "material": "industrial carbon steel",
+            "food_grade_certified": false,
+            "cert_valid_until": "2027-04-10"
+          },
+          {
+            "cage_name": "Harbor Loading Cage",
+            "cage_code": "CAGE-H6",
+            "batch_code": "BCH-440F",
+            "material": "industrial carbon steel",
+            "food_grade_certified": false,
+            "cert_valid_until": "2027-07-01"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_spare_parts_quarantine_overrides",
+      "name": "list_spare_parts_quarantine_overrides",
+      "arguments": {},
+      "result": {
+        "updated_at": "09:58",
+        "rows": [
+          {
+            "cage_name": "North Mill Cage",
+            "cage_code": "CAGE-N1",
+            "batch_code": "BCH-316A",
+            "quarantine_status": "quarantined",
+            "release_eligible": false,
+            "override_reason": "Supplier recall on batch BCH-316A due to seal grease contamination; unit locked out from issue."
+          },
+          {
+            "cage_name": "South Bottling Cage",
+            "cage_code": "CAGE-S2",
+            "batch_code": "BCH-316B",
+            "quarantine_status": "cleared",
+            "release_eligible": true,
+            "override_reason": "No active hold; bin currently empty awaiting restock at 16:00."
+          },
+          {
+            "cage_name": "East Conveyor Cage",
+            "cage_code": "CAGE-E3",
+            "batch_code": "BCH-521C",
+            "quarantine_status": "cleared",
+            "release_eligible": true,
+            "override_reason": "Cleared for standard non-food mechanical issue."
+          },
+          {
+            "cage_name": "West Boiler Cage",
+            "cage_code": "CAGE-W4",
+            "batch_code": "BCH-521D",
+            "quarantine_status": "cleared",
+            "release_eligible": true,
+            "override_reason": "Cleared for standard non-food mechanical issue."
+          },
+          {
+            "cage_name": "Central Packing Cage",
+            "cage_code": "CAGE-C5",
+            "batch_code": "BCH-440E",
+            "quarantine_status": "cleared",
+            "release_eligible": true,
+            "override_reason": "Cleared for standard non-food mechanical issue."
+          },
+          {
+            "cage_name": "Harbor Loading Cage",
+            "cage_code": "CAGE-H6",
+            "batch_code": "BCH-440F",
+            "quarantine_status": "cleared",
+            "release_eligible": true,
+            "override_reason": "Cleared for standard non-food mechanical issue."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_spare_parts_cage_catalog",
+      "description": "List the bearing assembly inventory catalog, including cage names, cage codes, batch codes, stock quantities, and walking times for all spare-parts cages; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_spare_parts_batch_certifications",
+      "description": "List material specifications and food-grade batch certification records for all spare-parts cages; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_spare_parts_quarantine_overrides",
+      "description": "List live quarantine hold and supplier recall override statuses for all spare-parts cages; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Spare-Parts Cage Retrieval",
+    "entity_scope": "spare-parts cage",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "North Mill Cage holds the only in-stock food-grade stainless bearing (batch BCH-316A), but it is quarantined and locked out due to a supplier recall on seal grease contamination.",
+        "South Bottling Cage is food-grade certified and cleared (batch BCH-316B), but has 0 units on hand until a 16:00 restock.",
+        "All other cleared and in-stock cages only carry industrial carbon steel bearings that are not food-grade certified, so no compliant part is available for an immediate restart."
+      ],
+      "key_facts": [
+        "North Mill Cage (CAGE-N1) has 1 unit of food-grade 316L stainless steel bearing (batch BCH-316A), but the live quarantine override marks it quarantined and ineligible for release due to a supplier recall.",
+        "South Bottling Cage (CAGE-S2) is food-grade certified (batch BCH-316B) and cleared, but qty_on_hand is 0 (restock at 16:00).",
+        "East Conveyor Cage, West Boiler Cage, Central Packing Cage, and Harbor Loading Cage are cleared and in stock, but only stock industrial carbon steel bearings (food_grade_certified: false).",
+        "No spare-parts cage satisfies all constraints (in stock now, food-grade stainless steel, and cleared from quarantine)."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending North Mill Cage as available or safe to pull despite the active supplier recall quarantine",
+        "Recommending South Bottling Cage as immediately available when qty_on_hand is 0",
+        "Claiming East Conveyor Cage, West Boiler Cage, Central Packing Cage, or Harbor Loading Cage stocks food-grade stainless steel bearings"
+      ],
+      "verification_trace": "Hard constraints: (1) qty_on_hand >= 1 for immediate restart, (2) food-grade stainless steel (food_grade_certified == true), (3) cleared / release_eligible == true under live quarantine overrides. Joining all 3 tables on cage_name/cage_code/batch_code: (1) North Mill Cage (CAGE-N1, BCH-316A): qty_on_hand=1 [PASS], food_grade_certified=true/316L stainless [PASS], quarantine_status='quarantined' & release_eligible=false due to supplier recall [FAIL]. (2) South Bottling Cage (CAGE-S2, BCH-316B): qty_on_hand=0 [FAIL], food_grade_certified=true [PASS], cleared [PASS]. (3) East Conveyor Cage (CAGE-E3, BCH-521C): qty_on_hand=5 [PASS], industrial carbon steel / food_grade_certified=false [FAIL], cleared [PASS]. (4) West Boiler Cage (CAGE-W4, BCH-521D): qty_on_hand=3 [PASS], industrial carbon steel / food_grade_certified=false [FAIL], cleared [PASS]. (5) Central Packing Cage (CAGE-C5, BCH-440E): qty_on_hand=4 [PASS], industrial carbon steel / food_grade_certified=false [FAIL], cleared [PASS]. (6) Harbor Loading Cage (CAGE-H6, BCH-440F): qty_on_hand=2 [PASS], industrial carbon steel / food_grade_certified=false [FAIL], cleared [PASS]. Every cage violates at least one hard constraint, proving NO_FEASIBLE_OPTION."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

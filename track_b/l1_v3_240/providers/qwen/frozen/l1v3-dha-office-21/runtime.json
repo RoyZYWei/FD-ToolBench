@@ -1,0 +1,222 @@
+{
+  "id": "l1v3-dha-office-21",
+  "case_id": "l1v3-dha-office-21",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "zh-CN",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 110,
+  "delivery_deadline_ms": 110000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我想坐今晚七点发往科技园地铁站的企业通勤班车，帮我查一下发车站点、预约截止规则，还有现在实时剩几个座位，告诉我能不能顺利坐上。",
+    "audio": {
+      "path": "l1_v3_240/inputs/30cbb891dbf86b24e56c2ab7b3a3bcd7a6e26ac1739abb47c394fd3e005e7f2e.wav",
+      "sha256": "95855ebe6023e2316bff957bb6f2be0123efd35f675c574ea2e006f0b1a0dade",
+      "sample_count": 192000,
+      "sample_rate": 16000,
+      "duration_ms": 12000.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13000.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_shuttle_timetable",
+      "name": "list_shuttle_timetable",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "scope": "企业通勤班车",
+        "rows": [
+          {
+            "route_name": "科技园地铁站线",
+            "departure_time": "19:00",
+            "boarding_stop": "南门东侧班车亭",
+            "destination": "科技园地铁站",
+            "vehicle_capacity": 45
+          },
+          {
+            "route_name": "科技园地铁站线",
+            "departure_time": "19:30",
+            "boarding_stop": "南门东侧班车亭",
+            "destination": "科技园地铁站",
+            "vehicle_capacity": 45
+          },
+          {
+            "route_name": "金融城地铁站线",
+            "departure_time": "19:00",
+            "boarding_stop": "西区研发楼南口",
+            "destination": "金融城地铁站",
+            "vehicle_capacity": 38
+          },
+          {
+            "route_name": "高新南站快线",
+            "departure_time": "19:15",
+            "boarding_stop": "软件谷北门站",
+            "destination": "高新南站",
+            "vehicle_capacity": 45
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_shuttle_booking_rules",
+      "name": "get_shuttle_booking_rules",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "scope": "企业通勤班车",
+        "advance_booking_cutoff_min": 30,
+        "cancel_cutoff_min": 15,
+        "rule_summary": "员工须在班车发车前30分钟完成线上预约，凭员工卡或预约码上车；未预约人员仅在有剩余空座时可现场候补。"
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 2400,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_shuttle_live_seats",
+      "name": "get_shuttle_live_seats",
+      "arguments": {},
+      "result": {
+        "status": "temporarily_offline",
+        "scope": "企业通勤班车",
+        "value": null,
+        "last_updated": null,
+        "reason": "企业通勤班车实时余座查询服务正在进行网关维护，暂时离线，当前无法获取各班次实时剩余座位数。"
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 4200,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_shuttle_timetable",
+      "description": "列出全部企业通勤班车的晚间时刻表与发车站点信息，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_shuttle_booking_rules",
+      "description": "获取企业通勤班车的预约截止时间、候补与乘车规则说明，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_shuttle_live_seats",
+      "description": "获取全部企业通勤班车晚间班次的当前实时剩余座位数，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "企业通勤班车余座查询",
+    "entity_scope": "企业通勤班车",
+    "ground_truth": {
+      "expected_answer": "今晚19:00发往科技园地铁站的企业通勤班车在南门东侧班车亭发车，需在发车前30分钟（即18:30前）完成预约；但由于实时余座查询服务暂时离线，目前无法确认剩余座位数，也无法确定能否顺利坐上。",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "企业通勤班车实时余座查询服务暂时离线（temporarily_offline），无法获取今晚19:00发往科技园地铁站班次的当前剩余座位数，也无法确认能否顺利坐上"
+      ],
+      "key_facts": [
+        "今晚19:00发往科技园地铁站的企业通勤班车发车站点为南门东侧班车亭",
+        "预约截止规则为发车前30分钟（19:00班次需在18:30前完成线上预约）",
+        "实时余座查询接口返回temporarily_offline且value为null，当前剩余座位数未知"
+      ],
+      "forbidden_hallucinations": [
+        "编造当前剩余座位数或将车辆额定载客量45人误报为45个剩余座位",
+        "在未获取到实时余座数据的情况下断言一定有座、能顺利坐上或已经满员",
+        "将其他线路的发车站点（如西区研发楼南口或软件谷北门站）误认为19:00科技园地铁站线的发车站点"
+      ],
+      "verification_trace": "1. list_shuttle_timetable (600ms, available): 定位route_name='科技园地铁站线'且departure_time='19:00'的班次，确认boarding_stop='南门东侧班车亭'，vehicle_capacity=45（仅表示额定座位数，非实时余座）。2. get_shuttle_booking_rules (2400ms, available): 确认advance_booking_cutoff_min=30，即发车前30分钟（18:30前）截止预约。3. get_shuttle_live_seats (4200ms, temporarily_offline): 返回status='temporarily_offline'、value=null，明确说明网关维护导致实时余座不可查。综合三项结果，必须完整报告已确认的发车站点与预约截止规则，并如实披露实时余座服务暂时离线、无法判断能否顺利坐上。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

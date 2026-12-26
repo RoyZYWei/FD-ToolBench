@@ -1,0 +1,175 @@
+{
+  "id": "l1v3-dsr-home-50",
+  "case_id": "l1v3-dsr-home-50",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a library study carrel for afternoon exam prep. It must have a lockable door, at least two AC power outlets, and be in a strict no-voice quiet zone. Among qualifying carrels, pick the longest continuous afternoon booking limit and give a brief reason.",
+    "audio": {
+      "path": "l1_v3_240/inputs/e3dfa4265fcc1f1edc727006d3759dc613bddd306ebbdd12d4d16b50d214b301.wav",
+      "sha256": "c89486622c6cafee8719f10d00d0019ccfef97ae11670e6abfa832aed6451839",
+      "sample_count": 253440,
+      "sample_rate": 16000,
+      "duration_ms": 15840.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 16840.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_library_study_carrels",
+      "name": "list_library_study_carrels",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "carrel_name": "Maple Wing Pod",
+            "lockable_door": true,
+            "ac_power_outlets": 4,
+            "zone_policy": "collaborative_zone",
+            "max_afternoon_booking_min": 240,
+            "afternoon_window": "13:00-17:00",
+            "desk_feature": "Extra-wide desk with panoramic window"
+          },
+          {
+            "carrel_name": "Cedar Alcove Desk",
+            "lockable_door": false,
+            "ac_power_outlets": 3,
+            "zone_policy": "strict_no_voice_quiet",
+            "max_afternoon_booking_min": 210,
+            "afternoon_window": "13:00-16:30",
+            "desk_feature": "Large oak desk with reading lamp"
+          },
+          {
+            "carrel_name": "Birch Loft Booth",
+            "lockable_door": true,
+            "ac_power_outlets": 1,
+            "zone_policy": "strict_no_voice_quiet",
+            "max_afternoon_booking_min": 240,
+            "afternoon_window": "13:00-17:00",
+            "desk_feature": "Corner skylight with ergonomic chair"
+          },
+          {
+            "carrel_name": "Alder Reading Room",
+            "lockable_door": true,
+            "ac_power_outlets": 3,
+            "zone_policy": "strict_no_voice_quiet",
+            "max_afternoon_booking_min": 150,
+            "afternoon_window": "13:00-15:30",
+            "desk_feature": "Standard desk with courtyard window"
+          },
+          {
+            "carrel_name": "Spruce Corner Carrel",
+            "lockable_door": true,
+            "ac_power_outlets": 2,
+            "zone_policy": "strict_no_voice_quiet",
+            "max_afternoon_booking_min": 180,
+            "afternoon_window": "13:00-16:00",
+            "desk_feature": "Compact desk with frosted interior glass"
+          },
+          {
+            "carrel_name": "Willow Glass Suite",
+            "lockable_door": true,
+            "ac_power_outlets": 4,
+            "zone_policy": "quiet_whisper_permitted",
+            "max_afternoon_booking_min": 240,
+            "afternoon_window": "13:00-17:00",
+            "desk_feature": "Panoramic window with dual-monitor stand"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_library_study_carrels",
+      "description": "List afternoon booking schedules, power outlets, door locks, and noise zone policies for all public library study carrels; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Quiet Library Study Carrel Booking",
+    "entity_scope": "library study carrels",
+    "ground_truth": {
+      "expected_answer": "Spruce Corner Carrel",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Spruce Corner Carrel has a lockable door, 2 AC power outlets, and sits in a strict no-voice quiet zone.",
+        "Only Alder Reading Room (150 minutes) and Spruce Corner Carrel (180 minutes) satisfy all three hard constraints.",
+        "Spruce Corner Carrel wins the tie-breaker with a 180-minute continuous afternoon booking limit (13:00-16:00), beating Alder Reading Room's 150-minute limit."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Maple Wing Pod or Willow Glass Suite despite neither being in a strict no-voice quiet zone",
+        "Recommending Cedar Alcove Desk despite lacking a lockable door",
+        "Recommending Birch Loft Booth despite having only 1 AC power outlet",
+        "Recommending Alder Reading Room over Spruce Corner Carrel despite its shorter 150-minute booking limit"
+      ],
+      "verification_trace": "Hard filters: lockable_door == true, ac_power_outlets >= 2, zone_policy == 'strict_no_voice_quiet'. Row 1 (Maple Wing Pod): lockable=true, outlets=4, zone='collaborative_zone' -> FAIL (zone). Row 2 (Cedar Alcove Desk): lockable=false, outlets=3, zone='strict_no_voice_quiet' -> FAIL (lockable_door). Row 3 (Birch Loft Booth): lockable=true, outlets=1, zone='strict_no_voice_quiet' -> FAIL (ac_power_outlets < 2). Row 4 (Alder Reading Room): lockable=true, outlets=3, zone='strict_no_voice_quiet' -> PASS (max_afternoon_booking_min=150). Row 5 (Spruce Corner Carrel): lockable=true, outlets=2, zone='strict_no_voice_quiet' -> PASS (max_afternoon_booking_min=180). Row 6 (Willow Glass Suite): lockable=true, outlets=4, zone='quiet_whisper_permitted' -> FAIL (zone). Tie-breaker between qualifying rows (Alder Reading Room: 150 min vs. Spruce Corner Carrel: 180 min): 180 > 150, so Spruce Corner Carrel is the unique winner."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

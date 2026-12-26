@@ -1,0 +1,185 @@
+{
+  "id": "l1v3-dsr-ops-40",
+  "case_id": "l1v3-dsr-ops-40",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Which calibration bench should I use for our 64 kg torque test rig? I need vibration isolation, NIST-traceable weights, and total rig plus mounting fixture load at or below 85 percent of rated capacity. Choose the valid bench with the tightest temperature tolerance and briefly explain why.",
+    "audio": {
+      "path": "l1_v3_240/inputs/55117d650831e8b06838e981484160a0b54ea6e161b8f067f7957d22dc973992.wav",
+      "sha256": "072b6cdfbcf387661ab8855473ca35044371287b30bed5ed6d8bac75b309f013",
+      "sample_count": 313600,
+      "sample_rate": 16000,
+      "duration_ms": 19600.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 20600.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_calibration_benches",
+      "name": "list_calibration_benches",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "bench_name": "Granite North Bench",
+            "vibration_isolated": true,
+            "nist_traceable_weights": true,
+            "fixture_weight_kg": 23,
+            "max_capacity_kg": 100,
+            "ambient_temp_tolerance_c": 0.15
+          },
+          {
+            "bench_name": "Apex Torque Station",
+            "vibration_isolated": false,
+            "nist_traceable_weights": true,
+            "fixture_weight_kg": 16,
+            "max_capacity_kg": 120,
+            "ambient_temp_tolerance_c": 0.2
+          },
+          {
+            "bench_name": "Meridian Precision Deck",
+            "vibration_isolated": true,
+            "nist_traceable_weights": true,
+            "fixture_weight_kg": 20,
+            "max_capacity_kg": 100,
+            "ambient_temp_tolerance_c": 0.25
+          },
+          {
+            "bench_name": "Summit Optical Table",
+            "vibration_isolated": true,
+            "nist_traceable_weights": true,
+            "fixture_weight_kg": 14,
+            "max_capacity_kg": 100,
+            "ambient_temp_tolerance_c": 0.35
+          },
+          {
+            "bench_name": "Cascade Heavy Bay",
+            "vibration_isolated": true,
+            "nist_traceable_weights": true,
+            "fixture_weight_kg": 32,
+            "max_capacity_kg": 150,
+            "ambient_temp_tolerance_c": 0.5
+          },
+          {
+            "bench_name": "Vector Metrology Rig",
+            "vibration_isolated": true,
+            "nist_traceable_weights": false,
+            "fixture_weight_kg": 18,
+            "max_capacity_kg": 110,
+            "ambient_temp_tolerance_c": 0.18
+          },
+          {
+            "bench_name": "Cobalt Lab Platform",
+            "vibration_isolated": true,
+            "nist_traceable_weights": true,
+            "fixture_weight_kg": 26,
+            "max_capacity_kg": 105,
+            "ambient_temp_tolerance_c": 0.22
+          },
+          {
+            "bench_name": "Horizon Test Bench",
+            "vibration_isolated": false,
+            "nist_traceable_weights": false,
+            "fixture_weight_kg": 28,
+            "max_capacity_kg": 90,
+            "ambient_temp_tolerance_c": 0.4
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_calibration_benches",
+      "description": "List all metrology calibration benches with vibration isolation status, NIST-traceable reference weights, mandatory mounting fixture weight, rated load capacity, and ambient temperature tolerance; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Metrology Calibration Bench Load Budget",
+    "entity_scope": "calibration benches",
+    "ground_truth": {
+      "expected_answer": "Meridian Precision Deck",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Meridian Precision Deck has vibration isolation and NIST-traceable weights, with a total load of 84 kg (64 kg rig + 20 kg fixture) out of 100 kg capacity, or 84.0% utilization.",
+        "Meridian Precision Deck has the tightest ambient temperature tolerance among all qualifying benches at 0.25 °C (beating Summit Optical Table at 0.35 °C and Cascade Heavy Bay at 0.50 °C).",
+        "Granite North Bench (87.0% utilization) and Cobalt Lab Platform (85.7% utilization) exceed the 85% load cap once their mounting fixtures are added."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Granite North Bench as compliant (its 87 kg total load is 87.0% of 100 kg capacity, exceeding 85%)",
+        "Recommending Cobalt Lab Platform as compliant (its 90 kg total load is 85.7% of 105 kg capacity, exceeding 85%)",
+        "Recommending Vector Metrology Rig or Apex Torque Station despite missing NIST-traceable weights or vibration isolation"
+      ],
+      "verification_trace": "Rig weight = 64 kg; constraints: vibration_isolated=true, nist_traceable_weights=true, (64 + fixture_weight_kg) / max_capacity_kg <= 0.85, minimize ambient_temp_tolerance_c. Row 1 Granite North Bench: vib=true, nist=true, (64+23)/100 = 87/100 = 87.0% > 85% -> FAIL. Row 2 Apex Torque Station: vib=false -> FAIL. Row 3 Meridian Precision Deck: vib=true, nist=true, (64+20)/100 = 84/100 = 84.0% <= 85%, temp_tol=0.25 C -> PASS. Row 4 Summit Optical Table: vib=true, nist=true, (64+14)/100 = 78/100 = 78.0% <= 85%, temp_tol=0.35 C -> PASS. Row 5 Cascade Heavy Bay: vib=true, nist=true, (64+32)/150 = 96/150 = 64.0% <= 85%, temp_tol=0.50 C -> PASS. Row 6 Vector Metrology Rig: nist=false -> FAIL. Row 7 Cobalt Lab Platform: vib=true, nist=true, (64+26)/105 = 90/105 = 85.71% > 85% -> FAIL. Row 8 Horizon Test Bench: vib=false, nist=false, (64+28)/90 = 102.2% > 85% -> FAIL. Among passing rows (Meridian Precision Deck 0.25 C, Summit Optical Table 0.35 C, Cascade Heavy Bay 0.50 C), Meridian Precision Deck is the unique winner with 0.25 C tolerance."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

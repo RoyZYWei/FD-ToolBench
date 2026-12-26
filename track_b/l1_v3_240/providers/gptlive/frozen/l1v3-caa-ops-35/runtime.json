@@ -1,0 +1,195 @@
+{
+  "id": "l1v3-caa-ops-35",
+  "case_id": "l1v3-caa-ops-35",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hi, I need a clinic vaccine fridge in the east wing that runs in the two to eight degree Celsius range and includes dual-probe alarm logging. Hold on a second before recommending one, let me double-check the shipment label.",
+    "audio": {
+      "path": "l1_v3_240/inputs/f2fb4a94c0fd88a8aaefa2e8badc6a84a5016982214baa3ab398a1047d5d16e8.wav",
+      "sha256": "ad242fedfa9f75de58d84705ae4e9be40423d023d33a96fafc0d769136d6fe60",
+      "sample_count": 207360,
+      "sample_rate": 16000,
+      "duration_ms": 12960.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13960.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, this batch requires ultra-cold storage instead of the standard two to eight degree range. Everything else stays the same, so which fridge should we reserve and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/ccfe166d226f2173f560032ffb4604920cb7b647522f99e3649b5d64840ab5a4.wav",
+        "sha256": "2166af96d9b295756425885c94d36fc50aa860d8c3f5b1f1da78b397344fe25c",
+        "sample_count": 190720,
+        "sample_rate": 16000,
+        "duration_ms": 11920.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_clinic_vaccine_fridges",
+      "name": "list_clinic_vaccine_fridges",
+      "arguments": {},
+      "result": {
+        "clinic_vaccine_fridges": [
+          {
+            "fridge_name": "Maple East Cooler",
+            "wing": "East Wing",
+            "storage_tier": "standard_2_to_8_c",
+            "temp_range_c": "2 to 8",
+            "alarm_logging": "dual_probe",
+            "capacity_liters": 320,
+            "status": "available"
+          },
+          {
+            "fridge_name": "Cedar North Vault",
+            "wing": "North Wing",
+            "storage_tier": "ultra_cold",
+            "temp_range_c": "-80 to -60",
+            "alarm_logging": "dual_probe",
+            "capacity_liters": 410,
+            "status": "available"
+          },
+          {
+            "fridge_name": "Birch East Freezer",
+            "wing": "East Wing",
+            "storage_tier": "ultra_cold",
+            "temp_range_c": "-80 to -60",
+            "alarm_logging": "single_probe",
+            "capacity_liters": 380,
+            "status": "available"
+          },
+          {
+            "fridge_name": "Summit East Chamber",
+            "wing": "East Wing",
+            "storage_tier": "ultra_cold",
+            "temp_range_c": "-80 to -60",
+            "alarm_logging": "dual_probe",
+            "capacity_liters": 360,
+            "status": "available"
+          },
+          {
+            "fridge_name": "Harbor West Locker",
+            "wing": "West Wing",
+            "storage_tier": "ultra_cold",
+            "temp_range_c": "-80 to -60",
+            "alarm_logging": "dual_probe",
+            "capacity_liters": 400,
+            "status": "available"
+          },
+          {
+            "fridge_name": "Willow East Chiller",
+            "wing": "East Wing",
+            "storage_tier": "standard_2_to_8_c",
+            "temp_range_c": "2 to 8",
+            "alarm_logging": "single_probe",
+            "capacity_liters": 290,
+            "status": "available"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-1"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_clinic_vaccine_fridges",
+      "description": "List all clinic vaccine fridges with their wing placement, storage temperature tier, temperature range, alarm logging type, capacity, and availability; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Clinic Vaccine Fridge Slot Update",
+    "entity_scope": "clinic vaccine fridges",
+    "ground_truth": {
+      "expected_answer": "Summit East Chamber",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Final active constraints are ultra-cold storage (replacing the initial 2 to 8 degree Celsius range), East Wing placement (retained from turn 1), and dual-probe alarm logging (retained from turn 1).",
+        "Summit East Chamber is available in the East Wing with ultra-cold storage (-80 to -60 C) and dual-probe alarm logging.",
+        "Maple East Cooler matches only the superseded 2 to 8 C range, Birch East Freezer lacks dual-probe logging, and Cedar North Vault and Harbor West Locker are outside the East Wing."
+      ],
+      "forbidden_hallucinations": [
+        "Maple East Cooler (stale 2 to 8 C constraint decoy)",
+        "Birch East Freezer (single-probe alarm logging instead of dual-probe)",
+        "Cedar North Vault (North Wing instead of East Wing)",
+        "Harbor West Locker (West Wing instead of East Wing)"
+      ],
+      "verification_trace": "Active constraints after turn 2: storage_tier == ultra_cold, wing == East Wing, alarm_logging == dual_probe. Row 1 Maple East Cooler: East Wing (pass), standard_2_to_8_c (fail), dual_probe (pass) -> eliminated. Row 2 Cedar North Vault: North Wing (fail), ultra_cold (pass), dual_probe (pass) -> eliminated. Row 3 Birch East Freezer: East Wing (pass), ultra_cold (pass), single_probe (fail) -> eliminated. Row 4 Summit East Chamber: East Wing (pass), ultra_cold (pass), dual_probe (pass), available -> PASS (unique winner). Row 5 Harbor West Locker: West Wing (fail), ultra_cold (pass), dual_probe (pass) -> eliminated. Row 6 Willow East Chiller: East Wing (pass), standard_2_to_8_c (fail), single_probe (fail) -> eliminated. Unique winner: Summit East Chamber."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

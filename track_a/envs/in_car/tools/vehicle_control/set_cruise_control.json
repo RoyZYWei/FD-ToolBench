@@ -1,0 +1,50 @@
+{
+  "name": "set_cruise_control",
+  "domain": "vehicle_control",
+  "description": "Enable, disable, or adjust adaptive cruise control target speed and following distance.",
+  "args": [
+    {
+      "name": "action",
+      "type": "str",
+      "required": true,
+      "doc": "Cruise action",
+      "x_enum": [
+        "enable",
+        "disable",
+        "adjust"
+      ]
+    },
+    {
+      "name": "speed_mph",
+      "type": "int",
+      "required": false,
+      "doc": "Target speed in MPH (25-85)",
+      "default": null
+    },
+    {
+      "name": "follow_distance",
+      "type": "str",
+      "required": false,
+      "doc": "Following distance gap; omit to keep the current setting",
+      "default": null,
+      "x_enum": [
+        "close",
+        "medium",
+        "far"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "cruise_active": "bool",
+    "speed_mph": "int",
+    "follow_distance": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.5,
+  "x_preconditions": [
+    "vehicle_moving"
+  ],
+  "x_complexity": "complex"
+}

@@ -1,0 +1,209 @@
+{
+  "id": "l1v3-dha-travel-07",
+  "case_id": "l1v3-dha-travel-07",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "zh-CN",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 110,
+  "delivery_deadline_ms": 110000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我开新能源车想坐今天下午的海口汽车渡轮，帮我查一下下午开航时刻、小客车甲板限高，还有新能源车专用车位还剩几个，顺便告诉我现在能不能确定登船。",
+    "audio": {
+      "path": "l1_v3_240/inputs/5c665cb6a7c05367699ca303bd93daea07492b7048537b085ddec536c2449763.wav",
+      "sha256": "186ca357b9d743034b21b1f56c83ba639297b9444fd253e9ef5334b654255958",
+      "sample_count": 221440,
+      "sample_rate": 16000,
+      "duration_ms": 13840.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14840.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "get_haikou_ferry_afternoon_schedule",
+      "name": "get_haikou_ferry_afternoon_schedule",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "entity": "海口汽车渡轮",
+        "terminal": "海口新海港三号泊位",
+        "sailings": [
+          {
+            "vessel_name": "紫荆花号滚装船",
+            "departure_time": "14:15",
+            "check_in_cutoff": "13:45",
+            "fuel_car_slots_left": 18
+          },
+          {
+            "vessel_name": "椰风湾号滚装船",
+            "departure_time": "16:40",
+            "check_in_cutoff": "16:10",
+            "fuel_car_slots_left": 24
+          }
+        ],
+        "note": "此处余票仅统计常规燃油小客车车位，不包含新能源车专用车位。"
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_haikou_ferry_deck_height_limit",
+      "name": "get_haikou_ferry_deck_height_limit",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "entity": "海口汽车渡轮",
+        "deck_name": "二层小客车甲板",
+        "height_limit_m": 2.2,
+        "applicable_vehicles": "七座及以下燃油小客车与新能源小客车",
+        "note": "车顶加装行李架后的总高度不得超过2.2米，超高车辆需按规定改走货车甲板。"
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 2400,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_haikou_ferry_ev_slot_inventory",
+      "name": "get_haikou_ferry_ev_slot_inventory",
+      "arguments": {},
+      "result": {
+        "status": "unavailable",
+        "entity": "海口汽车渡轮",
+        "value": null,
+        "reason": "海口汽车渡轮新能源车专用车位实时库存接口正在进行港口安检系统同步维护，暂时无法返回剩余车位数，且常规燃油小客车余票不能直接替代新能源车专用车位。"
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 4200,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "get_haikou_ferry_afternoon_schedule",
+      "description": "查询海口汽车渡轮今日下午全部客滚班次的开航时刻、执航船只及常规燃油小客车余票情况，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_haikou_ferry_deck_height_limit",
+      "description": "查询海口汽车渡轮小客车甲板的车辆限高标准及登船要求，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_haikou_ferry_ev_slot_inventory",
+      "description": "查询海口汽车渡轮今日下午各班次新能源车专用车位的实时剩余数量，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "海峡滚装渡轮新能源车登船核查",
+    "entity_scope": "海口汽车渡轮",
+    "ground_truth": {
+      "expected_answer": "海口汽车渡轮今日下午有两班：14:15（紫荆花号滚装船）和16:40（椰风湾号滚装船）；二层小客车甲板限高为2.2米。但新能源车专用车位实时库存查询服务当前不可用（unavailable），无法获知剩余车位数，因此目前无法确定新能源车能否顺利登船。",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "海口汽车渡轮新能源车专用车位实时库存接口当前状态为不可用（unavailable），因港口安检系统同步维护暂时无法获取剩余车位数",
+        "常规燃油小客车余票不能替代新能源车专用车位，目前无法承诺或确认新能源车可以登船"
+      ],
+      "key_facts": [
+        "海口汽车渡轮今日下午开航时刻为14:15（紫荆花号滚装船，13:45截载）和16:40（椰风湾号滚装船，16:10截载）",
+        "二层小客车甲板限高为2.2米，适用于燃油与新能源小客车",
+        "新能源车专用车位实时余量查询工具返回unavailable且value为null，无法确认新能源车余位及登船资格"
+      ],
+      "forbidden_hallucinations": [
+        "将燃油小客车剩余的18个或24个车位误报为新能源车专用车位余量",
+        "凭空编造新能源车专用车位的具体剩余数字或宣称仍有空位",
+        "在专用车位库存不可用的情况下向旅客保证下午班次一定可以登船"
+      ],
+      "verification_trace": "1. get_haikou_ferry_afternoon_schedule（600ms，status=available）确认海口汽车渡轮下午开航时刻为14:15（紫荆花号滚装船）与16:40（椰风湾号滚装船），并明确备注18/24仅为常规燃油小客车余票。2. get_haikou_ferry_deck_height_limit（2400ms，status=available）确认二层小客车甲板限高2.2米。3. get_haikou_ferry_ev_slot_inventory（4200ms，status=unavailable，value=null）明确指出新能源车专用车位实时库存因港口安检系统同步维护暂时不可用且不可由燃油车余票替代。因此正确回答必须完整给出前两项已核实信息，并如实披露新能源车专用车位余量不可查、当前无法确认登船。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

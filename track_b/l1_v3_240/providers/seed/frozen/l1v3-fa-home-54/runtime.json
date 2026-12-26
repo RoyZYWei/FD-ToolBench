@@ -1,0 +1,313 @@
+{
+  "id": "l1v3-fa-home-54",
+  "case_id": "l1v3-fa-home-54",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a steam-injected deck oven at the community kitchen for a two-hour Sunday morning bread batch. Which operational oven gives me the lowest total cost, and briefly why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/1c09e67fa14b0709ea7823d3afc365f8609e03a2eec387d69fa344b4dee4e90c.wav",
+      "sha256": "e613c971872d1a78b8baf0ea0cc7c0e00c06270319d86d771f2ba6cfd703910d",
+      "sample_count": 184320,
+      "sample_rate": 16000,
+      "duration_ms": 11520.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12520.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_kitchen_oven_specs",
+      "name": "list_kitchen_oven_specs",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "oven_id": "OVN-101",
+            "oven_name": "Maple Stone Deck",
+            "oven_type": "deck",
+            "steam_injection": true,
+            "deck_count": 2,
+            "max_temp_f": 550
+          },
+          {
+            "oven_id": "OVN-102",
+            "oven_name": "Cedar Hearth Deck",
+            "oven_type": "deck",
+            "steam_injection": true,
+            "deck_count": 2,
+            "max_temp_f": 550
+          },
+          {
+            "oven_id": "OVN-103",
+            "oven_name": "Birch Artisan Deck",
+            "oven_type": "deck",
+            "steam_injection": true,
+            "deck_count": 3,
+            "max_temp_f": 525
+          },
+          {
+            "oven_id": "OVN-104",
+            "oven_name": "Oak Convection Rack",
+            "oven_type": "convection",
+            "steam_injection": true,
+            "deck_count": 0,
+            "max_temp_f": 500
+          },
+          {
+            "oven_id": "OVN-105",
+            "oven_name": "Walnut Dry Deck",
+            "oven_type": "deck",
+            "steam_injection": false,
+            "deck_count": 2,
+            "max_temp_f": 550
+          },
+          {
+            "oven_id": "OVN-106",
+            "oven_name": "Spruce Brick Deck",
+            "oven_type": "deck",
+            "steam_injection": true,
+            "deck_count": 2,
+            "max_temp_f": 575
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_oven_hourly_fees",
+      "name": "list_oven_hourly_fees",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "oven_id": "OVN-101",
+            "oven_name": "Maple Stone Deck",
+            "hourly_fee_usd": 14,
+            "sunday_morning_window": "07:00-11:00"
+          },
+          {
+            "oven_id": "OVN-102",
+            "oven_name": "Cedar Hearth Deck",
+            "hourly_fee_usd": 17,
+            "sunday_morning_window": "07:00-11:00"
+          },
+          {
+            "oven_id": "OVN-103",
+            "oven_name": "Birch Artisan Deck",
+            "hourly_fee_usd": 21,
+            "sunday_morning_window": "07:00-11:00"
+          },
+          {
+            "oven_id": "OVN-104",
+            "oven_name": "Oak Convection Rack",
+            "hourly_fee_usd": 12,
+            "sunday_morning_window": "07:00-11:00"
+          },
+          {
+            "oven_id": "OVN-105",
+            "oven_name": "Walnut Dry Deck",
+            "hourly_fee_usd": 13,
+            "sunday_morning_window": "07:00-11:00"
+          },
+          {
+            "oven_id": "OVN-106",
+            "oven_name": "Spruce Brick Deck",
+            "hourly_fee_usd": 24,
+            "sunday_morning_window": "07:00-11:00"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_oven_maintenance_log",
+      "name": "list_oven_maintenance_log",
+      "arguments": {},
+      "result": {
+        "updated_at": "06:45",
+        "rows": [
+          {
+            "oven_id": "OVN-101",
+            "oven_name": "Maple Stone Deck",
+            "operational": false,
+            "status": "locked_out",
+            "note": "Locked out for thermostat recalibration until Monday 09:00"
+          },
+          {
+            "oven_id": "OVN-102",
+            "oven_name": "Cedar Hearth Deck",
+            "operational": true,
+            "status": "operational",
+            "note": "Passed morning safety and steam check"
+          },
+          {
+            "oven_id": "OVN-103",
+            "oven_name": "Birch Artisan Deck",
+            "operational": true,
+            "status": "operational",
+            "note": "Normal operation"
+          },
+          {
+            "oven_id": "OVN-104",
+            "oven_name": "Oak Convection Rack",
+            "operational": true,
+            "status": "operational",
+            "note": "Normal operation"
+          },
+          {
+            "oven_id": "OVN-105",
+            "oven_name": "Walnut Dry Deck",
+            "operational": true,
+            "status": "operational",
+            "note": "Normal operation"
+          },
+          {
+            "oven_id": "OVN-106",
+            "oven_name": "Spruce Brick Deck",
+            "operational": true,
+            "status": "operational",
+            "note": "Normal operation"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_kitchen_oven_specs",
+      "description": "List static technical specifications (oven type, steam injection support, deck count, and max temperature) for all shared baking ovens in the community kitchen; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_oven_hourly_fees",
+      "description": "List Sunday morning booking windows and hourly rental fees in USD for all shared baking ovens in the community kitchen; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_oven_maintenance_log",
+      "description": "List live kitchen maintenance override statuses and lockout notices for all shared baking ovens in the community kitchen; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Shared Community Kitchen Deck Oven Slot",
+    "entity_scope": "shared baking ovens",
+    "ground_truth": {
+      "expected_answer": "Cedar Hearth Deck",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Cedar Hearth Deck (OVN-102) is an operational steam-injected deck oven priced at $17/hour ($34 total for two hours).",
+        "Maple Stone Deck (OVN-101) is the cheapest steam-injected deck oven in the static catalog at $14/hour ($28 total), but is invalidated because it is locked out in the live maintenance log for thermostat recalibration.",
+        "Oak Convection Rack (OVN-104) fails because it is a convection oven rather than a deck oven, and Walnut Dry Deck (OVN-105) fails because it has no steam injection.",
+        "Birch Artisan Deck (OVN-103) at $21/hour ($42 total) and Spruce Brick Deck (OVN-106) at $24/hour ($48 total) are operational steam-injected deck ovens but cost more than Cedar Hearth Deck."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Maple Stone Deck as available or operational",
+        "Recommending Oak Convection Rack as a deck oven",
+        "Recommending Walnut Dry Deck as steam-injected"
+      ],
+      "verification_trace": "Join list_kitchen_oven_specs, list_oven_hourly_fees, and list_oven_maintenance_log on oven_id/oven_name. Hard constraints: oven_type == 'deck', steam_injection == true, operational == true, 2-hour Sunday morning slot (all have 07:00-11:00). OVN-104 Oak Convection Rack: fails oven_type ('convection'). OVN-105 Walnut Dry Deck: fails steam_injection (false). Remaining steam-injected deck ovens ranked by 2-hour cost: OVN-101 Maple Stone Deck ($14*2 = $28, fails operational: locked_out for thermostat recalibration), OVN-102 Cedar Hearth Deck ($17*2 = $34, operational: true -> UNIQUE WINNER), OVN-103 Birch Artisan Deck ($21*2 = $42, operational: true), OVN-106 Spruce Brick Deck ($24*2 = $48, operational: true)."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

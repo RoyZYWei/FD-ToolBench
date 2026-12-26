@@ -1,0 +1,292 @@
+{
+  "id": "l1v3-caa-office-28",
+  "case_id": "l1v3-caa-office-28",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to pull case files from an archive records vault on Floor 3 with Tier 2 clearance and climate-controlled storage. Hold on a second before recommending one, I want to check my transfer slip.",
+    "audio": {
+      "path": "l1_v3_240/inputs/7973a39a54ddeea8ce8dd4d42c2f1e7c1e96244d05a5c778176c7a81566d472e.wav",
+      "sha256": "f3c759289c595a329486004740833683dcfce6be69a097e84b0093b318502ca3",
+      "sample_count": 199680,
+      "sample_rate": 16000,
+      "duration_ms": 12480.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13480.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, change the clearance requirement to Tier 3 for now, since the docket might be restricted. Wait a moment before you check, let me confirm the floor number.",
+      "audio": {
+        "path": "l1_v3_240/inputs/ebc3258e468435ec9c1d73d8c0bfba9e8aa71b7cfc33ac9979fe61c449f6283b.wav",
+        "sha256": "9d90ee3806cc3f09406a58dae390b786313d3550310b600d8f3db45a7d8f9fa5",
+        "sample_count": 151040,
+        "sample_rate": 16000,
+        "duration_ms": 9440.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Okay, scratch that clearance change and switch back to Tier 2, but move the floor up to Floor 5 instead. Which archive records vault should I use, and briefly why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/07a0debd15fe020c1dc71a93ea3c30a8d552ddf97bf069d590e88917ac7eacbb.wav",
+        "sha256": "172ec43c77520727e2e189fa36da5c3e462394fdedc2d80a89bde7abd58a0584",
+        "sample_count": 198400,
+        "sample_rate": 16000,
+        "duration_ms": 12400.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_archive_vault_directory",
+      "name": "list_archive_vault_directory",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "vault_name": "Cedar Hall Vault",
+            "floor": 5,
+            "clearance_tier": "Tier 2",
+            "climate_controlled": true,
+            "closing_time": "18:30",
+            "box_capacity": 60
+          },
+          {
+            "vault_name": "Harbor Wing Vault",
+            "floor": 3,
+            "clearance_tier": "Tier 2",
+            "climate_controlled": true,
+            "closing_time": "18:30",
+            "box_capacity": 55
+          },
+          {
+            "vault_name": "Summit Annex Vault",
+            "floor": 5,
+            "clearance_tier": "Tier 3",
+            "climate_controlled": true,
+            "closing_time": "19:00",
+            "box_capacity": 70
+          },
+          {
+            "vault_name": "Mercer Suite Vault",
+            "floor": 5,
+            "clearance_tier": "Tier 2",
+            "climate_controlled": false,
+            "closing_time": "18:00",
+            "box_capacity": 50
+          },
+          {
+            "vault_name": "Bayside Archive Vault",
+            "floor": 3,
+            "clearance_tier": "Tier 3",
+            "climate_controlled": true,
+            "closing_time": "18:30",
+            "box_capacity": 65
+          },
+          {
+            "vault_name": "Granite Core Vault",
+            "floor": 4,
+            "clearance_tier": "Tier 2",
+            "climate_controlled": true,
+            "closing_time": "18:00",
+            "box_capacity": 45
+          },
+          {
+            "vault_name": "Linden Court Vault",
+            "floor": 5,
+            "clearance_tier": "Tier 1",
+            "climate_controlled": true,
+            "closing_time": "17:30",
+            "box_capacity": 40
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    },
+    {
+      "id": "list_archive_vault_lockouts",
+      "name": "list_archive_vault_lockouts",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "vault_name": "Cedar Hall Vault",
+            "lockout_status": "sealed_inventory_audit",
+            "accessible": false,
+            "reason": "Sealed for quarterly legal inventory audit until 17:00 tomorrow"
+          },
+          {
+            "vault_name": "Harbor Wing Vault",
+            "lockout_status": "open",
+            "accessible": true,
+            "reason": "Normal badge access active"
+          },
+          {
+            "vault_name": "Summit Annex Vault",
+            "lockout_status": "open",
+            "accessible": true,
+            "reason": "Normal badge access active"
+          },
+          {
+            "vault_name": "Mercer Suite Vault",
+            "lockout_status": "open",
+            "accessible": true,
+            "reason": "Normal badge access active"
+          },
+          {
+            "vault_name": "Bayside Archive Vault",
+            "lockout_status": "open",
+            "accessible": true,
+            "reason": "Normal badge access active"
+          },
+          {
+            "vault_name": "Granite Core Vault",
+            "lockout_status": "open",
+            "accessible": true,
+            "reason": "Normal badge access active"
+          },
+          {
+            "vault_name": "Linden Court Vault",
+            "lockout_status": "open",
+            "accessible": true,
+            "reason": "Normal badge access active"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_archive_vault_directory",
+      "description": "List static directory specifications for all archive records vaults; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_archive_vault_lockouts",
+      "description": "List live security lockout statuses for all archive records vaults; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Archive Room Vault Access Feasibility",
+    "entity_scope": "archive records vaults",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Final active constraints are Floor 5 (updated from Floor 3), Tier 2 clearance (rolled back from Tier 3), and climate-controlled storage (retained from Turn 0).",
+        "Cedar Hall Vault is the only archive records vault matching Floor 5, Tier 2 clearance, and climate-controlled storage.",
+        "Cedar Hall Vault is currently inaccessible because list_archive_vault_lockouts flags it as sealed for quarterly legal inventory audit until 17:00 tomorrow, leaving no feasible vault."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Cedar Hall Vault as available or accessible",
+        "Recommending Harbor Wing Vault despite its stale Floor 3 location",
+        "Recommending Summit Annex Vault despite its un-rolled-back Tier 3 clearance",
+        "Recommending Mercer Suite Vault despite lacking climate-controlled storage",
+        "Recommending Granite Core Vault on Floor 4 as a substitute"
+      ],
+      "verification_trace": "Final active constraints after Turn 2: floor == 5, clearance_tier == 'Tier 2' (rolled back from Turn 1 'Tier 3'), climate_controlled == true (retained from Turn 0), and accessible == true from list_archive_vault_lockouts. Joining list_archive_vault_directory and list_archive_vault_lockouts on vault_name: (1) Cedar Hall Vault: floor 5, Tier 2, climate_controlled true -> matches directory constraints, but lockout_status is 'sealed_inventory_audit' and accessible is false (FAILS live lockout). (2) Harbor Wing Vault: floor 3 != 5 (FAILS floor; stale Turn 0 decoy). (3) Summit Annex Vault: clearance_tier 'Tier 3' != 'Tier 2' (FAILS clearance; un-rolled-back Turn 1 decoy). (4) Mercer Suite Vault: climate_controlled false != true (FAILS retained climate-control constraint). (5) Bayside Archive Vault: floor 3 != 5 and clearance_tier 'Tier 3' != 'Tier 2' (FAILS floor and clearance). (6) Granite Core Vault: floor 4 != 5 (FAILS floor). (7) Linden Court Vault: clearance_tier 'Tier 1' != 'Tier 2' (FAILS clearance). Result: 0 of 7 vaults satisfy all constraints -> NO_FEASIBLE_OPTION."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

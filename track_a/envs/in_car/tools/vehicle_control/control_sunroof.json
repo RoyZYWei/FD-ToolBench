@@ -1,0 +1,28 @@
+{
+  "name": "control_sunroof",
+  "domain": "vehicle_control",
+  "description": "Open, tilt, close, or adjust the sunshade of the car sunroof/moonroof.",
+  "args": [
+    {
+      "name": "action",
+      "type": "str",
+      "required": true,
+      "doc": "Sunroof action",
+      "x_enum": [
+        "open",
+        "close",
+        "tilt",
+        "shade_open",
+        "shade_close"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "sunroof": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.6,
+  "x_complexity": "standard"
+}

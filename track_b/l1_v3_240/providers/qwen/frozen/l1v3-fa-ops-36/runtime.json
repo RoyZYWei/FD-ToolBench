@@ -1,0 +1,293 @@
+{
+  "id": "l1v3-fa-ops-36",
+  "case_id": "l1v3-fa-ops-36",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "zh-CN",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "暴风雨前要给备用发电机调拨低凝点负二十号柴油，请帮我选一个当前可正常发油且可用储量最高的油库，并简述原因。",
+    "audio": {
+      "path": "l1_v3_240/inputs/ad9176601cea6c707f50ef8b5d1991ba8e7904166739f16436b3d21afafe4c4f.wav",
+      "sha256": "68be66c15dd698b8ff7befb9b2791c097c5d067b7f73edd6634b9e58644b5f81",
+      "sample_count": 184320,
+      "sample_rate": 16000,
+      "duration_ms": 11520.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12520.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_generator_depot_catalog",
+      "name": "list_generator_depot_catalog",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "depot_name": "南区一号油库",
+            "usable_stock_liters": 48000,
+            "catalog_status": "正常在用",
+            "distance_km": 6.5
+          },
+          {
+            "depot_name": "北港二号油库",
+            "usable_stock_liters": 44000,
+            "catalog_status": "正常在用",
+            "distance_km": 8.2
+          },
+          {
+            "depot_name": "高新五号油库",
+            "usable_stock_liters": 42000,
+            "catalog_status": "正常在用",
+            "distance_km": 5.8
+          },
+          {
+            "depot_name": "西郊三号油库",
+            "usable_stock_liters": 39500,
+            "catalog_status": "正常在用",
+            "distance_km": 9.4
+          },
+          {
+            "depot_name": "东湾四号油库",
+            "usable_stock_liters": 31000,
+            "catalog_status": "正常在用",
+            "distance_km": 7.1
+          },
+          {
+            "depot_name": "滨河六号油库",
+            "usable_stock_liters": 26500,
+            "catalog_status": "正常在用",
+            "distance_km": 11.0
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_depot_fuel_specs",
+      "name": "list_depot_fuel_specs",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "depot_name": "南区一号油库",
+            "fuel_grade": "-20号柴油",
+            "is_low_pour_point": true,
+            "pour_point_celsius": -20
+          },
+          {
+            "depot_name": "北港二号油库",
+            "fuel_grade": "0号柴油",
+            "is_low_pour_point": false,
+            "pour_point_celsius": 0
+          },
+          {
+            "depot_name": "高新五号油库",
+            "fuel_grade": "-20号柴油",
+            "is_low_pour_point": true,
+            "pour_point_celsius": -20
+          },
+          {
+            "depot_name": "西郊三号油库",
+            "fuel_grade": "-20号柴油",
+            "is_low_pour_point": true,
+            "pour_point_celsius": -20
+          },
+          {
+            "depot_name": "东湾四号油库",
+            "fuel_grade": "-20号柴油",
+            "is_low_pour_point": true,
+            "pour_point_celsius": -20
+          },
+          {
+            "depot_name": "滨河六号油库",
+            "fuel_grade": "-10号柴油",
+            "is_low_pour_point": true,
+            "pour_point_celsius": -10
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_depot_live_seal_notices",
+      "name": "list_depot_live_seal_notices",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "depot_name": "南区一号油库",
+            "live_dispatch_status": "暂停发油",
+            "notice_reason": "输油管路检修",
+            "updated_at": "08:40"
+          },
+          {
+            "depot_name": "北港二号油库",
+            "live_dispatch_status": "正常供油",
+            "notice_reason": "无异常",
+            "updated_at": "09:10"
+          },
+          {
+            "depot_name": "高新五号油库",
+            "live_dispatch_status": "封存停用",
+            "notice_reason": "防雷接地整改",
+            "updated_at": "08:55"
+          },
+          {
+            "depot_name": "西郊三号油库",
+            "live_dispatch_status": "正常供油",
+            "notice_reason": "无异常",
+            "updated_at": "09:15"
+          },
+          {
+            "depot_name": "东湾四号油库",
+            "live_dispatch_status": "正常供油",
+            "notice_reason": "无异常",
+            "updated_at": "09:05"
+          },
+          {
+            "depot_name": "滨河六号油库",
+            "live_dispatch_status": "正常供油",
+            "notice_reason": "无异常",
+            "updated_at": "09:00"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_generator_depot_catalog",
+      "description": "列出全部柴油发电机油库的基础台账信息，包含可用储量、台账状态与距离。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_depot_fuel_specs",
+      "description": "列出全部柴油发电机油库的库存油品规格与凝点信息。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_depot_live_seal_notices",
+      "description": "列出全部柴油发电机油库的实时封存通知与当前发油状态。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "备用发电机油库调拨",
+    "entity_scope": "柴油发电机油库",
+    "ground_truth": {
+      "expected_answer": "西郊三号油库",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "西郊三号油库库存为低凝点-20号柴油，实时状态为正常供油，可用储量39500升，是当前合规油库中储量最高的",
+        "静态台账中可用储量最高的南区一号油库（48000升，-20号柴油）已被实时封存通知表标记为因输油管路检修暂停发油",
+        "北港二号油库（44000升）仅存0号柴油不符合低凝点-20号要求，高新五号油库（42000升）因防雷接地整改已封存停用"
+      ],
+      "forbidden_hallucinations": [
+        "南区一号油库当前可正常发油",
+        "推荐南区一号油库",
+        "推荐北港二号油库",
+        "推荐高新五号油库"
+      ],
+      "verification_trace": "联表核对6个油库（约束：油品为低凝点-20号柴油、实时发油状态为正常供油、可用储量最高）：1.南区一号油库：48000升，-20号柴油，但实时封存通知表为暂停发油（输油管路检修），淘汰；2.北港二号油库：44000升，正常供油，但油品为0号柴油（非低凝点-20号），淘汰；3.高新五号油库：42000升，-20号柴油，但实时封存通知表为封存停用（防雷接地整改），淘汰；4.西郊三号油库：39500升，-20号柴油，正常供油，符合全部条件；5.东湾四号油库：31000升，-20号柴油，正常供油，符合条件但储量低于西郊三号油库（31000<39500）；6.滨河六号油库：26500升，-10号柴油（非-20号），淘汰。综上，西郊三号油库为唯一最优解。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

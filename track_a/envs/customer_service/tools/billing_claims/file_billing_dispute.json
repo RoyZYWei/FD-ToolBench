@@ -1,0 +1,34 @@
+{
+  "name": "file_billing_dispute",
+  "domain": "billing_claims",
+  "description": "Open a formal dispute on an unrecognized or duplicate charge for investigation.",
+  "args": [
+    {
+      "name": "charge_id",
+      "type": "str",
+      "required": true,
+      "doc": "Charge ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "reason",
+      "type": "str",
+      "required": true,
+      "doc": "Dispute reason",
+      "x_enum": [
+        "duplicate_charge",
+        "unrecognized",
+        "wrong_amount",
+        "cancelled_service"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "dispute_id": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.3,
+  "x_complexity": "complex"
+}

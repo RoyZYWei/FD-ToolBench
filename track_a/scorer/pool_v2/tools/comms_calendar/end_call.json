@@ -1,0 +1,26 @@
+{
+  "name": "end_call",
+  "domain": "comms_calendar",
+  "description": "Hang up a call placed with make_call before it connects.",
+  "args": [
+    {
+      "name": "call_id",
+      "type": "str",
+      "required": true,
+      "doc": "call_id returned by make_call",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "call_id": "str",
+    "ended": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "make_call"
+  ],
+  "x_latency_s": 0.6
+}

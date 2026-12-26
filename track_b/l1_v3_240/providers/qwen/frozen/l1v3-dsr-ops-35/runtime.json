@@ -1,0 +1,200 @@
+{
+  "id": "l1v3-dsr-ops-35",
+  "case_id": "l1v3-dsr-ops-35",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Check our field-crew tool cribs for an insulated hydraulic crimper kit that's currently checked in, has a valid dielectric test sticker, and supports 500 MCM cable dies. Which crib lets us pick it up earliest in the morning, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/a103c33d53c7309d00ea4c8bf02ba1452791f553e820000a63c4bc3dbe4ea47d.wav",
+      "sha256": "2520c3b514d253b88a129f9bf7f584275bd204ddb417bdc0dddbfb6417260fe9",
+      "sample_count": 262400,
+      "sample_rate": 16000,
+      "duration_ms": 16400.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 17400.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_field_crew_tool_cribs",
+      "name": "list_field_crew_tool_cribs",
+      "arguments": {},
+      "result": {
+        "as_of_date": "2026-12-09",
+        "rows": [
+          {
+            "crib_name": "Riverbend South Crib",
+            "kit_type": "Insulated Hydraulic Crimper Kit",
+            "check_in_status": "checked_in",
+            "dielectric_test_status": "expired",
+            "dielectric_test_expiry": "2026-11-18",
+            "supported_die_sizes_mcm": [
+              "250 MCM",
+              "350 MCM",
+              "500 MCM"
+            ],
+            "morning_pickup_open_time": "05:00"
+          },
+          {
+            "crib_name": "Ironworks North Depot",
+            "kit_type": "Insulated Hydraulic Crimper Kit",
+            "check_in_status": "checked_in",
+            "dielectric_test_status": "valid",
+            "dielectric_test_expiry": "2027-05-20",
+            "supported_die_sizes_mcm": [
+              "250 MCM",
+              "350 MCM"
+            ],
+            "morning_pickup_open_time": "05:15"
+          },
+          {
+            "crib_name": "Oakridge Substation Vault",
+            "kit_type": "Insulated Hydraulic Crimper Kit",
+            "check_in_status": "checked_out",
+            "dielectric_test_status": "valid",
+            "dielectric_test_expiry": "2027-03-12",
+            "supported_die_sizes_mcm": [
+              "250 MCM",
+              "350 MCM",
+              "500 MCM",
+              "750 MCM"
+            ],
+            "morning_pickup_open_time": "05:30"
+          },
+          {
+            "crib_name": "Cedarvale Yard Locker",
+            "kit_type": "Insulated Hydraulic Crimper Kit",
+            "check_in_status": "checked_in",
+            "dielectric_test_status": "valid",
+            "dielectric_test_expiry": "2027-04-30",
+            "supported_die_sizes_mcm": [
+              "250 MCM",
+              "350 MCM",
+              "500 MCM"
+            ],
+            "morning_pickup_open_time": "05:45"
+          },
+          {
+            "crib_name": "Harborline East Crib",
+            "kit_type": "Insulated Hydraulic Crimper Kit",
+            "check_in_status": "checked_in",
+            "dielectric_test_status": "valid",
+            "dielectric_test_expiry": "2027-06-15",
+            "supported_die_sizes_mcm": [
+              "250 MCM",
+              "350 MCM",
+              "500 MCM",
+              "750 MCM"
+            ],
+            "morning_pickup_open_time": "06:15"
+          },
+          {
+            "crib_name": "Westgate Relay Shed",
+            "kit_type": "Insulated Hydraulic Crimper Kit",
+            "check_in_status": "checked_out",
+            "dielectric_test_status": "expired",
+            "dielectric_test_expiry": "2026-09-04",
+            "supported_die_sizes_mcm": [
+              "250 MCM",
+              "350 MCM"
+            ],
+            "morning_pickup_open_time": "05:10"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_field_crew_tool_cribs",
+      "description": "List real-time inventory records for all field-crew tool cribs, including insulated hydraulic crimper kit check-in status, dielectric test sticker validity, supported cable die sizes, and morning pickup opening times; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Field-Crew Hydraulic Crimper Crib Lookup",
+    "entity_scope": "field-crew tool cribs",
+    "ground_truth": {
+      "expected_answer": "Cedarvale Yard Locker",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Cedarvale Yard Locker is checked in, has a valid dielectric test sticker (expires 2027-04-30), and supports 500 MCM cable dies.",
+        "Cedarvale Yard Locker opens for morning pickup at 05:45, which is 30 minutes earlier than the only other eligible crib, Harborline East Crib (06:15).",
+        "Earlier-opening cribs are disqualified: Riverbend South Crib (05:00) has an expired dielectric test sticker, Westgate Relay Shed (05:10) fails all three requirements, Ironworks North Depot (05:15) lacks 500 MCM dies, and Oakridge Substation Vault (05:30) is checked out."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Riverbend South Crib despite its expired dielectric test sticker",
+        "Recommending Ironworks North Depot despite missing 500 MCM cable dies",
+        "Recommending Oakridge Substation Vault despite its checked-out status",
+        "Recommending Harborline East Crib as opening earlier than Cedarvale Yard Locker"
+      ],
+      "verification_trace": "Hard constraints: check_in_status == 'checked_in', dielectric_test_status == 'valid', and '500 MCM' in supported_die_sizes_mcm. Tie-breaker: earliest morning_pickup_open_time. Row 1 (Riverbend South Crib, 05:00): FAIL (dielectric_test_status is 'expired', expired 2026-11-18). Row 2 (Ironworks North Depot, 05:15): FAIL (supported_die_sizes_mcm only includes 250 MCM and 350 MCM, missing 500 MCM). Row 3 (Oakridge Substation Vault, 05:30): FAIL (check_in_status is 'checked_out'). Row 4 (Cedarvale Yard Locker, 05:45): PASS (checked_in, valid until 2027-04-30, supports 500 MCM). Row 5 (Harborline East Crib, 06:15): PASS (checked_in, valid until 2027-06-15, supports 500 MCM). Row 6 (Westgate Relay Shed, 05:10): FAIL (checked_out, expired 2026-09-04, missing 500 MCM). Comparing the two eligible cribs on morning_pickup_open_time: Cedarvale Yard Locker (05:45) < Harborline East Crib (06:15). Unique winner: Cedarvale Yard Locker."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

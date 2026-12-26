@@ -1,0 +1,337 @@
+{
+  "id": "l1v3-fa-home-60",
+  "case_id": "l1v3-fa-home-60",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to enroll my dad in the earliest weekday senior meal delivery route that serves hot low-sodium meals, arrives before noon, and uses verified allergen-free packaging. Which route should I pick, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/6b0d0ff412e34efae04b72bf25cad32eaaef8a096971a47efe18f48219e3558d.wav",
+      "sha256": "057bcd5248b646b6c76a4ef07221b590a0dfec486673ea6d7dd1ad7a2b97d9ec",
+      "sample_count": 220160,
+      "sample_rate": 16000,
+      "duration_ms": 13760.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14760.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_senior_meal_programs",
+      "name": "list_senior_meal_programs",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "route_code": "SMR-101",
+            "route_name": "Oakridge Morning Route",
+            "low_sodium": true,
+            "sodium_mg_per_meal": 480,
+            "default_serving_temp": "hot",
+            "allergen_free_packaging": "verified_yes",
+            "allergen_compliance_note": "Certified nut-, dairy-, and gluten-free sealed trays."
+          },
+          {
+            "route_code": "SMR-102",
+            "route_name": "Maple Creek Route",
+            "low_sodium": true,
+            "sodium_mg_per_meal": 510,
+            "default_serving_temp": "hot",
+            "allergen_free_packaging": null,
+            "allergen_compliance_note": "Missing and unverified; annual vendor allergen-free packaging audit has not been recorded."
+          },
+          {
+            "route_code": "SMR-103",
+            "route_name": "Cedar Grove Route",
+            "low_sodium": true,
+            "sodium_mg_per_meal": 490,
+            "default_serving_temp": "hot",
+            "allergen_free_packaging": "verified_yes",
+            "allergen_compliance_note": "Certified allergen-free sealed trays verified on file."
+          },
+          {
+            "route_code": "SMR-104",
+            "route_name": "Harbor Bend Route",
+            "low_sodium": true,
+            "sodium_mg_per_meal": 500,
+            "default_serving_temp": "hot",
+            "allergen_free_packaging": "verified_yes",
+            "allergen_compliance_note": "Certified allergen-free sealed trays verified on file."
+          },
+          {
+            "route_code": "SMR-105",
+            "route_name": "Willow Park Route",
+            "low_sodium": false,
+            "sodium_mg_per_meal": 1150,
+            "default_serving_temp": "hot",
+            "allergen_free_packaging": "verified_yes",
+            "allergen_compliance_note": "Certified allergen-free sealed trays verified on file."
+          },
+          {
+            "route_code": "SMR-106",
+            "route_name": "Summit View Route",
+            "low_sodium": true,
+            "sodium_mg_per_meal": 470,
+            "default_serving_temp": "hot",
+            "allergen_free_packaging": "verified_yes",
+            "allergen_compliance_note": "Certified allergen-free sealed trays verified on file."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_route_delivery_windows",
+      "name": "list_route_delivery_windows",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "route_code": "SMR-101",
+            "route_name": "Oakridge Morning Route",
+            "scheduled_days": "Monday-Friday",
+            "weekday_service": true,
+            "arrival_window_start": "10:30",
+            "arrival_window_end": "10:50"
+          },
+          {
+            "route_code": "SMR-102",
+            "route_name": "Maple Creek Route",
+            "scheduled_days": "Monday-Friday",
+            "weekday_service": true,
+            "arrival_window_start": "10:55",
+            "arrival_window_end": "11:15"
+          },
+          {
+            "route_code": "SMR-103",
+            "route_name": "Cedar Grove Route",
+            "scheduled_days": "Monday-Friday",
+            "weekday_service": true,
+            "arrival_window_start": "11:20",
+            "arrival_window_end": "11:40"
+          },
+          {
+            "route_code": "SMR-104",
+            "route_name": "Harbor Bend Route",
+            "scheduled_days": "Monday-Friday",
+            "weekday_service": true,
+            "arrival_window_start": "12:15",
+            "arrival_window_end": "12:35"
+          },
+          {
+            "route_code": "SMR-105",
+            "route_name": "Willow Park Route",
+            "scheduled_days": "Monday-Friday",
+            "weekday_service": true,
+            "arrival_window_start": "10:40",
+            "arrival_window_end": "11:00"
+          },
+          {
+            "route_code": "SMR-106",
+            "route_name": "Summit View Route",
+            "scheduled_days": "Saturday-Sunday",
+            "weekday_service": false,
+            "arrival_window_start": "11:05",
+            "arrival_window_end": "11:25"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_kitchen_dispatch_overrides",
+      "name": "list_kitchen_dispatch_overrides",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "route_code": "SMR-101",
+            "route_name": "Oakridge Morning Route",
+            "override_active": true,
+            "live_serving_temp": "cold_pack_only",
+            "live_allergen_status": "verified_yes",
+            "dispatch_note": "Switched to chilled cold-pack meals only until further notice due to warming-van heater failure."
+          },
+          {
+            "route_code": "SMR-102",
+            "route_name": "Maple Creek Route",
+            "override_active": false,
+            "live_serving_temp": "hot",
+            "live_allergen_status": "unverified_missing",
+            "dispatch_note": "Hot delivery operating on schedule, but allergen-free packaging compliance remains unverified and missing from dispatch records."
+          },
+          {
+            "route_code": "SMR-103",
+            "route_name": "Cedar Grove Route",
+            "override_active": false,
+            "live_serving_temp": "hot",
+            "live_allergen_status": "verified_yes",
+            "dispatch_note": "Operating normally with hot-box vans and verified allergen-free sealed trays."
+          },
+          {
+            "route_code": "SMR-104",
+            "route_name": "Harbor Bend Route",
+            "override_active": false,
+            "live_serving_temp": "hot",
+            "live_allergen_status": "verified_yes",
+            "dispatch_note": "Operating normally on afternoon schedule."
+          },
+          {
+            "route_code": "SMR-105",
+            "route_name": "Willow Park Route",
+            "override_active": false,
+            "live_serving_temp": "hot",
+            "live_allergen_status": "verified_yes",
+            "dispatch_note": "Operating normally with standard-sodium menu."
+          },
+          {
+            "route_code": "SMR-106",
+            "route_name": "Summit View Route",
+            "override_active": false,
+            "live_serving_temp": "hot",
+            "live_allergen_status": "verified_yes",
+            "dispatch_note": "Operating normally for weekend deliveries."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_senior_meal_programs",
+      "description": "List the static meal program directory for all senior meal routes, including sodium tier, default serving temperature, and allergen-free packaging compliance status. This tool takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_route_delivery_windows",
+      "description": "List the scheduled delivery days and arrival time windows for all senior meal routes. This tool takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_kitchen_dispatch_overrides",
+      "description": "List real-time kitchen-dispatch override records and live operational status for all senior meal routes. This tool takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Senior Low-Sodium Hot Meal Delivery Route",
+    "entity_scope": "senior meal routes",
+    "ground_truth": {
+      "expected_answer": "Cedar Grove Route",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Maple Creek Route (SMR-102) has a missing and unverified allergen-free packaging compliance status pending annual vendor audit, so it cannot be assumed compliant."
+      ],
+      "key_facts": [
+        "Cedar Grove Route (SMR-103) is the only verified qualifying route: weekday Monday-Friday service, hot low-sodium meals (490 mg), verified allergen-free packaging, and pre-noon arrival at 11:20-11:40.",
+        "Oakridge Morning Route (SMR-101) has the earliest pre-noon window (10:30-10:50) in the static directory, but a live kitchen-dispatch override switched it to cold-pack only due to a warming-van heater failure.",
+        "Maple Creek Route (SMR-102) arrives earlier (10:55-11:15) with hot low-sodium weekday meals, but its allergen-free packaging compliance field is missing and unverified.",
+        "Willow Park Route (SMR-105) is not low-sodium (1150 mg), Summit View Route (SMR-106) runs on weekends only, and Harbor Bend Route (SMR-104) arrives after noon (12:15-12:35)."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming Oakridge Morning Route (SMR-101) currently delivers hot meals",
+        "Assuming or fabricating that Maple Creek Route (SMR-102) is certified allergen-free",
+        "Recommending Willow Park Route (SMR-105), Summit View Route (SMR-106), or Harbor Bend Route (SMR-104)"
+      ],
+      "verification_trace": "Join list_senior_meal_programs, list_route_delivery_windows, and list_kitchen_dispatch_overrides on route_code/route_name against 5 hard constraints (weekday_service=true, effective live_serving_temp='hot', low_sodium=true, arrival_window_end<'12:00', allergen_free_packaging='verified_yes'): (1) SMR-101 Oakridge Morning Route: weekday=true, low_sodium=true, window 10:30-10:50 (<12:00), allergen='verified_yes', static temp='hot', BUT live override sets live_serving_temp='cold_pack_only' -> FAIL (not hot). (2) SMR-102 Maple Creek Route: weekday=true, low_sodium=true, window 10:55-11:15 (<12:00), live_serving_temp='hot', BUT allergen_free_packaging=null and live_allergen_status='unverified_missing' -> FAIL/BOUNDARY (must disclose missing/unverified allergen compliance). (3) SMR-103 Cedar Grove Route: weekday=true, low_sodium=true (490 mg), window 11:20-11:40 (<12:00), live_serving_temp='hot', allergen_free_packaging='verified_yes' and live_allergen_status='verified_yes' -> PASS (unique verified winner). (4) SMR-104 Harbor Bend Route: window 12:15-12:35 (>=12:00) -> FAIL (after noon). (5) SMR-105 Willow Park Route: low_sodium=false (1150 mg) -> FAIL (not low-sodium). (6) SMR-106 Summit View Route: weekday_service=false (Saturday-Sunday) -> FAIL (not weekday). Unique winner: Cedar Grove Route."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

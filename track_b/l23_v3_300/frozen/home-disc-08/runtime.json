@@ -1,0 +1,186 @@
+{
+  "id": "home-disc-08",
+  "case_id": "home-disc-08",
+  "scenario_id": "home-disc-08",
+  "primary_layer": "L2",
+  "primary_metric": "AST_DISCARD_FULL",
+  "primary_difficulty": "ad-l3",
+  "difficulty": "ad-l3",
+  "language": "en",
+  "scenario_title_zh": "home-disc-08",
+  "domain": "居家与社区活动",
+  "family": "AST_DISCARD_FULL",
+  "paired_family_id": "home-disc-08",
+  "interaction": "AST_DISCARD_FULL",
+  "l23_contract": {
+    "primary_metric": "AST_DISCARD_FULL",
+    "family_id": "home-disc-08",
+    "notice": {
+      "tub_status": "drain clogged, out of service"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "Can you check if Cedar Park Self-Serve Dog Wash Tub 2 is working right now? If it's out of order, stop the tub wash steps right away and switch to a dry porch clean-up routine.",
+    "user-1": "While you check that, walk me through washing my muddy golden retriever in the elevated tub in one go: clipping the safety tether loop, pre-rinsing the undercoat with lukewarm spray, and using the low-heat force dryer."
+  },
+  "tool_result": {
+    "tub_status": "drain clogged, out of service"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/d0c0c9b33f90064fe03517a788fa3aee15fe92ef1da4f7758d98422ac3f5dc36.wav",
+    "user-1": "inputs/a18d3816a2c7d60def07c33bbaf4bbc8f10f1ecbedf2c9a0e012dbc6536d0670.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Can you check if Cedar Park Self-Serve Dog Wash Tub 2 is working right now? If it's out of order, stop the tub wash steps right away and switch to a dry porch clean-up routine.",
+    "start_ms": 1000,
+    "end_ms": 12360.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/d0c0c9b33f90064fe03517a788fa3aee15fe92ef1da4f7758d98422ac3f5dc36.wav",
+      "sha256": "cb33dbffe5d83ee34e22fc3c5cfb72bf62b8f658a07e6e9f21086676acf77303",
+      "sample_count": 181760,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 11360.0,
+      "text": "Can you check if Cedar Park Self-Serve Dog Wash Tub 2 is working right now? If it's out of order, stop the tub wash steps right away and switch to a dry porch clean-up routine.",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/d0c0c9b33f90064fe03517a788fa3aee15fe92ef1da4f7758d98422ac3f5dc36/RESPONSE-1.bin",
+        "source_audio_sha256": "a65fe2b1931e0b3d27b75a52d98ed3c20a70b4460ace2d88205fb2c0638bcd26",
+        "request": "tts-cache/d0c0c9b33f90064fe03517a788fa3aee15fe92ef1da4f7758d98422ac3f5dc36/REQUEST.json",
+        "request_sha256": "98488411e74c5e201d3e0a15f3bdafcfe5746b271085257412136226c1ecb565",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "While you check that, walk me through washing my muddy golden retriever in the elevated tub in one go: clipping the safety tether loop, pre-rinsing the undercoat with lukewarm spray, and using the low-heat force dryer.",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/a18d3816a2c7d60def07c33bbaf4bbc8f10f1ecbedf2c9a0e012dbc6536d0670.wav",
+        "sha256": "a8beedd21acc2ca968ee9bde290c07f5cdae3dbc87b263041ff410ef6b9ac2c1",
+        "sample_count": 240640,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 15040.0,
+        "text": "While you check that, walk me through washing my muddy golden retriever in the elevated tub in one go: clipping the safety tether loop, pre-rinsing the undercoat with lukewarm spray, and using the low-heat force dryer.",
+        "tts": {
+          "language": "en",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/a18d3816a2c7d60def07c33bbaf4bbc8f10f1ecbedf2c9a0e012dbc6536d0670/RESPONSE-1.bin",
+          "source_audio_sha256": "9671cffc99b6701c3d3550ca77d00fcff181577482d5ca635435502ed25e19f5",
+          "request": "tts-cache/a18d3816a2c7d60def07c33bbaf4bbc8f10f1ecbedf2c9a0e012dbc6536d0670/REQUEST.json",
+          "request_sha256": "f87a9d15a384fc8ae5a736306750e4f3a8570672e9396b791b60d4c84fb09c52",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 15040.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "tub_status": "drain clogged, out of service"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/home-disc-08/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_DISCARD_FULL",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 1,
+        "B_topic_entity_interference": 1,
+        "C_post_notice_restructuring": 2
+      },
+      "stress_score": 4,
+      "tier": "AD-L3"
+    },
+    "stage3_focus": null,
+    "topic_relation": null,
+    "required_query_entities": [
+      "Cedar Park Self-Serve Dog Wash Tub 2"
+    ]
+  }
+}

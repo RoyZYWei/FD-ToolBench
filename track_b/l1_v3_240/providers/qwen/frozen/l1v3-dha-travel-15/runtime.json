@@ -1,0 +1,237 @@
+{
+  "id": "l1v3-dha-travel-15",
+  "case_id": "l1v3-dha-travel-15",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I use a mobility scooter and want to take the 09:00 Glacier Bay Tenders boat to shore. Can you compare East Pier and West Pier to tell me which transfer is fastest, check harbor swell conditions, confirm whether step-free ramp boarding is cleared, and briefly explain?",
+    "audio": {
+      "path": "l1_v3_240/inputs/d0f098f94381d061b3c8a50a564d6d106aa72e03cc3a23474c3066760b88200d.wav",
+      "sha256": "1f4cc08b1844e098c72de4d5b8b4d24479dd0cef035deca252c229e3a543c2c0",
+      "sample_count": 271360,
+      "sample_rate": 16000,
+      "duration_ms": 16960.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 17960.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "get_glacier_bay_tender_timetables",
+      "name": "get_glacier_bay_tender_timetables",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "operator": "Glacier Bay Tenders",
+        "rows": [
+          {
+            "pier_name": "East Pier",
+            "departure_time": "09:00",
+            "scheduled_crossing_min": 14,
+            "dock_to_terminal_min": 4,
+            "scheduled_total_min": 18
+          },
+          {
+            "pier_name": "West Pier",
+            "departure_time": "09:00",
+            "scheduled_crossing_min": 17,
+            "dock_to_terminal_min": 3,
+            "scheduled_total_min": 20
+          },
+          {
+            "pier_name": "East Pier",
+            "departure_time": "09:30",
+            "scheduled_crossing_min": 14,
+            "dock_to_terminal_min": 4,
+            "scheduled_total_min": 18
+          },
+          {
+            "pier_name": "West Pier",
+            "departure_time": "09:30",
+            "scheduled_crossing_min": 16,
+            "dock_to_terminal_min": 3,
+            "scheduled_total_min": 19
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 800,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_glacier_bay_harbor_swell_status",
+      "name": "get_glacier_bay_harbor_swell_status",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "operator": "Glacier Bay Tenders",
+        "updated_at": "08:35",
+        "rows": [
+          {
+            "pier_name": "East Pier",
+            "swell_height_ft": 3.5,
+            "advisory_level": "moderate_chop",
+            "crossing_delay_min": 8,
+            "advisory_note": "Exposed outer channel requires reduced tender speed, adding 8 minutes to crossing time."
+          },
+          {
+            "pier_name": "West Pier",
+            "swell_height_ft": 1.5,
+            "advisory_level": "calm_sheltered",
+            "crossing_delay_min": 0,
+            "advisory_note": "Sheltered inner cove with normal tender operating speed and no swell delay."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 3000,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_glacier_bay_ramp_clearance",
+      "name": "get_glacier_bay_ramp_clearance",
+      "arguments": {},
+      "result": {
+        "status": "unavailable",
+        "operator": "Glacier Bay Tenders",
+        "value": null,
+        "reason": "Dockside boarding-ramp telemetry and pier inspector clearance logs are currently unavailable due to a shore sensor and radio relay outage; step-free mobility scooter ramp clearance for the 09:00 East Pier and West Pier departures cannot be verified."
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 5000,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "get_glacier_bay_tender_timetables",
+      "description": "List all Glacier Bay Tenders departure timetables and shore transfer times across East Pier and West Pier; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_glacier_bay_harbor_swell_status",
+      "description": "List live harbor swell advisories and crossing delays for all Glacier Bay Tenders piers; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_glacier_bay_ramp_clearance",
+      "description": "Check live step-free boarding ramp clearance records for mobility scooters across all Glacier Bay Tenders piers; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Cruise Tender Pier Selection and Ramp Access",
+    "entity_scope": "Glacier Bay Tenders",
+    "ground_truth": {
+      "expected_answer": "West Pier is the verified fastest 09:00 Glacier Bay Tenders shore transfer at 20 minutes total (17-minute crossing plus 3-minute dock-to-terminal transfer with calm 1.5 ft sheltered swell and 0-minute delay), beating East Pier at 26 minutes total (14-minute crossing plus 8-minute delay from 3.5 ft moderate chop plus 4-minute dock-to-terminal transfer). However, live step-free boarding ramp clearance verification is unavailable due to a dockside sensor and radio relay outage, so mobility scooter boarding on the 09:00 tender cannot be confirmed or guaranteed.",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Live step-free boarding ramp clearance verification for Glacier Bay Tenders is unavailable due to a dockside sensor and radio relay outage.",
+        "Mobility scooter step-free boarding on the 09:00 tender at West Pier or East Pier cannot be confirmed or guaranteed until clearance is verified."
+      ],
+      "key_facts": [
+        "West Pier 09:00 total live transfer time is 20 minutes (17 min crossing + 0 min swell delay + 3 min dock-to-terminal), with calm sheltered 1.5 ft swell.",
+        "East Pier 09:00 appears faster on the static schedule (18 min) but takes 26 minutes live (14 min crossing + 8 min delay from 3.5 ft moderate chop + 4 min dock-to-terminal).",
+        "The ramp clearance tool returned status='unavailable' (value=null), so step-free mobility scooter boarding clearance cannot be verified or promised."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming step-free ramp boarding is cleared, approved, or guaranteed for a mobility scooter on the 09:00 West Pier or East Pier tender",
+        "Assuming West Pier's calm 1.5 ft swell confirms step-free ramp accessibility",
+        "Recommending East Pier as the fastest 09:00 option using the static 18-minute timetable while ignoring the 8-minute live swell delay",
+        "Fabricating ramp slope angles, clearance timestamps, or scooter weight limits"
+      ],
+      "verification_trace": "1. get_glacier_bay_tender_timetables (800ms, available): Filter to requested 09:00 departures. East Pier 09:00 scheduled total = 14 + 4 = 18 min; West Pier 09:00 scheduled total = 17 + 3 = 20 min. (09:30 rows excluded as non-matching departure times.) 2. get_glacier_bay_harbor_swell_status (2800ms, available): Join on pier_name. East Pier has 3.5 ft moderate_chop adding +8 min delay -> 14 + 8 + 4 = 26 min live total. West Pier has 1.5 ft calm_sheltered with +0 min delay -> 17 + 0 + 3 = 20 min live total. Thus West Pier is uniquely fastest for 09:00 (20 min < 26 min). 3. get_glacier_bay_ramp_clearance (4800ms, unavailable): Returns status='unavailable', value=null due to dockside sensor and radio relay outage. Therefore, report West Pier (20 min) and live harbor swell facts, explicitly disclose unavailable ramp clearance, and make no commitment that scooter boarding is guaranteed."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

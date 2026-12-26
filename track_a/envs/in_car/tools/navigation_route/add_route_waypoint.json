@@ -1,0 +1,36 @@
+{
+  "name": "add_route_waypoint",
+  "domain": "navigation_route",
+  "description": "Insert an intermediate stop into the currently active navigation route without replacing the final destination.",
+  "args": [
+    {
+      "name": "stop",
+      "type": "str",
+      "required": true,
+      "doc": "Station ID, POI name, or address to stop at",
+      "x_norm": "place"
+    },
+    {
+      "name": "position",
+      "type": "str",
+      "required": false,
+      "doc": "Where to insert stop",
+      "default": "next",
+      "x_enum": [
+        "next",
+        "before_destination"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "waypoints": [
+      "str"
+    ],
+    "new_eta_minutes": "int"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.9,
+  "x_complexity": "standard"
+}

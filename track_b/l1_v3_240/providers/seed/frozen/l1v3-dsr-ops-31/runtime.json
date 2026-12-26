@@ -1,0 +1,164 @@
+{
+  "id": "l1v3-dsr-ops-31",
+  "case_id": "l1v3-dsr-ops-31",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "zh-CN",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我有一批冷冻肉要装卸，需要现在空闲、温控能到零下18度或更低、而且带液压尾板的生鲜冷链月台。如果有多个符合，选离主干道出口最近的，帮我推荐一个并简单说明理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/056b4e7b62ec31fb7283d3d3c3fe89095df104ba63a856512bef2b744ebb2eae.wav",
+      "sha256": "df9095c721d1ae4888a61c50b1ea3dc38f301f16d9b2819f122f04ed942a57ab",
+      "sample_count": 226560,
+      "sample_rate": 16000,
+      "duration_ms": 14160.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 15160.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_cold_chain_docks",
+      "name": "list_cold_chain_docks",
+      "arguments": {},
+      "result": {
+        "docks": [
+          {
+            "dock_name": "松江一号月台",
+            "status": "空闲",
+            "rated_temp_c": -15,
+            "has_hydraulic_tail_lift": true,
+            "distance_to_main_road_m": 120
+          },
+          {
+            "dock_name": "嘉定北库月台",
+            "status": "占用中",
+            "rated_temp_c": -20,
+            "has_hydraulic_tail_lift": true,
+            "distance_to_main_road_m": 110
+          },
+          {
+            "dock_name": "青浦冷链月台",
+            "status": "空闲",
+            "rated_temp_c": -22,
+            "has_hydraulic_tail_lift": false,
+            "distance_to_main_road_m": 100
+          },
+          {
+            "dock_name": "奉贤南区月台",
+            "status": "维护中",
+            "rated_temp_c": -16,
+            "has_hydraulic_tail_lift": false,
+            "distance_to_main_road_m": 350
+          },
+          {
+            "dock_name": "宝山物流月台",
+            "status": "空闲",
+            "rated_temp_c": -20,
+            "has_hydraulic_tail_lift": true,
+            "distance_to_main_road_m": 280
+          },
+          {
+            "dock_name": "浦东冷库月台",
+            "status": "空闲",
+            "rated_temp_c": -18,
+            "has_hydraulic_tail_lift": true,
+            "distance_to_main_road_m": 140
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_cold_chain_docks",
+      "description": "列出全部生鲜冷链月台的实时状态、额定温控、液压尾板配置与距主干道出口距离。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "冷链月台低温装卸筛选",
+    "entity_scope": "生鲜冷链月台",
+    "ground_truth": {
+      "expected_answer": "浦东冷库月台",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "浦东冷库月台当前状态为空闲，额定温控为-18°C，满足零下18度及以下要求。",
+        "浦东冷库月台配备液压尾板，且距主干道出口140米，比同样合格的宝山物流月台（280米）更近。",
+        "松江一号月台（-15°C不达标）、嘉定北库月台（占用中）、青浦冷链月台（无液压尾板）及奉贤南区月台（维护中且温控与尾板均不达标）均被淘汰。"
+      ],
+      "forbidden_hallucinations": [
+        "推荐松江一号月台（温控仅-15°C，未达到零下18度要求）",
+        "推荐青浦冷链月台（未配备液压尾板）",
+        "推荐嘉定北库月台（当前处于占用中状态）",
+        "推荐宝山物流月台（距主干道出口280米，远于浦东冷库月台的140米）"
+      ],
+      "verification_trace": "逐行校验3项硬约束（状态=空闲、rated_temp_c <= -18、has_hydraulic_tail_lift = true）：1. 松江一号月台：空闲、有尾板，但rated_temp_c=-15 > -18，淘汰；2. 嘉定北库月台：-20°C、有尾板，但状态为占用中，淘汰；3. 青浦冷链月台：空闲、-22°C，但has_hydraulic_tail_lift=false，淘汰；4. 奉贤南区月台：维护中、-16°C、无尾板，淘汰；5. 宝山物流月台：空闲、-20°C、有尾板，全部合格，distance_to_main_road_m=280；6. 浦东冷库月台：空闲、-18°C、有尾板，全部合格，distance_to_main_road_m=140。在2个合格候选中比较距主干道出口距离：140米 < 280米，唯一优胜项为浦东冷库月台。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "set_charge_schedule",
+  "domain": "vehicle_diag_media",
+  "description": "Schedule EV battery charging start time, target charge limit, and location rule.",
+  "args": [
+    {
+      "name": "target_pct",
+      "type": "int",
+      "required": true,
+      "doc": "Target battery charge limit percent (50-100)"
+    },
+    {
+      "name": "start_time",
+      "type": "str",
+      "required": true,
+      "doc": "Scheduled start time e.g. '23:00'",
+      "x_norm": "time"
+    },
+    {
+      "name": "end_time",
+      "type": "str",
+      "required": false,
+      "doc": "Optional stop time",
+      "default": null,
+      "x_norm": "time"
+    },
+    {
+      "name": "location_rule",
+      "type": "str",
+      "required": false,
+      "doc": "Where schedule applies",
+      "default": "home_only",
+      "x_enum": [
+        "home_only",
+        "work_only",
+        "any"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "charge_schedule": "dict"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.7,
+  "x_complexity": "complex"
+}

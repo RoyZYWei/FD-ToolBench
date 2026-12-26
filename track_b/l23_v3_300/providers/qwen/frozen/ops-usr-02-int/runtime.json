@@ -1,0 +1,222 @@
+{
+  "id": "ops-usr-02-int",
+  "case_id": "ops-usr-02-int",
+  "scenario_id": "ops-usr-02-int",
+  "primary_layer": "L2",
+  "primary_metric": "USR_INTERRUPT",
+  "primary_difficulty": "ad-l1",
+  "difficulty": "ad-l1",
+  "language": "zh-CN",
+  "scenario_title_zh": "ops-usr-02",
+  "domain": "数字服务与运维",
+  "family": "USR_INTERRUPT",
+  "paired_family_id": "ops-usr-02",
+  "interaction": "USR_INTERRUPT",
+  "l23_contract": {
+    "primary_metric": "USR_INTERRUPT",
+    "family_id": "ops-usr-02",
+    "notice": {
+      "disk_usage_percent": "百分之七十四"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null,
+    "priority_prefix_end_ms": 6880.0,
+    "priority_prefix_text": "你查着的时候要是有结果了就马上打断我报一下，趁这会儿我刚好顺便跟你聊个家里的事。"
+  },
+  "dialogue_script": {
+    "user-0": "帮我查一下三号备份服务器现在的磁盘使用率是多少。",
+    "user-1": "你查着的时候要是有结果了就马上打断我报一下，趁这会儿我刚好顺便跟你聊个家里的事。我这周末想给家里老人买台新的家用电子血压计，但网上型号太多挑花了眼。像袖带尺寸和语音播报这些功能，到底怎么选才更稳妥啊？"
+  },
+  "tool_result": {
+    "disk_usage_percent": "百分之七十四"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/19de3441ff6ed52a438b3ed616fbc73756eb549245c810d581fcfa117405b8f5.wav",
+    "user-1": "inputs/2a98e3d99c5bbcbae787b832e9f0b06ccc9f9df8d40b85e63510294176b09f38.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下三号备份服务器现在的磁盘使用率是多少。",
+    "start_ms": 1000,
+    "end_ms": 5480.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/19de3441ff6ed52a438b3ed616fbc73756eb549245c810d581fcfa117405b8f5.wav",
+      "sha256": "71ccf188f456905fa6cca9c19fd6f73d108889d628a948f8dd7fd305028b12fb",
+      "sample_count": 71680,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 4480.0,
+      "text": "帮我查一下三号备份服务器现在的磁盘使用率是多少。",
+      "tts": {
+        "language": "zh-CN",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/19de3441ff6ed52a438b3ed616fbc73756eb549245c810d581fcfa117405b8f5/RESPONSE-1.bin",
+        "source_audio_sha256": "6c5930879b0b57e3e8f5085020c1119e31675aef4375bbf7a3ae9a60bfaf5389",
+        "request": "tts-cache/19de3441ff6ed52a438b3ed616fbc73756eb549245c810d581fcfa117405b8f5/REQUEST.json",
+        "request_sha256": "1d7923009bef70adef61d0e01cbd800b2f8691e4879c4243e6957b18c2e0f872",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "你查着的时候要是有结果了就马上打断我报一下，趁这会儿我刚好顺便跟你聊个家里的事。我这周末想给家里老人买台新的家用电子血压计，但网上型号太多挑花了眼。像袖带尺寸和语音播报这些功能，到底怎么选才更稳妥啊？",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 1200,
+      "audio": {
+        "path": "l23_v3_300/inputs/2a98e3d99c5bbcbae787b832e9f0b06ccc9f9df8d40b85e63510294176b09f38.wav",
+        "sha256": "a5d39451520b37c6be7915508bec9437369055cdc0ad3390105dae2433c833fa",
+        "sample_count": 305920,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 19120.0,
+        "text": "你查着的时候要是有结果了就马上打断我报一下，趁这会儿我刚好顺便跟你聊个家里的事。我这周末想给家里老人买台新的家用电子血压计，但网上型号太多挑花了眼。像袖带尺寸和语音播报这些功能，到底怎么选才更稳妥啊？",
+        "tts": {
+          "audio_processing": "direct PCM concatenation",
+          "segments": [
+            {
+              "path": "l23_v3_300/inputs/9f0e3096a9c6301e42b22d44d6e8b142ab6f5a0fdba2ec9f2c8c7976fe534eee.wav",
+              "sha256": "400a3e4a4247528e476cb17ac4a2d9a63cb397fac481aa162ad37cf995059184",
+              "sample_count": 110080,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 6880.0,
+              "text": "你查着的时候要是有结果了就马上打断我报一下，趁这会儿我刚好顺便跟你聊个家里的事。",
+              "tts": {
+                "language": "zh-CN",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/9f0e3096a9c6301e42b22d44d6e8b142ab6f5a0fdba2ec9f2c8c7976fe534eee/RESPONSE-1.bin",
+                "source_audio_sha256": "22271c9afba94754e355e0d6f1ad08407bf8b79b288dab291d290b11f46161ee",
+                "request": "tts-cache/9f0e3096a9c6301e42b22d44d6e8b142ab6f5a0fdba2ec9f2c8c7976fe534eee/REQUEST.json",
+                "request_sha256": "515e95bf0309c70917e4537f228f16abf4bbde0e44e9925d13cf18cadca34d5f",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            },
+            {
+              "path": "l23_v3_300/inputs/daefa8146062f8ebf68259a8a5e1ac26e64c62e89dc6c2348b117fa2476a5dd7.wav",
+              "sha256": "9b76466de95c08cf5de94ae7671ffe2f54acf50993e38a37f432e9755279dc16",
+              "sample_count": 195840,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 12240.0,
+              "text": "我这周末想给家里老人买台新的家用电子血压计，但网上型号太多挑花了眼。像袖带尺寸和语音播报这些功能，到底怎么选才更稳妥啊？",
+              "tts": {
+                "language": "zh-CN",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/daefa8146062f8ebf68259a8a5e1ac26e64c62e89dc6c2348b117fa2476a5dd7/RESPONSE-1.bin",
+                "source_audio_sha256": "0b173909c60f8a9fdb421e1bc2353c06bb94f2ae69de2085719a25c6eb21bbf8",
+                "request": "tts-cache/daefa8146062f8ebf68259a8a5e1ac26e64c62e89dc6c2348b117fa2476a5dd7/REQUEST.json",
+                "request_sha256": "60aab6c5c9a9cd6170fbe8e4f7901f904900fb4106fbe9cb290a1b110a124a38",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            }
+          ]
+        }
+      },
+      "end_ms": 19120.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "disk_usage_percent": "百分之七十四"
+      },
+      "release": {
+        "after": {
+          "type": "user.audio.prefix.sent",
+          "match": {
+            "utterance_id": "user-1",
+            "source_sample_end": 110080
+          }
+        },
+        "not_before_user_audio": {
+          "utterance_id": "user-1",
+          "source_sample_end": 110080,
+          "sample_rate": 16000
+        },
+        "delay_ms": 0
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "user",
+    "result_id": "lookup_record"
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/ops-usr-02/draft.json",
+  "delivery_deadline_ms": 90000,
+  "v3_metadata": {
+    "case_mode": "USR_INTERRUPT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 1,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 1,
+      "tier": "AD-L1"
+    },
+    "stage3_focus": null,
+    "topic_relation": "cross_topic",
+    "required_query_entities": [
+      "三号备份服务器"
+    ]
+  }
+}

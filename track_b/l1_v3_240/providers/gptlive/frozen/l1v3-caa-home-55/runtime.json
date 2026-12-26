@@ -1,0 +1,223 @@
+{
+  "id": "l1v3-caa-home-55",
+  "case_id": "l1v3-caa-home-55",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "home",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to reserve a public library study carrel in the quiet zone with an external monitor and at least a three-hour booking cap. Hold on before recommending one, I want to double-check one detail.",
+    "audio": {
+      "path": "l1_v3_240/inputs/6026c58393738b88df7b41344c653ce2e4a037b91b7babbe9569033c7bc1ed5f.wav",
+      "sha256": "94c6dee3f7e98e023391c85f96f29582d93fd8199cd0a3d4aacfb663666faa1b",
+      "sample_count": 213760,
+      "sample_rate": 16000,
+      "duration_ms": 13360.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14360.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, my study partner might join me, so switch that to a collaborative-zone carrel instead. Give me just another second before you pick one.",
+      "audio": {
+        "path": "l1_v3_240/inputs/47fc3070f1afa0814c21d4435e8166f57ac546014d6f5359b7fdf0d482e6bde1.wav",
+        "sha256": "722697068fb253818e2c963305b700b5745fb576bbdaec6c91138d6bef945735",
+        "sample_count": 133120,
+        "sample_rate": 16000,
+        "duration_ms": 8320.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Never mind, my partner canceled, so go back to the quiet zone and raise the minimum booking cap to four hours. Which study carrel should I book, and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/7bbe7c2a1849ffb73ef17fc46fe6d110729fe0623ae26b1f1357cc3738f0a3f0.wav",
+        "sha256": "08e51ae8db094945bf171797113e2bf7be679ffde8ab2de24fc136801923c8fb",
+        "sample_count": 148480,
+        "sample_rate": 16000,
+        "duration_ms": 9280.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_library_study_carrels",
+      "name": "list_library_study_carrels",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "carrel_name": "Maple Corner Carrel",
+            "zone": "quiet",
+            "has_external_monitor": true,
+            "max_booking_hours": 3,
+            "floor": 2,
+            "status": "available"
+          },
+          {
+            "carrel_name": "Cedar North Carrel",
+            "zone": "collaborative",
+            "has_external_monitor": true,
+            "max_booking_hours": 4,
+            "floor": 1,
+            "status": "available"
+          },
+          {
+            "carrel_name": "Birch Window Carrel",
+            "zone": "quiet",
+            "has_external_monitor": false,
+            "max_booking_hours": 4,
+            "floor": 3,
+            "status": "available"
+          },
+          {
+            "carrel_name": "Oak Atrium Carrel",
+            "zone": "collaborative",
+            "has_external_monitor": true,
+            "max_booking_hours": 5,
+            "floor": 1,
+            "status": "available"
+          },
+          {
+            "carrel_name": "Willow Mezzanine Carrel",
+            "zone": "quiet",
+            "has_external_monitor": true,
+            "max_booking_hours": 4,
+            "floor": 2,
+            "status": "available"
+          },
+          {
+            "carrel_name": "Alder Garden Carrel",
+            "zone": "quiet",
+            "has_external_monitor": false,
+            "max_booking_hours": 5,
+            "floor": 3,
+            "status": "available"
+          },
+          {
+            "carrel_name": "Spruce Loft Carrel",
+            "zone": "quiet",
+            "has_external_monitor": true,
+            "max_booking_hours": 2,
+            "floor": 3,
+            "status": "available"
+          },
+          {
+            "carrel_name": "Sycamore Terrace Carrel",
+            "zone": "collaborative",
+            "has_external_monitor": false,
+            "max_booking_hours": 4,
+            "floor": 1,
+            "status": "available"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_library_study_carrels",
+      "description": "List all public library study carrels with their noise zone, external monitor availability, maximum booking duration in hours, floor, and current status; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Public Library Study Carrel Selection",
+    "entity_scope": "public library study carrels",
+    "ground_truth": {
+      "expected_answer": "Willow Mezzanine Carrel",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Final active constraints are quiet zone (rolled back from collaborative), external monitor required (retained from turn 0), and at least a 4-hour booking cap (updated from 3 hours).",
+        "Willow Mezzanine Carrel is available in the quiet zone, has an external monitor, and allows up to 4 booking hours.",
+        "Every other carrel violates at least one final constraint: Maple Corner Carrel and Spruce Loft Carrel have caps under 4 hours, Cedar North Carrel and Oak Atrium Carrel are in the collaborative zone, Birch Window Carrel and Alder Garden Carrel lack an external monitor, and Sycamore Terrace Carrel is in the collaborative zone without a monitor."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Maple Corner Carrel using the stale 3-hour booking cap",
+        "Recommending Cedar North Carrel or Oak Atrium Carrel using the un-rolled-back collaborative zone",
+        "Recommending Birch Window Carrel or Alder Garden Carrel while dropping the retained external monitor requirement"
+      ],
+      "verification_trace": "Active constraints after Turn 2: zone == 'quiet' (Turn 0 quiet -> Turn 1 collaborative -> Turn 2 rollback to quiet), has_external_monitor == true (Turn 0 retained), max_booking_hours >= 4 (Turn 0 3 -> Turn 2 4). Row check: (1) Maple Corner Carrel: quiet=PASS, monitor=PASS, max_booking_hours=3 < 4 FAIL. (2) Cedar North Carrel: zone=collaborative FAIL, monitor=PASS, max_booking_hours=4 PASS. (3) Birch Window Carrel: quiet=PASS, monitor=false FAIL, max_booking_hours=4 PASS. (4) Oak Atrium Carrel: zone=collaborative FAIL, monitor=PASS, max_booking_hours=5 PASS. (5) Willow Mezzanine Carrel: quiet=PASS, monitor=true PASS, max_booking_hours=4 >= 4 PASS, status=available -> UNIQUE WINNER. (6) Alder Garden Carrel: quiet=PASS, monitor=false FAIL, max_booking_hours=5 PASS. (7) Spruce Loft Carrel: quiet=PASS, monitor=PASS, max_booking_hours=2 < 4 FAIL. (8) Sycamore Terrace Carrel: zone=collaborative FAIL, monitor=false FAIL, max_booking_hours=4 PASS."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

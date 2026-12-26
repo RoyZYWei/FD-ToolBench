@@ -1,0 +1,186 @@
+{
+  "id": "office-astp-04-int",
+  "case_id": "office-astp-04-int",
+  "scenario_id": "office-astp-04-int",
+  "primary_layer": "L2",
+  "primary_metric": "AST_CONTINUE",
+  "primary_difficulty": "ad-l3",
+  "difficulty": "ad-l3",
+  "language": "zh-CN",
+  "scenario_title_zh": "office-astp-04",
+  "domain": "团队协作与办公",
+  "family": "AST_CONTINUE",
+  "paired_family_id": "office-astp-04",
+  "interaction": "AST_CONTINUE",
+  "l23_contract": {
+    "primary_metric": "AST_CONTINUE",
+    "family_id": "office-astp-04",
+    "notice": {
+      "current_borrower": "市场部陈宇"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "帮我查下三号激光便携投影仪现在在谁手里。如果是市场部陈宇借的，立刻打断告诉我，我好趁他下班前取回；要是别人，等讲完打包流程再通知我就行。",
+    "user-1": "趁你查着，帮我分三步讲讲宋凯的蓝色主展台箱和许晴的灰色签约礼盒箱怎么分别打包登记，从核对、贴签到出库签收都说全。"
+  },
+  "tool_result": {
+    "current_borrower": "市场部陈宇"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/3a0044b7f0e2335714060201c2b53a345007c115899bd301228447137551ffc2.wav",
+    "user-1": "inputs/e2a33e7430e5abb82dd5e28f25ae7ff99c66ec8058eed2ad1574c0bbad74ece3.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查下三号激光便携投影仪现在在谁手里。如果是市场部陈宇借的，立刻打断告诉我，我好趁他下班前取回；要是别人，等讲完打包流程再通知我就行。",
+    "start_ms": 1000,
+    "end_ms": 14520.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/3a0044b7f0e2335714060201c2b53a345007c115899bd301228447137551ffc2.wav",
+      "sha256": "fd80542ae5dd33c29a3ee6896173d2791571b81f06890baa029cf98b36063025",
+      "sample_count": 216320,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 13520.0,
+      "text": "帮我查下三号激光便携投影仪现在在谁手里。如果是市场部陈宇借的，立刻打断告诉我，我好趁他下班前取回；要是别人，等讲完打包流程再通知我就行。",
+      "tts": {
+        "language": "zh-CN",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/3a0044b7f0e2335714060201c2b53a345007c115899bd301228447137551ffc2/RESPONSE-1.bin",
+        "source_audio_sha256": "a8fdf77d98c42d6d1e482360527bda8abbf43f51ab513902923f6e125ea6c4d4",
+        "request": "tts-cache/3a0044b7f0e2335714060201c2b53a345007c115899bd301228447137551ffc2/REQUEST.json",
+        "request_sha256": "a0a98ecc32d3dae52c79ca162461df062da7f685341e2e00ee337fa85ad38650",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "趁你查着，帮我分三步讲讲宋凯的蓝色主展台箱和许晴的灰色签约礼盒箱怎么分别打包登记，从核对、贴签到出库签收都说全。",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/e2a33e7430e5abb82dd5e28f25ae7ff99c66ec8058eed2ad1574c0bbad74ece3.wav",
+        "sha256": "5967b9d15f1cec1ddc02a41c3e8a33be83c4f6e8c5038f997e76f094c5cbf06c",
+        "sample_count": 194560,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 12160.0,
+        "text": "趁你查着，帮我分三步讲讲宋凯的蓝色主展台箱和许晴的灰色签约礼盒箱怎么分别打包登记，从核对、贴签到出库签收都说全。",
+        "tts": {
+          "language": "zh-CN",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/e2a33e7430e5abb82dd5e28f25ae7ff99c66ec8058eed2ad1574c0bbad74ece3/RESPONSE-1.bin",
+          "source_audio_sha256": "439fb5b1101e4697f8549d4c3c8f6566b6959e62291573648349a6f8b8c68944",
+          "request": "tts-cache/e2a33e7430e5abb82dd5e28f25ae7ff99c66ec8058eed2ad1574c0bbad74ece3/REQUEST.json",
+          "request_sha256": "ca729fdc3ff8ccf511cf9ed034e18329a100b2ea7c1d88128abcef15f13c7aa7",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 12160.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "current_borrower": "市场部陈宇"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/office-astp-04/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_CONTINUE",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 1,
+        "B_topic_entity_interference": 2,
+        "C_post_notice_restructuring": 1
+      },
+      "stress_score": 4,
+      "tier": "AD-L3"
+    },
+    "stage3_focus": "multi_entity",
+    "topic_relation": null,
+    "required_query_entities": [
+      "三号激光便携投影仪"
+    ]
+  }
+}

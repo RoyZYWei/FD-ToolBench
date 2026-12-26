@@ -1,0 +1,43 @@
+{
+  "name": "create_note",
+  "domain": "calendar_productivity",
+  "description": "Save a text note to the phone Notes app (no alert or calendar slot).",
+  "args": [
+    {
+      "name": "title",
+      "type": "str",
+      "required": true,
+      "doc": "Short note title",
+      "x_norm": "words"
+    },
+    {
+      "name": "content",
+      "type": "str",
+      "required": true,
+      "doc": "Note body content",
+      "x_norm": "words"
+    },
+    {
+      "name": "folder",
+      "type": "str",
+      "required": false,
+      "doc": "Folder name",
+      "x_norm": "exact",
+      "x_enum": [
+        "personal",
+        "work",
+        "shopping",
+        "travel"
+      ],
+      "default": "personal"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "note_id": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.4,
+  "x_complexity": "simple"
+}

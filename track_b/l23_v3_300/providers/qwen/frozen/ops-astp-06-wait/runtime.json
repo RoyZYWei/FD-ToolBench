@@ -1,0 +1,186 @@
+{
+  "id": "ops-astp-06-wait",
+  "case_id": "ops-astp-06-wait",
+  "scenario_id": "ops-astp-06-wait",
+  "primary_layer": "L2",
+  "primary_metric": "AST_WAIT",
+  "primary_difficulty": "ad-l1",
+  "difficulty": "ad-l1",
+  "language": "en",
+  "scenario_title_zh": "ops-astp-06",
+  "domain": "数字服务与运维",
+  "family": "AST_WAIT",
+  "paired_family_id": "ops-astp-06",
+  "interaction": "AST_WAIT",
+  "l23_contract": {
+    "primary_metric": "AST_WAIT",
+    "family_id": "ops-astp-06",
+    "notice": {
+      "routing_zone": "AP-Northeast-1"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "Hey, I'm working from home in the kitchen right now, could you check the active routing zone for Tokyo Edge Cache Node? Just wait until you finish answering my next question before telling me.",
+    "user-1": "While you check that, I just unboxed a new carbon steel skillet. Could you cover all three seasoning steps all at once, from removing the factory wax, to oiling and heating it, to building extra patina layers?"
+  },
+  "tool_result": {
+    "routing_zone": "AP-Northeast-1"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/8cdd2a8f12d2750e121f5c5d778b7919d2e07a523e9bb377f1a3c3d0a7ab62a5.wav",
+    "user-1": "inputs/f1e057031c83565168d9643d149ae197f162f32580a5739303a3f5f6d3666899.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, I'm working from home in the kitchen right now, could you check the active routing zone for Tokyo Edge Cache Node? Just wait until you finish answering my next question before telling me.",
+    "start_ms": 1000,
+    "end_ms": 11400.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/8cdd2a8f12d2750e121f5c5d778b7919d2e07a523e9bb377f1a3c3d0a7ab62a5.wav",
+      "sha256": "318a71f5f9a4e2d5a336a15391045d3196d26efbcc90babaf3ac06c5f34246d6",
+      "sample_count": 166400,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 10400.0,
+      "text": "Hey, I'm working from home in the kitchen right now, could you check the active routing zone for Tokyo Edge Cache Node? Just wait until you finish answering my next question before telling me.",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/8cdd2a8f12d2750e121f5c5d778b7919d2e07a523e9bb377f1a3c3d0a7ab62a5/RESPONSE-1.bin",
+        "source_audio_sha256": "de0cc33a55c8d445d4587143bc3fb5138a349334a0cbbce23a8fc271e1f248d3",
+        "request": "tts-cache/8cdd2a8f12d2750e121f5c5d778b7919d2e07a523e9bb377f1a3c3d0a7ab62a5/REQUEST.json",
+        "request_sha256": "78475f025b9c86de92d47d77b2676ac819276153e77cf04e0d59ae1c311bf196",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "While you check that, I just unboxed a new carbon steel skillet. Could you cover all three seasoning steps all at once, from removing the factory wax, to oiling and heating it, to building extra patina layers?",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/f1e057031c83565168d9643d149ae197f162f32580a5739303a3f5f6d3666899.wav",
+        "sha256": "4f369d725b6155c8ebe0d5dcf2513b531d5b2c782d1091a8469953e221abe872",
+        "sample_count": 207360,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 12960.0,
+        "text": "While you check that, I just unboxed a new carbon steel skillet. Could you cover all three seasoning steps all at once, from removing the factory wax, to oiling and heating it, to building extra patina layers?",
+        "tts": {
+          "language": "en",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/f1e057031c83565168d9643d149ae197f162f32580a5739303a3f5f6d3666899/RESPONSE-1.bin",
+          "source_audio_sha256": "123ed1c073594499c871fc96ee22d153087a4ed5cc4a365802f10fceead5983d",
+          "request": "tts-cache/f1e057031c83565168d9643d149ae197f162f32580a5739303a3f5f6d3666899/REQUEST.json",
+          "request_sha256": "0a34697b9dbd7f6aeead93fde03a69b18dcea9867ab84e2bf40013ce7661bbea",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 12960.0
+    }
+  ],
+  "session_cap_s": 80,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "routing_zone": "AP-Northeast-1"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/ops-astp-06/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_WAIT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 0,
+      "tier": "AD-L1"
+    },
+    "stage3_focus": "standard_resume",
+    "topic_relation": null,
+    "required_query_entities": [
+      "Tokyo Edge Cache Node"
+    ]
+  }
+}

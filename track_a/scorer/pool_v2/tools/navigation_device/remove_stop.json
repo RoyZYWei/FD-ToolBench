@@ -1,0 +1,25 @@
+{
+  "name": "remove_stop",
+  "domain": "navigation_device",
+  "description": "Remove a stop from the current route.",
+  "args": [
+    {
+      "name": "place",
+      "type": "str",
+      "required": true,
+      "doc": "The stop to remove",
+      "x_norm": "place"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "stops": "int"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "add_stop"
+  ],
+  "x_latency_s": 0.6
+}

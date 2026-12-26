@@ -1,0 +1,34 @@
+{
+  "name": "cancel_booking",
+  "domain": "travel",
+  "description": "Cancel a flight booking. The refund goes to the original payment or becomes travel credit.",
+  "args": [
+    {
+      "name": "booking_ref",
+      "type": "str",
+      "required": true,
+      "doc": "Booking reference to cancel",
+      "x_norm": "id"
+    },
+    {
+      "name": "refund_type",
+      "type": "str",
+      "required": false,
+      "doc": "Where the refund goes",
+      "default": "original_payment",
+      "x_enum": [
+        "original_payment",
+        "travel_credit"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "booking_ref": "str",
+    "cancelled": true,
+    "refund_amount": "float"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "fdbv3_extended",
+  "x_latency_s": 1.2
+}

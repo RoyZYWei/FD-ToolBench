@@ -1,0 +1,23 @@
+{
+  "name": "list_calendar_events",
+  "domain": "calendar_productivity",
+  "description": "List calendar events on a given date (e.g. 'May 14', '2026-05-15', 'today', 'Friday').",
+  "args": [
+    {
+      "name": "date",
+      "type": "str",
+      "required": true,
+      "doc": "Date to query",
+      "x_norm": "date"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "date": "str",
+    "events": "list"
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.4,
+  "x_complexity": "simple"
+}

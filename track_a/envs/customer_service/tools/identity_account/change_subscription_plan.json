@@ -1,0 +1,49 @@
+{
+  "name": "change_subscription_plan",
+  "domain": "identity_account",
+  "description": "Upgrade or downgrade the customer's active subscription tier (takes effect immediately or next cycle).",
+  "args": [
+    {
+      "name": "customer_id",
+      "type": "str",
+      "required": true,
+      "doc": "Customer ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "new_plan",
+      "type": "str",
+      "required": true,
+      "doc": "Target plan tier",
+      "x_enum": [
+        "basic",
+        "plus",
+        "pro",
+        "family"
+      ]
+    },
+    {
+      "name": "effective",
+      "type": "str",
+      "required": false,
+      "doc": "When change takes effect",
+      "default": "next_cycle",
+      "x_enum": [
+        "immediate",
+        "next_cycle"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "new_plan": "str",
+    "effective": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.2,
+  "x_preconditions": [
+    "caller_verified"
+  ],
+  "x_complexity": "complex"
+}

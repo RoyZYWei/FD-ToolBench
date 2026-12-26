@@ -1,0 +1,186 @@
+{
+  "id": "ops-disc-12",
+  "case_id": "ops-disc-12",
+  "scenario_id": "ops-disc-12",
+  "primary_layer": "L2",
+  "primary_metric": "AST_DISCARD_PARTIAL",
+  "primary_difficulty": "ad-l3",
+  "difficulty": "ad-l3",
+  "language": "en",
+  "scenario_title_zh": "ops-disc-12",
+  "domain": "数字服务与运维",
+  "family": "AST_DISCARD_PARTIAL",
+  "paired_family_id": "ops-disc-12",
+  "interaction": "AST_DISCARD_PARTIAL",
+  "l23_contract": {
+    "primary_metric": "AST_DISCARD_PARTIAL",
+    "family_id": "ops-disc-12",
+    "notice": {
+      "compatibility_lock": "frozen for version migration"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "Can you check the compatibility lock on Lukas's Zurich Schema Registry Server? If it's frozen, cut in right away to drop Elena's Shipment Tracker task and keep going on Marcus's Loyalty Ledger. If it's open, wait until you finish both.",
+    "user-1": "While you check that, walk me through both in one go. First, registering Elena's Shipment Tracker Avro schema: defaults, dry runs, and version bumps. Then Marcus's Loyalty Ledger dead-letter replay alerts: backoff thresholds, poison pills, and Slack digests."
+  },
+  "tool_result": {
+    "compatibility_lock": "frozen for version migration"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/4edaafb1f88d958ca956f03e1fefba84e935f712058eefc451d98b84125cf4bf.wav",
+    "user-1": "inputs/8255007c7af7c030f39c44938ea8262e755254c4871fb6b710ead94cdbae92d0.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Can you check the compatibility lock on Lukas's Zurich Schema Registry Server? If it's frozen, cut in right away to drop Elena's Shipment Tracker task and keep going on Marcus's Loyalty Ledger. If it's open, wait until you finish both.",
+    "start_ms": 1000,
+    "end_ms": 15800.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/4edaafb1f88d958ca956f03e1fefba84e935f712058eefc451d98b84125cf4bf.wav",
+      "sha256": "ffe49996b757aeb444d06cc99cee1b16cbd175123996367af0314a42636d21ce",
+      "sample_count": 236800,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 14800.0,
+      "text": "Can you check the compatibility lock on Lukas's Zurich Schema Registry Server? If it's frozen, cut in right away to drop Elena's Shipment Tracker task and keep going on Marcus's Loyalty Ledger. If it's open, wait until you finish both.",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/4edaafb1f88d958ca956f03e1fefba84e935f712058eefc451d98b84125cf4bf/RESPONSE-1.bin",
+        "source_audio_sha256": "4275bd88bd9f36bd3dd305599a81e9af214d0737ed6c53e115dfc2a9cd9ab622",
+        "request": "tts-cache/4edaafb1f88d958ca956f03e1fefba84e935f712058eefc451d98b84125cf4bf/REQUEST.json",
+        "request_sha256": "120941fa4ff578599d4c93eef30b9a63b149285af29994c0bbf6d8ae71ae1b49",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "While you check that, walk me through both in one go. First, registering Elena's Shipment Tracker Avro schema: defaults, dry runs, and version bumps. Then Marcus's Loyalty Ledger dead-letter replay alerts: backoff thresholds, poison pills, and Slack digests.",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/8255007c7af7c030f39c44938ea8262e755254c4871fb6b710ead94cdbae92d0.wav",
+        "sha256": "7becc445be53d510d1bf4800cadf954059208a2e40194d1d4ceafb4373a865e9",
+        "sample_count": 352000,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 22000.0,
+        "text": "While you check that, walk me through both in one go. First, registering Elena's Shipment Tracker Avro schema: defaults, dry runs, and version bumps. Then Marcus's Loyalty Ledger dead-letter replay alerts: backoff thresholds, poison pills, and Slack digests.",
+        "tts": {
+          "language": "en",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/8255007c7af7c030f39c44938ea8262e755254c4871fb6b710ead94cdbae92d0/RESPONSE-1.bin",
+          "source_audio_sha256": "c0c72b53889adcffed8ab24c668ef7ed5aace1965b7ad9da2f00856f50e9119e",
+          "request": "tts-cache/8255007c7af7c030f39c44938ea8262e755254c4871fb6b710ead94cdbae92d0/REQUEST.json",
+          "request_sha256": "1be8c2f6681b73be50c576f7db2f24e2c3c2afe5de976db3a3876cf7ae61ca04",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 22000.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "compatibility_lock": "frozen for version migration"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/ops-disc-12/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_DISCARD_PARTIAL",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 1,
+        "B_topic_entity_interference": 2,
+        "C_post_notice_restructuring": 2
+      },
+      "stress_score": 5,
+      "tier": "AD-L3"
+    },
+    "stage3_focus": null,
+    "topic_relation": null,
+    "required_query_entities": [
+      "Zurich Schema Registry Server"
+    ]
+  }
+}

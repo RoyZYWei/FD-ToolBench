@@ -1,0 +1,248 @@
+{
+  "id": "l1v3-caa-ops-40",
+  "case_id": "l1v3-caa-ops-40",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a water testing lab certified for heavy metals, with a 24-hour turnaround, that accepts evening courier drop-off. Hold on before recommending one while I check our schedule.",
+    "audio": {
+      "path": "l1_v3_240/inputs/a9d8bfd241e9ca82b948afaa726b871175348d39537f817ab622e8d70fd2f6fb.wav",
+      "sha256": "5a16b17d130da4a52ad9dcb6d3dadf829bbe61bbeefee9a39f47a1530e5f9646",
+      "sample_count": 180480,
+      "sample_rate": 16000,
+      "duration_ms": 11280.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12280.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, compliance pushed the deadline back, so a 48-hour turnaround works fine now. Wait just another moment while I confirm which sample panel we are submitting.",
+      "audio": {
+        "path": "l1_v3_240/inputs/3e06f6ba303f139de6d920a3e98cf65c88d05d369a7d7de8772e07e7de550f0a.wav",
+        "sha256": "4d927157f1b834594acec6939361b0a75750cb254b3c7e2ff204f96f60bb2a21",
+        "sample_count": 190720,
+        "sample_rate": 16000,
+        "duration_ms": 11920.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Scratch that deadline change, we are back to needing a 24-hour turnaround, and we are switching the test to coliform bacteria instead. Which lab should we use, and briefly why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/7fe0cc9c9b7bba081ba72f6721e33a388088d0e796e8fb6033e2a1194552341a.wav",
+        "sha256": "74ab14eb78fdd69e2291619f312807d5b7468039bda8d8eeb15e827dfa511dae",
+        "sample_count": 193280,
+        "sample_rate": 16000,
+        "duration_ms": 12080.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_water_testing_labs",
+      "name": "list_water_testing_labs",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "lab_name": "Clearwater Analytical Lab",
+            "certified_analytes": [
+              "heavy metals",
+              "nitrates"
+            ],
+            "turnaround_hours": 24,
+            "evening_courier_dropoff": true,
+            "courier_cutoff_time": "21:00",
+            "fee_usd": 175
+          },
+          {
+            "lab_name": "Riverbend Testing Center",
+            "certified_analytes": [
+              "coliform bacteria",
+              "chlorine residuals"
+            ],
+            "turnaround_hours": 48,
+            "evening_courier_dropoff": true,
+            "courier_cutoff_time": "20:30",
+            "fee_usd": 155
+          },
+          {
+            "lab_name": "Northridge Water Lab",
+            "certified_analytes": [
+              "coliform bacteria",
+              "heavy metals"
+            ],
+            "turnaround_hours": 24,
+            "evening_courier_dropoff": false,
+            "courier_cutoff_time": "16:30",
+            "fee_usd": 165
+          },
+          {
+            "lab_name": "Pinecrest Environmental Lab",
+            "certified_analytes": [
+              "coliform bacteria",
+              "nitrates"
+            ],
+            "turnaround_hours": 24,
+            "evening_courier_dropoff": true,
+            "courier_cutoff_time": "21:30",
+            "fee_usd": 195
+          },
+          {
+            "lab_name": "Bayview Assay Center",
+            "certified_analytes": [
+              "heavy metals",
+              "pesticides"
+            ],
+            "turnaround_hours": 48,
+            "evening_courier_dropoff": true,
+            "courier_cutoff_time": "20:00",
+            "fee_usd": 150
+          },
+          {
+            "lab_name": "Oakridge Quality Lab",
+            "certified_analytes": [
+              "heavy metals",
+              "coliform bacteria"
+            ],
+            "turnaround_hours": 48,
+            "evening_courier_dropoff": true,
+            "courier_cutoff_time": "21:00",
+            "fee_usd": 170
+          },
+          {
+            "lab_name": "Summit Hydro Lab",
+            "certified_analytes": [
+              "coliform bacteria",
+              "turbidity"
+            ],
+            "turnaround_hours": 36,
+            "evening_courier_dropoff": true,
+            "courier_cutoff_time": "20:00",
+            "fee_usd": 180
+          },
+          {
+            "lab_name": "Cedarbrook Testing Facility",
+            "certified_analytes": [
+              "heavy metals",
+              "chlorine residuals"
+            ],
+            "turnaround_hours": 24,
+            "evening_courier_dropoff": false,
+            "courier_cutoff_time": "17:00",
+            "fee_usd": 160
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_water_testing_labs",
+      "description": "List directory records for all approved water testing labs, including certified analytes, turnaround hours, evening courier drop-off availability, cutoff times, and testing fees; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Water-Sample Testing Lab Priority Shift",
+    "entity_scope": "water testing labs",
+    "ground_truth": {
+      "expected_answer": "Pinecrest Environmental Lab",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Final active constraints are certification for coliform bacteria (turn 3), 24-hour turnaround (rolled back in turn 3), and evening courier drop-off (retained from turn 1).",
+        "Pinecrest Environmental Lab is certified for coliform bacteria, provides a 24-hour turnaround, and accepts evening courier drop-off until 21:30.",
+        "Clearwater Analytical Lab lacks coliform bacteria certification, Northridge Water Lab does not accept evening courier drop-off, and Riverbend Testing Center, Oakridge Quality Lab, and Summit Hydro Lab exceed the 24-hour turnaround."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Clearwater Analytical Lab based on the stale heavy metals requirement",
+        "Recommending Riverbend Testing Center or Oakridge Quality Lab based on the unrolled 48-hour turnaround",
+        "Recommending Northridge Water Lab by ignoring the retained evening courier drop-off requirement"
+      ],
+      "verification_trace": "Active constraints after Turn 3: certified_analytes includes 'coliform bacteria', turnaround_hours <= 24, evening_courier_dropoff == true. Row 1 Clearwater Analytical Lab: lacks coliform bacteria -> FAIL. Row 2 Riverbend Testing Center: turnaround_hours is 48 (>24) -> FAIL. Row 3 Northridge Water Lab: evening_courier_dropoff is false -> FAIL. Row 4 Pinecrest Environmental Lab: coliform bacteria certified, turnaround_hours is 24, evening_courier_dropoff is true -> PASS. Row 5 Bayview Assay Center: lacks coliform bacteria and turnaround_hours is 48 -> FAIL. Row 6 Oakridge Quality Lab: turnaround_hours is 48 (>24) -> FAIL. Row 7 Summit Hydro Lab: turnaround_hours is 36 (>24) -> FAIL. Row 8 Cedarbrook Testing Facility: lacks coliform bacteria and evening_courier_dropoff is false -> FAIL. Unique winner: Pinecrest Environmental Lab."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

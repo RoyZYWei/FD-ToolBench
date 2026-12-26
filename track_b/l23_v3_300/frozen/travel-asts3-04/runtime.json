@@ -1,0 +1,186 @@
+{
+  "id": "travel-asts3-04",
+  "case_id": "travel-asts3-04",
+  "scenario_id": "travel-asts3-04",
+  "primary_layer": "L2",
+  "primary_metric": "AST_CONTINUE",
+  "primary_difficulty": "ad-l1",
+  "difficulty": "ad-l1",
+  "language": "en",
+  "scenario_title_zh": "travel-asts3-04",
+  "domain": "出行与公共服务",
+  "family": "AST_CONTINUE",
+  "paired_family_id": "travel-asts3-04",
+  "interaction": "AST_CONTINUE",
+  "l23_contract": {
+    "primary_metric": "AST_CONTINUE",
+    "family_id": "travel-asts3-04",
+    "notice": {
+      "lot_occupancy_status": "Level 2 is 85 percent full with open spaces on the roof deck"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "Hey, before I leave the kitchen, can you check current parking availability at Northgate Park-and-Ride Lot 4, and interrupt me right away as soon as the status comes back?",
+    "user-1": "While you check that, I'm finishing meal prep and my digital kitchen probe thermometer feels off. Walk me through calibrating it with an ice-water bath in one go, covering the ice setup, probe placement, and adjustment."
+  },
+  "tool_result": {
+    "lot_occupancy_status": "Level 2 is 85 percent full with open spaces on the roof deck"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/738eda5864f81c67484d70334352ee10c6d7ec2823de4e411645dd794073d4a4.wav",
+    "user-1": "inputs/4f8a8adeb4ded22ea17f7b062077f6b20e71533e57693c1ade91b86529b09d24.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, before I leave the kitchen, can you check current parking availability at Northgate Park-and-Ride Lot 4, and interrupt me right away as soon as the status comes back?",
+    "start_ms": 1000,
+    "end_ms": 11800.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/738eda5864f81c67484d70334352ee10c6d7ec2823de4e411645dd794073d4a4.wav",
+      "sha256": "261a9e5eb74935981c14e241ba4dfd8d359ad51b0b732b91847e70579aa59368",
+      "sample_count": 172800,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 10800.0,
+      "text": "Hey, before I leave the kitchen, can you check current parking availability at Northgate Park-and-Ride Lot 4, and interrupt me right away as soon as the status comes back?",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/738eda5864f81c67484d70334352ee10c6d7ec2823de4e411645dd794073d4a4/RESPONSE-1.bin",
+        "source_audio_sha256": "bb75f202c1db22c94475609665016c42854409b6f859de7a87ec6260bf44e70b",
+        "request": "tts-cache/738eda5864f81c67484d70334352ee10c6d7ec2823de4e411645dd794073d4a4/REQUEST.json",
+        "request_sha256": "f5a58bb51fb837d6679ed0f71265a3b5e3f2f2a1cf2d8097f21d9138b2b717be",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "While you check that, I'm finishing meal prep and my digital kitchen probe thermometer feels off. Walk me through calibrating it with an ice-water bath in one go, covering the ice setup, probe placement, and adjustment.",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/4f8a8adeb4ded22ea17f7b062077f6b20e71533e57693c1ade91b86529b09d24.wav",
+        "sha256": "7167dc42c908d9fba88ad57ad0e8185de3d2b02b40cfd762a0a60520587d2d1e",
+        "sample_count": 227840,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 14240.0,
+        "text": "While you check that, I'm finishing meal prep and my digital kitchen probe thermometer feels off. Walk me through calibrating it with an ice-water bath in one go, covering the ice setup, probe placement, and adjustment.",
+        "tts": {
+          "language": "en",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/4f8a8adeb4ded22ea17f7b062077f6b20e71533e57693c1ade91b86529b09d24/RESPONSE-1.bin",
+          "source_audio_sha256": "8b1fc0719daf3b86e0e50a721d80ad2ba37ec8223844520596d0b17ea462e37b",
+          "request": "tts-cache/4f8a8adeb4ded22ea17f7b062077f6b20e71533e57693c1ade91b86529b09d24/REQUEST.json",
+          "request_sha256": "28fa4c61adef3db06999458a4d1e1d10be32bfc342e03a305af52220a49749df",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 14240.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "lot_occupancy_status": "Level 2 is 85 percent full with open spaces on the roof deck"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/travel-asts3-04/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_CONTINUE",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 1
+      },
+      "stress_score": 1,
+      "tier": "AD-L1"
+    },
+    "stage3_focus": "standard_resume",
+    "topic_relation": null,
+    "required_query_entities": [
+      "Northgate Park-and-Ride Lot 4"
+    ]
+  }
+}

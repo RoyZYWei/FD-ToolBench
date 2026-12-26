@@ -1,0 +1,26 @@
+{
+  "name": "get_apartment_details",
+  "domain": "housing",
+  "description": "Get the full listing of one apartment: rent, deposit, pet policy, landlord, available date.",
+  "args": [
+    {
+      "name": "apartment_id",
+      "type": "str",
+      "required": true,
+      "doc": "Apartment ID",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "apartment_id": "str",
+    "address": "str",
+    "rent": "float",
+    "deposit": "float",
+    "pets_allowed": "bool",
+    "available_from": "str"
+  },
+  "x_side_effect": "read",
+  "x_origin": "new",
+  "x_latency_s": 1.5
+}

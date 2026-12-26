@@ -1,0 +1,189 @@
+{
+  "id": "l1v3-caa-office-18",
+  "case_id": "l1v3-caa-office-18",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a toner supply locker in the East Wing that stocks the LaserJet 58A cartridge and has after-hours badge access. Hold on a second before recommending, let me double-check the printer label.",
+    "audio": {
+      "path": "l1_v3_240/inputs/6df9cfc033b4d1ab95d708ee906657778ea42b30ce9bf5a43732bc8fb11644ff.wav",
+      "sha256": "079e13549b0aa382f455c68c5eb7a8d8bc3e162f69f58d1b5bfa7c71734d8123",
+      "sample_count": 179200,
+      "sample_rate": 16000,
+      "duration_ms": 11200.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12200.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Good thing I checked, we actually need the LaserJet 89X cartridge instead of the 58A. Which locker should I use, and briefly why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/aa8c673218bb9a47c46cd9d65c42705b3779f76e0b79a115dc3959b26a698d68.wav",
+        "sha256": "9c28921fb2fe3f480521df2346878d413adc6a7fb28778c3262b9e16f4ba7041",
+        "sample_count": 143360,
+        "sample_rate": 16000,
+        "duration_ms": 8960.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_toner_supply_lockers",
+      "name": "list_toner_supply_lockers",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "locker_name": "Maple Atrium Locker",
+            "building_wing": "East Wing",
+            "cartridge_model": "LaserJet 58A",
+            "after_hours_badge_access": true,
+            "floor_number": 2,
+            "units_in_stock": 5
+          },
+          {
+            "locker_name": "Cedar Bridge Locker",
+            "building_wing": "East Wing",
+            "cartridge_model": "LaserJet 89X",
+            "after_hours_badge_access": false,
+            "floor_number": 3,
+            "units_in_stock": 4
+          },
+          {
+            "locker_name": "Birch Terrace Locker",
+            "building_wing": "West Wing",
+            "cartridge_model": "LaserJet 89X",
+            "after_hours_badge_access": true,
+            "floor_number": 1,
+            "units_in_stock": 6
+          },
+          {
+            "locker_name": "Summit Gallery Locker",
+            "building_wing": "East Wing",
+            "cartridge_model": "LaserJet 89X",
+            "after_hours_badge_access": true,
+            "floor_number": 4,
+            "units_in_stock": 3
+          },
+          {
+            "locker_name": "Harbor Mezzanine Locker",
+            "building_wing": "North Wing",
+            "cartridge_model": "LaserJet 58A",
+            "after_hours_badge_access": true,
+            "floor_number": 2,
+            "units_in_stock": 4
+          },
+          {
+            "locker_name": "Oakwood Annex Locker",
+            "building_wing": "East Wing",
+            "cartridge_model": "LaserJet 414A",
+            "after_hours_badge_access": true,
+            "floor_number": 1,
+            "units_in_stock": 5
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-1"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_toner_supply_lockers",
+      "description": "List all toner supply lockers with their building wing, stocked cartridge model, after-hours badge access, floor number, and units in stock; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Printer Toner Pickup Locker Match",
+    "entity_scope": "toner supply lockers",
+    "ground_truth": {
+      "expected_answer": "Summit Gallery Locker",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Summit Gallery Locker is located in the East Wing (retained from turn 1).",
+        "Summit Gallery Locker stocks the LaserJet 89X cartridge (updated in turn 2) with 3 units in stock.",
+        "Summit Gallery Locker supports after-hours badge access (retained from turn 1)."
+      ],
+      "forbidden_hallucinations": [
+        "Maple Atrium Locker (stale LaserJet 58A decoy from turn 1)",
+        "Cedar Bridge Locker (lacks after-hours badge access)",
+        "Birch Terrace Locker (located in West Wing instead of East Wing)"
+      ],
+      "verification_trace": "Final active constraints: building_wing == 'East Wing' (turn 1), after_hours_badge_access == true (turn 1), cartridge_model == 'LaserJet 89X' (updated in turn 2). Row evaluation: (1) Maple Atrium Locker: East Wing [pass], LaserJet 58A [FAIL], badge true [pass]; (2) Cedar Bridge Locker: East Wing [pass], LaserJet 89X [pass], badge false [FAIL]; (3) Birch Terrace Locker: West Wing [FAIL], LaserJet 89X [pass], badge true [pass]; (4) Summit Gallery Locker: East Wing [pass], LaserJet 89X [pass], badge true [pass] -> UNIQUE WINNER; (5) Harbor Mezzanine Locker: North Wing [FAIL], LaserJet 58A [FAIL], badge true [pass]; (6) Oakwood Annex Locker: East Wing [pass], LaserJet 414A [FAIL], badge true [pass]."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

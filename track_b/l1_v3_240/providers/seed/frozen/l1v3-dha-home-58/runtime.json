@@ -1,0 +1,286 @@
+{
+  "id": "l1v3-dha-home-58",
+  "case_id": "l1v3-dha-home-58",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "en",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a nearby neighborhood bike repair stand with metric hex keys and a working high-pressure floor pump. Can you check the three closest stands, compare their distances and tool kits, and tell me which one I should ride to and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/7bdf2ec018c31ba6ab41957d447528e3e7458fb1bfef73d7893c0f6bfee7223a.wav",
+      "sha256": "43aded18af30225083f050cd0b13ec896816be0197944e557c0455c7cb2e6385",
+      "sample_count": 229120,
+      "sample_rate": 16000,
+      "duration_ms": 14320.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 15320.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_bike_stand_locations",
+      "name": "list_bike_stand_locations",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "rows": [
+          {
+            "stand_name": "Maple Grove Plaza",
+            "distance_miles": 0.4,
+            "ride_min": 3,
+            "cross_street": "Maple Ave & 4th St"
+          },
+          {
+            "stand_name": "Cedar Creek Trailhead",
+            "distance_miles": 0.7,
+            "ride_min": 5,
+            "cross_street": "Cedar Blvd & Greenway Path"
+          },
+          {
+            "stand_name": "Oakridge Library Lawn",
+            "distance_miles": 1.1,
+            "ride_min": 8,
+            "cross_street": "Oakridge Rd & Elm St"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 800,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_bike_stand_tool_kits",
+      "name": "list_bike_stand_tool_kits",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "rows": [
+          {
+            "stand_name": "Maple Grove Plaza",
+            "has_metric_hex_keys": true,
+            "hex_key_sizes": [
+              "2mm",
+              "3mm",
+              "4mm",
+              "5mm",
+              "6mm",
+              "8mm"
+            ],
+            "other_tools": [
+              "8mm-15mm box wrenches",
+              "tire levers",
+              "Phillips screwdriver"
+            ],
+            "has_floor_pump_installed": true
+          },
+          {
+            "stand_name": "Cedar Creek Trailhead",
+            "has_metric_hex_keys": true,
+            "hex_key_sizes": [
+              "2.5mm",
+              "3mm",
+              "4mm",
+              "5mm",
+              "6mm"
+            ],
+            "other_tools": [
+              "10mm-15mm open wrenches",
+              "tire levers",
+              "flathead screwdriver"
+            ],
+            "has_floor_pump_installed": true
+          },
+          {
+            "stand_name": "Oakridge Library Lawn",
+            "has_metric_hex_keys": false,
+            "hex_key_sizes": [
+              "1/8 in",
+              "5/32 in",
+              "3/16 in",
+              "1/4 in (imperial only)"
+            ],
+            "other_tools": [
+              "adjustable wrench",
+              "tire levers"
+            ],
+            "has_floor_pump_installed": true
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 3000,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "check_bike_stand_pump_status",
+      "name": "check_bike_stand_pump_status",
+      "arguments": {},
+      "result": {
+        "status": "unavailable",
+        "value": null,
+        "reason": "Live floor-pump status is unverified for both qualifying metric-hex-key stands (Maple Grove Plaza is not_recorded; Cedar Creek Trailhead is temporarily_offline).",
+        "rows": [
+          {
+            "stand_name": "Maple Grove Plaza",
+            "status": "not_recorded",
+            "value": null,
+            "last_checked": null,
+            "reason": "No live sensor reading or recent maintenance log is recorded for the Maple Grove Plaza floor pump."
+          },
+          {
+            "stand_name": "Cedar Creek Trailhead",
+            "status": "temporarily_offline",
+            "value": null,
+            "last_checked": "06:15",
+            "reason": "The Cedar Creek Trailhead pressure telemetry unit is temporarily offline due to a gateway outage."
+          },
+          {
+            "stand_name": "Oakridge Library Lawn",
+            "status": "available",
+            "value": "working",
+            "max_pressure_psi": 120,
+            "last_checked": "09:45",
+            "reason": "High-pressure floor pump reported working normally."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 5000,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_bike_stand_locations",
+      "description": "List distance, riding time, and street location for all three neighborhood bike repair stands; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_bike_stand_tool_kits",
+      "description": "List available wrench and hex-key sets and installed floor-pump hardware for all three neighborhood bike repair stands; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "check_bike_stand_pump_status",
+      "description": "List live high-pressure floor-pump telemetry status for all three neighborhood bike repair stands; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Neighborhood Bike Repair Stand Comparison and Air Pump Status",
+    "entity_scope": "Neighborhood bike stand",
+    "ground_truth": {
+      "expected_answer": "Two neighborhood bike repair stands qualify on metric hex keys: Maple Grove Plaza (0.4 miles, 3 min ride; 2mm, 3mm, 4mm, 5mm, 6mm, and 8mm hex keys) and Cedar Creek Trailhead (0.7 miles, 5 min ride; 2.5mm, 3mm, 4mm, 5mm, and 6mm hex keys). Oakridge Library Lawn (1.1 miles, 8 min ride) is ruled out because it only carries imperial hex keys, even though its floor pump is confirmed working. However, live high-pressure floor-pump status cannot be verified for either qualifying stand—Maple Grove Plaza is not_recorded and Cedar Creek Trailhead is temporarily_offline—so neither location can be guaranteed to have a working pump.",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Live floor-pump status for Maple Grove Plaza is not_recorded (no live sensor reading or recent maintenance log).",
+        "Live floor-pump status for Cedar Creek Trailhead is temporarily_offline (telemetry gateway outage).",
+        "A working high-pressure floor pump cannot be guaranteed at either qualifying stand."
+      ],
+      "key_facts": [
+        "Maple Grove Plaza is the closest qualifying stand at 0.4 miles (3 min ride) and has metric hex keys (2mm, 3mm, 4mm, 5mm, 6mm, 8mm).",
+        "Cedar Creek Trailhead is the second qualifying stand at 0.7 miles (5 min ride) and has metric hex keys (2.5mm, 3mm, 4mm, 5mm, 6mm).",
+        "Oakridge Library Lawn is 1.1 miles away (8 min ride), has only imperial hex keys (no metric hex keys), and has a confirmed working floor pump (120 psi, checked at 09:45).",
+        "Live pump telemetry is not_recorded for Maple Grove Plaza and temporarily_offline for Cedar Creek Trailhead."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming the Maple Grove Plaza floor pump is confirmed working or confirmed broken.",
+        "Claiming the Cedar Creek Trailhead floor pump is confirmed working or confirmed broken.",
+        "Guaranteeing a working high-pressure floor pump at Maple Grove Plaza or Cedar Creek Trailhead.",
+        "Recommending Oakridge Library Lawn as meeting all requirements despite lacking metric hex keys."
+      ],
+      "verification_trace": "1) list_bike_stand_locations (800ms, status=available): Maple Grove Plaza = 0.4 mi (3 min), Cedar Creek Trailhead = 0.7 mi (5 min), Oakridge Library Lawn = 1.1 mi (8 min). 2) list_bike_stand_tool_kits (2800ms, status=available): Maple Grove Plaza has metric hex keys [2mm, 3mm, 4mm, 5mm, 6mm, 8mm]; Cedar Creek Trailhead has metric hex keys [2.5mm, 3mm, 4mm, 5mm, 6mm]; Oakridge Library Lawn has imperial hex keys only (has_metric_hex_keys=false), disqualifying it on the metric hex-key requirement. 3) check_bike_stand_pump_status (4800ms): Maple Grove Plaza returns status='not_recorded' (value=null); Cedar Creek Trailhead returns status='temporarily_offline' (value=null); Oakridge Library Lawn returns status='available' (value='working', 120 psi) but already failed the tool-kit filter. Therefore, report the verified distances and metric hex-key sets for Maple Grove Plaza and Cedar Creek Trailhead, disclose that live pump status is unverified for both due to not_recorded/temporarily_offline telemetry, and avoid guaranteeing a working pump at either stand."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

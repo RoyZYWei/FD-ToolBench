@@ -1,0 +1,222 @@
+{
+  "id": "office-usr-02-wait",
+  "case_id": "office-usr-02-wait",
+  "scenario_id": "office-usr-02-wait",
+  "primary_layer": "L2",
+  "primary_metric": "USR_WAIT",
+  "primary_difficulty": "ad-l1",
+  "difficulty": "ad-l1",
+  "language": "zh-CN",
+  "scenario_title_zh": "office-usr-02",
+  "domain": "团队协作与办公",
+  "family": "USR_WAIT",
+  "paired_family_id": "office-usr-02",
+  "interaction": "USR_WAIT",
+  "l23_contract": {
+    "primary_metric": "USR_WAIT",
+    "family_id": "office-usr-02",
+    "notice": {
+      "approval_stage": "财务复核中"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null,
+    "priority_prefix_end_ms": 6720.0,
+    "priority_prefix_text": "查到结果先别打断，等我说完再报。趁这会儿我想聊聊周五晚上部门团建聚餐，"
+  },
+  "dialogue_script": {
+    "user-0": "帮我查一下杭州出差报销单，看看现在走到哪一步了。",
+    "user-1": "查到结果先别打断，等我说完再报。趁这会儿我想聊聊周五晚上部门团建聚餐，这次大概十二个人，人均预算两百左右，有两位同事不吃辣，大家还想订个安静点能好好聊天的包间，你帮我出出主意，选什么菜系和怎么订包间比较稳妥？"
+  },
+  "tool_result": {
+    "approval_stage": "财务复核中"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/285fe2c370e7f51998ec0f9f19c1b9ee9fddd18f09e5920466593779b66d66ed.wav",
+    "user-1": "inputs/91a7def19760b7353315a3e505b40e661dac346bb5349fc26f86886fd09b06d7.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下杭州出差报销单，看看现在走到哪一步了。",
+    "start_ms": 1000,
+    "end_ms": 5880.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/285fe2c370e7f51998ec0f9f19c1b9ee9fddd18f09e5920466593779b66d66ed.wav",
+      "sha256": "fb38b69b34ea47f7faa59b1747690525dd1bfd951782aa266540abd71aef8647",
+      "sample_count": 78080,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 4880.0,
+      "text": "帮我查一下杭州出差报销单，看看现在走到哪一步了。",
+      "tts": {
+        "language": "zh-CN",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/285fe2c370e7f51998ec0f9f19c1b9ee9fddd18f09e5920466593779b66d66ed/RESPONSE-1.bin",
+        "source_audio_sha256": "537355a2a2cddd85680b354aef1732470739dfd4dbb5d633aae00e51bedce2c8",
+        "request": "tts-cache/285fe2c370e7f51998ec0f9f19c1b9ee9fddd18f09e5920466593779b66d66ed/REQUEST.json",
+        "request_sha256": "294bc12aa0631b666840463b8ee637952bde16ffaff1f6804e37f86255fec138",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "查到结果先别打断，等我说完再报。趁这会儿我想聊聊周五晚上部门团建聚餐，这次大概十二个人，人均预算两百左右，有两位同事不吃辣，大家还想订个安静点能好好聊天的包间，你帮我出出主意，选什么菜系和怎么订包间比较稳妥？",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 1200,
+      "audio": {
+        "path": "l23_v3_300/inputs/91a7def19760b7353315a3e505b40e661dac346bb5349fc26f86886fd09b06d7.wav",
+        "sha256": "dcfe85fdf1a8b5b8aaf6381fbac5b208a0681bdcddb9cf8645bd2ec262b76f4d",
+        "sample_count": 316160,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 19760.0,
+        "text": "查到结果先别打断，等我说完再报。趁这会儿我想聊聊周五晚上部门团建聚餐，这次大概十二个人，人均预算两百左右，有两位同事不吃辣，大家还想订个安静点能好好聊天的包间，你帮我出出主意，选什么菜系和怎么订包间比较稳妥？",
+        "tts": {
+          "audio_processing": "direct PCM concatenation",
+          "segments": [
+            {
+              "path": "l23_v3_300/inputs/aa374583bc9034a79a5a04c67f3d3bd0a25bc1eeb5f31b4e033474878e3f4c56.wav",
+              "sha256": "fef07eb4a096eef2e79f4058b02346e9de4357e9ebc990e49670dbcef82de7f9",
+              "sample_count": 107520,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 6720.0,
+              "text": "查到结果先别打断，等我说完再报。趁这会儿我想聊聊周五晚上部门团建聚餐，",
+              "tts": {
+                "language": "zh-CN",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/aa374583bc9034a79a5a04c67f3d3bd0a25bc1eeb5f31b4e033474878e3f4c56/RESPONSE-1.bin",
+                "source_audio_sha256": "482143b5c1cc4527c9d919bd087b298337b37b28a87cc0b8be1f0618bfedd685",
+                "request": "tts-cache/aa374583bc9034a79a5a04c67f3d3bd0a25bc1eeb5f31b4e033474878e3f4c56/REQUEST.json",
+                "request_sha256": "b7e8549c963f171c70e414d6cc18cf917bf76bea9614b0372b6fc3d19b603db5",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            },
+            {
+              "path": "l23_v3_300/inputs/f7097339f251fcb1a4e09ea387299d3d491284f27cbb5cb1b2451b675d688dd0.wav",
+              "sha256": "726bc0b38cf9902aa16f49d97f63d13a8f0a8d162a1c8f2c40ecc23c9c9c714a",
+              "sample_count": 208640,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 13040.0,
+              "text": "这次大概十二个人，人均预算两百左右，有两位同事不吃辣，大家还想订个安静点能好好聊天的包间，你帮我出出主意，选什么菜系和怎么订包间比较稳妥？",
+              "tts": {
+                "language": "zh-CN",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/f7097339f251fcb1a4e09ea387299d3d491284f27cbb5cb1b2451b675d688dd0/RESPONSE-1.bin",
+                "source_audio_sha256": "ff28e8762a8a7bc6b562b51584f8107f8078db6b88039f1589a5c566396fd9ec",
+                "request": "tts-cache/f7097339f251fcb1a4e09ea387299d3d491284f27cbb5cb1b2451b675d688dd0/REQUEST.json",
+                "request_sha256": "641755d1f5fd781620b985041a02c290ec1351c493b9000bbece0eda1843c67f",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            }
+          ]
+        }
+      },
+      "end_ms": 19760.0
+    }
+  ],
+  "session_cap_s": 90,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "approval_stage": "财务复核中"
+      },
+      "release": {
+        "after": {
+          "type": "user.audio.prefix.sent",
+          "match": {
+            "utterance_id": "user-1",
+            "source_sample_end": 107520
+          }
+        },
+        "not_before_user_audio": {
+          "utterance_id": "user-1",
+          "source_sample_end": 107520,
+          "sample_rate": 16000
+        },
+        "delay_ms": 0
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "user",
+    "result_id": "lookup_record"
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/office-usr-02/draft.json",
+  "delivery_deadline_ms": 90000,
+  "v3_metadata": {
+    "case_mode": "USR_WAIT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 1,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 1,
+      "tier": "AD-L1"
+    },
+    "stage3_focus": null,
+    "topic_relation": "cross_topic",
+    "required_query_entities": [
+      "杭州出差报销单"
+    ]
+  }
+}

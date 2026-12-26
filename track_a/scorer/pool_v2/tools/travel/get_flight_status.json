@@ -1,0 +1,32 @@
+{
+  "name": "get_flight_status",
+  "domain": "travel",
+  "description": "Get the live status (on time, delayed, gate, departure time) of a flight by its flight number.",
+  "args": [
+    {
+      "name": "flight_number",
+      "type": "str",
+      "required": true,
+      "doc": "Airline flight number, e.g. 'UA 1423'",
+      "x_norm": "id"
+    },
+    {
+      "name": "date",
+      "type": "str",
+      "required": true,
+      "doc": "Flight date",
+      "x_norm": "date"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "flight_number": "str",
+    "state": "on_time|delayed|boarding",
+    "gate": "str",
+    "scheduled_departure": "HH:MM",
+    "estimated_departure": "HH:MM"
+  },
+  "x_side_effect": "read",
+  "x_origin": "new",
+  "x_latency_s": 1.5
+}

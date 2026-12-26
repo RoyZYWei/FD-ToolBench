@@ -1,0 +1,30 @@
+{
+  "name": "report_card_lost",
+  "domain": "finance",
+  "description": "Permanently cancel a lost or stolen card and order a replacement with a new number.",
+  "args": [
+    {
+      "name": "card",
+      "type": "str",
+      "required": true,
+      "doc": "Card label",
+      "x_norm": "words"
+    },
+    {
+      "name": "ship_to",
+      "type": "str",
+      "required": false,
+      "doc": "Where to send the replacement",
+      "default": "home",
+      "x_norm": "place"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "card": "str",
+    "replacement_eta_days": "int"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "new",
+  "x_latency_s": 1.2
+}

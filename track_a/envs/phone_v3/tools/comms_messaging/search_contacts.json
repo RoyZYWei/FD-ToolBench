@@ -1,0 +1,22 @@
+{
+  "name": "search_contacts",
+  "domain": "comms_messaging",
+  "description": "Search the user's phone contacts by name, relationship, or company.",
+  "args": [
+    {
+      "name": "query",
+      "type": "str",
+      "required": true,
+      "doc": "Name, relationship (e.g. wife, dentist, landlord), or company",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "matches": "list"
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.4,
+  "x_complexity": "simple"
+}

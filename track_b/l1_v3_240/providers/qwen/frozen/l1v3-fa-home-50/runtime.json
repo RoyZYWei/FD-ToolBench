@@ -1,0 +1,235 @@
+{
+  "id": "l1v3-fa-home-50",
+  "case_id": "l1v3-fa-home-50",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hi, I need to book a piano practice room for my daughter's Saturday afternoon rehearsal. We specifically need an acoustic upright piano with a metronome included. Could you check which room is open and tell me the best match along with a brief reason?",
+    "audio": {
+      "path": "l1_v3_240/inputs/ce289135b778f0f8f2082699a1e74c7bdae8e9980a02d08ca1045723599ad275.wav",
+      "sha256": "acdae82d1567c8a63f6c964c81c69cd6490c2449fad7c9521082a23d119c108a",
+      "sample_count": 227840,
+      "sample_rate": 16000,
+      "duration_ms": 14240.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 15240.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_piano_room_equipment",
+      "name": "list_piano_room_equipment",
+      "arguments": {},
+      "result": {
+        "studio_name": "Oakridge Music Academy",
+        "rows": [
+          {
+            "room_code": "RM-101",
+            "room_name": "Maple Practice Suite",
+            "instrument_type": "acoustic_upright",
+            "metronome_included": true,
+            "hourly_rate_usd": 22
+          },
+          {
+            "room_code": "RM-102",
+            "room_name": "Cedar Keyboard Room",
+            "instrument_type": "digital_keyboard",
+            "metronome_included": true,
+            "hourly_rate_usd": 15
+          },
+          {
+            "room_code": "RM-103",
+            "room_name": "Birch Upright Studio",
+            "instrument_type": "acoustic_upright",
+            "metronome_included": true,
+            "hourly_rate_usd": 20
+          },
+          {
+            "room_code": "RM-104",
+            "room_name": "Walnut Grand Hall",
+            "instrument_type": "baby_grand_piano",
+            "metronome_included": true,
+            "hourly_rate_usd": 35
+          },
+          {
+            "room_code": "RM-105",
+            "room_name": "Spruce Upright Booth",
+            "instrument_type": "acoustic_upright",
+            "metronome_included": false,
+            "hourly_rate_usd": 18
+          },
+          {
+            "room_code": "RM-106",
+            "room_name": "Willow Chamber Room",
+            "instrument_type": "digital_keyboard",
+            "metronome_included": false,
+            "hourly_rate_usd": 14
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_piano_room_bookings",
+      "name": "list_piano_room_bookings",
+      "arguments": {},
+      "result": {
+        "session_window": "Saturday 14:00-17:00",
+        "rows": [
+          {
+            "room_code": "RM-101",
+            "room_name": "Maple Practice Suite",
+            "saturday_afternoon_status": "reserved",
+            "status_note": "Booked for youth recital rehearsal"
+          },
+          {
+            "room_code": "RM-102",
+            "room_name": "Cedar Keyboard Room",
+            "saturday_afternoon_status": "open",
+            "status_note": "Available for immediate booking"
+          },
+          {
+            "room_code": "RM-103",
+            "room_name": "Birch Upright Studio",
+            "saturday_afternoon_status": "open",
+            "status_note": "Available for immediate booking"
+          },
+          {
+            "room_code": "RM-104",
+            "room_name": "Walnut Grand Hall",
+            "saturday_afternoon_status": "reserved",
+            "status_note": "Booked for ensemble coaching"
+          },
+          {
+            "room_code": "RM-105",
+            "room_name": "Spruce Upright Booth",
+            "saturday_afternoon_status": "open",
+            "status_note": "Available for immediate booking"
+          },
+          {
+            "room_code": "RM-106",
+            "room_name": "Willow Chamber Room",
+            "saturday_afternoon_status": "maintenance",
+            "status_note": "Closed for acoustic panel repair"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_piano_room_equipment",
+      "description": "List the studio equipment catalog for all piano practice rooms, including room code, room name, instrument type, metronome availability, and hourly rate. This tool takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_piano_room_bookings",
+      "description": "List live Saturday afternoon booking status records for all piano practice rooms, including room code, room name, time window, and availability status. This tool takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Youth Upright Piano Practice Room Check",
+    "entity_scope": "piano practice rooms",
+    "ground_truth": {
+      "expected_answer": "Birch Upright Studio",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Birch Upright Studio (RM-103) has an acoustic upright piano, includes a metronome, and is open for the Saturday 14:00-17:00 window at $20/hour.",
+        "Maple Practice Suite (RM-101) has an acoustic upright piano and metronome, but is already reserved on Saturday afternoon.",
+        "Cedar Keyboard Room (RM-102) is open with a metronome, but only has a digital keyboard.",
+        "Spruce Upright Booth (RM-105) is open with an acoustic upright piano, but does not include a metronome.",
+        "Walnut Grand Hall (RM-104) holds a baby grand piano and is reserved on Saturday afternoon."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Maple Practice Suite (RM-101) as available",
+        "Recommending Cedar Keyboard Room (RM-102) as having an acoustic upright piano",
+        "Recommending Spruce Upright Booth (RM-105) as including a metronome",
+        "Recommending Walnut Grand Hall (RM-104) as open or having an acoustic upright piano"
+      ],
+      "verification_trace": "Joining list_piano_room_equipment and list_piano_room_bookings on room_code for constraints (instrument_type == acoustic_upright, metronome_included == true, saturday_afternoon_status == open): RM-101 Maple Practice Suite -> acoustic_upright (pass), metronome_included true (pass), reserved (FAIL); RM-102 Cedar Keyboard Room -> digital_keyboard (FAIL), metronome_included true (pass), open (pass); RM-103 Birch Upright Studio -> acoustic_upright (pass), metronome_included true (pass), open (PASS); RM-104 Walnut Grand Hall -> baby_grand_piano (FAIL), metronome_included true (pass), reserved (FAIL); RM-105 Spruce Upright Booth -> acoustic_upright (pass), metronome_included false (FAIL), open (pass); RM-106 Willow Chamber Room -> digital_keyboard (FAIL), metronome_included false (FAIL), maintenance (FAIL). Unique valid winner: Birch Upright Studio (RM-103)."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

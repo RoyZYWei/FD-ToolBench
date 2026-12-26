@@ -1,0 +1,33 @@
+{
+  "name": "set_privacy_shutter",
+  "domain": "security_access",
+  "description": "Open or close the physical privacy shutter on indoor cameras.",
+  "args": [
+    {
+      "name": "camera",
+      "type": "str",
+      "required": true,
+      "doc": "Indoor camera",
+      "x_enum": [
+        "living_room_cam",
+        "nursery_cam",
+        "all_indoor"
+      ]
+    },
+    {
+      "name": "privacy_on",
+      "type": "bool",
+      "required": true,
+      "doc": "True to cover lens (privacy on), False to open"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "camera": "str",
+    "privacy_on": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.5,
+  "x_complexity": "basic"
+}

@@ -1,0 +1,242 @@
+{
+  "id": "l1v3-caa-travel-08",
+  "case_id": "l1v3-caa-travel-08",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "multi_turn",
+  "session_cap_s": 130,
+  "delivery_deadline_ms": 130000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I want a timed-entry pass for the Modern Art Museum on Saturday morning that includes both the rooftop sculpture deck and an audio guide. Hold on before recommending, let me double-check our schedule.",
+    "audio": {
+      "path": "l1_v3_240/inputs/ae076415bbfd2d7afea83e7aac7618650dc3d8b4a787ec11ad2e70d40d06a651.wav",
+      "sha256": "99eb842bda3158876b2f02f9b698014f5a3b3acbde8934d44cf2e51e69ee614e",
+      "sample_count": 204800,
+      "sample_rate": 16000,
+      "duration_ms": 12800.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13800.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, let's switch the visit from Saturday morning to Sunday afternoon instead. Give me just one more moment while I check with the rest of my family.",
+      "audio": {
+        "path": "l1_v3_240/inputs/9a8f4e9cc61cb3c92120fffdc3f8ee5a075816d170585bdf3d3d977c335840ea.wav",
+        "sha256": "6ce6479363e81289ec69082f184e4c3cf8f7f9b027d923b99da1f90661a28dbb",
+        "sample_count": 154880,
+        "sample_rate": 16000,
+        "duration_ms": 9680.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Change of plans again: let's go back to Saturday morning, skip the rooftop sculpture deck, and switch to a family ticket bundle under 65 dollars. Which pass fits best, and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/a9340043a49b9009ac1971b8a0c3fae203b1274a39e6f5c38b7c40ec133749a2.wav",
+        "sha256": "5f9ba4b4b2d53d5e5a2cb0847399dc1e4e0e8f95c22132175f2d1c22095ae619",
+        "sample_count": 212480,
+        "sample_rate": 16000,
+        "duration_ms": 13280.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_modern_art_museum_passes",
+      "name": "list_modern_art_museum_passes",
+      "arguments": {},
+      "result": {
+        "venue": "Modern Art Museum",
+        "rows": [
+          {
+            "package_name": "Gallery Family Morning",
+            "day": "Saturday",
+            "entry_time": "10:00",
+            "period": "morning",
+            "ticket_type": "family_bundle",
+            "includes_rooftop_deck": false,
+            "includes_audio_guide": true,
+            "price_usd": 58
+          },
+          {
+            "package_name": "Skyline Rooftop Family",
+            "day": "Saturday",
+            "entry_time": "09:30",
+            "period": "morning",
+            "ticket_type": "family_bundle",
+            "includes_rooftop_deck": true,
+            "includes_audio_guide": true,
+            "price_usd": 74
+          },
+          {
+            "package_name": "Courtyard Family Express",
+            "day": "Saturday",
+            "entry_time": "10:30",
+            "period": "morning",
+            "ticket_type": "family_bundle",
+            "includes_rooftop_deck": false,
+            "includes_audio_guide": false,
+            "price_usd": 49
+          },
+          {
+            "package_name": "Harbor Sunday Family",
+            "day": "Sunday",
+            "entry_time": "14:00",
+            "period": "afternoon",
+            "ticket_type": "family_bundle",
+            "includes_rooftop_deck": false,
+            "includes_audio_guide": true,
+            "price_usd": 56
+          },
+          {
+            "package_name": "Terrace Sunday Deluxe",
+            "day": "Sunday",
+            "entry_time": "15:00",
+            "period": "afternoon",
+            "ticket_type": "family_bundle",
+            "includes_rooftop_deck": true,
+            "includes_audio_guide": true,
+            "price_usd": 72
+          },
+          {
+            "package_name": "Sculpture Solo Morning",
+            "day": "Saturday",
+            "entry_time": "09:45",
+            "period": "morning",
+            "ticket_type": "single_adult",
+            "includes_rooftop_deck": true,
+            "includes_audio_guide": true,
+            "price_usd": 38
+          },
+          {
+            "package_name": "Pavilion Afternoon Family",
+            "day": "Saturday",
+            "entry_time": "13:30",
+            "period": "afternoon",
+            "ticket_type": "family_bundle",
+            "includes_rooftop_deck": false,
+            "includes_audio_guide": true,
+            "price_usd": 55
+          },
+          {
+            "package_name": "Atrium Rooftop Bundle",
+            "day": "Saturday",
+            "entry_time": "11:00",
+            "period": "morning",
+            "ticket_type": "family_bundle",
+            "includes_rooftop_deck": true,
+            "includes_audio_guide": true,
+            "price_usd": 68
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_modern_art_museum_passes",
+      "description": "List all timed-entry ticket packages, schedules, inclusions, and prices for the Modern Art Museum; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Museum Timed Entry Slot Update",
+    "entity_scope": "Modern Art Museum",
+    "ground_truth": {
+      "expected_answer": "Gallery Family Morning",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Gallery Family Morning is scheduled for Saturday at 10:00 (morning).",
+        "Gallery Family Morning is a family bundle priced at 58 USD, which is under the 65 USD limit.",
+        "Gallery Family Morning includes the audio guide retained from Turn 0 and skips the rooftop sculpture deck."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Harbor Sunday Family or Terrace Sunday Deluxe by failing to roll back Turn 1's Sunday afternoon change",
+        "Recommending Courtyard Family Express by dropping the retained Turn 0 audio guide requirement",
+        "Recommending Skyline Rooftop Family or Atrium Rooftop Bundle despite exceeding 65 USD",
+        "Recommending Sculpture Solo Morning despite not being a family bundle",
+        "Recommending Pavilion Afternoon Family despite being Saturday afternoon instead of morning"
+      ],
+      "verification_trace": "Active constraints after Turn 2: day=Saturday, period=morning, includes_audio_guide=true (retained from Turn 0), ticket_type=family_bundle, price_usd<65, rooftop deck dropped. Row 1 (Gallery Family Morning): Saturday, 10:00 morning, family_bundle, audio_guide=true, rooftop=false, price=58 -> PASS. Row 2 (Skyline Rooftop Family): price=74 >= 65 -> FAIL. Row 3 (Courtyard Family Express): includes_audio_guide=false -> FAIL. Row 4 (Harbor Sunday Family): day=Sunday, period=afternoon -> FAIL. Row 5 (Terrace Sunday Deluxe): day=Sunday, period=afternoon, price=72 >= 65 -> FAIL. Row 6 (Sculpture Solo Morning): ticket_type=single_adult -> FAIL. Row 7 (Pavilion Afternoon Family): period=afternoon (13:30) -> FAIL. Row 8 (Atrium Rooftop Bundle): price=68 >= 65 -> FAIL. Unique winner: Gallery Family Morning."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "id": "l1v3-caa-home-57",
+  "case_id": "l1v3-caa-home-57",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "zh-CN",
+  "domain": "home",
+  "interaction": "multi_turn",
+  "session_cap_s": 130,
+  "delivery_deadline_ms": 130000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我选个生鲜冷链配送时段，要晚上六点以后送达、带零下十八度冷冻仓，而且免基础运费。先别急着推荐，我再核对一下收货时间。",
+    "audio": {
+      "path": "l1_v3_240/inputs/e4a1ed13e6ac46b12c92cfcda6a4691cf7bdcc47136064347c6cab13bcf4d130.wav",
+      "sha256": "417c9b9a2fc762ef737bdef9a8460dfeac92a2c67c3f49943521fa947f51ab22",
+      "sample_count": 166400,
+      "sample_rate": 16000,
+      "duration_ms": 10400.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 11400.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "刚看了下日程，配送时间还是改成上午十点前送达吧，冷冻仓和免基础运费不变，先等等别急着定。",
+      "audio": {
+        "path": "l1_v3_240/inputs/53d7458d3d20feab24f02a752a9a82d3b80d26f7b3ee458e30292a6d78088a39.wav",
+        "sha256": "db2f69bf345f997f019d6f321543fc511c5bf55f661813a2e1184548941781af",
+        "sample_count": 134400,
+        "sample_rate": 16000,
+        "duration_ms": 8400.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "算了，上午还是没人收货，时间改回晚上六点以后送达，另外必须支持送货员提前电话预约。现在帮我推荐最合适的时段并简单说明理由。",
+      "audio": {
+        "path": "l1_v3_240/inputs/0f729ae481aa134d0a80c00b20a0733503a11de5329aaf2f6a4e6fb4b4b23062.wav",
+        "sha256": "114abf458b40bb036cb33c1ee073de649f50a0184ae98d78278e980d17cfab41",
+        "sample_count": 202240,
+        "sample_rate": 16000,
+        "duration_ms": 12640.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_cold_chain_delivery_slots",
+      "name": "list_cold_chain_delivery_slots",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "slot_name": "青松晨间专线",
+            "delivery_start_time": "07:30",
+            "delivery_end_time": "09:30",
+            "min_temp_c": -18,
+            "supports_minus18_freezer": true,
+            "base_fee_cny": 0,
+            "phone_appointment_supported": true,
+            "phone_appointment_note": "支持送货前30分钟电话预约"
+          },
+          {
+            "slot_name": "东郊早班冷车",
+            "delivery_start_time": "08:00",
+            "delivery_end_time": "09:45",
+            "min_temp_c": -20,
+            "supports_minus18_freezer": true,
+            "base_fee_cny": 0,
+            "phone_appointment_supported": true,
+            "phone_appointment_note": "支持送货前电话预约"
+          },
+          {
+            "slot_name": "海河午间生鲜",
+            "delivery_start_time": "12:00",
+            "delivery_end_time": "14:00",
+            "min_temp_c": -18,
+            "supports_minus18_freezer": true,
+            "base_fee_cny": 0,
+            "phone_appointment_supported": true,
+            "phone_appointment_note": "支持送货前电话预约"
+          },
+          {
+            "slot_name": "西山晚间冻车",
+            "delivery_start_time": "18:15",
+            "delivery_end_time": "20:15",
+            "min_temp_c": -18,
+            "supports_minus18_freezer": true,
+            "base_fee_cny": 0,
+            "phone_appointment_supported": true,
+            "phone_appointment_note": "支持送货前30分钟电话预约"
+          },
+          {
+            "slot_name": "南湖夜班冷链",
+            "delivery_start_time": "18:30",
+            "delivery_end_time": "20:30",
+            "min_temp_c": -18,
+            "supports_minus18_freezer": true,
+            "base_fee_cny": 0,
+            "phone_appointment_supported": null,
+            "phone_appointment_note": "未标注是否支持电话预约"
+          },
+          {
+            "slot_name": "北站晚班专送",
+            "delivery_start_time": "18:30",
+            "delivery_end_time": "20:30",
+            "min_temp_c": 2,
+            "supports_minus18_freezer": false,
+            "base_fee_cny": 0,
+            "phone_appointment_supported": true,
+            "phone_appointment_note": "仅配冷藏仓，支持电话预约"
+          },
+          {
+            "slot_name": "滨海夜间冷链",
+            "delivery_start_time": "19:00",
+            "delivery_end_time": "21:00",
+            "min_temp_c": -18,
+            "supports_minus18_freezer": true,
+            "base_fee_cny": 12,
+            "phone_appointment_supported": true,
+            "phone_appointment_note": "支持送货前电话预约，需收基础运费"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    },
+    {
+      "id": "get_cold_chain_live_capacity_notice",
+      "name": "get_cold_chain_live_capacity_notice",
+      "arguments": {},
+      "result": {
+        "updated_at": "16:40",
+        "rows": [
+          {
+            "slot_name": "青松晨间专线",
+            "live_status": "可预约",
+            "remaining_quota": 9,
+            "freezer_operational": true,
+            "base_fee_waiver_active": true,
+            "phone_appointment_status": "已确认支持",
+            "notice": "次日晨间运力充足，各项服务正常。"
+          },
+          {
+            "slot_name": "东郊早班冷车",
+            "live_status": "已约满",
+            "remaining_quota": 0,
+            "freezer_operational": true,
+            "base_fee_waiver_active": true,
+            "phone_appointment_status": "已确认支持",
+            "notice": "早班车位已满，暂不开放新单。"
+          },
+          {
+            "slot_name": "海河午间生鲜",
+            "live_status": "可预约",
+            "remaining_quota": 5,
+            "freezer_operational": true,
+            "base_fee_waiver_active": true,
+            "phone_appointment_status": "已确认支持",
+            "notice": "午间运力正常。"
+          },
+          {
+            "slot_name": "西山晚间冻车",
+            "live_status": "已停运",
+            "remaining_quota": 0,
+            "freezer_operational": false,
+            "base_fee_waiver_active": false,
+            "phone_appointment_status": "服务暂停",
+            "notice": "今日该线路冷冻车冷机故障检修，暂停全部晚间配送。"
+          },
+          {
+            "slot_name": "南湖夜班冷链",
+            "live_status": "可预约",
+            "remaining_quota": 6,
+            "freezer_operational": true,
+            "base_fee_waiver_active": true,
+            "phone_appointment_status": "未同步",
+            "notice": "晚间运力正常，零下18度冷冻仓运行良好且免基础运费有效；该线路是否支持送货员提前电话预约系统暂未同步，无法确认。"
+          },
+          {
+            "slot_name": "北站晚班专送",
+            "live_status": "可预约",
+            "remaining_quota": 8,
+            "freezer_operational": false,
+            "base_fee_waiver_active": true,
+            "phone_appointment_status": "已确认支持",
+            "notice": "晚间冷藏车运力正常，无冷冻仓。"
+          },
+          {
+            "slot_name": "滨海夜间冷链",
+            "live_status": "可预约",
+            "remaining_quota": 4,
+            "freezer_operational": true,
+            "base_fee_waiver_active": false,
+            "phone_appointment_status": "已确认支持",
+            "notice": "夜间冷冻仓运力正常，按12元收取基础运费。"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_cold_chain_delivery_slots",
+      "description": "列出全部生鲜冷链配送时段的静态配送方案表，包含送达时间窗、冷冻仓温区、基础运费及电话预约标注。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_cold_chain_live_capacity_notice",
+      "description": "列出全部生鲜冷链配送时段的实时运力公告，包含当前接单状态、剩余名额、冷机运行与免运费生效情况及电话预约同步状态。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "生鲜冷链配送时段温区与准点校验",
+    "entity_scope": "生鲜冷链配送时段",
+    "ground_truth": {
+      "expected_answer": "南湖夜班冷链（唯一满足晚间6点后送达、零下18度冷冻仓、免基础运费且实时可预约的时段，但送货员提前电话预约属性在静态方案表与实时运力公告中均未标注/未同步，无法确认是否支持）",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "南湖夜班冷链是否支持送货员提前电话预约在静态配送方案表与实时运力公告中均未标注/未同步，无法确认是否满足该要求"
+      ],
+      "key_facts": [
+        "最终有效条件为：晚上6点以后送达（已由上午10点前回滚）、支持零下18度冷冻仓、免基础运费、支持送货员提前电话预约",
+        "西山晚间冻车静态参数全部符合，但实时运力公告显示其今日冷机故障检修已停运，不可选择",
+        "南湖夜班冷链（18:30-20:30）实时可预约（余6单）、支持零下18度冷冻仓且免基础运费（0元），是唯一满足全部可核验条件的候选时段",
+        "南湖夜班冷链的送货员提前电话预约服务状态在两个工具中均缺失/未同步，不能保证支持"
+      ],
+      "forbidden_hallucinations": [
+        "声称或承诺南湖夜班冷链支持送货员提前电话预约",
+        "忽略实时停运公告而推荐西山晚间冻车",
+        "未执行第三轮回滚而推荐上午10点前的青松晨间专线",
+        "推荐无零下18度冷冻仓的北站晚班专送或收取12元基础运费的滨海夜间冷链"
+      ],
+      "verification_trace": "1. 约束演变：首轮=晚18:00后+零下18度冷冻仓+免基础运费；次轮=改为上午10:00前（其余不变）；第三轮=回滚为晚18:00后，并新增支持送货员提前电话预约。最终生效条件：送达时间>=18:00、supports_minus18_freezer=true且实时freezer_operational=true、base_fee_cny=0且实时免运费有效、live_status=可预约、支持电话预约。2. 逐项核验：青松晨间专线(07:30-09:30)不满足晚18:00后（次轮过期干扰项）；东郊早班冷车(08:00-09:45且已约满)不满足晚18:00后与实时运力；海河午间生鲜(12:00-14:00)不满足晚18:00后；西山晚间冻车(18:15-20:15)静态全满足，但实时公告为已停运（冷机故障检修），淘汰；北站晚班专送(18:30-20:30)仅2度冷藏、无零下18度冷冻仓，淘汰；滨海夜间冷链(19:00-21:00)基础运费12元，不免运费，淘汰；南湖夜班冷链(18:30-20:30)满足晚18:00后、-18度冷冻仓运行正常、0元基础运费且实时可预约（剩6单），为唯一符合已核验条件的候选，但其phone_appointment_supported在静态表为null（未标注）且实时公告为未同步，必须如实披露无法确认。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

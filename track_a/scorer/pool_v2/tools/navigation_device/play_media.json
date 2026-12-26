@@ -1,0 +1,47 @@
+{
+  "name": "play_media",
+  "domain": "navigation_device",
+  "description": "Play music, a podcast or radio on a device.",
+  "args": [
+    {
+      "name": "query",
+      "type": "str",
+      "required": true,
+      "doc": "What to play: song, artist, playlist, podcast or station",
+      "x_norm": "words"
+    },
+    {
+      "name": "source",
+      "type": "str",
+      "required": false,
+      "doc": "Service",
+      "default": "spotify",
+      "x_enum": [
+        "spotify",
+        "apple_music",
+        "podcasts",
+        "radio"
+      ]
+    },
+    {
+      "name": "device",
+      "type": "str",
+      "required": false,
+      "doc": "Where to play it",
+      "default": "phone",
+      "x_enum": [
+        "phone",
+        "car",
+        "living_room_speaker"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "now_playing": "str",
+    "device": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "new",
+  "x_latency_s": 0.8
+}

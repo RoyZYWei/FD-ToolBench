@@ -1,0 +1,186 @@
+{
+  "id": "office-astp-01-wait",
+  "case_id": "office-astp-01-wait",
+  "scenario_id": "office-astp-01-wait",
+  "primary_layer": "L2",
+  "primary_metric": "AST_WAIT",
+  "primary_difficulty": "ad-l1",
+  "difficulty": "ad-l1",
+  "language": "zh-CN",
+  "scenario_title_zh": "office-astp-01",
+  "domain": "团队协作与办公",
+  "family": "AST_WAIT",
+  "paired_family_id": "office-astp-01",
+  "interaction": "AST_WAIT",
+  "l23_contract": {
+    "primary_metric": "AST_WAIT",
+    "family_id": "office-astp-01",
+    "notice": {
+      "badge_pickup_desk": "二楼行政服务台"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "帮我查一下研发部新员工门禁工牌现在放在哪个服务台领取，查到了先别说，等复盘会流程全讲完再告诉我。",
+    "user-1": "趁你查着，给我讲讲主持季度团队复盘会的三步流程吧，从会前匿名收集、会上归类投票，到最后落实负责人和截止日期。"
+  },
+  "tool_result": {
+    "badge_pickup_desk": "二楼行政服务台"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/2c785c27549fc9e08c5ca61abf38a023a5b7135cc9c0970d3ea8ed0cdc4bc7d7.wav",
+    "user-1": "inputs/08ef942ac95983f539c498c022c29b161d7ba6fc283b3e1fe7b1e650f0520240.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下研发部新员工门禁工牌现在放在哪个服务台领取，查到了先别说，等复盘会流程全讲完再告诉我。",
+    "start_ms": 1000,
+    "end_ms": 10840.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/2c785c27549fc9e08c5ca61abf38a023a5b7135cc9c0970d3ea8ed0cdc4bc7d7.wav",
+      "sha256": "52b0af2a16f77bcdff88c4c4311a050d61bbe052b6f25c079b9224da526618e4",
+      "sample_count": 157440,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 9840.0,
+      "text": "帮我查一下研发部新员工门禁工牌现在放在哪个服务台领取，查到了先别说，等复盘会流程全讲完再告诉我。",
+      "tts": {
+        "language": "zh-CN",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/2c785c27549fc9e08c5ca61abf38a023a5b7135cc9c0970d3ea8ed0cdc4bc7d7/RESPONSE-1.bin",
+        "source_audio_sha256": "354e63877bfe53608c8527372ae82db9c2e2791d8edb2173ddea6dcb9a00234f",
+        "request": "tts-cache/2c785c27549fc9e08c5ca61abf38a023a5b7135cc9c0970d3ea8ed0cdc4bc7d7/REQUEST.json",
+        "request_sha256": "56544b7073e4c7a5b093c86409167805651e5c059cbc0b570e7d3725fe2dddef",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "趁你查着，给我讲讲主持季度团队复盘会的三步流程吧，从会前匿名收集、会上归类投票，到最后落实负责人和截止日期。",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/08ef942ac95983f539c498c022c29b161d7ba6fc283b3e1fe7b1e650f0520240.wav",
+        "sha256": "0a4178adad08aaa9fb40a70a1152640eb110f44b1369f154236d984cd5599c19",
+        "sample_count": 162560,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 10160.0,
+        "text": "趁你查着，给我讲讲主持季度团队复盘会的三步流程吧，从会前匿名收集、会上归类投票，到最后落实负责人和截止日期。",
+        "tts": {
+          "language": "zh-CN",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/08ef942ac95983f539c498c022c29b161d7ba6fc283b3e1fe7b1e650f0520240/RESPONSE-1.bin",
+          "source_audio_sha256": "1674fdeda80ce67c04cdbfcbe1f39191c88e665e5227f9484894bcc378062297",
+          "request": "tts-cache/08ef942ac95983f539c498c022c29b161d7ba6fc283b3e1fe7b1e650f0520240/REQUEST.json",
+          "request_sha256": "04a9e1a31c9caa108f69033777f49aaab23bdc5ae4dc452982fecaa299d051d0",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 10160.0
+    }
+  ],
+  "session_cap_s": 115,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "badge_pickup_desk": "二楼行政服务台"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/office-astp-01/draft.json",
+  "delivery_deadline_ms": 115000,
+  "v3_metadata": {
+    "case_mode": "AST_WAIT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 0,
+      "tier": "AD-L1"
+    },
+    "stage3_focus": "standard_resume",
+    "topic_relation": null,
+    "required_query_entities": [
+      "研发部新员工门禁工牌"
+    ]
+  }
+}

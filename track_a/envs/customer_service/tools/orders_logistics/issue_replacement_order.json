@@ -1,0 +1,39 @@
+{
+  "name": "issue_replacement_order",
+  "domain": "orders_logistics",
+  "description": "Ship a free replacement unit for a damaged, defective, or missing delivered item (no monetary refund).",
+  "args": [
+    {
+      "name": "order_id",
+      "type": "str",
+      "required": true,
+      "doc": "Original order ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "item_sku",
+      "type": "str",
+      "required": true,
+      "doc": "Item SKU to replace",
+      "x_norm": "id"
+    },
+    {
+      "name": "expedited",
+      "type": "bool",
+      "required": false,
+      "doc": "Use expedited shipping",
+      "default": false
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "replacement_order_id": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.3,
+  "x_preconditions": [
+    "order_status==delivered"
+  ],
+  "x_complexity": "complex"
+}

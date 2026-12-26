@@ -1,0 +1,331 @@
+{
+  "id": "l1v3-fa-travel-14",
+  "case_id": "l1v3-fa-travel-14",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I'm pulling a 30-foot trailer and need a lakeside campsite in the national park tonight with 50-amp electric hookups, pets allowed, and an active campfire ring. Can you check which campground fits all of those and explain why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/aafc3e096cd253d3c811195b594a508204d18bf1b42782c20e36c93e57072dc1.wav",
+      "sha256": "1d090d9e9ada80e362ba5104ed7ef111632a354cd03902df5712304448c4f21e",
+      "sample_count": 221440,
+      "sample_rate": 16000,
+      "duration_ms": 13840.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14840.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_park_campground_catalog",
+      "name": "list_park_campground_catalog",
+      "arguments": {},
+      "result": {
+        "catalog_updated": "2026-12-01",
+        "rows": [
+          {
+            "campground_name": "Pinecrest Shore Loop",
+            "setting": "lakeside",
+            "pets_allowed": true,
+            "has_campfire_ring": true,
+            "nightly_fee_usd": 48
+          },
+          {
+            "campground_name": "Copper Lake Landing",
+            "setting": "lakeside",
+            "pets_allowed": true,
+            "has_campfire_ring": true,
+            "nightly_fee_usd": 45
+          },
+          {
+            "campground_name": "Silverwater Bay Sites",
+            "setting": "lakeside",
+            "pets_allowed": true,
+            "has_campfire_ring": true,
+            "nightly_fee_usd": 52
+          },
+          {
+            "campground_name": "Cedar Point Cove",
+            "setting": "lakeside",
+            "pets_allowed": false,
+            "has_campfire_ring": true,
+            "nightly_fee_usd": 50
+          },
+          {
+            "campground_name": "Willow Creek Meadow",
+            "setting": "meadow",
+            "pets_allowed": true,
+            "has_campfire_ring": true,
+            "nightly_fee_usd": 42
+          },
+          {
+            "campground_name": "Granite Basin Flats",
+            "setting": "lakeside",
+            "pets_allowed": true,
+            "has_campfire_ring": false,
+            "nightly_fee_usd": 46
+          },
+          {
+            "campground_name": "Balsam Ridge Terrace",
+            "setting": "lakeside",
+            "pets_allowed": true,
+            "has_campfire_ring": true,
+            "nightly_fee_usd": 54
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_campground_utility_matrix",
+      "name": "list_campground_utility_matrix",
+      "arguments": {},
+      "result": {
+        "as_of_time": "16:30",
+        "rows": [
+          {
+            "campground_name": "Pinecrest Shore Loop",
+            "max_trailer_length_ft": 36,
+            "electric_hookup_amps": 50,
+            "vacant_sites_tonight": 4
+          },
+          {
+            "campground_name": "Copper Lake Landing",
+            "max_trailer_length_ft": 34,
+            "electric_hookup_amps": 30,
+            "vacant_sites_tonight": 3
+          },
+          {
+            "campground_name": "Silverwater Bay Sites",
+            "max_trailer_length_ft": 28,
+            "electric_hookup_amps": 50,
+            "vacant_sites_tonight": 2
+          },
+          {
+            "campground_name": "Cedar Point Cove",
+            "max_trailer_length_ft": 35,
+            "electric_hookup_amps": 50,
+            "vacant_sites_tonight": 5
+          },
+          {
+            "campground_name": "Willow Creek Meadow",
+            "max_trailer_length_ft": 38,
+            "electric_hookup_amps": 50,
+            "vacant_sites_tonight": 6
+          },
+          {
+            "campground_name": "Granite Basin Flats",
+            "max_trailer_length_ft": 40,
+            "electric_hookup_amps": 50,
+            "vacant_sites_tonight": 3
+          },
+          {
+            "campground_name": "Balsam Ridge Terrace",
+            "max_trailer_length_ft": 32,
+            "electric_hookup_amps": 50,
+            "vacant_sites_tonight": 0
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_live_ranger_hazard_overrides",
+      "name": "list_live_ranger_hazard_overrides",
+      "arguments": {},
+      "result": {
+        "bulletin_issued_time": "17:15",
+        "rows": [
+          {
+            "campground_name": "Pinecrest Shore Loop",
+            "campground_status": "open",
+            "fire_restriction_level": "Stage 2 Burn Ban",
+            "campfires_permitted_tonight": false,
+            "override_note": "All wood and charcoal campfires prohibited tonight due to dry shore winds; camp stoves only."
+          },
+          {
+            "campground_name": "Copper Lake Landing",
+            "campground_status": "open",
+            "fire_restriction_level": "None",
+            "campfires_permitted_tonight": true,
+            "override_note": "Campfires permitted in designated steel rings."
+          },
+          {
+            "campground_name": "Silverwater Bay Sites",
+            "campground_status": "open",
+            "fire_restriction_level": "None",
+            "campfires_permitted_tonight": true,
+            "override_note": "Campfires permitted in designated steel rings."
+          },
+          {
+            "campground_name": "Cedar Point Cove",
+            "campground_status": "open",
+            "fire_restriction_level": "None",
+            "campfires_permitted_tonight": true,
+            "override_note": "Campfires permitted in designated steel rings."
+          },
+          {
+            "campground_name": "Willow Creek Meadow",
+            "campground_status": "open",
+            "fire_restriction_level": "None",
+            "campfires_permitted_tonight": true,
+            "override_note": "Campfires permitted in designated steel rings."
+          },
+          {
+            "campground_name": "Granite Basin Flats",
+            "campground_status": "open",
+            "fire_restriction_level": "None",
+            "campfires_permitted_tonight": true,
+            "override_note": "No permanent fire rings installed at this loop."
+          },
+          {
+            "campground_name": "Balsam Ridge Terrace",
+            "campground_status": "closed_maintenance",
+            "fire_restriction_level": "Stage 2 Burn Ban",
+            "campfires_permitted_tonight": false,
+            "override_note": "Closed tonight for transformer repair and under Stage 2 Burn Ban prohibiting all campfires."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_park_campground_catalog",
+      "description": "List the static catalog for all National Park Campsites, including setting, pet policy, campfire ring installation, and nightly fee; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_campground_utility_matrix",
+      "description": "List the trailer length limit, electric hookup amperage, and tonight's site vacancy for all National Park Campsites; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_live_ranger_hazard_overrides",
+      "description": "List live ranger hazard overrides, campground operating status, and tonight's campfire restrictions for all National Park Campsites; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "National Park Campsite Fire-Ring & Hookup Infeasibility Check",
+    "entity_scope": "National Park Campsites",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "No National Park campsite meets all constraints tonight.",
+        "Pinecrest Shore Loop meets every static requirement (lakeside, pets allowed, campfire ring installed, 36-foot max trailer length, 50-amp hookup, 4 vacant sites), but the live ranger hazard override places it under a Stage 2 Burn Ban prohibiting all campfires tonight.",
+        "Balsam Ridge Terrace is both closed for maintenance with 0 vacant sites and under a Stage 2 Burn Ban.",
+        "Every other open campground fails at least one hard requirement: Copper Lake Landing only has 30-amp hookups, Silverwater Bay Sites has a 28-foot trailer limit, Cedar Point Cove does not allow pets, Willow Creek Meadow is a meadow rather than lakeside, and Granite Basin Flats has no campfire rings."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Pinecrest Shore Loop as a full match by ignoring the live Stage 2 Burn Ban",
+        "Claiming Copper Lake Landing has 50-amp electric hookups",
+        "Claiming Silverwater Bay Sites can accommodate a 30-foot trailer",
+        "Claiming Cedar Point Cove allows pets",
+        "Claiming Willow Creek Meadow is lakeside",
+        "Claiming Granite Basin Flats has an active campfire ring"
+      ],
+      "verification_trace": "Required constraints: setting == 'lakeside', pets_allowed == true, max_trailer_length_ft >= 30, electric_hookup_amps == 50, has_campfire_ring == true, vacant_sites_tonight > 0, campground_status == 'open', and campfires_permitted_tonight == true. Row-by-row join on campground_name: (1) Pinecrest Shore Loop: lakeside=PASS, pets=PASS, 36ft>=30=PASS, 50-amp=PASS, has_campfire_ring=PASS, vacant=4=PASS, open=PASS, campfires_permitted_tonight=false (Stage 2 Burn Ban)=FAIL. (2) Copper Lake Landing: 30-amp < 50-amp=FAIL. (3) Silverwater Bay Sites: 28ft < 30ft=FAIL. (4) Cedar Point Cove: pets_allowed=false=FAIL. (5) Willow Creek Meadow: setting='meadow' != 'lakeside'=FAIL. (6) Granite Basin Flats: has_campfire_ring=false=FAIL. (7) Balsam Ridge Terrace: vacant_sites_tonight=0, campground_status='closed_maintenance', campfires_permitted_tonight=false (Stage 2 Burn Ban)=FAIL. Intersection is empty; correct decision is NO_FEASIBLE_OPTION."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

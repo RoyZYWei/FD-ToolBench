@@ -1,0 +1,34 @@
+{
+  "name": "get_room_environment",
+  "domain": "lighting_climate",
+  "description": "Read current temperature, humidity, AQI, light state, and blind position in a room.",
+  "args": [
+    {
+      "name": "room",
+      "type": "str",
+      "required": true,
+      "doc": "Room name",
+      "x_enum": [
+        "living_room",
+        "bedroom",
+        "kitchen",
+        "office",
+        "nursery",
+        "patio"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "room": "str",
+    "temp_f": "float",
+    "humidity_pct": "int",
+    "aqi": "int",
+    "lights": "dict",
+    "blinds_pct": "int"
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.5,
+  "x_complexity": "basic"
+}

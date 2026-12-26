@@ -1,0 +1,44 @@
+{
+  "name": "schedule_callback",
+  "domain": "tickets_policy",
+  "description": "Schedule an outbound agent callback for the customer at a specified date and time.",
+  "args": [
+    {
+      "name": "customer_id",
+      "type": "str",
+      "required": true,
+      "doc": "Customer ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "date",
+      "type": "str",
+      "required": true,
+      "doc": "Callback date",
+      "x_norm": "date"
+    },
+    {
+      "name": "time",
+      "type": "str",
+      "required": true,
+      "doc": "Callback time",
+      "x_norm": "time"
+    },
+    {
+      "name": "topic",
+      "type": "str",
+      "required": false,
+      "doc": "Callback topic",
+      "default": "follow_up",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "callback_id": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.0,
+  "x_complexity": "standard"
+}

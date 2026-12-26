@@ -1,0 +1,36 @@
+{
+  "name": "set_blinds_curtains",
+  "domain": "lighting_climate",
+  "description": "Open, close, or set percentage position (0=closed, 100=open) of smart blinds/curtains in a room.",
+  "args": [
+    {
+      "name": "room",
+      "type": "str",
+      "required": true,
+      "doc": "Room name",
+      "x_enum": [
+        "living_room",
+        "bedroom",
+        "kitchen",
+        "office",
+        "nursery",
+        "all"
+      ]
+    },
+    {
+      "name": "position_pct",
+      "type": "int",
+      "required": true,
+      "doc": "Open percent 0 (closed) to 100 (fully open)"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "room": "str",
+    "position_pct": "int"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.7,
+  "x_complexity": "standard"
+}

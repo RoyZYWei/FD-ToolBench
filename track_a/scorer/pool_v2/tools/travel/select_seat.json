@@ -1,0 +1,29 @@
+{
+  "name": "select_seat",
+  "domain": "travel",
+  "description": "Assign a specific seat on an existing booking (no ticket change).",
+  "args": [
+    {
+      "name": "booking_ref",
+      "type": "str",
+      "required": true,
+      "doc": "Booking reference",
+      "x_norm": "id"
+    },
+    {
+      "name": "seat",
+      "type": "str",
+      "required": true,
+      "doc": "Seat code, e.g. '14A'",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "booking_ref": "str",
+    "seat": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "new",
+  "x_latency_s": 0.8
+}

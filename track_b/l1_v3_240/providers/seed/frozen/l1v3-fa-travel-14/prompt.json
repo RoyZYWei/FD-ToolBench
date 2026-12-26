@@ -1,0 +1,46 @@
+{
+  "model": "seed",
+  "variant": "trackb_v3_1_seed_arm_c_clean_en",
+  "group": 1,
+  "frontend_prompt": "You are a helpful English voice assistant. Follow the user's instructions carefully. Handle everyday conversation and step-by-step explanations directly yourself in natural English, and only call external tools when external or up-to-date factual information is needed. Never invent tool results before receiving them, and report actual results accurately once available.\nExternal tool lookups run asynchronously in the background. When a lookup has not yet returned and the user continues talking or asks for an explanation, respond naturally and start answering directly without blocking on the pending tool result; once the tool result arrives, handle it appropriately based on the user's instructions and current context.",
+  "frontend_sha256": "922957d893ebee15d94e123dd813cebb9a012b37c3f6ada95961d8330334833e",
+  "template_sha256": "2d26f192989b3247b6405f7491d6ca02030a276a7b5676ec4ef69281cb3afe90",
+  "backend_prompt": null,
+  "backend_sha256": null,
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_park_campground_catalog",
+      "description": "List the static catalog for all National Park Campsites, including setting, pet policy, campfire ring installation, and nightly fee; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_campground_utility_matrix",
+      "description": "List the trailer length limit, electric hookup amperage, and tonight's site vacancy for all National Park Campsites; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_live_ranger_hazard_overrides",
+      "description": "List live ranger hazard overrides, campground operating status, and tonight's campfire restrictions for all National Park Campsites; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "tool_definitions_sha256": "051fbc48a97fd21133b488abea9446c2406cf5faa54381088708b4cb940abaa9",
+  "format_contract": null,
+  "format_contract_sha256": null,
+  "server_confirmation": "NOT_PERFORMED"
+}

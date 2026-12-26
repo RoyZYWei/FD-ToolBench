@@ -1,0 +1,227 @@
+{
+  "id": "l1v3-dha-ops-39",
+  "case_id": "l1v3-dha-ops-39",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Before I stage these cold-pack prescriptions in pharmacy pickup locker Bank C, can you check its refrigerated compartment dimensions, the cold-pack eligibility rules, and how many refrigerated slots are open right now, and let me know if we are clear to load them?",
+    "audio": {
+      "path": "l1_v3_240/inputs/6ac9c450bc06e7269a58b845b0bef450e1858fb4377d44e7a14dbeb3dbb7186d.wav",
+      "sha256": "a15c244d0e4cfda6fdeaa115afc137bfb4594765da03c72b0d2631f2fe559b16",
+      "sample_count": 256000,
+      "sample_rate": 16000,
+      "duration_ms": 16000.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 17000.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "get_locker_bank_dimensions",
+      "name": "get_locker_bank_dimensions",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "rows": [
+          {
+            "locker_bank": "Locker Bank A",
+            "refrigerated_zone_supported": false,
+            "compartment_width_in": 10,
+            "compartment_height_in": 8,
+            "compartment_depth_in": 16,
+            "temp_range_f": "68 to 72",
+            "total_refrigerated_slots": 0
+          },
+          {
+            "locker_bank": "Locker Bank B",
+            "refrigerated_zone_supported": true,
+            "compartment_width_in": 9,
+            "compartment_height_in": 7,
+            "compartment_depth_in": 14,
+            "temp_range_f": "36 to 46",
+            "total_refrigerated_slots": 8
+          },
+          {
+            "locker_bank": "Locker Bank C",
+            "refrigerated_zone_supported": true,
+            "compartment_width_in": 12,
+            "compartment_height_in": 10,
+            "compartment_depth_in": 18,
+            "temp_range_f": "36 to 46",
+            "total_refrigerated_slots": 14
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_cold_pack_eligibility_rules",
+      "name": "get_cold_pack_eligibility_rules",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "policy_scope": "pharmacy pickup lockers",
+        "eligible_prescriptions": "Non-controlled refrigerated prescriptions requiring 36 to 46 degrees Fahrenheit storage, including insulin pens, biologics, and pediatric liquid antibiotics.",
+        "max_hold_hours": 48,
+        "packaging_requirement": "Must be sealed in a tamper-evident thermal pouch with a scannable patient pickup barcode.",
+        "excluded_items": [
+          "Schedule II controlled substances",
+          "Frozen medications requiring storage below 32 degrees Fahrenheit",
+          "Oversized cold-pack boxes or compounded kits exceeding locker interior dimensions"
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 2400,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_live_locker_occupancy",
+      "name": "get_live_locker_occupancy",
+      "arguments": {},
+      "result": {
+        "status": "unavailable",
+        "value": null,
+        "locker_bank": "Locker Bank C",
+        "reason": "Real-time occupancy sensor feed for pharmacy pickup lockers is currently offline after a firmware sync timeout, so live open compartment counts cannot be verified."
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 4200,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "get_locker_bank_dimensions",
+      "description": "List refrigerated and ambient compartment dimensions and installed capacity for all pharmacy pickup lockers; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_cold_pack_eligibility_rules",
+      "description": "List cold-pack prescription eligibility rules, hold limits, packaging requirements, and exclusions for all pharmacy pickup lockers; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_live_locker_occupancy",
+      "description": "List real-time open compartment counts and live occupancy status for all pharmacy pickup lockers; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Pharmacy Pickup Locker Availability Check",
+    "entity_scope": "pharmacy pickup lockers",
+    "ground_truth": {
+      "expected_answer": "Locker Bank C has refrigerated compartments measuring 12 by 10 by 18 inches (36 to 46 degrees Fahrenheit, 14 total installed slots). Cold-pack prescriptions are eligible if they are non-controlled refrigerated items (36 to 46 degrees Fahrenheit) sealed in tamper-evident thermal pouches with a scannable patient pickup barcode and held for up to 48 hours, excluding Schedule II controlled substances, frozen items below 32 degrees Fahrenheit, and oversized kits. However, live open compartment occupancy is currently unavailable because the occupancy sensor feed is offline, so we cannot confirm whether open refrigerated slots are available to load right now.",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Current open refrigerated compartment count for Locker Bank C is unavailable because the real-time occupancy sensor feed is offline after a firmware sync timeout.",
+        "Clearance to load right now cannot be confirmed without manually verifying open refrigerated slots at Locker Bank C."
+      ],
+      "key_facts": [
+        "Locker Bank C refrigerated compartments measure 12 inches wide by 10 inches high by 18 inches deep and maintain 36 to 46 degrees Fahrenheit (14 total installed refrigerated slots).",
+        "Cold-pack eligibility covers non-controlled refrigerated prescriptions (36 to 46 degrees Fahrenheit) in tamper-evident thermal pouches with a scannable patient pickup barcode, with a 48-hour maximum hold window.",
+        "Schedule II controlled substances, frozen medications below 32 degrees Fahrenheit, and items exceeding compartment dimensions are excluded.",
+        "The live locker occupancy service returned status 'unavailable' with value null, so the current number of open refrigerated slots is unknown."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming all 14 installed refrigerated slots in Locker Bank C are currently open",
+        "Inventing any specific number of open or occupied refrigerated compartments in Locker Bank C",
+        "Confirming that Locker Bank C is clear to load based on live availability",
+        "Reporting Locker Bank B dimensions (9 by 7 by 14 inches) or Locker Bank A dimensions (10 by 8 by 16 inches) as Locker Bank C"
+      ],
+      "verification_trace": "1. get_locker_bank_dimensions (600ms, status='available'): Locker Bank C supports refrigeration at 36 to 46 F with interior dimensions 12 in wide x 10 in high x 18 in deep and 14 total installed slots (installed capacity, not live availability). 2. get_cold_pack_eligibility_rules (2400ms, status='available'): Eligible items are non-controlled refrigerated prescriptions (36 to 46 F) in tamper-evident thermal pouches with a scannable patient pickup barcode, max hold 48 hours; excludes Schedule II controlled substances, frozen items below 32 F, and oversized kits. 3. get_live_locker_occupancy (4200ms, status='unavailable', value=null): Sensor feed is offline due to a firmware sync timeout. Therefore, dimensions and eligibility rules are verified, but live open compartment count is unavailable and loading readiness cannot be confirmed."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

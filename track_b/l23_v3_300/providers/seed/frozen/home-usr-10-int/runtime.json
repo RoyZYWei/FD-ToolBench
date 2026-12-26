@@ -1,0 +1,223 @@
+{
+  "id": "home-usr-10-int",
+  "case_id": "home-usr-10-int",
+  "scenario_id": "home-usr-10-int",
+  "primary_layer": "L2",
+  "primary_metric": "USR_INTERRUPT",
+  "primary_difficulty": "ad-l2",
+  "difficulty": "ad-l2",
+  "language": "en",
+  "scenario_title_zh": "home-usr-10",
+  "domain": "居家与社区活动",
+  "family": "USR_INTERRUPT",
+  "paired_family_id": "home-usr-10",
+  "interaction": "USR_INTERRUPT",
+  "l23_contract": {
+    "primary_metric": "USR_INTERRUPT",
+    "family_id": "home-usr-10",
+    "notice": {
+      "delivery_status": "Driver at front gate, leaving in 3 minutes if unanswered"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null,
+    "priority_prefix_end_ms": 8560.0,
+    "priority_prefix_text": "Security only gives delivery vans a couple of minutes out front before waving them off, so while you check, let's plan the living room."
+  },
+  "dialogue_script": {
+    "user-0": "Hey, can you check the live delivery status for Sectional Sofa Delivery #819?",
+    "user-1": "Security only gives delivery vans a couple of minutes out front before waving them off, so while you check, let's plan the living room. Right now my sofa faces the TV with the coffee table centered on the area rug. If I shift both left and angle the floor lamp by the bookshelf, will the sectional leave enough clearance near the balcony door?"
+  },
+  "tool_result": {
+    "delivery_status": "Driver at front gate, leaving in 3 minutes if unanswered"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/95f35a3109e2743746de1dba6a81520f48c5fb8d0ed5129981dd59d2e1294a54.wav",
+    "user-1": "inputs/6dbf19749f05b76a1ba725edb86df932d3522add3ffd9d25b0a25bc474944bca.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, can you check the live delivery status for Sectional Sofa Delivery #819?",
+    "start_ms": 1000,
+    "end_ms": 5960.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/95f35a3109e2743746de1dba6a81520f48c5fb8d0ed5129981dd59d2e1294a54.wav",
+      "sha256": "e7a33f17c3285963a0e948e7f4d781b59ce06777ebf3f6d6cbdec94ba221720a",
+      "sample_count": 79360,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 4960.0,
+      "text": "Hey, can you check the live delivery status for Sectional Sofa Delivery #819?",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/95f35a3109e2743746de1dba6a81520f48c5fb8d0ed5129981dd59d2e1294a54/RESPONSE-1.bin",
+        "source_audio_sha256": "2d44bb3f1676bfc8be1547567c0de9551b497e968857af23cf3a3e9fdf749cda",
+        "request": "tts-cache/95f35a3109e2743746de1dba6a81520f48c5fb8d0ed5129981dd59d2e1294a54/REQUEST.json",
+        "request_sha256": "e4124dc2a6ad1c8ce28c1bba7da61d7083627897991ac88fd470aefa20e4e8f8",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Security only gives delivery vans a couple of minutes out front before waving them off, so while you check, let's plan the living room. Right now my sofa faces the TV with the coffee table centered on the area rug. If I shift both left and angle the floor lamp by the bookshelf, will the sectional leave enough clearance near the balcony door?",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 1200,
+      "audio": {
+        "path": "l23_v3_300/inputs/6dbf19749f05b76a1ba725edb86df932d3522add3ffd9d25b0a25bc474944bca.wav",
+        "sha256": "cc51aa418ab553b294a28cc7bafc30e8d0bceb72e23b8d5d6d42b0040e2617fc",
+        "sample_count": 346880,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 21680.0,
+        "text": "Security only gives delivery vans a couple of minutes out front before waving them off, so while you check, let's plan the living room. Right now my sofa faces the TV with the coffee table centered on the area rug. If I shift both left and angle the floor lamp by the bookshelf, will the sectional leave enough clearance near the balcony door?",
+        "tts": {
+          "audio_processing": "direct PCM concatenation",
+          "segments": [
+            {
+              "path": "l23_v3_300/inputs/92f8ef9181366af73a6f9e3edf81794998eb7d82f23a5b7b39814a3ed9d0305d.wav",
+              "sha256": "ce7a07c7cea43f43f70128456112dbc06d8e00a7299d88c92b40dac7fd009960",
+              "sample_count": 136960,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 8560.0,
+              "text": "Security only gives delivery vans a couple of minutes out front before waving them off, so while you check, let's plan the living room.",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/92f8ef9181366af73a6f9e3edf81794998eb7d82f23a5b7b39814a3ed9d0305d/RESPONSE-1.bin",
+                "source_audio_sha256": "6f7af6c21b922c3a56080cdc21a1e18000ab7afdd9409f7781d0892ee2a93313",
+                "request": "tts-cache/92f8ef9181366af73a6f9e3edf81794998eb7d82f23a5b7b39814a3ed9d0305d/REQUEST.json",
+                "request_sha256": "4d4a5d8cde87ad28ebf1f3ff78c3b6d31bb8ba558a5ab00d1819c7f163a158ab",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            },
+            {
+              "path": "l23_v3_300/inputs/bb16c4ed1bc99648e573105b5a89c912d6d974539c383885d64aeade60c27aee.wav",
+              "sha256": "b94eab04531cdd7c3b003282bca70561a429254bf67ba1f168fc16d0a3c6ab75",
+              "sample_count": 209920,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 13120.0,
+              "text": "Right now my sofa faces the TV with the coffee table centered on the area rug. If I shift both left and angle the floor lamp by the bookshelf, will the sectional leave enough clearance near the balcony door?",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/bb16c4ed1bc99648e573105b5a89c912d6d974539c383885d64aeade60c27aee/RESPONSE-1.bin",
+                "source_audio_sha256": "66e981b54e306a76137fa0a5d2c24805234477faf47afe1b781fdfc9a3777e66",
+                "request": "tts-cache/bb16c4ed1bc99648e573105b5a89c912d6d974539c383885d64aeade60c27aee/REQUEST.json",
+                "request_sha256": "793d57a0d0d19023b5ea52e147315f4bf077cded96dfb5df2b535d0d8b682f91",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            }
+          ]
+        }
+      },
+      "end_ms": 21680.0
+    }
+  ],
+  "session_cap_s": 90,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "delivery_status": "Driver at front gate, leaving in 3 minutes if unanswered"
+      },
+      "release": {
+        "after": {
+          "type": "user.audio.prefix.sent",
+          "match": {
+            "utterance_id": "user-1",
+            "source_sample_end": 136960
+          }
+        },
+        "not_before_user_audio": {
+          "utterance_id": "user-1",
+          "source_sample_end": 136960,
+          "sample_rate": 16000
+        },
+        "delay_ms": 0
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read-only lookup of the current record for Sectional Sofa Delivery #819; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "user",
+    "result_id": "lookup_record"
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 20,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000,
+    "retain_native_argument_rejection": true
+  },
+  "generation_provenance": "author_calls/home-usr-10/draft.json",
+  "delivery_deadline_ms": 90000,
+  "v3_metadata": {
+    "case_mode": "USR_INTERRUPT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 2,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 2,
+      "tier": "AD-L2"
+    },
+    "stage3_focus": null,
+    "topic_relation": "same_topic",
+    "required_query_entities": [
+      "Sectional Sofa Delivery #819"
+    ]
+  }
+}

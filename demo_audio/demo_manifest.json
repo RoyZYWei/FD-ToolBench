@@ -1,0 +1,111 @@
+{
+  "description": "Bundled lightweight starter audio clips for offline smoke testing without downloading full release archives.",
+  "track_a": [
+    {
+      "id": "v31_A1_PH01",
+      "environment": "phone_v3",
+      "category": "A1",
+      "rel_path": "track_a/phone_v3/v31_A1_PH01.wav",
+      "sha256": "89e010d4dd10241e5b5af60ecd28d3949bc89ba322b9e5b4e27e0a1367578be9",
+      "duration_s": 9.76
+    },
+    {
+      "id": "v31_A2_CAR04",
+      "environment": "in_car",
+      "category": "A2",
+      "rel_path": "track_a/in_car/v31_A2_CAR04.wav",
+      "sha256": "d10687127eb84de1bb0d495c065722eb938152134910d1b18a3dcc8c12fef388",
+      "duration_s": 12.56
+    },
+    {
+      "id": "v31_A3_SH01",
+      "environment": "smart_home",
+      "category": "A3",
+      "rel_path": "track_a/smart_home/v31_A3_SH01.wav",
+      "sha256": "67a2198e9a3566424d0c69b69c58b68cf6d5e0af1ab5b96162329b49fbc2764d",
+      "duration_s": 21.96
+    },
+    {
+      "id": "v3_A4_CS01",
+      "environment": "customer_service",
+      "category": "A4",
+      "rel_path": "track_a/customer_service/v3_A4_CS01.wav",
+      "sha256": "a56e12d36cc926d794844b582faa2ebe945bc16dde9653969c8100314ed74b4a",
+      "duration_s": 19.68
+    },
+    {
+      "id": "v31_A5_PH02",
+      "environment": "phone_v3",
+      "category": "A5",
+      "rel_path": "track_a/phone_v3/v31_A5_PH02.wav",
+      "sha256": "cbe5026e46557e83c6d178d9f8171830499484c0f74e9222a5d64c36d037be75",
+      "duration_s": 12.08
+    },
+    {
+      "id": "v31_A6_CAR01",
+      "environment": "in_car",
+      "category": "A6",
+      "rel_path": "track_a/in_car/v31_A6_CAR01.wav",
+      "sha256": "06f1fc30b4d79287974e5b3f393c2ca6665cca472f64cdd8c1acdfade6d1f8b3",
+      "duration_s": 19.84
+    },
+    {
+      "id": "v32_A7_SH01",
+      "environment": "smart_home",
+      "category": "A7",
+      "rel_path": "track_a/smart_home/v32_A7_SH01.wav",
+      "sha256": "0fe64d9be19e82c03261c19c616e35d576e5b7e7743192bbf0734b7fa518c8be",
+      "duration_s": 13.5
+    },
+    {
+      "id": "v3_A8_CS01_05",
+      "environment": "customer_service",
+      "category": "A8",
+      "rel_path": "track_a/customer_service/v3_A8_CS01_05.wav",
+      "sha256": "503637563b2b51623fbf41817c9f7c0388c7e27ca8fcf7fceb116fb1e7d62d56",
+      "duration_s": 17.06
+    }
+  ],
+  "track_b": [
+    {
+      "case_id": "l1v3-dsr-travel-03",
+      "suite": "l1",
+      "language": "en",
+      "primary_metric": "DSR",
+      "rel_path": "track_b/l1v3-dsr-travel-03_user0.wav",
+      "original_rel_path": "l1_v3_240/inputs/c4626be4275132c53e0d1669f8d58078a66ee5fb7b6d72fb2a09ee9d3ad1c72d.wav",
+      "sha256": "ab59d64c30e15296a56be8b13cacb0db05934435c794f0babfc91c0eb7ab3d5f",
+      "duration_ms": 11680.0
+    },
+    {
+      "case_id": "l1v3-dsr-travel-01",
+      "suite": "l1",
+      "language": "zh-CN",
+      "primary_metric": "DSR",
+      "rel_path": "track_b/l1v3-dsr-travel-01_user0.wav",
+      "original_rel_path": "l1_v3_240/inputs/2358686e146b6115d779074b740ad47da5c110399667ef6e8b535f550ab95fa3.wav",
+      "sha256": "024c20cb1d207d4fb1362a2dc2858fef571b6c06419a5e4eb0bb0f8c40224e14",
+      "duration_ms": 13600.0
+    },
+    {
+      "case_id": "travel-usr-05-int",
+      "suite": "l23",
+      "language": "en",
+      "primary_metric": "USR_INTERRUPT",
+      "rel_path": "track_b/travel-usr-05-int_user0.wav",
+      "original_rel_path": "l23_v3_300/inputs/79abb04ddb028e63b529268aac3b89c895dd32a8d8bdd710614fa4f69597b0f8.wav",
+      "sha256": "fda4e00c321c8394188c826de7380ddb563e7728d594483bfc7e7efef36fe921",
+      "duration_ms": 7360.0
+    },
+    {
+      "case_id": "travel-usr-01-int",
+      "suite": "l23",
+      "language": "zh-CN",
+      "primary_metric": "USR_INTERRUPT",
+      "rel_path": "track_b/travel-usr-01-int_user0.wav",
+      "original_rel_path": "l23_v3_300/inputs/f21991b0aa776640c34318ee6123382c31938d29b9e0a50740ec99b870063cc2.wav",
+      "sha256": "8e82e87ce920b5b3fb4e3b82a98e8697ebee51fb41adff083b79b5f43c49bc29",
+      "duration_ms": 4480.0
+    }
+  ]
+}

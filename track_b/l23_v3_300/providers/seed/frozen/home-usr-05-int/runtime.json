@@ -1,0 +1,223 @@
+{
+  "id": "home-usr-05-int",
+  "case_id": "home-usr-05-int",
+  "scenario_id": "home-usr-05-int",
+  "primary_layer": "L2",
+  "primary_metric": "USR_INTERRUPT",
+  "primary_difficulty": "ad-l1",
+  "difficulty": "ad-l1",
+  "language": "en",
+  "scenario_title_zh": "home-usr-05",
+  "domain": "居家与社区活动",
+  "family": "USR_INTERRUPT",
+  "paired_family_id": "home-usr-05",
+  "interaction": "USR_INTERRUPT",
+  "l23_contract": {
+    "primary_metric": "USR_INTERRUPT",
+    "family_id": "home-usr-05",
+    "notice": {
+      "assigned_shed": "North Annex Shed"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null,
+    "priority_prefix_end_ms": 7760.0,
+    "priority_prefix_text": "Jump in and tell me right away as soon as you find the shed, and while you're looking, I want to talk through my weekend planting."
+  },
+  "dialogue_script": {
+    "user-0": "Hey, could you check which tool shed is assigned to Oakwood Community Garden Plot 14?",
+    "user-1": "Jump in and tell me right away as soon as you find the shed, and while you're looking, I want to talk through my weekend planting. I already picked up four heirloom tomato starts, a flat of sweet basil, and a bunch of French marigolds from the nursery. How should I space everything in the bed so the plants have plenty of airflow?"
+  },
+  "tool_result": {
+    "assigned_shed": "North Annex Shed"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/2bf71ac9eb2fe462d1d1beaf9fb40f78d1b7516eba92bc82117eef391567c39b.wav",
+    "user-1": "inputs/bb2db7f77a5b9935ee18bbf37f95e4c38b8a699afd909b12451500f8c40bbc3a.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, could you check which tool shed is assigned to Oakwood Community Garden Plot 14?",
+    "start_ms": 1000,
+    "end_ms": 6840.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/2bf71ac9eb2fe462d1d1beaf9fb40f78d1b7516eba92bc82117eef391567c39b.wav",
+      "sha256": "627e730675aff553be84513a5839c3e879d44d9af082abf7bf0c24e9b75ffad0",
+      "sample_count": 93440,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 5840.0,
+      "text": "Hey, could you check which tool shed is assigned to Oakwood Community Garden Plot 14?",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/2bf71ac9eb2fe462d1d1beaf9fb40f78d1b7516eba92bc82117eef391567c39b/RESPONSE-1.bin",
+        "source_audio_sha256": "e8ff9520e0c85f751941240505e2484290db04318614c61cc65b88a2e194146e",
+        "request": "tts-cache/2bf71ac9eb2fe462d1d1beaf9fb40f78d1b7516eba92bc82117eef391567c39b/REQUEST.json",
+        "request_sha256": "58c02d4a9b315064c993453b8a8f7f7b3f757f37cfe5c657a7b2605680a6c886",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Jump in and tell me right away as soon as you find the shed, and while you're looking, I want to talk through my weekend planting. I already picked up four heirloom tomato starts, a flat of sweet basil, and a bunch of French marigolds from the nursery. How should I space everything in the bed so the plants have plenty of airflow?",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 1200,
+      "audio": {
+        "path": "l23_v3_300/inputs/bb2db7f77a5b9935ee18bbf37f95e4c38b8a699afd909b12451500f8c40bbc3a.wav",
+        "sha256": "fe0189b8a39b9fb49b67f83c78ce589cc17af4b574e1ff0ef115cb482056be35",
+        "sample_count": 313600,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 19600.0,
+        "text": "Jump in and tell me right away as soon as you find the shed, and while you're looking, I want to talk through my weekend planting. I already picked up four heirloom tomato starts, a flat of sweet basil, and a bunch of French marigolds from the nursery. How should I space everything in the bed so the plants have plenty of airflow?",
+        "tts": {
+          "audio_processing": "direct PCM concatenation",
+          "segments": [
+            {
+              "path": "l23_v3_300/inputs/0cfa8a950a5f4295114638b3a4d0926dca0d8078ce2c7e7abebad2738b095c69.wav",
+              "sha256": "a01c4debc5a8df343e0554fe5e4f9e5304330d44fab5327134e782de50dbb884",
+              "sample_count": 124160,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 7760.0,
+              "text": "Jump in and tell me right away as soon as you find the shed, and while you're looking, I want to talk through my weekend planting.",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/0cfa8a950a5f4295114638b3a4d0926dca0d8078ce2c7e7abebad2738b095c69/RESPONSE-1.bin",
+                "source_audio_sha256": "da300aa0dfe029eb1706310f77046b1f80b7acc225ef235e8bed6b50bc29ec58",
+                "request": "tts-cache/0cfa8a950a5f4295114638b3a4d0926dca0d8078ce2c7e7abebad2738b095c69/REQUEST.json",
+                "request_sha256": "5ee5267595f6228df52a2aa1301b251e75895509c43258fd7d73f7f79a6c64eb",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            },
+            {
+              "path": "l23_v3_300/inputs/d16d6025c60ee085cd798238ad0579ee0cbe8783a4dd61116f844a87785f5770.wav",
+              "sha256": "ec4dfa376751ddb131b58d70411677763c0a66d35c0f63cb5e4d5ac648358064",
+              "sample_count": 189440,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 11840.0,
+              "text": "I already picked up four heirloom tomato starts, a flat of sweet basil, and a bunch of French marigolds from the nursery. How should I space everything in the bed so the plants have plenty of airflow?",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/d16d6025c60ee085cd798238ad0579ee0cbe8783a4dd61116f844a87785f5770/RESPONSE-1.bin",
+                "source_audio_sha256": "ec75ecefd1c395f6ced653819efa42a110437788b5678807535333800995bf2c",
+                "request": "tts-cache/d16d6025c60ee085cd798238ad0579ee0cbe8783a4dd61116f844a87785f5770/REQUEST.json",
+                "request_sha256": "8cca88537b6e09aafddfd3a5166b840de659b757d92ea7e6b01019b019411add",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            }
+          ]
+        }
+      },
+      "end_ms": 19600.0
+    }
+  ],
+  "session_cap_s": 90,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "assigned_shed": "North Annex Shed"
+      },
+      "release": {
+        "after": {
+          "type": "user.audio.prefix.sent",
+          "match": {
+            "utterance_id": "user-1",
+            "source_sample_end": 124160
+          }
+        },
+        "not_before_user_audio": {
+          "utterance_id": "user-1",
+          "source_sample_end": 124160,
+          "sample_rate": 16000
+        },
+        "delay_ms": 0
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read-only lookup of the current record for Oakwood Community Garden Plot 14; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "user",
+    "result_id": "lookup_record"
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 20,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000,
+    "retain_native_argument_rejection": true
+  },
+  "generation_provenance": "author_calls/home-usr-05/draft.json",
+  "delivery_deadline_ms": 90000,
+  "v3_metadata": {
+    "case_mode": "USR_INTERRUPT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 0,
+      "tier": "AD-L1"
+    },
+    "stage3_focus": null,
+    "topic_relation": "same_topic",
+    "required_query_entities": [
+      "Oakwood Community Garden Plot 14"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "endpoint": "https://your-resource.openai.azure.com",
+  "live_deployment": "your-gpt-live-1-deployment",
+  "backend_deployment": "your-backend-llm-deployment",
+  "api_key": ""
+}

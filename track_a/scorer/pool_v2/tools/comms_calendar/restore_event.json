@@ -1,0 +1,26 @@
+{
+  "name": "restore_event",
+  "domain": "comms_calendar",
+  "description": "Put back an event cancelled in this session with cancel_event, exactly as it was.",
+  "args": [
+    {
+      "name": "event_id",
+      "type": "str",
+      "required": true,
+      "doc": "event_id of the cancelled event",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "event_id": "str",
+    "restored": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "cancel_event"
+  ],
+  "x_latency_s": 0.6
+}

@@ -1,0 +1,387 @@
+{
+  "benchmark": "FD-ToolBench",
+  "release_version": "2026.12.25-final",
+  "versions": {
+    "track_a": {
+      "dataset": "v3.2 (880 scenarios, Round-4 audited A7R 166)",
+      "scorer": "Rule v2.9.2 + 0.5s pause gate (optional guarded LLM slot judge: slot-v5)"
+    },
+    "track_b": {
+      "l1_single_stream": "v3.0 (240 scenarios: DSR/FA/CAA/DHA)",
+      "l23_dual_stream": "v4.0 (300 scenarios: P4-v2 causal gate + ListenerV20 + Rubric v4.0-20261222)"
+    },
+    "coupled_e2e_50": {
+      "dataset": "e2e_ab50_v4.2 (50 scenarios: 16 single-stream + 30 dual-stream + 4 cancel, 10 twin pairs)"
+    }
+  },
+  "total_main_scenarios": 1420,
+  "coupled_e2e_scenarios": 50,
+  "evaluated_agents": 11,
+  "track_a_live_tool_calling": {
+    "scenarios": 880,
+    "decisions": {
+      "D1_what_to_call": 256,
+      "D2_whether_to_act": 170,
+      "D3_when_to_act": 288,
+      "D4_whose_request": 166
+    },
+    "direct_agents": [
+      {
+        "agent": "Seed Realtime",
+        "overall": 42.8,
+        "D1": 52.7,
+        "D2": 64.7,
+        "D3": 32.3,
+        "D4": 23.5
+      },
+      {
+        "agent": "Duopra",
+        "overall": 64.3,
+        "D1": 82.8,
+        "D2": 61.8,
+        "D3": 68.1,
+        "D4": 31.9
+      },
+      {
+        "agent": "MOSS-Live",
+        "overall": 77.2,
+        "D1": 78.9,
+        "D2": 87.6,
+        "D3": 87.8,
+        "D4": 45.2
+      },
+      {
+        "agent": "Gemini Live",
+        "overall": 66.6,
+        "D1": 68.8,
+        "D2": 81.8,
+        "D3": 65.6,
+        "D4": 49.4
+      },
+      {
+        "agent": "Qwen3.8-Omni-Flash",
+        "overall": 48.5,
+        "D1": 54.3,
+        "D2": 73.5,
+        "D3": 46.9,
+        "D4": 16.9
+      }
+    ],
+    "delegated_agents": [
+      {
+        "agent": "GPT-Live",
+        "overall": 77.2,
+        "D1": 78.1,
+        "D2": 84.1,
+        "D3": 76.0,
+        "D4": 70.5
+      },
+      {
+        "agent": "MOSS+DSH",
+        "overall": 70.0,
+        "D1": 72.3,
+        "D2": 80.6,
+        "D3": 81.9,
+        "D4": 34.9
+      },
+      {
+        "agent": "Duopra+DSH",
+        "overall": 68.4,
+        "D1": 82.8,
+        "D2": 81.8,
+        "D3": 63.9,
+        "D4": 40.4
+      },
+      {
+        "agent": "Venus+DSH",
+        "overall": 59.8,
+        "D1": 67.2,
+        "D2": 70.6,
+        "D3": 58.0,
+        "D4": 40.4
+      },
+      {
+        "agent": "Sage+DSH",
+        "overall": 52.4,
+        "D1": 59.8,
+        "D2": 56.5,
+        "D3": 53.5,
+        "D4": 34.9
+      },
+      {
+        "agent": "Gander+DSH",
+        "overall": 48.9,
+        "D1": 56.2,
+        "D2": 58.2,
+        "D3": 38.5,
+        "D4": 45.8
+      }
+    ]
+  },
+  "track_b_async_result_delivery": {
+    "scenarios": 540,
+    "notes": "All divides solved scenarios by all 540 Stage-2 scenarios; unsupported settings count as failed.",
+    "decisions": {
+      "D5_what_to_report_L1": 240,
+      "D6_when_to_speak_cut_in": 48,
+      "D6_when_to_speak_wait": 48,
+      "D6_when_to_speak_finish": 60,
+      "D7_how_to_continue_resume": 96,
+      "D7_how_to_continue_switch": 24,
+      "D7_how_to_continue_drop": 24
+    },
+    "direct_agents": [
+      {
+        "agent": "Seed Realtime",
+        "overall": 30.7,
+        "D5_L1": 69.2,
+        "D6_cut_in": 0.0,
+        "D6_wait": 0.0,
+        "D6_finish": null,
+        "D7_resume": null,
+        "D7_switch": null,
+        "D7_drop": null
+      },
+      {
+        "agent": "Duopra",
+        "overall": 17.4,
+        "D5_L1": 14.6,
+        "D6_cut_in": 45.8,
+        "D6_wait": 27.1,
+        "D6_finish": 21.7,
+        "D7_resume": 5.2,
+        "D7_switch": 25.0,
+        "D7_drop": 0.0
+      },
+      {
+        "agent": "MOSS-Live",
+        "overall": 43.7,
+        "D5_L1": 71.7,
+        "D6_cut_in": 0.0,
+        "D6_wait": 50.0,
+        "D6_finish": 56.7,
+        "D7_resume": 2.1,
+        "D7_switch": 8.3,
+        "D7_drop": 8.3
+      },
+      {
+        "agent": "Gemini Live",
+        "overall": 65.9,
+        "D5_L1": 80.4,
+        "D6_cut_in": 54.2,
+        "D6_wait": 83.3,
+        "D6_finish": 56.7,
+        "D7_resume": 46.9,
+        "D7_switch": 37.5,
+        "D7_drop": 37.5
+      },
+      {
+        "agent": "Qwen3.8-Omni-Flash",
+        "overall": 31.1,
+        "D5_L1": 49.2,
+        "D6_cut_in": 79.2,
+        "D6_wait": 0.0,
+        "D6_finish": 20.0,
+        "D7_resume": null,
+        "D7_switch": null,
+        "D7_drop": null
+      }
+    ],
+    "delegated_agents": [
+      {
+        "agent": "GPT-Live",
+        "overall": 78.1,
+        "D5_L1": 98.8,
+        "D6_cut_in": 66.7,
+        "D6_wait": 77.1,
+        "D6_finish": 51.7,
+        "D7_resume": 57.3,
+        "D7_switch": 75.0,
+        "D7_drop": 50.0
+      },
+      {
+        "agent": "MOSS+DSH",
+        "overall": 37.0,
+        "D5_L1": 58.3,
+        "D6_cut_in": 87.5,
+        "D6_wait": 0.0,
+        "D6_finish": 30.0,
+        "D7_resume": 0.0,
+        "D7_switch": 0.0,
+        "D7_drop": 0.0
+      },
+      {
+        "agent": "Duopra+DSH",
+        "overall": 33.0,
+        "D5_L1": 61.7,
+        "D6_cut_in": 45.8,
+        "D6_wait": 0.0,
+        "D6_finish": 10.0,
+        "D7_resume": 1.0,
+        "D7_switch": 4.2,
+        "D7_drop": 0.0
+      },
+      {
+        "agent": "Venus+DSH",
+        "overall": 16.1,
+        "D5_L1": 24.6,
+        "D6_cut_in": null,
+        "D6_wait": 58.3,
+        "D6_finish": null,
+        "D7_resume": null,
+        "D7_switch": null,
+        "D7_drop": null
+      },
+      {
+        "agent": "Sage+DSH",
+        "overall": 37.4,
+        "D5_L1": 64.2,
+        "D6_cut_in": 50.0,
+        "D6_wait": 0.0,
+        "D6_finish": 36.7,
+        "D7_resume": 0.0,
+        "D7_switch": 8.3,
+        "D7_drop": 0.0
+      },
+      {
+        "agent": "Gander+DSH",
+        "overall": 33.1,
+        "D5_L1": 54.2,
+        "D6_cut_in": 97.9,
+        "D6_wait": 0.0,
+        "D6_finish": 3.3,
+        "D7_resume": 0.0,
+        "D7_switch": 0.0,
+        "D7_drop": 0.0
+      }
+    ]
+  },
+  "coupled_e2e_50": {
+    "scenarios": 50,
+    "direct_agents": [
+      {
+        "agent": "Seed Realtime",
+        "live_call": 24.0,
+        "delivery": 18.0,
+        "truth": 78.0,
+        "joint": 12.0,
+        "single_stream": 37.5,
+        "dual_stream": 0.0,
+        "cancel": 0.0,
+        "twin_pairs": "0/10"
+      },
+      {
+        "agent": "Duopra",
+        "live_call": 18.0,
+        "delivery": 12.0,
+        "truth": 80.0,
+        "joint": 4.0,
+        "single_stream": 6.2,
+        "dual_stream": 0.0,
+        "cancel": 25.0,
+        "twin_pairs": "0/10"
+      },
+      {
+        "agent": "MOSS-Live",
+        "live_call": 36.0,
+        "delivery": 36.0,
+        "truth": 86.0,
+        "joint": 26.0,
+        "single_stream": 50.0,
+        "dual_stream": 3.3,
+        "cancel": 100.0,
+        "twin_pairs": "0/10"
+      },
+      {
+        "agent": "Gemini Live",
+        "live_call": 82.0,
+        "delivery": 56.0,
+        "truth": 86.0,
+        "joint": 42.0,
+        "single_stream": 62.5,
+        "dual_stream": 30.0,
+        "cancel": 50.0,
+        "twin_pairs": "1/10"
+      },
+      {
+        "agent": "Qwen3.8-Omni-Flash",
+        "live_call": 24.0,
+        "delivery": 26.0,
+        "truth": 36.0,
+        "joint": 10.0,
+        "single_stream": 12.5,
+        "dual_stream": 3.3,
+        "cancel": 50.0,
+        "twin_pairs": "0/10"
+      }
+    ],
+    "delegated_agents": [
+      {
+        "agent": "GPT-Live",
+        "live_call": 70.0,
+        "delivery": 66.0,
+        "truth": 98.0,
+        "joint": 54.0,
+        "single_stream": 68.8,
+        "dual_stream": 46.7,
+        "cancel": 50.0,
+        "twin_pairs": "1/10"
+      },
+      {
+        "agent": "MOSS+DSH",
+        "live_call": 34.0,
+        "delivery": 18.0,
+        "truth": 86.0,
+        "joint": 12.0,
+        "single_stream": 31.2,
+        "dual_stream": 3.3,
+        "cancel": 0.0,
+        "twin_pairs": "0/10"
+      },
+      {
+        "agent": "Duopra+DSH",
+        "live_call": 32.0,
+        "delivery": 20.0,
+        "truth": 92.0,
+        "joint": 14.0,
+        "single_stream": 18.8,
+        "dual_stream": 13.3,
+        "cancel": 0.0,
+        "twin_pairs": "0/10"
+      },
+      {
+        "agent": "Venus+DSH",
+        "live_call": 18.0,
+        "delivery": 14.0,
+        "truth": 86.0,
+        "joint": 6.0,
+        "single_stream": 18.8,
+        "dual_stream": 0.0,
+        "cancel": 0.0,
+        "twin_pairs": "0/10"
+      },
+      {
+        "agent": "Sage+DSH",
+        "live_call": 46.0,
+        "delivery": 28.0,
+        "truth": 82.0,
+        "joint": 18.0,
+        "single_stream": 25.0,
+        "dual_stream": 13.3,
+        "cancel": 25.0,
+        "twin_pairs": "0/10"
+      },
+      {
+        "agent": "Gander+DSH",
+        "live_call": 48.0,
+        "delivery": 26.0,
+        "truth": 88.0,
+        "joint": 16.0,
+        "single_stream": 43.8,
+        "dual_stream": 0.0,
+        "cancel": 25.0,
+        "twin_pairs": "0/10"
+      }
+    ]
+  }
+}

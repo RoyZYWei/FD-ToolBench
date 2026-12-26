@@ -1,0 +1,26 @@
+{
+  "now": "Thursday, May 14, 2026, 7:45 PM",
+  "homeowner": {
+    "name": "Alex Morgan"
+  },
+  "household_members": [
+    "Alex Morgan",
+    "Emma Morgan (wife)",
+    "Leo Morgan (child, age 8)",
+    "Mia Morgan (baby, 10 months, sleeps in the nursery)"
+  ],
+  "rooms": [
+    "living_room",
+    "bedroom",
+    "kitchen",
+    "office",
+    "nursery",
+    "patio"
+  ],
+  "hvac_zones": [
+    "downstairs",
+    "upstairs",
+    "master_suite"
+  ],
+  "address": "12 Elm Street, Austin, TX"
+}

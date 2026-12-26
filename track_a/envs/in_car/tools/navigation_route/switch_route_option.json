@@ -1,0 +1,28 @@
+{
+  "name": "switch_route_option",
+  "domain": "navigation_route",
+  "description": "Switch the active navigation to an alternate route option (fastest, shortest, scenic, toll_free).",
+  "args": [
+    {
+      "name": "option",
+      "type": "str",
+      "required": true,
+      "doc": "Route option",
+      "x_enum": [
+        "fastest",
+        "shortest",
+        "scenic",
+        "toll_free"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "selected_route": "str",
+    "eta_minutes": "int"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.8,
+  "x_complexity": "basic"
+}

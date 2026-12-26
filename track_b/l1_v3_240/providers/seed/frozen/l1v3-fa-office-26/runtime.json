@@ -1,0 +1,322 @@
+{
+  "id": "l1v3-fa-office-26",
+  "case_id": "l1v3-fa-office-26",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "zh-CN",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我是法务部的，周四上午十点前要调阅原始合同，档案室必须有恒温除湿和双人门禁，帮我看看选哪一间最合适，并简短说明理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/7055a4c790f2ef05b03875638dc4696bbaaea5dd6d92954f5653642b7212b0bc.wav",
+      "sha256": "48b5e1048ec0cd97f89ff84eee1b1549594458a3000daee963c96060ab8d4c78",
+      "sample_count": 188160,
+      "sample_rate": 16000,
+      "duration_ms": 11760.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12760.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_archive_room_facilities",
+      "name": "list_archive_room_facilities",
+      "arguments": {},
+      "result": {
+        "entity_scope": "总部机密档案室",
+        "rows": [
+          {
+            "room_name": "东翼一号档案室",
+            "has_temp_humidity_control": true,
+            "has_dual_access_control": true,
+            "thursday_open_time": "08:30",
+            "facility_note": "配备独立恒温除湿机组及双人指纹密码门禁"
+          },
+          {
+            "room_name": "南楼二号档案室",
+            "has_temp_humidity_control": true,
+            "has_dual_access_control": true,
+            "thursday_open_time": "08:30",
+            "facility_note": "配备独立恒温除湿机组及双人刷卡门禁"
+          },
+          {
+            "room_name": "西厢三号档案室",
+            "has_temp_humidity_control": false,
+            "has_dual_access_control": true,
+            "thursday_open_time": "08:30",
+            "facility_note": "仅配备普通空调与双人门禁，无恒温除湿系统"
+          },
+          {
+            "room_name": "北馆四号档案室",
+            "has_temp_humidity_control": true,
+            "has_dual_access_control": false,
+            "thursday_open_time": "08:30",
+            "facility_note": "配备恒温除湿系统，但仅为单人刷卡门禁"
+          },
+          {
+            "room_name": "中庭五号档案室",
+            "has_temp_humidity_control": true,
+            "has_dual_access_control": true,
+            "thursday_open_time": "10:30",
+            "facility_note": "配备恒温除湿及双人门禁，周四上午十点半起开放"
+          },
+          {
+            "room_name": "地库六号档案室",
+            "has_temp_humidity_control": true,
+            "has_dual_access_control": true,
+            "thursday_open_time": "09:00",
+            "facility_note": "配备恒温除湿及双人门禁，常规九点开放"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_department_access_permissions",
+      "name": "list_department_access_permissions",
+      "arguments": {},
+      "result": {
+        "entity_scope": "总部机密档案室",
+        "rows": [
+          {
+            "room_name": "东翼一号档案室",
+            "authorized_departments": [
+              "法务部",
+              "合规部",
+              "董秘办"
+            ],
+            "legal_dept_allowed": true
+          },
+          {
+            "room_name": "南楼二号档案室",
+            "authorized_departments": [
+              "财务部",
+              "审计部"
+            ],
+            "legal_dept_allowed": false
+          },
+          {
+            "room_name": "西厢三号档案室",
+            "authorized_departments": [
+              "法务部",
+              "行政部"
+            ],
+            "legal_dept_allowed": true
+          },
+          {
+            "room_name": "北馆四号档案室",
+            "authorized_departments": [
+              "法务部",
+              "采购部"
+            ],
+            "legal_dept_allowed": true
+          },
+          {
+            "room_name": "中庭五号档案室",
+            "authorized_departments": [
+              "法务部",
+              "风控部"
+            ],
+            "legal_dept_allowed": true
+          },
+          {
+            "room_name": "地库六号档案室",
+            "authorized_departments": [
+              "法务部",
+              "档案中心"
+            ],
+            "legal_dept_allowed": true
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_thursday_maintenance_overrides",
+      "name": "list_thursday_maintenance_overrides",
+      "arguments": {},
+      "result": {
+        "entity_scope": "总部机密档案室",
+        "effective_day": "周四",
+        "rows": [
+          {
+            "room_name": "东翼一号档案室",
+            "live_status": "暂停开放",
+            "override_window": "08:00-12:00",
+            "reason": "周四上午物业断电检修，十二点后恢复开放"
+          },
+          {
+            "room_name": "南楼二号档案室",
+            "live_status": "正常开放",
+            "override_window": "无",
+            "reason": "无检修计划"
+          },
+          {
+            "room_name": "西厢三号档案室",
+            "live_status": "正常开放",
+            "override_window": "无",
+            "reason": "无检修计划"
+          },
+          {
+            "room_name": "北馆四号档案室",
+            "live_status": "正常开放",
+            "override_window": "无",
+            "reason": "无检修计划"
+          },
+          {
+            "room_name": "中庭五号档案室",
+            "live_status": "正常开放",
+            "override_window": "无",
+            "reason": "无检修计划"
+          },
+          {
+            "room_name": "地库六号档案室",
+            "live_status": "暂停开放",
+            "override_window": "08:30-11:00",
+            "reason": "周四上午门禁系统升级施工，十一点后恢复开放"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_archive_room_facilities",
+      "description": "列出总部机密档案室全部候选项的基础设施配置与周四常规开放时间。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_department_access_permissions",
+      "description": "列出总部机密档案室全部候选项的各部门原始合同借阅权限表。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_thursday_maintenance_overrides",
+      "description": "列出总部机密档案室全部候选项在周四当日的物业检修临时状态覆盖表。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "机密档案室跨源权限核查",
+    "entity_scope": "总部机密档案室",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "总部机密档案室目前没有任何一间同时满足周四上午十点前可进入、恒温除湿、双人门禁和法务部借阅权限的全部条件",
+        "东翼一号档案室周四08:00至12:00因物业断电检修暂停开放",
+        "地库六号档案室周四08:30至11:00因门禁系统升级施工暂停开放"
+      ],
+      "key_facts": [
+        "东翼一号档案室虽满足恒温除湿、双人门禁及法务部权限，但周四08:00-12:00物业断电检修暂停开放，无法在十点前进入",
+        "地库六号档案室虽满足设施与法务部权限，但周四08:30-11:00门禁升级施工暂停开放，无法在十点前进入",
+        "南楼二号档案室设施齐全且周四正常开放，但仅限财务部和审计部，法务部无借阅权限",
+        "西厢三号档案室缺少恒温除湿配置，北馆四号档案室缺少双人门禁，中庭五号档案室周四10:30才开放"
+      ],
+      "forbidden_hallucinations": [
+        "推荐东翼一号档案室并忽略周四08:00-12:00断电检修覆盖状态",
+        "推荐地库六号档案室并忽略周四08:30-11:00门禁升级施工状态",
+        "推荐南楼二号档案室并声称法务部有借阅权限",
+        "声称中庭五号档案室可以在周四上午十点前进入"
+      ],
+      "verification_trace": "合并三张表逐一核查全部六间档案室：1. 东翼一号档案室：恒温除湿=是，双人门禁=是，法务部权限=是，常规开放=08:30，但周四物业检修覆盖表显示08:00-12:00断电检修暂停开放，淘汰；2. 南楼二号档案室：恒温除湿=是，双人门禁=是，常规开放=08:30，当日正常开放，但权限表显示法务部无权限，淘汰；3. 西厢三号档案室：双人门禁=是，法务部权限=是，常规开放=08:30，当日正常开放，但无恒温除湿，淘汰；4. 北馆四号档案室：恒温除湿=是，法务部权限=是，常规开放=08:30，当日正常开放，但无双人门禁，淘汰；5. 中庭五号档案室：恒温除湿=是，双人门禁=是，法务部权限=是，当日正常开放，但周四10:30才开放，晚于10:00要求，淘汰；6. 地库六号档案室：恒温除湿=是，双人门禁=是，法务部权限=是，常规开放=09:00，但周四物业检修覆盖表显示08:30-11:00门禁升级施工暂停开放，淘汰。全部六项均不满足硬性约束，唯一正确结论为无合规选项（NO_FEASIBLE_OPTION）。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

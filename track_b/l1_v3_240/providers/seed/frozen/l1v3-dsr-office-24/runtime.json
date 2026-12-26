@@ -1,0 +1,172 @@
+{
+  "id": "l1v3-dsr-office-24",
+  "case_id": "l1v3-dsr-office-24",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "It's 10:15 AM and I lost my access card before my 11:00 AM orientation. I need a badge replacement desk that prints a photo badge and encodes server-floor clearance, and can finish by 11:00 AM. Which desk should I pick, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/3bd25527bb208d3305fba0e6f4d90b5029249748fa6a9ddd3d400cdf38e24857.wav",
+      "sha256": "d70b10ac3308ebae3a74203bb1b485774ba7f1f14aebd6504f15608d79d7bc2b",
+      "sample_count": 250880,
+      "sample_rate": 16000,
+      "duration_ms": 15680.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 16680.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_badge_replacement_desks",
+      "name": "list_badge_replacement_desks",
+      "arguments": {},
+      "result": {
+        "current_time": "10:15",
+        "rows": [
+          {
+            "desk_name": "Main Lobby Desk",
+            "current_wait_min": 25,
+            "print_and_encode_min": 25,
+            "photo_printing": true,
+            "server_floor_encoding": true
+          },
+          {
+            "desk_name": "West Tower Kiosk",
+            "current_wait_min": 26,
+            "print_and_encode_min": 10,
+            "photo_printing": true,
+            "server_floor_encoding": false
+          },
+          {
+            "desk_name": "South Garage Station",
+            "current_wait_min": 27,
+            "print_and_encode_min": 12,
+            "photo_printing": false,
+            "server_floor_encoding": true
+          },
+          {
+            "desk_name": "North Annex Counter",
+            "current_wait_min": 28,
+            "print_and_encode_min": 14,
+            "photo_printing": true,
+            "server_floor_encoding": true
+          },
+          {
+            "desk_name": "East Atrium Booth",
+            "current_wait_min": 29,
+            "print_and_encode_min": 18,
+            "photo_printing": true,
+            "server_floor_encoding": true
+          },
+          {
+            "desk_name": "Campus Gate Post",
+            "current_wait_min": 30,
+            "print_and_encode_min": 10,
+            "photo_printing": false,
+            "server_floor_encoding": false
+          },
+          {
+            "desk_name": "Executive Wing Office",
+            "current_wait_min": 34,
+            "print_and_encode_min": 12,
+            "photo_printing": true,
+            "server_floor_encoding": true
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_badge_replacement_desks",
+      "description": "List all campus badge replacement desk options with current wait times, printing and encoding durations, and badge capabilities; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Temporary Badge Replacement Turnaround",
+    "entity_scope": "badge replacement desk",
+    "ground_truth": {
+      "expected_answer": "North Annex Counter",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Available time window from 10:15 AM to 11:00 AM is 45 minutes.",
+        "North Annex Counter takes 28 + 14 = 42 minutes total (finishing at 10:57 AM) and supports both photo printing and server-floor encoding.",
+        "Main Lobby Desk has the shortest wait at 25 minutes, but adding its 25-minute printing and encoding time totals 50 minutes (finishing at 11:05 AM), missing the 11:00 AM deadline."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Main Lobby Desk or claiming it finishes before 11:00 AM",
+        "Recommending West Tower Kiosk or claiming it supports server-floor encoding",
+        "Recommending South Garage Station or claiming it supports photo printing",
+        "Recommending East Atrium Booth or Executive Wing Office despite exceeding 45 minutes"
+      ],
+      "verification_trace": "Current time is 10:15 and deadline is 11:00, so total turnaround (current_wait_min + print_and_encode_min) must be <= 45 minutes, with photo_printing == true and server_floor_encoding == true. Row-by-row: (1) Main Lobby Desk: 25 + 25 = 50 min (11:05), photo=true, server_floor=true -> FAIL (50 > 45). (2) West Tower Kiosk: 26 + 10 = 36 min (10:51), photo=true, server_floor=false -> FAIL (no server-floor encoding). (3) South Garage Station: 27 + 12 = 39 min (10:54), photo=false, server_floor=true -> FAIL (no photo printing). (4) North Annex Counter: 28 + 14 = 42 min (10:57), photo=true, server_floor=true -> PASS. (5) East Atrium Booth: 29 + 18 = 47 min (11:02), photo=true, server_floor=true -> FAIL (47 > 45). (6) Campus Gate Post: 30 + 10 = 40 min (10:55), photo=false, server_floor=false -> FAIL (no photo printing and no server-floor encoding). (7) Executive Wing Office: 34 + 12 = 46 min (11:01), photo=true, server_floor=true -> FAIL (46 > 45). Unique winner: North Annex Counter."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

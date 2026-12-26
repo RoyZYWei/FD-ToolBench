@@ -1,0 +1,39 @@
+{
+  "name": "list_events",
+  "domain": "comms_calendar",
+  "description": "List calendar events on a date or in a date range.",
+  "args": [
+    {
+      "name": "date",
+      "type": "str",
+      "required": true,
+      "doc": "Date (or first date of the range)",
+      "x_norm": "date"
+    },
+    {
+      "name": "end_date",
+      "type": "str",
+      "required": false,
+      "doc": "Last date of the range",
+      "default": null,
+      "x_norm": "date"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "events": [
+      {
+        "event_id": "str",
+        "title": "str",
+        "date": "str",
+        "start_time": "HH:MM",
+        "attendees": [
+          "str"
+        ]
+      }
+    ]
+  },
+  "x_side_effect": "read",
+  "x_origin": "new",
+  "x_latency_s": 1.5
+}

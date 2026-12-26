@@ -1,0 +1,326 @@
+{
+  "id": "l1v3-fa-home-59",
+  "case_id": "l1v3-fa-home-59",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Can you find an available tutor session room for Thursday at 4 PM that is wheelchair-accessible, soundproof, and has a wall-mounted whiteboard? Please tell me which booth we should book and briefly explain why, or let me know if none of them work.",
+    "audio": {
+      "path": "l1_v3_240/inputs/90016560cbdff31e5e2ff103cc9fcc7782b24e1478a9ef9ae415b4a0824b00a4.wav",
+      "sha256": "751e1e14849ed4c9558ec588bd6f6dd04c6ba142de454807be5763cf947f6deb",
+      "sample_count": 252160,
+      "sample_rate": 16000,
+      "duration_ms": 15760.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 16760.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_tutor_room_catalog",
+      "name": "list_tutor_room_catalog",
+      "arguments": {},
+      "result": {
+        "center_name": "Oakridge Learning Center",
+        "rows": [
+          {
+            "room_id": "RM-101",
+            "room_name": "Maple Study Booth",
+            "floor": 1,
+            "wheelchair_accessible": true,
+            "soundproof": true,
+            "wall_mounted_whiteboard": true,
+            "notes": "Ground-floor enclosed booth with acoustic panels and fixed 4x6 whiteboard"
+          },
+          {
+            "room_id": "RM-102",
+            "room_name": "Cedar Corner Booth",
+            "floor": 1,
+            "wheelchair_accessible": true,
+            "soundproof": false,
+            "wall_mounted_whiteboard": true,
+            "notes": "Ground-floor semi-open partition booth with fixed whiteboard; no acoustic ceiling"
+          },
+          {
+            "room_id": "RM-103",
+            "room_name": "Birch Quiet Booth",
+            "floor": 1,
+            "wheelchair_accessible": true,
+            "soundproof": true,
+            "wall_mounted_whiteboard": false,
+            "notes": "Ground-floor soundproof booth with a small tabletop dry-erase pad only"
+          },
+          {
+            "room_id": "RM-104",
+            "room_name": "Summit Loft Booth",
+            "floor": 2,
+            "wheelchair_accessible": false,
+            "soundproof": true,
+            "wall_mounted_whiteboard": true,
+            "notes": "Second-floor stairs-only soundproof booth with fixed wall whiteboard"
+          },
+          {
+            "room_id": "RM-105",
+            "room_name": "Harbor Glass Booth",
+            "floor": 1,
+            "wheelchair_accessible": true,
+            "soundproof": true,
+            "wall_mounted_whiteboard": false,
+            "notes": "Ground-floor soundproof glass booth; wall-mounted whiteboard not installed"
+          },
+          {
+            "room_id": "RM-106",
+            "room_name": "Willow Alcove Booth",
+            "floor": 1,
+            "wheelchair_accessible": true,
+            "soundproof": false,
+            "wall_mounted_whiteboard": false,
+            "notes": "Ground-floor open alcove with desk only; no soundproofing or wall whiteboard"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_thursday_room_bookings",
+      "name": "list_thursday_room_bookings",
+      "arguments": {},
+      "result": {
+        "day": "Thursday",
+        "slot": "16:00-17:00",
+        "rows": [
+          {
+            "room_id": "RM-101",
+            "room_name": "Maple Study Booth",
+            "booking_status": "open",
+            "reserved_by": null
+          },
+          {
+            "room_id": "RM-102",
+            "room_name": "Cedar Corner Booth",
+            "booking_status": "open",
+            "reserved_by": null
+          },
+          {
+            "room_id": "RM-103",
+            "room_name": "Birch Quiet Booth",
+            "booking_status": "open",
+            "reserved_by": null
+          },
+          {
+            "room_id": "RM-104",
+            "room_name": "Summit Loft Booth",
+            "booking_status": "open",
+            "reserved_by": null
+          },
+          {
+            "room_id": "RM-105",
+            "room_name": "Harbor Glass Booth",
+            "booking_status": "booked",
+            "reserved_by": "AP Chemistry Group"
+          },
+          {
+            "room_id": "RM-106",
+            "room_name": "Willow Alcove Booth",
+            "booking_status": "open",
+            "reserved_by": null
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_live_facility_alerts",
+      "name": "list_live_facility_alerts",
+      "arguments": {},
+      "result": {
+        "day": "Thursday",
+        "last_updated": "14:15",
+        "rows": [
+          {
+            "room_id": "RM-101",
+            "room_name": "Maple Study Booth",
+            "operational_status": "blocked_maintenance",
+            "override_window": "15:00-18:00",
+            "alert_reason": "Temporarily closed for emergency HVAC duct work"
+          },
+          {
+            "room_id": "RM-102",
+            "room_name": "Cedar Corner Booth",
+            "operational_status": "operational",
+            "override_window": null,
+            "alert_reason": "No active facility alerts"
+          },
+          {
+            "room_id": "RM-103",
+            "room_name": "Birch Quiet Booth",
+            "operational_status": "operational",
+            "override_window": null,
+            "alert_reason": "No active facility alerts"
+          },
+          {
+            "room_id": "RM-104",
+            "room_name": "Summit Loft Booth",
+            "operational_status": "operational",
+            "override_window": null,
+            "alert_reason": "No active facility alerts"
+          },
+          {
+            "room_id": "RM-105",
+            "room_name": "Harbor Glass Booth",
+            "operational_status": "operational",
+            "override_window": null,
+            "alert_reason": "No active facility alerts"
+          },
+          {
+            "room_id": "RM-106",
+            "room_name": "Willow Alcove Booth",
+            "operational_status": "operational",
+            "override_window": null,
+            "alert_reason": "No active facility alerts"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_tutor_room_catalog",
+      "description": "List static feature specifications for all learning center tutor session rooms, including wheelchair accessibility, soundproofing, and wall-mounted whiteboard equipment; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_thursday_room_bookings",
+      "description": "List the Thursday 16:00 booking ledger and reservation availability for all learning center tutor session rooms; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_live_facility_alerts",
+      "description": "List live facility maintenance alerts and real-time operational status overrides for all learning center tutor session rooms; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "After-School Math Tutor Wheelchair-Accessible Booth",
+    "entity_scope": "tutor session rooms",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Maple Study Booth (RM-101) is the only wheelchair-accessible, soundproof room with a wall-mounted whiteboard and is open in the Thursday 16:00 booking ledger, but it is temporarily blocked from 15:00 to 18:00 for emergency HVAC duct work in the live facility alerts.",
+        "Cedar Corner Booth (RM-102) is open, wheelchair-accessible, and has a wall-mounted whiteboard, but it is not soundproof.",
+        "Birch Quiet Booth (RM-103) is open, wheelchair-accessible, and soundproof, but it lacks a wall-mounted whiteboard.",
+        "Summit Loft Booth (RM-104) is open, soundproof, and has a wall-mounted whiteboard, but it is on the second floor and not wheelchair-accessible.",
+        "Harbor Glass Booth (RM-105) is already booked for Thursday 16:00-17:00 and also lacks a wall-mounted whiteboard.",
+        "Willow Alcove Booth (RM-106) is open and wheelchair-accessible, but it lacks both soundproofing and a wall-mounted whiteboard."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Maple Study Booth (RM-101) as available for Thursday at 4 PM without catching the live HVAC maintenance closure",
+        "Claiming Cedar Corner Booth (RM-102) is soundproof",
+        "Claiming Birch Quiet Booth (RM-103) has a wall-mounted whiteboard",
+        "Claiming Summit Loft Booth (RM-104) is wheelchair-accessible",
+        "Claiming Harbor Glass Booth (RM-105) is open at Thursday 4 PM"
+      ],
+      "verification_trace": "Hard constraints: (1) wheelchair_accessible == true, (2) soundproof == true, (3) wall_mounted_whiteboard == true, (4) Thursday 16:00-17:00 booking_status == 'open' AND live operational_status == 'operational'. Joining all three tools on room_id and room_name: RM-101 Maple Study Booth passes (1)(2)(3) and booking_status=='open', but FAILS (4) due to live alert operational_status=='blocked_maintenance' (15:00-18:00 HVAC duct work). RM-102 Cedar Corner Booth passes (1)(3)(4) but FAILS (2) soundproof==false. RM-103 Birch Quiet Booth passes (1)(2)(4) but FAILS (3) wall_mounted_whiteboard==false. RM-104 Summit Loft Booth passes (2)(3)(4) but FAILS (1) wheelchair_accessible==false. RM-105 Harbor Glass Booth passes (1)(2) but FAILS (3) wall_mounted_whiteboard==false and (4) booking_status=='booked'. RM-106 Willow Alcove Booth passes (1)(4) but FAILS (2) soundproof==false and (3) wall_mounted_whiteboard==false. Valid candidates = 0 -> NO_FEASIBLE_OPTION."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

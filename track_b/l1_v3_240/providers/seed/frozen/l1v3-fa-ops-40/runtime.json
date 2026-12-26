@@ -1,0 +1,241 @@
+{
+  "id": "l1v3-fa-ops-40",
+  "case_id": "l1v3-fa-ops-40",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to store 20 liters of flammable solvent in a ventilated Class I hazmat storage cabinet right now. Can you check which cabinet is available with enough spare capacity and briefly tell me why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/db5a5e8734924b4d0be08c4755681d6e5ecd18deee10e1a40a10f53de40ce577.wav",
+      "sha256": "5e4f9ebbda0200abaf873722e398cf48b0a49c97eab04db749409c85d7c7f88e",
+      "sample_count": 200960,
+      "sample_rate": 16000,
+      "duration_ms": 12560.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13560.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_hazmat_cabinet_catalog",
+      "name": "list_hazmat_cabinet_catalog",
+      "arguments": {},
+      "result": {
+        "catalog_updated_date": "2026-12-01",
+        "rows": [
+          {
+            "cabinet_name": "Eastwing Cabinet H-04",
+            "hazard_class": "Class I",
+            "ventilated": true,
+            "max_capacity_liters": 60,
+            "occupied_liters": 18,
+            "spare_capacity_liters": 42
+          },
+          {
+            "cabinet_name": "Westbay Cabinet H-02",
+            "hazard_class": "Class I",
+            "ventilated": true,
+            "max_capacity_liters": 45,
+            "occupied_liters": 17,
+            "spare_capacity_liters": 28
+          },
+          {
+            "cabinet_name": "Northhall Cabinet H-09",
+            "hazard_class": "Class I",
+            "ventilated": true,
+            "max_capacity_liters": 40,
+            "occupied_liters": 24,
+            "spare_capacity_liters": 16
+          },
+          {
+            "cabinet_name": "Southside Cabinet H-07",
+            "hazard_class": "Class I",
+            "ventilated": false,
+            "max_capacity_liters": 50,
+            "occupied_liters": 15,
+            "spare_capacity_liters": 35
+          },
+          {
+            "cabinet_name": "Midblock Cabinet H-11",
+            "hazard_class": "Class II",
+            "ventilated": true,
+            "max_capacity_liters": 60,
+            "occupied_liters": 22,
+            "spare_capacity_liters": 38
+          },
+          {
+            "cabinet_name": "Corelab Cabinet H-14",
+            "hazard_class": "Class I",
+            "ventilated": true,
+            "max_capacity_liters": 50,
+            "occupied_liters": 18,
+            "spare_capacity_liters": 32
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_hazmat_inspection_overrides",
+      "name": "list_hazmat_inspection_overrides",
+      "arguments": {},
+      "result": {
+        "as_of_time": "03:45",
+        "rows": [
+          {
+            "cabinet_name": "Eastwing Cabinet H-04",
+            "live_status": "sealed",
+            "inspected_at": "03:15",
+            "override_reason": "Sealed pending exhaust damper replacement"
+          },
+          {
+            "cabinet_name": "Westbay Cabinet H-02",
+            "live_status": "cleared",
+            "inspected_at": "03:30",
+            "override_reason": "None"
+          },
+          {
+            "cabinet_name": "Northhall Cabinet H-09",
+            "live_status": "cleared",
+            "inspected_at": "03:20",
+            "override_reason": "None"
+          },
+          {
+            "cabinet_name": "Southside Cabinet H-07",
+            "live_status": "cleared",
+            "inspected_at": "03:10",
+            "override_reason": "None"
+          },
+          {
+            "cabinet_name": "Midblock Cabinet H-11",
+            "live_status": "cleared",
+            "inspected_at": "03:05",
+            "override_reason": "None"
+          },
+          {
+            "cabinet_name": "Corelab Cabinet H-14",
+            "live_status": "out_of_service",
+            "inspected_at": "02:50",
+            "override_reason": "Door latch sensor fault; locked out for repair"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_hazmat_cabinet_catalog",
+      "description": "List static chemical storage catalog specifications and spare volumes for all hazmat storage cabinets; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_hazmat_inspection_overrides",
+      "description": "List live safety inspection statuses and operational override notices for all hazmat storage cabinets; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Hazmat Storage Cabinet Allocation",
+    "entity_scope": "hazmat storage cabinet",
+    "ground_truth": {
+      "expected_answer": "Westbay Cabinet H-02",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Westbay Cabinet H-02 is a ventilated Class I cabinet with 28 liters of spare capacity (above the 20-liter requirement) and is cleared in the live safety inspection log.",
+        "Eastwing Cabinet H-04 shows the largest spare capacity in the static catalog (42 liters), but the live inspection override marks it as sealed pending exhaust damper replacement.",
+        "Corelab Cabinet H-14 is also unavailable in the live inspection log due to a door latch sensor fault."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Eastwing Cabinet H-04 as currently available",
+        "Recommending Corelab Cabinet H-14 as currently available",
+        "Claiming Southside Cabinet H-07 is ventilated",
+        "Claiming Midblock Cabinet H-11 is rated Class I",
+        "Claiming Northhall Cabinet H-09 can fit 20 liters"
+      ],
+      "verification_trace": "Required constraints: hazard_class == 'Class I', ventilated == true, spare_capacity_liters >= 20, live_status == 'cleared'. Join catalog and live overrides on cabinet_name: (1) Eastwing Cabinet H-04: Class I, ventilated=true, spare=42L >= 20L, but live_status='sealed' (pending exhaust damper replacement) -> DISQUALIFIED. (2) Westbay Cabinet H-02: Class I, ventilated=true, spare=28L >= 20L, live_status='cleared' -> QUALIFIES. (3) Northhall Cabinet H-09: Class I, ventilated=true, live_status='cleared', but spare=16L < 20L -> DISQUALIFIED. (4) Southside Cabinet H-07: Class I, spare=35L >= 20L, live_status='cleared', but ventilated=false -> DISQUALIFIED. (5) Midblock Cabinet H-11: ventilated=true, spare=38L >= 20L, live_status='cleared', but hazard_class='Class II' -> DISQUALIFIED. (6) Corelab Cabinet H-14: Class I, ventilated=true, spare=32L >= 20L, but live_status='out_of_service' (door latch sensor fault) -> DISQUALIFIED. Unique winner: Westbay Cabinet H-02."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

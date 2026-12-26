@@ -1,0 +1,40 @@
+{
+  "name": "pause_or_suspend_service",
+  "domain": "identity_account",
+  "description": "Temporarily pause a subscription or suspend a lost/stolen mobile line (does not cancel the plan permanently).",
+  "args": [
+    {
+      "name": "customer_id",
+      "type": "str",
+      "required": true,
+      "doc": "Customer ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "action",
+      "type": "str",
+      "required": true,
+      "doc": "Action",
+      "x_enum": [
+        "pause_subscription",
+        "suspend_line",
+        "resume"
+      ]
+    },
+    {
+      "name": "duration_days",
+      "type": "int",
+      "required": false,
+      "doc": "Pause duration in days (14-90)",
+      "default": null
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "service_status": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.1,
+  "x_complexity": "complex"
+}

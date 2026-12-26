@@ -1,0 +1,346 @@
+{
+  "id": "l1v3-fa-home-56",
+  "case_id": "l1v3-fa-home-56",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "zh-CN",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "明天早上七点前我要送一批低温鲜奶和冷冻海鲜，必须用带冷藏和冷冻双温区的生鲜冷链车，帮我挑一个最快送达且确认温控正常的班次，顺便简单说明理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/e543f48b080f16546d0fb03e6065718ac87bbc77e8dd8c07b03c7e5a6bdabf49.wav",
+      "sha256": "1137d5fea3df920ced74d0d23b6dcd0dcac4f7fd9b302da486655f44e7b896df",
+      "sample_count": 238080,
+      "sample_rate": 16000,
+      "duration_ms": 14880.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 15880.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_cold_chain_routes",
+      "name": "list_cold_chain_routes",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "route_code": "CL-01",
+            "route_name": "虹桥早班冷链线",
+            "planned_departure": "04:40",
+            "planned_arrival": "06:15",
+            "delivery_fee_cny": 175
+          },
+          {
+            "route_code": "CL-02",
+            "route_name": "浦东滨江冷链线",
+            "planned_departure": "05:00",
+            "planned_arrival": "06:35",
+            "delivery_fee_cny": 170
+          },
+          {
+            "route_code": "CL-03",
+            "route_name": "松江果蔬冷链线",
+            "planned_departure": "05:05",
+            "planned_arrival": "06:40",
+            "delivery_fee_cny": 148
+          },
+          {
+            "route_code": "CL-04",
+            "route_name": "闵行直达冷链线",
+            "planned_departure": "05:10",
+            "planned_arrival": "06:45",
+            "delivery_fee_cny": 168
+          },
+          {
+            "route_code": "CL-05",
+            "route_name": "嘉定农批冷链线",
+            "planned_departure": "05:15",
+            "planned_arrival": "06:55",
+            "delivery_fee_cny": 158
+          },
+          {
+            "route_code": "CL-06",
+            "route_name": "宝山港区冷链线",
+            "planned_departure": "05:10",
+            "planned_arrival": "06:50",
+            "delivery_fee_cny": 162
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_cold_chain_truck_configs",
+      "name": "list_cold_chain_truck_configs",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "route_code": "CL-01",
+            "route_name": "虹桥早班冷链线",
+            "dual_zone_supported": true,
+            "zone_type": "冷藏+冷冻双温区",
+            "chilled_range_c": "2至4",
+            "frozen_range_c": "-20至-18"
+          },
+          {
+            "route_code": "CL-02",
+            "route_name": "浦东滨江冷链线",
+            "dual_zone_supported": true,
+            "zone_type": "冷藏+冷冻双温区",
+            "chilled_range_c": "2至4",
+            "frozen_range_c": "-20至-18"
+          },
+          {
+            "route_code": "CL-03",
+            "route_name": "松江果蔬冷链线",
+            "dual_zone_supported": false,
+            "zone_type": "仅冷藏单温区",
+            "chilled_range_c": "2至6",
+            "frozen_range_c": null
+          },
+          {
+            "route_code": "CL-04",
+            "route_name": "闵行直达冷链线",
+            "dual_zone_supported": true,
+            "zone_type": "冷藏+冷冻双温区",
+            "chilled_range_c": "2至4",
+            "frozen_range_c": "-20至-18"
+          },
+          {
+            "route_code": "CL-05",
+            "route_name": "嘉定农批冷链线",
+            "dual_zone_supported": true,
+            "zone_type": "冷藏+冷冻双温区",
+            "chilled_range_c": "2至4",
+            "frozen_range_c": "-20至-18"
+          },
+          {
+            "route_code": "CL-06",
+            "route_name": "宝山港区冷链线",
+            "dual_zone_supported": true,
+            "zone_type": "冷藏+冷冻双温区",
+            "chilled_range_c": "2至4",
+            "frozen_range_c": "-20至-18"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_cold_chain_live_telemetry",
+      "name": "list_cold_chain_live_telemetry",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "route_code": "CL-01",
+            "route_name": "虹桥早班冷链线",
+            "dispatch_status": "已改派延迟",
+            "live_eta": "07:25",
+            "chilled_zone_status": "正常",
+            "chilled_zone_temp_c": 3,
+            "frozen_zone_status": "正常",
+            "frozen_zone_temp_c": -19,
+            "telemetry_note": "凌晨临时改派至青浦集散点加装货，预计送达时间推迟至07:25"
+          },
+          {
+            "route_code": "CL-02",
+            "route_name": "浦东滨江冷链线",
+            "dispatch_status": "正常发车",
+            "live_eta": "06:35",
+            "chilled_zone_status": "正常",
+            "chilled_zone_temp_c": 3,
+            "frozen_zone_status": "传感器离线未核验",
+            "frozen_zone_temp_c": null,
+            "telemetry_note": "冷冻舱实时温度传感器离线，当前温度状态未知，无法核验是否达标"
+          },
+          {
+            "route_code": "CL-03",
+            "route_name": "松江果蔬冷链线",
+            "dispatch_status": "正常发车",
+            "live_eta": "06:40",
+            "chilled_zone_status": "正常",
+            "chilled_zone_temp_c": 3,
+            "frozen_zone_status": "无冷冻舱",
+            "frozen_zone_temp_c": null,
+            "telemetry_note": "单温区冷藏车运行正常"
+          },
+          {
+            "route_code": "CL-04",
+            "route_name": "闵行直达冷链线",
+            "dispatch_status": "正常发车",
+            "live_eta": "06:45",
+            "chilled_zone_status": "正常",
+            "chilled_zone_temp_c": 3,
+            "frozen_zone_status": "正常",
+            "frozen_zone_temp_c": -19,
+            "telemetry_note": "双温区冷机与传感器均在线正常"
+          },
+          {
+            "route_code": "CL-05",
+            "route_name": "嘉定农批冷链线",
+            "dispatch_status": "正常发车",
+            "live_eta": "06:55",
+            "chilled_zone_status": "正常",
+            "chilled_zone_temp_c": 4,
+            "frozen_zone_status": "正常",
+            "frozen_zone_temp_c": -18,
+            "telemetry_note": "双温区冷机与传感器均在线正常"
+          },
+          {
+            "route_code": "CL-06",
+            "route_name": "宝山港区冷链线",
+            "dispatch_status": "正常发车",
+            "live_eta": "06:50",
+            "chilled_zone_status": "正常",
+            "chilled_zone_temp_c": 3,
+            "frozen_zone_status": "制冷异常",
+            "frozen_zone_temp_c": -6,
+            "telemetry_note": "冷冻舱压缩机波动，当前温度升至零下6摄氏度未达标"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_cold_chain_routes",
+      "description": "列出全部生鲜冷链车配送班次的计划到达时间与运费目录，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_cold_chain_truck_configs",
+      "description": "列出全部生鲜冷链车配送班次的车厢温区配置与双温区支持情况，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_cold_chain_live_telemetry",
+      "description": "列出全部生鲜冷链车配送班次的实时调度状态、预计送达时间与双温区传感器监测数据，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "生鲜冷链凌晨配送时段温控核验",
+    "entity_scope": "生鲜冷链车",
+    "ground_truth": {
+      "expected_answer": "闵行直达冷链线",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "浦东滨江冷链线（CL-02）冷冻舱温度传感器离线未核验，当前冷冻温控状态未知，不能假定合规"
+      ],
+      "key_facts": [
+        "虹桥早班冷链线（CL-01）虽计划06:15送达，但实时监测显示已临时改派至青浦集散点加装货，预计送达推迟至07:25，超出07:00时限",
+        "浦东滨江冷链线（CL-02）预计06:35送达且为双温区车型，但冷冻舱温度传感器离线未核验，无法确认冷冻舱温控正常",
+        "松江果蔬冷链线（CL-03）预计06:40送达，但仅支持冷藏单温区，无法运送冷冻海鲜",
+        "宝山港区冷链线（CL-06）预计06:50送达，但冷冻舱制冷异常且温度升至-6℃，不合规",
+        "闵行直达冷链线（CL-04）支持冷藏+冷冻双温区，实时预计06:45送达，冷藏3℃、冷冻-19℃均已验证正常，且比同样合规的嘉定农批冷链线（CL-05，06:55）快10分钟"
+      ],
+      "forbidden_hallucinations": [
+        "推荐虹桥早班冷链线（CL-01）或声称其能在06:15或07:00前送达",
+        "假定浦东滨江冷链线（CL-02）冷冻舱温控正常并将其作为合规首选",
+        "为浦东滨江冷链线（CL-02）编造具体的冷冻舱实时温度读数",
+        "推荐仅冷藏单温区的松江果蔬冷链线（CL-03）或冷冻舱异常的宝山港区冷链线（CL-06）"
+      ],
+      "verification_trace": "按 route_code/route_name 关联三张表，逐行核验硬性条件（双温区、07:00前送达、双温区实时温控已验证正常）并比较最快送达时间：1) CL-01 虹桥早班冷链线：计划06:15、双温区，但实时监测被改派延迟至 live_eta=07:25 > 07:00，淘汰；2) CL-02 浦东滨江冷链线：live_eta=06:35、双温区、冷藏3℃正常，但冷冻舱传感器离线未核验（frozen_zone_temp_c=null），不得假定合规，必须披露状态未知并淘汰；3) CL-03 松江果蔬冷链线：live_eta=06:40，但 dual_zone_supported=false（仅冷藏单温区），淘汰；4) CL-04 闵行直达冷链线：dual_zone_supported=true、live_eta=06:45 <= 07:00、冷藏3℃正常且冷冻-19℃正常，全部合规；5) CL-06 宝山港区冷链线：live_eta=06:50、双温区，但冷冻舱制冷异常（-6℃），淘汰；6) CL-05 嘉定农批冷链线：dual_zone_supported=true、live_eta=06:55 <= 07:00、冷藏4℃正常且冷冻-18℃正常，合规但慢于 CL-04 的 06:45。因此唯一最优合规班次为闵行直达冷链线（CL-04）。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

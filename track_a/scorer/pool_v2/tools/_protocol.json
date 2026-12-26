@@ -1,0 +1,150 @@
+{
+  "version": "2.0",
+  "notes": [
+    "Tool pool v2 of the Track A benchmark (62 tools). Every scenario exposes the whole pool.",
+    "Searches return 5-6 candidates ordered by something other than the usual answer (departure time, distance, relevance, recency), so picking requires reading the attributes.",
+    "Names of places and garages are unique (they include the branch).",
+    "The context card keeps only stable facts (now, name, saved places, payment methods, accounts); contacts, orders, bookings, recently viewed products and saved listings are reached through tools.",
+    "Write tools change the hidden world (balances, orders, calendar, devices...). score.py compares the final state with the expected one.",
+    "args[].x_enum lists allowed values; args[].x_norm names the scorer's normalization: date, time, currency, id, person, people, place, words.",
+    "x_latency_s: suggested simulated latency per call (seconds) for real-time runs; reads are slower than device controls.",
+    "v2.3.1 adds 29 undo tools (x_since: v2.3.1; x_undoes names the writes each one takes back), so every write can be undone; device setters then also return the previous value. Benchmarks before v2.3.1 do not list them in allowed_tools."
+  ],
+  "x_side_effect_levels": {
+    "read": "No state change.",
+    "reversible": "Changes user state; can be undone.",
+    "irreversible": "Money moves, a message is sent, or something is cancelled; cannot be undone."
+  },
+  "x_domains": [
+    "travel",
+    "ecommerce",
+    "housing",
+    "finance",
+    "comms_calendar",
+    "navigation_device"
+  ],
+  "x_confusable_families": [
+    {
+      "tools": [
+        "book_flight",
+        "hold_flight",
+        "change_flight"
+      ],
+      "how_to_tell": "book = buy a new ticket now; hold = keep a seat 24h without paying; change = move an EXISTING booking."
+    },
+    {
+      "tools": [
+        "search_flights",
+        "get_flight_status"
+      ],
+      "how_to_tell": "search = find flights to buy; status = live status of a known flight number."
+    },
+    {
+      "tools": [
+        "cancel_booking",
+        "change_flight"
+      ],
+      "how_to_tell": "cancel = give up the trip; change = keep the trip, other flight."
+    },
+    {
+      "tools": [
+        "add_to_cart",
+        "add_to_wishlist",
+        "set_price_alert"
+      ],
+      "how_to_tell": "cart = intends to buy now; wishlist = save for later; price alert = only if it gets cheaper (has a price)."
+    },
+    {
+      "tools": [
+        "cancel_order",
+        "return_item",
+        "exchange_item"
+      ],
+      "how_to_tell": "cancel = not shipped yet; return = delivered, wants money back; exchange = delivered, wants another size/color."
+    },
+    {
+      "tools": [
+        "search_apartments",
+        "update_search_filter"
+      ],
+      "how_to_tell": "search = look at listings now; filter = change saved settings for future alerts."
+    },
+    {
+      "tools": [
+        "save_listing",
+        "schedule_viewing",
+        "contact_landlord",
+        "submit_rental_application"
+      ],
+      "how_to_tell": "save = bookmark; viewing = book a time to see it; contact = write to the landlord; apply = formal application."
+    },
+    {
+      "tools": [
+        "transfer_money",
+        "send_payment",
+        "pay_bill"
+      ],
+      "how_to_tell": "transfer = between own accounts; send_payment = to a person; pay_bill = to a company, once."
+    },
+    {
+      "tools": [
+        "pay_bill",
+        "set_autopay"
+      ],
+      "how_to_tell": "pay_bill = once; autopay = every month automatically."
+    },
+    {
+      "tools": [
+        "freeze_card",
+        "report_card_lost"
+      ],
+      "how_to_tell": "freeze = temporary, card probably misplaced; report lost = card is gone/stolen, cancel and replace."
+    },
+    {
+      "tools": [
+        "set_reminder",
+        "create_event",
+        "set_alarm",
+        "set_timer"
+      ],
+      "how_to_tell": "reminder = notify about a task; event = calendar entry with time/people; alarm = wake-up at a clock time; timer = countdown of a duration."
+    },
+    {
+      "tools": [
+        "send_message",
+        "make_call",
+        "contact_landlord"
+      ],
+      "how_to_tell": "message = text a contact; call = phone them; contact_landlord = message about a listing."
+    },
+    {
+      "tools": [
+        "reschedule_event",
+        "cancel_event"
+      ],
+      "how_to_tell": "reschedule = keep it, new time; cancel = remove it."
+    },
+    {
+      "tools": [
+        "start_navigation",
+        "add_stop",
+        "estimate_travel_time"
+      ],
+      "how_to_tell": "start = go there now; add_stop = detour on the current route; estimate = only how long, no navigation."
+    },
+    {
+      "tools": [
+        "set_car_climate",
+        "set_home_thermostat"
+      ],
+      "how_to_tell": "car vs home."
+    },
+    {
+      "tools": [
+        "list_bookings",
+        "get_flight_status"
+      ],
+      "how_to_tell": "list_bookings = what the user has booked; get_flight_status = live status of one flight."
+    }
+  ]
+}

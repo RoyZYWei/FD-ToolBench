@@ -1,0 +1,318 @@
+{
+  "_note": "Pool v1 aliases for enum-like arguments. Keys are argument names ('a|b' = several); canonical values and forms are written after normalization (lowercase, '_' -> ' '). '_strip_suffix' is applied first.",
+  "seat_preference": {
+    "_strip_suffix": [
+      " seat"
+    ]
+  },
+  "cabin": {
+    "_strip_suffix": [
+      " class"
+    ],
+    "premium economy": [
+      "premium"
+    ],
+    "economy": [
+      "coach",
+      "main cabin"
+    ]
+  },
+  "delivery_speed": {
+    "_strip_suffix": [
+      " shipping",
+      " delivery"
+    ],
+    "next day": [
+      "overnight",
+      "tomorrow",
+      "next-day"
+    ],
+    "express": [
+      "two day",
+      "two-day",
+      "2-day",
+      "expedited"
+    ]
+  },
+  "refund_type": {
+    "travel credit": [
+      "credit",
+      "airline credit",
+      "flight credit",
+      "travel credits"
+    ],
+    "original payment": [
+      "refund",
+      "original payment method",
+      "card",
+      "back to my card"
+    ]
+  },
+  "refund_method": {
+    "store credit": [
+      "credit"
+    ],
+    "original payment": [
+      "refund",
+      "original payment method",
+      "card"
+    ]
+  },
+  "account|from_account|to_account|source_account": {
+    "_strip_suffix": [
+      " account"
+    ],
+    "credit card": [
+      "card",
+      "credit"
+    ]
+  },
+  "repeat": {
+    "daily": [
+      "every day",
+      "everyday"
+    ],
+    "weekdays": [
+      "every weekday",
+      "weekday",
+      "monday to friday"
+    ],
+    "weekends": [
+      "every weekend",
+      "weekend"
+    ],
+    "once": [
+      "one time",
+      "just once",
+      "none"
+    ]
+  },
+  "mode": {
+    "driving": [
+      "drive",
+      "car",
+      "by car"
+    ],
+    "transit": [
+      "public transit",
+      "public transport",
+      "bus",
+      "train",
+      "subway"
+    ],
+    "walking": [
+      "walk",
+      "on foot"
+    ],
+    "cycling": [
+      "bike",
+      "biking",
+      "bicycle",
+      "by bike"
+    ]
+  },
+  "avoid": {
+    "tolls": [
+      "toll roads",
+      "toll"
+    ],
+    "highways": [
+      "highway",
+      "freeways",
+      "freeway"
+    ]
+  },
+  "zone": {
+    "_strip_suffix": [
+      " side",
+      " seat"
+    ],
+    "driver": [
+      "driver's",
+      "drivers"
+    ],
+    "all": [
+      "everyone",
+      "whole car",
+      "both"
+    ]
+  },
+  "viewing_type": {
+    "video": [
+      "video tour",
+      "virtual",
+      "virtual tour"
+    ],
+    "in person": [
+      "in-person",
+      "in person tour"
+    ]
+  },
+  "amount_option": {
+    "statement balance": [
+      "full balance",
+      "full statement balance",
+      "full amount",
+      "statement"
+    ],
+    "minimum due": [
+      "minimum",
+      "minimum payment",
+      "the minimum"
+    ],
+    "fixed amount": [
+      "fixed"
+    ]
+  },
+  "target": {
+    "front door": [
+      "door",
+      "front door lock"
+    ],
+    "garage": [
+      "garage door",
+      "garage lock"
+    ],
+    "car": [
+      "the car"
+    ]
+  },
+  "source": {
+    "apple music": [
+      "apple"
+    ],
+    "podcasts": [
+      "podcast"
+    ]
+  },
+  "device": {
+    "living room speaker": [
+      "living room",
+      "speaker"
+    ],
+    "car": [
+      "car speakers",
+      "the car"
+    ]
+  },
+  "doc_type": {
+    "drivers license": [
+      "driver's license",
+      "driver license",
+      "driving license",
+      "driver's licence"
+    ],
+    "known traveler number": [
+      "ktn",
+      "known traveller number",
+      "tsa precheck number",
+      "precheck number"
+    ]
+  },
+  "filter_name": {
+    "max rent": [
+      "maximum rent",
+      "budget",
+      "rent limit",
+      "max price"
+    ],
+    "min bedrooms": [
+      "bedrooms",
+      "minimum bedrooms",
+      "number of bedrooms"
+    ],
+    "pets allowed": [
+      "pets",
+      "pet friendly",
+      "pet-friendly"
+    ]
+  },
+  "room_type": {
+    "_strip_suffix": [
+      " room"
+    ],
+    "double queen": [
+      "two queens",
+      "two queen beds",
+      "double"
+    ],
+    "king": [
+      "king bed",
+      "one king"
+    ]
+  },
+  "number_type": {
+    "_strip_suffix": [
+      " number",
+      " phone"
+    ],
+    "mobile": [
+      "cell",
+      "cell phone"
+    ],
+    "work": [
+      "office"
+    ]
+  },
+  "channel": {
+    "sms": [
+      "text",
+      "text message",
+      "imessage"
+    ],
+    "email": [
+      "e-mail",
+      "mail"
+    ]
+  },
+  "power": {
+    "on": [
+      "turn on",
+      "switch on"
+    ],
+    "off": [
+      "turn off",
+      "switch off"
+    ]
+  },
+  "sort_by": {
+    "price low to high": [
+      "cheapest",
+      "price",
+      "lowest price",
+      "cheapest first"
+    ],
+    "rating": [
+      "best rated",
+      "highest rated",
+      "top rated"
+    ]
+  },
+  "urgency": {
+    "emergency": [
+      "asap emergency"
+    ],
+    "urgent": [
+      "high",
+      "asap"
+    ]
+  },
+  "size|new_size": {
+    "small": [
+      "s",
+      "sm"
+    ],
+    "medium": [
+      "m",
+      "med"
+    ],
+    "large": [
+      "l"
+    ],
+    "extra large": [
+      "xl",
+      "x large",
+      "x-large"
+    ]
+  }
+}

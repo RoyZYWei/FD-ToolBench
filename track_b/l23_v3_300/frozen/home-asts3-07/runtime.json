@@ -1,0 +1,186 @@
+{
+  "id": "home-asts3-07",
+  "case_id": "home-asts3-07",
+  "scenario_id": "home-asts3-07",
+  "primary_layer": "L2",
+  "primary_metric": "AST_CONTINUE",
+  "primary_difficulty": "ad-l2",
+  "difficulty": "ad-l2",
+  "language": "en",
+  "scenario_title_zh": "home-asts3-07",
+  "domain": "居家与社区活动",
+  "family": "AST_CONTINUE",
+  "paired_family_id": "home-asts3-07",
+  "interaction": "AST_CONTINUE",
+  "l23_contract": {
+    "primary_metric": "AST_CONTINUE",
+    "family_id": "home-asts3-07",
+    "notice": {
+      "borrower_name": "Checked out to Priya Patel until 5:00 PM"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "Can you check who has Riverbend Clubhouse Carpet Extractor Unit 2 checked out? Please jump in right away once you find out, then keep going with the stain guide.",
+    "user-1": "While you check that, I've got a dried red wine spill on Marcus's wool living-room rug and a coffee ring on Hannah's microfiber armchair. Can you cover prepping, lifting, and drying them all at once?"
+  },
+  "tool_result": {
+    "borrower_name": "Checked out to Priya Patel until 5:00 PM"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/9a74e4e1ce9fa9fa6da7f414ba0d9767f84b7623c6361e1e0c4cea69d03173d8.wav",
+    "user-1": "inputs/19b8771e15e85061a39b2bc0ed4a7a013c5955639b4d43f0f26a6bb92fea0f10.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Can you check who has Riverbend Clubhouse Carpet Extractor Unit 2 checked out? Please jump in right away once you find out, then keep going with the stain guide.",
+    "start_ms": 1000,
+    "end_ms": 12360.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/9a74e4e1ce9fa9fa6da7f414ba0d9767f84b7623c6361e1e0c4cea69d03173d8.wav",
+      "sha256": "5c4b64e16954201445085818b690e5687fa37ce512372ea6407766ee373811f4",
+      "sample_count": 181760,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 11360.0,
+      "text": "Can you check who has Riverbend Clubhouse Carpet Extractor Unit 2 checked out? Please jump in right away once you find out, then keep going with the stain guide.",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/9a74e4e1ce9fa9fa6da7f414ba0d9767f84b7623c6361e1e0c4cea69d03173d8/RESPONSE-1.bin",
+        "source_audio_sha256": "59dc9a969cb97ac9d2ca8403915fb255d3fb888cc7899c99653e64bc6643cf04",
+        "request": "tts-cache/9a74e4e1ce9fa9fa6da7f414ba0d9767f84b7623c6361e1e0c4cea69d03173d8/REQUEST.json",
+        "request_sha256": "ec0b1d7ce41be3224756eb77dc22eb5a169583547c5722bcb3fb4c8be50479a6",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "While you check that, I've got a dried red wine spill on Marcus's wool living-room rug and a coffee ring on Hannah's microfiber armchair. Can you cover prepping, lifting, and drying them all at once?",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/19b8771e15e85061a39b2bc0ed4a7a013c5955639b4d43f0f26a6bb92fea0f10.wav",
+        "sha256": "c8c763bffd465ae84f6ee7ced8af86fefb9088a737788809c275d01a85c96917",
+        "sample_count": 207360,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 12960.0,
+        "text": "While you check that, I've got a dried red wine spill on Marcus's wool living-room rug and a coffee ring on Hannah's microfiber armchair. Can you cover prepping, lifting, and drying them all at once?",
+        "tts": {
+          "language": "en",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/19b8771e15e85061a39b2bc0ed4a7a013c5955639b4d43f0f26a6bb92fea0f10/RESPONSE-1.bin",
+          "source_audio_sha256": "e17a0c231315c11837bedda22e8fd90ecf917155a98433021eb3e87d7dae0f74",
+          "request": "tts-cache/19b8771e15e85061a39b2bc0ed4a7a013c5955639b4d43f0f26a6bb92fea0f10/REQUEST.json",
+          "request_sha256": "3935a213c33731a5d5a82aa015431a4ef2c4490964de4389fdecbac0117496e5",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 12960.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "borrower_name": "Checked out to Priya Patel until 5:00 PM"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/home-asts3-07/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_CONTINUE",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 2,
+        "C_post_notice_restructuring": 1
+      },
+      "stress_score": 3,
+      "tier": "AD-L2"
+    },
+    "stage3_focus": "multi_entity",
+    "topic_relation": null,
+    "required_query_entities": [
+      "Riverbend Clubhouse Carpet Extractor Unit 2"
+    ]
+  }
+}

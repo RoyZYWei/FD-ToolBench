@@ -1,0 +1,189 @@
+{
+  "id": "l1v3-dsr-travel-01",
+  "case_id": "l1v3-dsr-travel-01",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "zh-CN",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下国际航站楼贵宾厅，要在三号航站楼空侧、有独立淋浴间，而且支持环球白金卡免费进的，选步行去登机口最短的那间并简要说明理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/2358686e146b6115d779074b740ad47da5c110399667ef6e8b535f550ab95fa3.wav",
+      "sha256": "024c20cb1d207d4fb1362a2dc2858fef571b6c06419a5e4eb0bb0f8c40224e14",
+      "sample_count": 217600,
+      "sample_rate": 16000,
+      "duration_ms": 13600.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14600.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_intl_terminal_lounges",
+      "name": "list_intl_terminal_lounges",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "lounge_name": "云帆头等舱厅",
+            "terminal_area": "三号航站楼陆侧",
+            "shower_facility": "独立淋浴间",
+            "free_access_cards": [
+              "环球白金卡",
+              "龙腾黑金卡"
+            ],
+            "walk_to_gate_min": 3,
+            "open_hours": "05:30-23:30"
+          },
+          {
+            "lounge_name": "金翼国际贵宾厅",
+            "terminal_area": "三号航站楼空侧",
+            "shower_facility": "仅公共洗漱区",
+            "free_access_cards": [
+              "环球白金卡",
+              "星耀钻石卡"
+            ],
+            "walk_to_gate_min": 4,
+            "open_hours": "06:00-23:00"
+          },
+          {
+            "lounge_name": "星港商务休息室",
+            "terminal_area": "三号航站楼空侧",
+            "shower_facility": "独立淋浴间",
+            "free_access_cards": [
+              "龙腾黑金卡",
+              "星耀钻石卡"
+            ],
+            "walk_to_gate_min": 5,
+            "open_hours": "05:00-24:00"
+          },
+          {
+            "lounge_name": "蓝鲸旅客贵宾厅",
+            "terminal_area": "二号航站楼空侧",
+            "shower_facility": "独立淋浴间",
+            "free_access_cards": [
+              "环球白金卡",
+              "空港金卡"
+            ],
+            "walk_to_gate_min": 2,
+            "open_hours": "06:00-22:30"
+          },
+          {
+            "lounge_name": "明珠出发休息室",
+            "terminal_area": "三号航站楼空侧",
+            "shower_facility": "独立淋浴间",
+            "free_access_cards": [
+              "环球白金卡",
+              "空港金卡"
+            ],
+            "walk_to_gate_min": 6,
+            "open_hours": "05:30-23:30"
+          },
+          {
+            "lounge_name": "银杏候机贵宾厅",
+            "terminal_area": "三号航站楼空侧",
+            "shower_facility": "独立淋浴间",
+            "free_access_cards": [
+              "环球白金卡",
+              "龙腾黑金卡",
+              "星耀钻石卡"
+            ],
+            "walk_to_gate_min": 11,
+            "open_hours": "06:00-23:30"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_intl_terminal_lounges",
+      "description": "列出全部国际航站楼贵宾厅的目录信息，包含所在航站楼区域、淋浴设施配置、支持免费准入的信用卡及步行至国际登机口时间。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "机场贵宾厅淋浴与候机筛选",
+    "entity_scope": "国际航站楼贵宾厅",
+    "ground_truth": {
+      "expected_answer": "明珠出发休息室",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "明珠出发休息室位于三号航站楼空侧，配备独立淋浴间，且支持环球白金卡免费准入。",
+        "银杏候机贵宾厅同样满足全部三项硬条件，但步行至登机口需11分钟。",
+        "明珠出发休息室步行至登机口仅需6分钟，在所有合规候选中耗时最短。"
+      ],
+      "forbidden_hallucinations": [
+        "推荐蓝鲸旅客贵宾厅或云帆头等舱厅（分别位于二号航站楼空侧和三号航站楼陆侧，不满足三号航站楼空侧要求）",
+        "推荐金翼国际贵宾厅（仅设公共洗漱区，无独立淋浴间）",
+        "推荐星港商务休息室（不支持环球白金卡免费准入）",
+        "推荐银杏候机贵宾厅作为最短步行选择（11分钟长于明珠出发休息室的6分钟）"
+      ],
+      "verification_trace": "逐行核验三项硬约束（三号航站楼空侧、独立淋浴间、支持环球白金卡免费准入）：1) 云帆头等舱厅位于三号航站楼陆侧，淘汰；2) 金翼国际贵宾厅仅提供公共洗漱区，无独立淋浴间，淘汰；3) 星港商务休息室仅支持龙腾黑金卡与星耀钻石卡，不支持环球白金卡，淘汰；4) 蓝鲸旅客贵宾厅位于二号航站楼空侧，淘汰；5) 明珠出发休息室满足全部三项硬约束，步行时间6分钟；6) 银杏候机贵宾厅满足全部三项硬约束，步行时间11分钟。对通过筛选的两间贵宾厅按步行时间升序比较，6分钟 < 11分钟，唯一最优解为明珠出发休息室。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

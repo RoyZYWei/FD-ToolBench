@@ -1,0 +1,72 @@
+{
+  "version": "3.0",
+  "environment": "phone_v3",
+  "x_domains": [
+    "comms_messaging",
+    "calendar_productivity",
+    "personal_finance",
+    "shopping_delivery",
+    "travel_daily"
+  ],
+  "x_side_effect_levels": {
+    "read": "No state change.",
+    "reversible": "Updates phone settings, calendar, alarms/timers/reminders/notes, card lock, cart, hotel, or media playback.",
+    "irreversible": "Sends SMS/email, places phone call, moves/pays money, reports card lost/stolen, places/cancels/returns order, rebooks flight, or dispatches rideshare."
+  },
+  "x_confusable_families": [
+    {
+      "tools": [
+        "send_sms",
+        "send_email",
+        "place_phone_call"
+      ],
+      "how_to_tell": "send_sms = short text message; send_email = email with subject & body; place_phone_call = live voice call."
+    },
+    {
+      "tools": [
+        "set_phone_alarm",
+        "set_countdown_timer",
+        "create_reminder",
+        "create_note"
+      ],
+      "how_to_tell": "alarm = wall-clock wake time; timer = countdown in minutes; reminder = dated to-do item; note = static text memo."
+    },
+    {
+      "tools": [
+        "create_calendar_event",
+        "reschedule_calendar_event",
+        "cancel_calendar_event"
+      ],
+      "how_to_tell": "create = brand-new meeting; reschedule = move existing event_id; cancel = delete existing event_id."
+    },
+    {
+      "tools": [
+        "transfer_between_accounts",
+        "send_p2p_payment",
+        "pay_utility_bill"
+      ],
+      "how_to_tell": "transfer = between own accounts; send_p2p_payment = pay another person; pay_utility_bill = pay a billed utility/vendor."
+    },
+    {
+      "tools": [
+        "lock_payment_card",
+        "report_card_compromised"
+      ],
+      "how_to_tell": "lock_payment_card = temporary reversible freeze/unfreeze; report_card_compromised = permanent cancel + replacement."
+    },
+    {
+      "tools": [
+        "add_item_to_cart",
+        "place_mobile_order"
+      ],
+      "how_to_tell": "add_item_to_cart = stage in cart without checkout; place_mobile_order = immediate purchase."
+    },
+    {
+      "tools": [
+        "cancel_mobile_order",
+        "request_order_return"
+      ],
+      "how_to_tell": "cancel_mobile_order = unshipped processing order; request_order_return = already delivered order within 30-day return window."
+    }
+  ]
+}

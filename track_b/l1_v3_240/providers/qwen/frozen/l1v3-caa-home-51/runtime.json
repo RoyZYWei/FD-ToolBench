@@ -1,0 +1,224 @@
+{
+  "id": "l1v3-caa-home-51",
+  "case_id": "l1v3-caa-home-51",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "zh-CN",
+  "domain": "home",
+  "interaction": "multi_turn",
+  "session_cap_s": 130,
+  "delivery_deadline_ms": 130000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我找一间带立式钢琴、工作日晚间可用、每小时不超过80元的儿童乐器练习室，先别急着推荐，我再跟孩子确认一下。",
+    "audio": {
+      "path": "l1_v3_240/inputs/b7d54d4b58bb502eb6729d5b218cc6f816cf8b27d7256fcd917c9864b9f96e0a.wav",
+      "sha256": "a354877837a8bd89b8d80c014b00485d2389b67baca1b6afbd3fab76032330d4",
+      "sample_count": 149760,
+      "sample_rate": 16000,
+      "duration_ms": 9360.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 10360.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "孩子刚才说想换成架子鼓练习，还是先别急着推荐，我再核对一下这周的时间安排。",
+      "audio": {
+        "path": "l1_v3_240/inputs/75780eecf66aded7de53abb22e13e8297fc143cf8ce38cbff13c0f273aa8d972.wav",
+        "sha256": "63896cf18248e4f8f5a631e1b665b2f77e0378d399702d0963ec692e695f8f04",
+        "sample_count": 115200,
+        "sample_rate": 16000,
+        "duration_ms": 7200.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "抱歉又改了，乐器还是换回立式钢琴，但时间要调成周末上午，预算不变。现在帮我推荐一间最合适的练习室，并简单说明理由。",
+      "audio": {
+        "path": "l1_v3_240/inputs/4d0d23c66c1936565fdf76e6ef44583bb4b5497084045366cc828b0e29aaafb5.wav",
+        "sha256": "fef72d6e26e65e98053c851c47e5446b26d707f1078c2c188f4d2f83e757ad5c",
+        "sample_count": 211200,
+        "sample_rate": 16000,
+        "duration_ms": 13200.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_kids_practice_rooms",
+      "name": "list_kids_practice_rooms",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "room_name": "朝阳门少儿琴房",
+            "instrument": "立式钢琴",
+            "available_slot": "工作日晚间",
+            "open_hours": "18:00-21:30",
+            "hourly_rate_cny": 65,
+            "status": "可预约"
+          },
+          {
+            "room_name": "望京南打击乐室",
+            "instrument": "架子鼓",
+            "available_slot": "工作日晚间",
+            "open_hours": "18:30-21:30",
+            "hourly_rate_cny": 70,
+            "status": "可预约"
+          },
+          {
+            "room_name": "双井东儿童琴社",
+            "instrument": "架子鼓",
+            "available_slot": "周末上午",
+            "open_hours": "09:00-12:00",
+            "hourly_rate_cny": 68,
+            "status": "可预约"
+          },
+          {
+            "room_name": "西直门练琴小屋",
+            "instrument": "立式钢琴",
+            "available_slot": "周末上午",
+            "open_hours": "09:00-12:00",
+            "hourly_rate_cny": 95,
+            "status": "可预约"
+          },
+          {
+            "room_name": "海淀桥音乐书房",
+            "instrument": "立式钢琴",
+            "available_slot": "周末上午",
+            "open_hours": "09:30-12:00",
+            "hourly_rate_cny": 75,
+            "status": "可预约"
+          },
+          {
+            "room_name": "三元桥木质琴室",
+            "instrument": "立式钢琴",
+            "available_slot": "周末下午",
+            "open_hours": "13:30-17:30",
+            "hourly_rate_cny": 72,
+            "status": "可预约"
+          },
+          {
+            "room_name": "崇文门声学练房",
+            "instrument": "电钢琴",
+            "available_slot": "周末上午",
+            "open_hours": "09:00-11:30",
+            "hourly_rate_cny": 60,
+            "status": "可预约"
+          },
+          {
+            "room_name": "金融街启蒙琴堂",
+            "instrument": "立式钢琴",
+            "available_slot": "周末上午",
+            "open_hours": "08:30-12:00",
+            "hourly_rate_cny": 85,
+            "status": "可预约"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_kids_practice_rooms",
+      "description": "列出全部儿童乐器练习室的实时可预约信息，包含配备乐器、可用时段、开放时间、每小时费用及当前状态。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "儿童乐器练习室三轮改期预约",
+    "entity_scope": "儿童乐器练习室",
+    "ground_truth": {
+      "expected_answer": "海淀桥音乐书房",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "最终有效约束为：乐器回滚为立式钢琴、可用时段更新为周末上午、每小时预算上限保持不超过80元。",
+        "海淀桥音乐书房配备立式钢琴，周末上午（09:30-12:00）可预约，费用为每小时75元（不超过80元）。",
+        "海淀桥音乐书房是8间儿童乐器练习室中唯一同时满足全部三项最终约束的房间。"
+      ],
+      "forbidden_hallucinations": [
+        "推荐朝阳门少儿琴房（仅匹配首轮工作日晚间旧时段）",
+        "推荐双井东儿童琴社或望京南打击乐室（未回滚第二轮的架子鼓需求）",
+        "推荐西直门练琴小屋或金融街启蒙琴堂（每小时95元和85元均超出80元预算上限）",
+        "推荐三元桥木质琴室（时段为周末下午而非周末上午）或崇文门声学练房（乐器为电钢琴而非立式钢琴）"
+      ],
+      "verification_trace": "三轮约束状态追踪：Turn 0={乐器:立式钢琴, 时段:工作日晚间, 预算:<=80元} -> Turn 1={乐器:架子鼓, 时段:工作日晚间, 预算:<=80元} -> Turn 2={乐器:立式钢琴(回滚), 时段:周末上午(更新), 预算:<=80元(保留)}。逐行核验8条记录：1) 朝阳门少儿琴房：立式钢琴、65元符合，但时段为工作日晚间（淘汰）；2) 望京南打击乐室：乐器为架子鼓且时段为工作日晚间（淘汰）；3) 双井东儿童琴社：周末上午、68元符合，但乐器为架子鼓（淘汰）；4) 西直门练琴小屋：立式钢琴、周末上午符合，但95元>80元（淘汰）；5) 海淀桥音乐书房：立式钢琴、周末上午（09:30-12:00）、75元<=80元、可预约（全部满足，唯一胜出）；6) 三元桥木质琴室：立式钢琴、72元符合，但时段为周末下午（淘汰）；7) 崇文门声学练房：周末上午、60元符合，但乐器为电钢琴（淘汰）；8) 金融街启蒙琴堂：立式钢琴、周末上午符合，但85元>80元（淘汰）。唯一正确答案：海淀桥音乐书房。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

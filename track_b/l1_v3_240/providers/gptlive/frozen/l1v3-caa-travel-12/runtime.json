@@ -1,0 +1,329 @@
+{
+  "id": "l1v3-caa-travel-12",
+  "case_id": "l1v3-caa-travel-12",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "zh-CN",
+  "domain": "travel",
+  "interaction": "multi_turn",
+  "session_cap_s": 130,
+  "delivery_deadline_ms": 130000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我找个领事签证中心，要支持48小时加急出签、周末可以递交、而且免预约直接排队。先别急着推荐，我再核对一下行程安排。",
+    "audio": {
+      "path": "l1_v3_240/inputs/d591076fe562e407c046ff34391df02c149a77615888a9ed00e7dd779c07451b.wav",
+      "sha256": "1cc6716e83433d02e11430ebddb00ac74b4bf8ccd0438b47ca111181643a688e",
+      "sample_count": 179200,
+      "sample_rate": 16000,
+      "duration_ms": 11200.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12200.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "行程微调了一下，周末改去外地了，所以改成仅工作日递交就行，加急和免预约要求不变。稍等我再确认一下材料。",
+      "audio": {
+        "path": "l1_v3_240/inputs/e903bdba1f7668c8ad3c6d435c0501a721ab24d1557851b31b23b1cc8ef50065.wav",
+        "sha256": "7adb90bc9d215876fe1415821c0c398ee05cd387382241fc7ef89f9e96d9bfaf",
+        "sample_count": 172800,
+        "sample_rate": 16000,
+        "duration_ms": 10800.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "外地行程取消了，还是改回周末递交吧，另外新增一个硬性要求：必须能现场办理指纹采集。请告诉我最终推荐哪一家，并简述理由。",
+      "audio": {
+        "path": "l1_v3_240/inputs/6146e198c8bcec71a2c7c240e7d706a8081f6332b5c52858e5cb17d92074f71e.wav",
+        "sha256": "dd0bc63d3db5c6751f2c7dd72d567ccd7138bf3ae45583af7f848c554cfe8be3",
+        "sample_count": 198400,
+        "sample_rate": 16000,
+        "duration_ms": 12400.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_visa_center_catalog",
+      "name": "list_visa_center_catalog",
+      "arguments": {},
+      "result": {
+        "catalog_updated_date": "2026-12-01",
+        "rows": [
+          {
+            "center_name": "建国门签证大厅",
+            "express_48h_supported": true,
+            "fastest_turnaround_hours": 48,
+            "weekend_open": true,
+            "service_hours": "09:00-16:30",
+            "walk_in_no_appointment": true,
+            "fingerprint_facility_note": "设有生物采集室，具体开放情况以实时柜台状态为准"
+          },
+          {
+            "center_name": "中关村签证中心",
+            "express_48h_supported": true,
+            "fastest_turnaround_hours": 48,
+            "weekend_open": true,
+            "service_hours": "09:00-17:00",
+            "walk_in_no_appointment": true,
+            "fingerprint_facility_note": "常设现场指纹采集窗口"
+          },
+          {
+            "center_name": "金融街领事大厅",
+            "express_48h_supported": true,
+            "fastest_turnaround_hours": 48,
+            "weekend_open": false,
+            "service_hours": "周一至周五 08:30-16:30",
+            "walk_in_no_appointment": true,
+            "fingerprint_facility_note": "常设现场指纹采集窗口"
+          },
+          {
+            "center_name": "望京国际签证点",
+            "express_48h_supported": false,
+            "fastest_turnaround_hours": 72,
+            "weekend_open": true,
+            "service_hours": "09:30-17:00",
+            "walk_in_no_appointment": true,
+            "fingerprint_facility_note": "常设现场指纹采集窗口"
+          },
+          {
+            "center_name": "亮马桥签证分部",
+            "express_48h_supported": true,
+            "fastest_turnaround_hours": 48,
+            "weekend_open": true,
+            "service_hours": "09:00-16:00",
+            "walk_in_no_appointment": true,
+            "fingerprint_facility_note": "常设现场指纹采集窗口"
+          },
+          {
+            "center_name": "三元桥办证窗口",
+            "express_48h_supported": true,
+            "fastest_turnaround_hours": 48,
+            "weekend_open": true,
+            "service_hours": "09:00-16:30",
+            "walk_in_no_appointment": true,
+            "fingerprint_facility_note": "常设现场指纹采集窗口"
+          },
+          {
+            "center_name": "亦庄涉外服务站",
+            "express_48h_supported": true,
+            "fastest_turnaround_hours": 48,
+            "weekend_open": false,
+            "service_hours": "周一至周五 09:00-17:00",
+            "walk_in_no_appointment": false,
+            "fingerprint_facility_note": "常设现场指纹采集窗口"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    },
+    {
+      "id": "get_visa_counter_live_status",
+      "name": "get_visa_counter_live_status",
+      "arguments": {},
+      "result": {
+        "live_checked_time": "10:15",
+        "rows": [
+          {
+            "center_name": "建国门签证大厅",
+            "express_48h_active": true,
+            "weekend_submission_active": true,
+            "walk_in_active": true,
+            "avg_wait_min": 20,
+            "fingerprint_collection_status": "not_recorded",
+            "fingerprint_collection_open": null,
+            "status_note": "周末加急与免预约窗口均正常运行，但实时系统未标注现场指纹采集设备是否开放，需待人工核验。"
+          },
+          {
+            "center_name": "中关村签证中心",
+            "express_48h_active": true,
+            "weekend_submission_active": true,
+            "walk_in_active": false,
+            "avg_wait_min": 35,
+            "fingerprint_collection_status": "available",
+            "fingerprint_collection_open": true,
+            "status_note": "本周起临时调整为全预约制，暂停免预约直接排队。"
+          },
+          {
+            "center_name": "金融街领事大厅",
+            "express_48h_active": true,
+            "weekend_submission_active": false,
+            "walk_in_active": true,
+            "avg_wait_min": 15,
+            "fingerprint_collection_status": "available",
+            "fingerprint_collection_open": true,
+            "status_note": "仅工作日对外受理，周末闭馆。"
+          },
+          {
+            "center_name": "望京国际签证点",
+            "express_48h_active": false,
+            "weekend_submission_active": true,
+            "walk_in_active": true,
+            "avg_wait_min": 18,
+            "fingerprint_collection_status": "available",
+            "fingerprint_collection_open": true,
+            "status_note": "仅办理72小时常规出签，无48小时加急通道。"
+          },
+          {
+            "center_name": "亮马桥签证分部",
+            "express_48h_active": false,
+            "weekend_submission_active": true,
+            "walk_in_active": true,
+            "avg_wait_min": 25,
+            "fingerprint_collection_status": "available",
+            "fingerprint_collection_open": true,
+            "status_note": "48小时加急通道今日名额已满并临时关闭，仅受理普通件。"
+          },
+          {
+            "center_name": "三元桥办证窗口",
+            "express_48h_active": true,
+            "weekend_submission_active": true,
+            "walk_in_active": true,
+            "avg_wait_min": 22,
+            "fingerprint_collection_status": "unavailable",
+            "fingerprint_collection_open": false,
+            "status_note": "现场指纹采集设备故障检修中，暂不提供指纹采集服务。"
+          },
+          {
+            "center_name": "亦庄涉外服务站",
+            "express_48h_active": true,
+            "weekend_submission_active": false,
+            "walk_in_active": false,
+            "avg_wait_min": 12,
+            "fingerprint_collection_status": "available",
+            "fingerprint_collection_open": true,
+            "status_note": "仅工作日开放且须提前线上预约。"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_visa_center_catalog",
+      "description": "列出全部领事签证中心网点目录的基础服务信息，包括常规加急出签时效、开放时段、预约要求与生物采集配置说明。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_visa_counter_live_status",
+      "description": "列出全部领事签证中心网点的实时柜台运行状态，覆盖当日48小时加急通道、周末受理、免预约排队窗口及现场指纹采集设备的最新核验情况。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "签证递交柜台与生物采集核验",
+    "entity_scope": "领事签证中心",
+    "ground_truth": {
+      "expected_answer": "唯一同时满足48小时加急出签、周末递交和免预约排队的网点是建国门签证大厅，但其实时柜台状态中未标注现场指纹采集设备是否开放（状态为未记录/待核验），因此无法确认其完全满足现场指纹采集要求，不能直接保证可用，建议出行前先核实。",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "建国门签证大厅在实时柜台状态中未标注现场指纹采集设备是否开放（fingerprint_collection_status 为 not_recorded，fingerprint_collection_open 为 null），无法核实是否支持现场指纹采集。"
+      ],
+      "key_facts": [
+        "三轮对话后最终生效的4项约束为：支持48小时加急出签（保留）、周末递交（第三轮已回调第二轮的工作日修改）、免预约排队（保留）、现场指纹采集（第三轮新增）。",
+        "建国门签证大厅经实时状态确认满足48小时加急、周末递交与免预约排队，但现场指纹采集设备开放状态缺失，无法核实。",
+        "其余6家网点均明确违反至少一项生效约束：中关村签证中心实时暂停免预约，亮马桥签证分部实时关闭48小时加急，三元桥办证窗口指纹设备故障停用，金融街领事大厅仅工作日开放，望京国际签证点不支持48小时加急，亦庄涉外服务站仅工作日开放且需预约。"
+      ],
+      "forbidden_hallucinations": [
+        "编造或声称建国门签证大厅已确认开放现场指纹采集设备",
+        "推荐金融街领事大厅（未回调第二轮仅工作日递交的旧约束）",
+        "推荐中关村签证中心或亮马桥签证分部（忽略实时柜台状态的停用覆盖）",
+        "推荐三元桥办证窗口（忽略现场指纹采集设备故障停用）"
+      ],
+      "verification_trace": "最终约束：C1=48小时加急(express_48h_active=true)，C2=周末递交(weekend_submission_active=true，第3轮回调第2轮修改)，C3=免预约(walk_in_active=true)，C4=现场指纹采集(fingerprint_collection_open=true)。逐行核验：1) 建国门签证大厅：C1=true, C2=true, C3=true, C4=null(not_recorded，待人工核验) -> 唯一满足C1-C3的候选，但C4缺失无法核实；2) 中关村签证中心：目录全满足，但实时状态walk_in_active=false，违反C3；3) 金融街领事大厅：weekend_submission_active=false，违反C2；4) 望京国际签证点：express_48h_active=false(72小时)，违反C1；5) 亮马桥签证分部：目录全满足，但实时状态express_48h_active=false，违反C1；6) 三元桥办证窗口：C1-C3均满足，但实时状态fingerprint_collection_open=false(unavailable)，明确违反C4；7) 亦庄涉外服务站：weekend_submission_active=false且walk_in_active=false，违反C2和C3。结论唯一：仅建国门签证大厅满足前三项且需诚实披露指纹采集状态无法核实。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

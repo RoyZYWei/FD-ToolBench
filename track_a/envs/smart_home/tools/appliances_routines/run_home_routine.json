@@ -1,0 +1,27 @@
+{
+  "name": "run_home_routine",
+  "domain": "appliances_routines",
+  "description": "Immediately trigger a saved whole-home scene/routine (movie_night, goodnight, leave_home, morning_wake).",
+  "args": [
+    {
+      "name": "routine_name",
+      "type": "str",
+      "required": true,
+      "doc": "Routine name",
+      "x_enum": [
+        "movie_night",
+        "goodnight",
+        "leave_home",
+        "morning_wake"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "routine_executed": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.8,
+  "x_complexity": "standard"
+}

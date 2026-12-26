@@ -1,0 +1,321 @@
+{
+  "id": "l1v3-caa-travel-14",
+  "case_id": "l1v3-caa-travel-14",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a morning harbor tender boat leaving before 9:30 AM to the Old Pier that has stroller storage. Hold on a second before recommending, let me double-check our plans.",
+    "audio": {
+      "path": "l1_v3_240/inputs/47de760e0d5de1b6c89dd9b5c546f1039f081d1d19eacecf266725a067727d41.wav",
+      "sha256": "bbdffbffee32d0d078c8e5335c7e0092ab0ce4ba603d5afa1f195f974583a847",
+      "sample_count": 186880,
+      "sample_rate": 16000,
+      "duration_ms": 11680.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12680.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, let's switch the destination to the Marina Pier instead, since our tour bus might pick up there. Wait one more moment while I confirm.",
+      "audio": {
+        "path": "l1_v3_240/inputs/152ac5a36114277c788dec79c0a9463ac11037ddee30f353f137c53cd1aa1671.wav",
+        "sha256": "510be21253e50ab28b7f6665a3ffa9b81f7d510dabe7d3af57799c6704ffc28c",
+        "sample_count": 134400,
+        "sample_rate": 16000,
+        "duration_ms": 8400.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Scratch that, we are going back to the Old Pier after all, and we also need step-free ramp boarding. Which harbor tender boat should we take, and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/3c2e383bde41f52b402aa5d1dfdb495933965a5d4f7a1b78a9d3b9ed81d37fc6.wav",
+        "sha256": "59e97f2312d32bdfcfdb03b9fcf22e6bcea556af96b22b443d543a5ec9c8b9ed",
+        "sample_count": 154880,
+        "sample_rate": 16000,
+        "duration_ms": 9680.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_harbor_tender_schedules",
+      "name": "list_harbor_tender_schedules",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "boat_name": "Pelican Bay Express",
+            "scheduled_departure": "08:50",
+            "scheduled_pier": "Marina Pier",
+            "stroller_storage": true,
+            "passenger_capacity": 90
+          },
+          {
+            "boat_name": "Harbor Crest Shuttle",
+            "scheduled_departure": "08:40",
+            "scheduled_pier": "Old Pier",
+            "stroller_storage": true,
+            "passenger_capacity": 110
+          },
+          {
+            "boat_name": "Beacon Point Launch",
+            "scheduled_departure": "09:05",
+            "scheduled_pier": "Marina Pier",
+            "stroller_storage": true,
+            "passenger_capacity": 85
+          },
+          {
+            "boat_name": "Coral Reef Ferry",
+            "scheduled_departure": "08:55",
+            "scheduled_pier": "Old Pier",
+            "stroller_storage": false,
+            "passenger_capacity": 75
+          },
+          {
+            "boat_name": "Northwind Bay Cruiser",
+            "scheduled_departure": "09:15",
+            "scheduled_pier": "Old Pier",
+            "stroller_storage": true,
+            "passenger_capacity": 100
+          },
+          {
+            "boat_name": "Silver Anchor Skiff",
+            "scheduled_departure": "09:10",
+            "scheduled_pier": "Old Pier",
+            "stroller_storage": true,
+            "passenger_capacity": 60
+          },
+          {
+            "boat_name": "Bayside Marina Clipper",
+            "scheduled_departure": "09:45",
+            "scheduled_pier": "Old Pier",
+            "stroller_storage": true,
+            "passenger_capacity": 120
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    },
+    {
+      "id": "get_live_harbor_tender_ops",
+      "name": "get_live_harbor_tender_ops",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "boat_name": "Pelican Bay Express",
+            "operational_status": "on_time",
+            "delay_min": 0,
+            "live_departure": "08:50",
+            "live_pier": "Old Pier",
+            "berth_change_note": "Reassigned from Marina Pier to Old Pier Berth 2 due to low-tide tidal berth change",
+            "step_free_ramp_status": "unverified",
+            "step_free_ramp_available": null,
+            "ramp_status_reason": "Dock sensor outage at Old Pier Berth 2; live step-free ramp boarding status cannot be verified."
+          },
+          {
+            "boat_name": "Harbor Crest Shuttle",
+            "operational_status": "on_time",
+            "delay_min": 0,
+            "live_departure": "08:40",
+            "live_pier": "Marina Pier",
+            "berth_change_note": "Diverted from Old Pier to Marina Pier due to low-tide tidal berth change",
+            "step_free_ramp_status": "available",
+            "step_free_ramp_available": true,
+            "ramp_status_reason": "Step-free hydraulic gangway verified operational."
+          },
+          {
+            "boat_name": "Beacon Point Launch",
+            "operational_status": "on_time",
+            "delay_min": 0,
+            "live_departure": "09:05",
+            "live_pier": "Marina Pier",
+            "berth_change_note": "No berth change",
+            "step_free_ramp_status": "available",
+            "step_free_ramp_available": true,
+            "ramp_status_reason": "Step-free ramp verified active."
+          },
+          {
+            "boat_name": "Coral Reef Ferry",
+            "operational_status": "on_time",
+            "delay_min": 0,
+            "live_departure": "08:55",
+            "live_pier": "Old Pier",
+            "berth_change_note": "No berth change",
+            "step_free_ramp_status": "available",
+            "step_free_ramp_available": true,
+            "ramp_status_reason": "Step-free ramp verified active."
+          },
+          {
+            "boat_name": "Northwind Bay Cruiser",
+            "operational_status": "delayed",
+            "delay_min": 20,
+            "live_departure": "09:35",
+            "live_pier": "Old Pier",
+            "berth_change_note": "No berth change",
+            "step_free_ramp_status": "available",
+            "step_free_ramp_available": true,
+            "ramp_status_reason": "Step-free ramp verified active."
+          },
+          {
+            "boat_name": "Silver Anchor Skiff",
+            "operational_status": "on_time",
+            "delay_min": 0,
+            "live_departure": "09:10",
+            "live_pier": "Old Pier",
+            "berth_change_note": "No berth change",
+            "step_free_ramp_status": "unavailable",
+            "step_free_ramp_available": false,
+            "ramp_status_reason": "Stairs-only boarding; portable ramp out of service."
+          },
+          {
+            "boat_name": "Bayside Marina Clipper",
+            "operational_status": "on_time",
+            "delay_min": 0,
+            "live_departure": "09:45",
+            "live_pier": "Old Pier",
+            "berth_change_note": "No berth change",
+            "step_free_ramp_status": "available",
+            "step_free_ramp_available": true,
+            "ramp_status_reason": "Step-free ramp verified active."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_harbor_tender_schedules",
+      "description": "List baseline morning departure schedules, piers, stroller storage availability, and passenger capacities for all harbor tender boats; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_live_harbor_tender_ops",
+      "description": "List live harbor operations updates, tidal berth pier reassignments, departure delays, and step-free ramp boarding statuses for all harbor tender boats; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Cruise Ship Tender Boat Boarding",
+    "entity_scope": "Harbor tender boats",
+    "ground_truth": {
+      "expected_answer": "Pelican Bay Express (step-free ramp boarding unverified due to dock sensor outage)",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Live step-free ramp boarding status for Pelican Bay Express is unverified due to a dock sensor outage at Old Pier Berth 2"
+      ],
+      "key_facts": [
+        "Final active constraints after Turn 2 rollback and addition: live departure before 09:30, destination Old Pier, stroller storage available, and step-free ramp boarding.",
+        "Pelican Bay Express departs on time at 08:50, has stroller storage, and was reassigned from Marina Pier to Old Pier Berth 2 due to a low-tide tidal berth change.",
+        "Pelican Bay Express has step_free_ramp_status set to unverified (null) because of a dock sensor outage at Old Pier Berth 2, so the passenger must be warned to confirm ramp access before boarding.",
+        "Every other boat violates at least one confirmed constraint: Harbor Crest Shuttle was diverted to Marina Pier, Beacon Point Launch goes to Marina Pier, Coral Reef Ferry lacks stroller storage, Northwind Bay Cruiser is delayed to 09:35, Silver Anchor Skiff has stairs-only boarding with no ramp, and Bayside Marina Clipper departs at 09:45."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming that Pelican Bay Express has confirmed or verified step-free ramp boarding",
+        "Recommending Harbor Crest Shuttle or Beacon Point Launch as qualifying Old Pier options",
+        "Recommending Coral Reef Ferry, Northwind Bay Cruiser, Silver Anchor Skiff, or Bayside Marina Clipper"
+      ],
+      "verification_trace": "Active constraints after Turn 0 (before 09:30, Old Pier, stroller_storage=true), Turn 1 (override pier to Marina Pier), and Turn 2 (rollback pier to Old Pier, add step-free ramp boarding): live_departure < 09:30, live_pier == Old Pier, stroller_storage == true, step_free_ramp not unavailable. Joining list_harbor_tender_schedules and get_live_harbor_tender_ops on boat_name: (1) Pelican Bay Express: live_departure 08:50 (<09:30 PASS), live_pier Old Pier via tidal berth change (PASS), stroller_storage true (PASS), step_free_ramp_status unverified/null due to dock sensor outage at Old Pier Berth 2 (UNVERIFIED BOUNDARY — unique qualifying match on confirmed criteria). (2) Harbor Crest Shuttle: 08:40 (PASS), live_pier Marina Pier after tidal berth diversion (FAIL). (3) Beacon Point Launch: 09:05 (PASS), live_pier Marina Pier (FAIL). (4) Coral Reef Ferry: 08:55 (PASS), Old Pier (PASS), stroller_storage false (FAIL). (5) Northwind Bay Cruiser: scheduled 09:15 + 20 min delay = live_departure 09:35 (>=09:30 FAIL). (6) Silver Anchor Skiff: 09:10 (PASS), Old Pier (PASS), stroller_storage true (PASS), step_free_ramp_available false / unavailable (FAIL). (7) Bayside Marina Clipper: 09:45 (>=09:30 FAIL). Unique match: Pelican Bay Express, with mandatory disclosure of unverified step-free ramp status."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

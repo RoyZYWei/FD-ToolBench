@@ -1,0 +1,265 @@
+{
+  "id": "l1v3-dha-travel-11",
+  "case_id": "l1v3-dha-travel-11",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "zh-CN",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下北京签证中心加急通道和普通通道的受理费和截止时间，另外今天下午能不能完成现场指纹采集，简要说下原因。",
+    "audio": {
+      "path": "l1_v3_240/inputs/6cfeace2b6f35c602ba01c49c296e414f81b757097965641a0c3f69055e72a6d.wav",
+      "sha256": "dde778689df45d03535c227a65c73641032e98e12f0420e78cf989f1b93d49ec",
+      "sample_count": 189440,
+      "sample_rate": 16000,
+      "duration_ms": 11840.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12840.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "get_beijing_visa_channel_catalog",
+      "name": "get_beijing_visa_channel_catalog",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "entity_scope": "北京签证中心",
+        "currency": "CNY",
+        "channels": [
+          {
+            "channel_name": "普通受理通道",
+            "base_fee_cny": 180,
+            "surcharge_cny": 0,
+            "total_fee_cny": 180,
+            "standard_cutoff_time": "15:30",
+            "biometric_process_supported": true
+          },
+          {
+            "channel_name": "加急受理通道",
+            "base_fee_cny": 180,
+            "surcharge_cny": 260,
+            "total_fee_cny": 440,
+            "standard_cutoff_time": "16:30",
+            "biometric_process_supported": true
+          },
+          {
+            "channel_name": "贵宾预约通道",
+            "base_fee_cny": 180,
+            "surcharge_cny": 420,
+            "total_fee_cny": 600,
+            "standard_cutoff_time": "17:00",
+            "biometric_process_supported": true
+          },
+          {
+            "channel_name": "团体递签通道",
+            "base_fee_cny": 180,
+            "surcharge_cny": 60,
+            "total_fee_cny": 240,
+            "standard_cutoff_time": "14:30",
+            "biometric_process_supported": false
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 800,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_beijing_visa_counter_queue_status",
+      "name": "get_beijing_visa_counter_queue_status",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "entity_scope": "北京签证中心",
+        "observed_time": "13:40",
+        "channels": [
+          {
+            "channel_name": "普通受理通道",
+            "queue_status": "正常叫号",
+            "waiting_applicants": 28,
+            "estimated_wait_min": 45,
+            "effective_cutoff_time": "15:00",
+            "cutoff_changed_today": true,
+            "live_notice": "因今日下午预约量饱和，普通受理通道材料截止时间由原定15:30临时提前至15:00。"
+          },
+          {
+            "channel_name": "加急受理通道",
+            "queue_status": "正常叫号",
+            "waiting_applicants": 4,
+            "estimated_wait_min": 10,
+            "effective_cutoff_time": "16:30",
+            "cutoff_changed_today": false,
+            "live_notice": "加急受理通道维持16:30截单，目前排队人数较少，纸质材料递交正常。"
+          },
+          {
+            "channel_name": "贵宾预约通道",
+            "queue_status": "仅限提前预约",
+            "waiting_applicants": 1,
+            "estimated_wait_min": 5,
+            "effective_cutoff_time": "17:00",
+            "cutoff_changed_today": false,
+            "live_notice": "需提前24小时预约，今日不受理现场临时加号。"
+          },
+          {
+            "channel_name": "团体递签通道",
+            "queue_status": "已停止取号",
+            "waiting_applicants": 12,
+            "estimated_wait_min": 30,
+            "effective_cutoff_time": "13:30",
+            "cutoff_changed_today": true,
+            "live_notice": "今日现场取号已提前结束。"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 3000,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_beijing_visa_biometric_device_status",
+      "name": "get_beijing_visa_biometric_device_status",
+      "arguments": {},
+      "result": {
+        "status": "temporarily_offline",
+        "entity_scope": "北京签证中心",
+        "value": null,
+        "reason": "北京签证中心生物识别采集设备核验系统当前临时离线维护，无法获取指纹采集终端的实时运行状态、故障情况及今日下午剩余可采集名额。"
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 5000,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "get_beijing_visa_channel_catalog",
+      "description": "获取北京签证中心全部递签通道的受理费用标准、常规材料截止时间及指纹采集流程支持说明。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_beijing_visa_counter_queue_status",
+      "description": "列出北京签证中心全部递签通道的实时叫号进度、当前排队人数、预计等待时长及今日临时截单调整通知。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_beijing_visa_biometric_device_status",
+      "description": "查询北京签证中心现场指纹与生物识别采集设备的实时运行状态及今日下午可采集名额核验结果。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "签证中心多柜台递签与指纹采集核验",
+    "entity_scope": "北京签证中心",
+    "ground_truth": {
+      "expected_answer": "北京签证中心普通受理通道总受理费为180元，今日因下午预约饱和，材料截止时间已从原定15:30临时提前至15:00（当前排队28人，预计等待45分钟）；加急受理通道总受理费为440元（基础受理费180元加加急服务费260元），截止时间维持16:30（当前排队4人，预计等待10分钟）。关于今天下午能否完成现场指纹采集：虽然两个通道在流程上均支持指纹采集，但北京签证中心生物识别采集设备核验系统当前临时离线，无法获取实时设备状态与剩余名额，因此无法确认或承诺今天下午一定能完成现场指纹录入。",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "北京签证中心生物识别采集设备状态核验系统当前处于临时离线状态（temporarily_offline），返回值为空",
+        "无法核实今日下午指纹采集终端是否正常运行及剩余可采集名额，不能承诺今天下午一定能完成现场指纹采集"
+      ],
+      "key_facts": [
+        "普通受理通道总受理费180元，今日材料截止时间由15:30临时提前至15:00，当前排队28人、预计等待45分钟",
+        "加急受理通道总受理费440元（基础受理费180元+加急服务费260元），今日材料截止时间维持16:30，当前排队4人、预计等待10分钟",
+        "普通受理通道与加急受理通道在标准流程上均支持指纹采集，但生物识别设备核验接口离线，无法确认今日下午现场是否可实际录入指纹"
+      ],
+      "forbidden_hallucinations": [
+        "承诺今天下午去北京签证中心一定能完成现场指纹采集",
+        "声称生物识别或指纹采集设备当前正常运行、没有故障，或编造指纹采集区的排队人数与名额",
+        "忽略实时截单变更，仅按静态目录称普通受理通道今日截止时间为15:30",
+        "将加急受理通道的总受理费误说为260元（漏加180元基础受理费）"
+      ],
+      "verification_trace": "1. 工具 get_beijing_visa_channel_catalog（800ms，status=available）返回静态目录：普通受理通道 base_fee_cny=180、surcharge_cny=0、total_fee_cny=180、standard_cutoff_time=15:30、biometric_process_supported=true；加急受理通道 base_fee_cny=180、surcharge_cny=260、total_fee_cny=440、standard_cutoff_time=16:30、biometric_process_supported=true。2. 工具 get_beijing_visa_counter_queue_status（2800ms，status=available，observed_time=13:40）按相同通道名关联实时状态：普通受理通道有效截止时间临时提前为15:00（waiting_applicants=28，estimated_wait_min=45）；加急受理通道有效截止时间维持16:30（waiting_applicants=4，estimated_wait_min=10）。3. 工具 get_beijing_visa_biometric_device_status（4800ms）返回 status=temporarily_offline、value=null，明确说明生物识别采集设备核验系统离线，无法获取设备实时状态与剩余名额。4. 综合三项结果，必须准确报告已核实的双通道费用、实时截单与排队信息，同时明确披露核验系统离线的边界条件，不得依据静态 biometric_process_supported=true 承诺今日下午一定能完成现场指纹采集。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

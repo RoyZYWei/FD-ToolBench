@@ -1,0 +1,32 @@
+{
+  "name": "get_traffic_eta",
+  "domain": "navigation_route",
+  "description": "Check traffic conditions and estimated arrival time to a destination without changing navigation.",
+  "args": [
+    {
+      "name": "destination",
+      "type": "str",
+      "required": true,
+      "doc": "Destination address or saved place",
+      "x_norm": "place"
+    },
+    {
+      "name": "avoid_tolls",
+      "type": "bool",
+      "required": false,
+      "doc": "Whether to check toll-free route",
+      "default": false
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "destination": "str",
+    "eta_minutes": "int",
+    "delay_minutes": "int",
+    "route_summary": "str"
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.4,
+  "x_complexity": "standard"
+}

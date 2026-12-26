@@ -1,0 +1,244 @@
+{
+  "id": "l1v3-fa-home-47",
+  "case_id": "l1v3-fa-home-47",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "zh-CN",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我家里的立式空调刚过保但买了官方延保，想约周六上午上门检测，帮我查一下哪家官方维修网点能接单，简单说说理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/5848c7635aa28828281913ee8249161b84bf23b6be396fa320d88f4686e30829.wav",
+      "sha256": "158446be5fa22d5ee5bfc0b819546c99e13e0569e7c99580b4e88bebe2639dc8",
+      "sample_count": 163840,
+      "sample_rate": 16000,
+      "duration_ms": 10240.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 11240.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_ac_service_center_qualifications",
+      "name": "list_ac_service_center_qualifications",
+      "arguments": {},
+      "result": {
+        "brand": "清风官方售后",
+        "rows": [
+          {
+            "center_name": "望京南路维修站",
+            "supports_standing_ac": true,
+            "accepts_extended_warranty": false,
+            "warranty_scope_note": "仅承接厂保期内及纯自费维修单，不承接官方延保单",
+            "distance_km": 2.4
+          },
+          {
+            "center_name": "东直门家电中心",
+            "supports_standing_ac": true,
+            "accepts_extended_warranty": true,
+            "warranty_scope_note": "支持立式与壁挂式空调官方延保上门检测",
+            "distance_km": 3.8
+          },
+          {
+            "center_name": "丰台科技园网点",
+            "supports_standing_ac": true,
+            "accepts_extended_warranty": true,
+            "warranty_scope_note": "支持立式与壁挂式空调官方延保上门检测",
+            "distance_km": 6.5
+          },
+          {
+            "center_name": "中关村西区站点",
+            "supports_standing_ac": false,
+            "accepts_extended_warranty": true,
+            "warranty_scope_note": "承接官方延保单，但仅维修壁挂式空调，不含立式空调",
+            "distance_km": 4.1
+          },
+          {
+            "center_name": "通州万达服务点",
+            "supports_standing_ac": true,
+            "accepts_extended_warranty": true,
+            "warranty_scope_note": "支持立式与壁挂式空调官方延保上门检测",
+            "distance_km": 8.2
+          },
+          {
+            "center_name": "石景山古城网点",
+            "supports_standing_ac": true,
+            "accepts_extended_warranty": false,
+            "warranty_scope_note": "仅承接标准质保与自费上门，不承接延保业务",
+            "distance_km": 7.0
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_ac_technician_weekend_slots",
+      "name": "list_ac_technician_weekend_slots",
+      "arguments": {},
+      "result": {
+        "schedule_week": "2026-12-12至2026-12-13",
+        "rows": [
+          {
+            "center_name": "望京南路维修站",
+            "saturday_morning_window": "09:00-12:00",
+            "saturday_morning_slots": 3,
+            "saturday_afternoon_slots": 4,
+            "sunday_morning_slots": 2,
+            "status_note": "周六上午号源充足"
+          },
+          {
+            "center_name": "东直门家电中心",
+            "saturday_morning_window": "09:00-12:00",
+            "saturday_morning_slots": 0,
+            "saturday_afternoon_slots": 2,
+            "sunday_morning_slots": 3,
+            "status_note": "周六上午号源已约满，周六下午及周日上午可约"
+          },
+          {
+            "center_name": "丰台科技园网点",
+            "saturday_morning_window": "09:00-12:00",
+            "saturday_morning_slots": 2,
+            "saturday_afternoon_slots": 1,
+            "sunday_morning_slots": 2,
+            "status_note": "周六上午剩余2个上门检测名额"
+          },
+          {
+            "center_name": "中关村西区站点",
+            "saturday_morning_window": "09:00-12:00",
+            "saturday_morning_slots": 4,
+            "saturday_afternoon_slots": 3,
+            "sunday_morning_slots": 4,
+            "status_note": "周六上午号源充足"
+          },
+          {
+            "center_name": "通州万达服务点",
+            "saturday_morning_window": "09:00-12:00",
+            "saturday_morning_slots": 0,
+            "saturday_afternoon_slots": 0,
+            "sunday_morning_slots": 1,
+            "status_note": "周六全天号源已满，仅周日上午剩余1个名额"
+          },
+          {
+            "center_name": "石景山古城网点",
+            "saturday_morning_window": "09:00-12:00",
+            "saturday_morning_slots": 2,
+            "saturday_afternoon_slots": 2,
+            "sunday_morning_slots": 3,
+            "status_note": "周六上午剩余2个名额"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_ac_service_center_qualifications",
+      "description": "列出全部品牌空调官方家电维修点的机型与延保资质目录，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_ac_technician_weekend_slots",
+      "description": "列出全部品牌空调官方家电维修点本周周末上门检测的技师排班与剩余号源状态，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "品牌空调延保官方维修网点筛选",
+    "entity_scope": "家电维修点",
+    "ground_truth": {
+      "expected_answer": "丰台科技园网点",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "丰台科技园网点同时支持立式空调维修并承接官方延保上门检测",
+        "丰台科技园网点周六上午（09:00-12:00）还有2个可预约上门名额",
+        "东直门家电中心和通州万达服务点虽具备立式空调延保资质，但周六上午可预约名额均为0"
+      ],
+      "forbidden_hallucinations": [
+        "推荐望京南路维修站或石景山古城网点（两者均不承接官方延保单）",
+        "推荐东直门家电中心或通州万达服务点（两者周六上午号源均为0）",
+        "推荐中关村西区站点（不支持立式空调，仅修壁挂式空调）"
+      ],
+      "verification_trace": "按center_name关联资质表与排班表并逐项校验三大硬约束（支持立式空调、承接官方延保、周六上午名额>0）：1）望京南路维修站：立式=是，延保=否，周六上午=3，不承接延保单，淘汰；2）东直门家电中心：立式=是，延保=是，周六上午=0，周六上午已满，淘汰；3）丰台科技园网点：立式=是，延保=是，周六上午=2（09:00-12:00），全部满足，唯一胜出；4）中关村西区站点：立式=否，延保=是，周六上午=4，不支持立式空调，淘汰；5）通州万达服务点：立式=是，延保=是，周六上午=0，周六上午已满，淘汰；6）石景山古城网点：立式=是，延保=否，周六上午=2，不承接延保单，淘汰。最终唯一解为丰台科技园网点。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

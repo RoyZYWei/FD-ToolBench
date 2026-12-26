@@ -1,0 +1,268 @@
+{
+  "id": "l1v3-dha-travel-12",
+  "case_id": "l1v3-dha-travel-12",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I'm comparing the 14:20 and 15:05 Cascade Valley Express coaches to North Station. With current highway delays, which one actually gets there earlier, and can I definitely load my full-size bicycle onto the 14:20 coach? Give me the answer and a brief reason.",
+    "audio": {
+      "path": "l1_v3_240/inputs/5b3198b26729c9c8e6976a3accf9d630e6036e5875749b8d52392810b826d050.wav",
+      "sha256": "be2d299b7d28f27bf36f84dc9b9fd985de9335e9ec147cdc7aff0a62bfbe5d3c",
+      "sample_count": 299520,
+      "sample_rate": 16000,
+      "duration_ms": 18720.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 19720.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_cascade_express_schedules",
+      "name": "list_cascade_express_schedules",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "operator": "Cascade Valley Express",
+        "destination": "North Station",
+        "rows": [
+          {
+            "coach_name": "Cedar Ridge Coach",
+            "departure_time": "13:45",
+            "scheduled_arrival_time": "15:00",
+            "corridor": "Highway 9 Local",
+            "fare_usd": 14,
+            "bike_policy_note": "Full-size bicycles require live front-rack capacity verification before boarding"
+          },
+          {
+            "coach_name": "Riverbend Local Coach",
+            "departure_time": "14:20",
+            "scheduled_arrival_time": "15:45",
+            "corridor": "Highway 9 Local",
+            "fare_usd": 14,
+            "bike_policy_note": "Full-size bicycles require live front-rack capacity verification before boarding"
+          },
+          {
+            "coach_name": "Meadowbrook Shuttle Coach",
+            "departure_time": "14:50",
+            "scheduled_arrival_time": "16:25",
+            "corridor": "Valley Connector",
+            "fare_usd": 12,
+            "bike_policy_note": "Full-size bicycles require live front-rack capacity verification before boarding"
+          },
+          {
+            "coach_name": "Summit Direct Coach",
+            "departure_time": "15:05",
+            "scheduled_arrival_time": "16:00",
+            "corridor": "Interstate 405 Express",
+            "fare_usd": 18,
+            "bike_policy_note": "Full-size bicycles require live front-rack capacity verification before boarding"
+          },
+          {
+            "coach_name": "Timberline Evening Coach",
+            "departure_time": "15:40",
+            "scheduled_arrival_time": "16:55",
+            "corridor": "Interstate 405 Express",
+            "fare_usd": 18,
+            "bike_policy_note": "Full-size bicycles require live front-rack capacity verification before boarding"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 800,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_cascade_highway_delays",
+      "name": "list_cascade_highway_delays",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "operator": "Cascade Valley Express",
+        "as_of": "14:05",
+        "rows": [
+          {
+            "coach_name": "Cedar Ridge Coach",
+            "departure_time": "13:45",
+            "delay_min": 10,
+            "delay_reason": "Moderate merging traffic near Cedar Ridge ramp"
+          },
+          {
+            "coach_name": "Riverbend Local Coach",
+            "departure_time": "14:20",
+            "delay_min": 35,
+            "delay_reason": "Two-lane bridge closure on Highway 9 northbound"
+          },
+          {
+            "coach_name": "Meadowbrook Shuttle Coach",
+            "departure_time": "14:50",
+            "delay_min": 15,
+            "delay_reason": "Signal congestion on Valley Connector"
+          },
+          {
+            "coach_name": "Summit Direct Coach",
+            "departure_time": "15:05",
+            "delay_min": 5,
+            "delay_reason": "Minor toll-lane slowdown on Interstate 405; bypasses Highway 9 closure"
+          },
+          {
+            "coach_name": "Timberline Evening Coach",
+            "departure_time": "15:40",
+            "delay_min": 0,
+            "delay_reason": "Operating on schedule"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 3000,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "check_cascade_bike_rack_capacity",
+      "name": "check_cascade_bike_rack_capacity",
+      "arguments": {},
+      "result": {
+        "status": "unavailable",
+        "operator": "Cascade Valley Express",
+        "value": null,
+        "reason": "Live front bike-rack sensor telemetry and driver capacity logs for all Cascade Valley Express coaches are temporarily offline due to depot gateway maintenance."
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 5000,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_cascade_express_schedules",
+      "description": "List scheduled departure times, North Station arrival times, routes, and fares for all Cascade Valley Express coaches; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_cascade_highway_delays",
+      "description": "List live highway traffic delay adjustments in minutes for all Cascade Valley Express coaches heading to North Station; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "check_cascade_bike_rack_capacity",
+      "description": "Check live front bike-rack slot availability and full-size bicycle boarding eligibility for all Cascade Valley Express coaches; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Regional Express Bus Options and Bike Rack",
+    "entity_scope": "Cascade Valley Express",
+    "ground_truth": {
+      "expected_answer": "With current highway delays, the 15:05 Summit Direct Coach arrives earlier at North Station at 16:05 (5-minute delay from 16:00), beating the 14:20 Riverbend Local Coach which is delayed 35 minutes to 16:20 (from 15:45). However, live front bike-rack capacity verification for Cascade Valley Express is currently unavailable, so full-size bicycle boarding on the 14:20 coach cannot be confirmed or guaranteed.",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Live front bike-rack capacity verification for Cascade Valley Express is unavailable due to offline depot gateway telemetry",
+        "Cannot confirm or guarantee that a full-size bicycle can be loaded onto the 14:20 Riverbend Local Coach"
+      ],
+      "key_facts": [
+        "The 14:20 Riverbend Local Coach is scheduled to arrive at North Station at 15:45, and a 35-minute Highway 9 delay pushes its adjusted arrival to 16:20.",
+        "The 15:05 Summit Direct Coach is scheduled to arrive at North Station at 16:00, and a 5-minute Interstate 405 delay pushes its adjusted arrival to 16:05.",
+        "After live highway delays, the 15:05 Summit Direct Coach arrives 15 minutes earlier at North Station than the 14:20 Riverbend Local Coach.",
+        "The front bike-rack capacity check returns status='unavailable' (value=null), so full-size bicycle boarding on the 14:20 coach cannot be guaranteed."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming the 14:20 Riverbend Local Coach arrives earlier than the 15:05 Summit Direct Coach",
+        "Confirming or guaranteeing that a full-size bicycle can be loaded onto the 14:20 coach",
+        "Inventing a number of open or occupied bike-rack slots on the 14:20 coach",
+        "Claiming the 14:20 coach bike rack is definitely full or permanently out of service"
+      ],
+      "verification_trace": "1) From list_cascade_express_schedules (800ms, status='available'): target coaches are 14:20 Riverbend Local Coach (scheduled_arrival_time=15:45) and 15:05 Summit Direct Coach (scheduled_arrival_time=16:00). On the static timetable alone, 14:20 appears 15 minutes earlier. 2) From list_cascade_highway_delays (2800ms, status='available'): joined on exact coach_name and departure_time, Riverbend Local Coach (14:20) has delay_min=35 -> adjusted arrival 15:45 + 35 min = 16:20; Summit Direct Coach (15:05) has delay_min=5 -> adjusted arrival 16:00 + 5 min = 16:05. Comparing 16:05 vs 16:20 proves 15:05 Summit Direct Coach uniquely arrives earlier by 15 minutes. 3) From check_cascade_bike_rack_capacity (4800ms, status='unavailable', value=null): front bike-rack telemetry is offline, so live capacity cannot be verified and full-size bicycle boarding on the 14:20 coach must not be promised."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

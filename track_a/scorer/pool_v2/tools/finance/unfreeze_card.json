@@ -1,0 +1,26 @@
+{
+  "name": "unfreeze_card",
+  "domain": "finance",
+  "description": "Unfreeze a frozen card so it can be used again.",
+  "args": [
+    {
+      "name": "card",
+      "type": "str",
+      "required": true,
+      "doc": "Card, e.g. 'Visa ending 4417'",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "card": "str",
+    "frozen": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "freeze_card"
+  ],
+  "x_latency_s": 0.6
+}

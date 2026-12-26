@@ -1,0 +1,37 @@
+{
+  "name": "apply_account_credit",
+  "domain": "billing_claims",
+  "description": "Add store/bill credit to the customer's account balance for future bills or purchases (not a card refund).",
+  "args": [
+    {
+      "name": "customer_id",
+      "type": "str",
+      "required": true,
+      "doc": "Customer ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "amount",
+      "type": "float",
+      "required": true,
+      "doc": "Credit amount in USD",
+      "x_norm": "currency"
+    },
+    {
+      "name": "reason",
+      "type": "str",
+      "required": true,
+      "doc": "Reason for credit",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "credit_id": "str",
+    "new_credit_balance": "float"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.2,
+  "x_complexity": "complex"
+}

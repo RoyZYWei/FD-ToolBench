@@ -1,0 +1,289 @@
+{
+  "id": "l1v3-dsr-home-58",
+  "case_id": "l1v3-dsr-home-58",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 110,
+  "delivery_deadline_ms": 110000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need five weekday diabetic lunches for my dad with at most 600 mg sodium per meal, delivered strictly between 11:00 AM and 12:30 PM, and a weekly total at or under $62 including surcharges and delivery. Which service fits best, why, and are there any caveats?",
+    "audio": {
+      "path": "l1_v3_240/inputs/1be8cd2fba4c3c286984bdbbc8028137971b43b275b8ab5d39aea8bd30ed6b93.wav",
+      "sha256": "f2504ad7ea08c10dc2498db33403a32df630db72921fb3fe00a9b4415cb344af",
+      "sample_count": 348160,
+      "sample_rate": 16000,
+      "duration_ms": 21760.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 22760.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_senior_meal_delivery_plans",
+      "name": "list_senior_meal_delivery_plans",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "provider_name": "Maplecrest Hearty Meals",
+            "meal_price_usd": 9.2,
+            "weekly_diabetic_surcharge_usd": 9.5,
+            "weekly_delivery_fee_usd": 8.5,
+            "sodium_mg_per_meal": 520,
+            "diabetic_friendly": true,
+            "policy_note": "24-hour advance cancellation allowed without penalty."
+          },
+          {
+            "provider_name": "Sunridge Daily Table",
+            "meal_price_usd": 9.4,
+            "weekly_diabetic_surcharge_usd": 6.0,
+            "weekly_delivery_fee_usd": 6.0,
+            "sodium_mg_per_meal": 540,
+            "diabetic_friendly": true,
+            "policy_note": "24-hour advance cancellation required."
+          },
+          {
+            "provider_name": "Oakridge Care Kitchen",
+            "meal_price_usd": 9.6,
+            "weekly_diabetic_surcharge_usd": 5.5,
+            "weekly_delivery_fee_usd": 6.5,
+            "sodium_mg_per_meal": 625,
+            "diabetic_friendly": true,
+            "policy_note": "No cancellation fee with 24-hour notice."
+          },
+          {
+            "provider_name": "Harborview Silver Plates",
+            "meal_price_usd": 9.5,
+            "weekly_diabetic_surcharge_usd": 0.0,
+            "weekly_delivery_fee_usd": 6.0,
+            "sodium_mg_per_meal": 510,
+            "diabetic_friendly": false,
+            "policy_note": "Standard low-sodium menu only; no diabetic meal track available."
+          },
+          {
+            "provider_name": "Cedarbrook Senior Kitchen",
+            "meal_price_usd": 9.8,
+            "weekly_diabetic_surcharge_usd": 6.5,
+            "weekly_delivery_fee_usd": 5.5,
+            "sodium_mg_per_meal": 550,
+            "diabetic_friendly": true,
+            "policy_note": "Mandatory 48-hour advance cancellation required to avoid being billed for a scheduled lunch."
+          },
+          {
+            "provider_name": "Pinehurst Home Pantry",
+            "meal_price_usd": 9.7,
+            "weekly_diabetic_surcharge_usd": 7.0,
+            "weekly_delivery_fee_usd": 6.0,
+            "sodium_mg_per_meal": 560,
+            "diabetic_friendly": true,
+            "policy_note": "24-hour advance cancellation required."
+          },
+          {
+            "provider_name": "Meadowlark Porch Dining",
+            "meal_price_usd": 10.0,
+            "weekly_diabetic_surcharge_usd": 6.0,
+            "weekly_delivery_fee_usd": 7.0,
+            "sodium_mg_per_meal": 580,
+            "diabetic_friendly": true,
+            "policy_note": "Same-day cancellation accepted before 08:00."
+          },
+          {
+            "provider_name": "Riverbend Elder Fare",
+            "meal_price_usd": 9.3,
+            "weekly_diabetic_surcharge_usd": 5.0,
+            "weekly_delivery_fee_usd": 5.5,
+            "sodium_mg_per_meal": 530,
+            "diabetic_friendly": true,
+            "policy_note": "24-hour advance cancellation required."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_senior_meal_route_timings",
+      "name": "list_senior_meal_route_timings",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "provider_name": "Pinehurst Home Pantry",
+            "weekdays_served": 5,
+            "delivery_days": "Mon, Tue, Wed, Thu, Fri",
+            "arrival_start": "11:45",
+            "arrival_end": "12:45"
+          },
+          {
+            "provider_name": "Riverbend Elder Fare",
+            "weekdays_served": 3,
+            "delivery_days": "Mon, Wed, Fri",
+            "arrival_start": "11:30",
+            "arrival_end": "12:20"
+          },
+          {
+            "provider_name": "Cedarbrook Senior Kitchen",
+            "weekdays_served": 5,
+            "delivery_days": "Mon, Tue, Wed, Thu, Fri",
+            "arrival_start": "11:15",
+            "arrival_end": "12:15"
+          },
+          {
+            "provider_name": "Maplecrest Hearty Meals",
+            "weekdays_served": 5,
+            "delivery_days": "Mon, Tue, Wed, Thu, Fri",
+            "arrival_start": "11:10",
+            "arrival_end": "12:05"
+          },
+          {
+            "provider_name": "Sunridge Daily Table",
+            "weekdays_served": 5,
+            "delivery_days": "Mon, Tue, Wed, Thu, Fri",
+            "arrival_start": "10:45",
+            "arrival_end": "11:45"
+          },
+          {
+            "provider_name": "Meadowlark Porch Dining",
+            "weekdays_served": 5,
+            "delivery_days": "Mon, Tue, Wed, Thu, Fri",
+            "arrival_start": "11:20",
+            "arrival_end": "12:20"
+          },
+          {
+            "provider_name": "Oakridge Care Kitchen",
+            "weekdays_served": 5,
+            "delivery_days": "Mon, Tue, Wed, Thu, Fri",
+            "arrival_start": "11:05",
+            "arrival_end": "12:00"
+          },
+          {
+            "provider_name": "Harborview Silver Plates",
+            "weekdays_served": 5,
+            "delivery_days": "Mon, Tue, Wed, Thu, Fri",
+            "arrival_start": "11:25",
+            "arrival_end": "12:15"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_senior_meal_delivery_plans",
+      "description": "List all senior meal deliveries in the weekly plan catalog with per-meal pricing, weekly diabetic surcharges, weekly delivery fees, sodium levels, diabetic eligibility, and cancellation policies; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_senior_meal_route_timings",
+      "description": "List neighborhood route arrival windows and weekly delivery schedules for all senior meal deliveries; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Senior Low-Sodium Meal Delivery Coordination",
+    "entity_scope": "senior meal deliveries",
+    "ground_truth": {
+      "expected_answer": "Cedarbrook Senior Kitchen",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Mandatory 48-hour advance cancellation policy required to avoid being billed for a scheduled lunch"
+      ],
+      "key_facts": [
+        "Cedarbrook Senior Kitchen costs $61.00 per week: (5 x $9.80) + $6.50 diabetic surcharge + $5.50 delivery fee, within the $62.00 budget.",
+        "Cedarbrook Senior Kitchen is diabetic-friendly with 550 mg sodium per meal (under the 600 mg limit).",
+        "Cedarbrook Senior Kitchen delivers all 5 weekdays (Mon-Fri) between 11:15 and 12:15, strictly inside the 11:00 to 12:30 window.",
+        "Caveat: Cedarbrook Senior Kitchen requires mandatory 48-hour advance cancellation to avoid being billed for a scheduled lunch."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Maplecrest Hearty Meals ($64.00/week exceeds $62 after fees despite lowest $9.20 base meal price)",
+        "Recommending Meadowlark Porch Dining ($63.00/week exceeds $62 after fees)",
+        "Recommending Sunridge Daily Table (10:45-11:45 arrival starts before 11:00)",
+        "Recommending Pinehurst Home Pantry (11:45-12:45 arrival extends past 12:30)",
+        "Recommending Oakridge Care Kitchen (625 mg sodium exceeds 600 mg limit)",
+        "Recommending Harborview Silver Plates (not diabetic-friendly)",
+        "Recommending Riverbend Elder Fare (only delivers 3 weekdays Mon/Wed/Fri instead of 5)",
+        "Omitting Cedarbrook Senior Kitchen's mandatory 48-hour advance cancellation policy"
+      ],
+      "verification_trace": "Constraints: weekdays_served=5, diabetic_friendly=true, sodium_mg_per_meal<=600, arrival_start>=11:00 and arrival_end<=12:30, weekly_total=(5*meal_price_usd)+weekly_diabetic_surcharge_usd+weekly_delivery_fee_usd<=62.00. 1) Maplecrest Hearty Meals: 5*9.20+9.50+8.50=64.00 > 62 (FAIL budget). 2) Sunridge Daily Table: 5*9.40+6.00+6.00=59.00, 540mg, diabetic=true, 5 days, arrival 10:45-11:45 < 11:00 (FAIL window). 3) Oakridge Care Kitchen: 5*9.60+5.50+6.50=60.00, diabetic=true, 5 days, 11:05-12:00, sodium=625mg > 600 (FAIL sodium). 4) Harborview Silver Plates: 5*9.50+0.00+6.00=53.50, 510mg, 5 days, 11:25-12:15, diabetic=false (FAIL diabetic). 5) Cedarbrook Senior Kitchen: 5*9.80+6.50+5.50=61.00 <= 62, 550mg <= 600, diabetic=true, 5 days Mon-Fri, arrival 11:15-12:15 within 11:00-12:30 (PASS ALL; disclose 48-hour advance cancellation caveat). 6) Pinehurst Home Pantry: 5*9.70+7.00+6.00=61.50, 560mg, diabetic=true, 5 days, arrival 11:45-12:45 > 12:30 (FAIL window). 7) Meadowlark Porch Dining: 5*10.00+6.00+7.00=63.00 > 62 (FAIL budget). 8) Riverbend Elder Fare: 5*9.30+5.00+5.50=57.00, 530mg, diabetic=true, 11:30-12:20, weekdays_served=3 Mon/Wed/Fri (FAIL 5 weekdays). Unique winner: Cedarbrook Senior Kitchen."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

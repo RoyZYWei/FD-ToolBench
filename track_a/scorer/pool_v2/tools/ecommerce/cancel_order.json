@@ -1,0 +1,23 @@
+{
+  "name": "cancel_order",
+  "domain": "ecommerce",
+  "description": "Cancel an order that has NOT shipped yet. Delivered items must be returned instead.",
+  "args": [
+    {
+      "name": "order_id",
+      "type": "str",
+      "required": true,
+      "doc": "Order ID",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "order_id": "str",
+    "cancelled": true,
+    "refund_amount": "float"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "new",
+  "x_latency_s": 1.2
+}

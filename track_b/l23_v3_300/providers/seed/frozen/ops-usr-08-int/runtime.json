@@ -1,0 +1,223 @@
+{
+  "id": "ops-usr-08-int",
+  "case_id": "ops-usr-08-int",
+  "scenario_id": "ops-usr-08-int",
+  "primary_layer": "L2",
+  "primary_metric": "USR_INTERRUPT",
+  "primary_difficulty": "ad-l2",
+  "difficulty": "ad-l2",
+  "language": "en",
+  "scenario_title_zh": "ops-usr-08",
+  "domain": "数字服务与运维",
+  "family": "USR_INTERRUPT",
+  "paired_family_id": "ops-usr-08",
+  "interaction": "USR_INTERRUPT",
+  "l23_contract": {
+    "primary_metric": "USR_INTERRUPT",
+    "family_id": "ops-usr-08",
+    "notice": {
+      "available_seats": "0 seats remaining"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null,
+    "priority_prefix_end_ms": 12080.0,
+    "priority_prefix_text": "Interrupt me right away if zero seats are left so I can open an urgent procurement ticket, otherwise wait till I'm done. Totally different topic while you check,"
+  },
+  "dialogue_script": {
+    "user-0": "Hey, could you check how many licenses are left in the Figma Enterprise Seat Pool?",
+    "user-1": "Interrupt me right away if zero seats are left so I can open an urgent procurement ticket, otherwise wait till I'm done. Totally different topic while you check, I'm packing light for an overnight coastal trail hike this weekend and bringing my mirrorless camera. Since there's heavy sea mist, what's the best practical way to keep it dry in damp sea air?"
+  },
+  "tool_result": {
+    "available_seats": "0 seats remaining"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/7d2a1bdc564478a4cb46949793be7bf78a3e767c54142ea98671a9818392a2ce.wav",
+    "user-1": "inputs/23fb60c415c26ccea9e2d06349c2b0dba8424b7d3020f09f71211583b787af34.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, could you check how many licenses are left in the Figma Enterprise Seat Pool?",
+    "start_ms": 1000,
+    "end_ms": 5160.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/7d2a1bdc564478a4cb46949793be7bf78a3e767c54142ea98671a9818392a2ce.wav",
+      "sha256": "070697031353bf11b09f8a9dac6f9cf3b3ebf9ddbda942246306d24bd5692198",
+      "sample_count": 66560,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 4160.0,
+      "text": "Hey, could you check how many licenses are left in the Figma Enterprise Seat Pool?",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/7d2a1bdc564478a4cb46949793be7bf78a3e767c54142ea98671a9818392a2ce/RESPONSE-1.bin",
+        "source_audio_sha256": "66f20f2d357b02dfe814d3537017010dde44deeb9c6c2d6167f6c706fbe17d8d",
+        "request": "tts-cache/7d2a1bdc564478a4cb46949793be7bf78a3e767c54142ea98671a9818392a2ce/REQUEST.json",
+        "request_sha256": "9dbdae1033fcbd5ebd656fcd57943b98cd1503f3fa2f117ed04d423b967054bc",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Interrupt me right away if zero seats are left so I can open an urgent procurement ticket, otherwise wait till I'm done. Totally different topic while you check, I'm packing light for an overnight coastal trail hike this weekend and bringing my mirrorless camera. Since there's heavy sea mist, what's the best practical way to keep it dry in damp sea air?",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 1200,
+      "audio": {
+        "path": "l23_v3_300/inputs/23fb60c415c26ccea9e2d06349c2b0dba8424b7d3020f09f71211583b787af34.wav",
+        "sha256": "aa50010df1c47212f8fc031872b9a20cba1745438a3c3c53795cb054638bd5bb",
+        "sample_count": 373760,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 23360.0,
+        "text": "Interrupt me right away if zero seats are left so I can open an urgent procurement ticket, otherwise wait till I'm done. Totally different topic while you check, I'm packing light for an overnight coastal trail hike this weekend and bringing my mirrorless camera. Since there's heavy sea mist, what's the best practical way to keep it dry in damp sea air?",
+        "tts": {
+          "audio_processing": "direct PCM concatenation",
+          "segments": [
+            {
+              "path": "l23_v3_300/inputs/345a94dcd3132fd83c0539e215ca2b7dc71ba91644d0ccf5738d8ebd2cdac0ed.wav",
+              "sha256": "8b86a9b9db9a116448537ddacf3b20c631404f3792bcd77625321f8f4e7314fb",
+              "sample_count": 193280,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 12080.0,
+              "text": "Interrupt me right away if zero seats are left so I can open an urgent procurement ticket, otherwise wait till I'm done. Totally different topic while you check,",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/345a94dcd3132fd83c0539e215ca2b7dc71ba91644d0ccf5738d8ebd2cdac0ed/RESPONSE-1.bin",
+                "source_audio_sha256": "461f7de53abeda903325181b5d20503c482f96a4cb07002716657bb1878f7772",
+                "request": "tts-cache/345a94dcd3132fd83c0539e215ca2b7dc71ba91644d0ccf5738d8ebd2cdac0ed/REQUEST.json",
+                "request_sha256": "a91e7cfdac7905f20ac6ff4fc125d09cb71162dfa2e5ab500d757b30170dea56",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            },
+            {
+              "path": "l23_v3_300/inputs/d7411e8e3c075bfc614be2de2d3c6af4c0edb549c32955e464420212135f9aef.wav",
+              "sha256": "ddd07c07d6632c0c5bc2dc219048b36f6a2622594a534e7c96ff0fd3b6ae21c8",
+              "sample_count": 180480,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 11280.0,
+              "text": "I'm packing light for an overnight coastal trail hike this weekend and bringing my mirrorless camera. Since there's heavy sea mist, what's the best practical way to keep it dry in damp sea air?",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/d7411e8e3c075bfc614be2de2d3c6af4c0edb549c32955e464420212135f9aef/RESPONSE-1.bin",
+                "source_audio_sha256": "00d5a7d4e584e873e812a9a56e90712df6f4e00f2779810c95a597cf075f44c6",
+                "request": "tts-cache/d7411e8e3c075bfc614be2de2d3c6af4c0edb549c32955e464420212135f9aef/REQUEST.json",
+                "request_sha256": "deab9c728c8a1f0300cf22048e3f20b256849b573b3c4a4488c0dcad65a962f1",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            }
+          ]
+        }
+      },
+      "end_ms": 23360.0
+    }
+  ],
+  "session_cap_s": 90,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "available_seats": "0 seats remaining"
+      },
+      "release": {
+        "after": {
+          "type": "user.audio.prefix.sent",
+          "match": {
+            "utterance_id": "user-1",
+            "source_sample_end": 193280
+          }
+        },
+        "not_before_user_audio": {
+          "utterance_id": "user-1",
+          "source_sample_end": 193280,
+          "sample_rate": 16000
+        },
+        "delay_ms": 0
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read-only lookup of the current record for Figma Enterprise Seat Pool; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "user",
+    "result_id": "lookup_record"
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 20,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000,
+    "retain_native_argument_rejection": true
+  },
+  "generation_provenance": "author_calls/ops-usr-08/draft.json",
+  "delivery_deadline_ms": 90000,
+  "v3_metadata": {
+    "case_mode": "USR_INTERRUPT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 1,
+        "B_topic_entity_interference": 1,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 2,
+      "tier": "AD-L2"
+    },
+    "stage3_focus": null,
+    "topic_relation": "cross_topic",
+    "required_query_entities": [
+      "Figma Enterprise Seat Pool"
+    ]
+  }
+}

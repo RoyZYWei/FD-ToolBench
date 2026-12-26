@@ -1,0 +1,39 @@
+{
+  "name": "control_trunk",
+  "domain": "vehicle_control",
+  "description": "Open or close the rear trunk or front trunk (frunk). Only allowed when parked.",
+  "args": [
+    {
+      "name": "compartment",
+      "type": "str",
+      "required": true,
+      "doc": "Trunk compartment",
+      "x_enum": [
+        "rear_trunk",
+        "frunk"
+      ]
+    },
+    {
+      "name": "action",
+      "type": "str",
+      "required": true,
+      "doc": "Action",
+      "x_enum": [
+        "open",
+        "close"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "compartment": "str",
+    "action": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.7,
+  "x_preconditions": [
+    "vehicle_parked"
+  ],
+  "x_complexity": "standard"
+}

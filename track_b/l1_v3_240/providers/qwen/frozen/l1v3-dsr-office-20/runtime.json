@@ -1,0 +1,177 @@
+{
+  "id": "l1v3-dsr-office-20",
+  "case_id": "l1v3-dsr-office-20",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Can you check our standing desk booking list and pick an electric standing desk with dual USB-C monitors in a quiet zone? If more than one qualifies, choose the one with natural window light and give a brief reason.",
+    "audio": {
+      "path": "l1_v3_240/inputs/8f3eab03754cd2839ff23d3a85bea6286b11816089e471508ef0d7b260e131f5.wav",
+      "sha256": "05b187d586bc43d9e813f29b88e0f54ec6ca32c6216e44dd1ed2653c694b6cf2",
+      "sample_count": 216320,
+      "sample_rate": 16000,
+      "duration_ms": 13520.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14520.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_standing_desk_bookings",
+      "name": "list_standing_desk_bookings",
+      "arguments": {},
+      "result": {
+        "entity_scope": "standing desk booking",
+        "rows": [
+          {
+            "desk_name": "Alder Atrium Station",
+            "availability": "available",
+            "height_adjustment": "electric",
+            "monitor_setup": "dual USB-C",
+            "zone": "collaborative",
+            "natural_window_light": true,
+            "window_distance_ft": 4
+          },
+          {
+            "desk_name": "Birch Studio Pod",
+            "availability": "available",
+            "height_adjustment": "fixed",
+            "monitor_setup": "dual USB-C",
+            "zone": "quiet",
+            "natural_window_light": true,
+            "window_distance_ft": 5
+          },
+          {
+            "desk_name": "Maple Quiet Corner",
+            "availability": "available",
+            "height_adjustment": "electric",
+            "monitor_setup": "dual USB-C",
+            "zone": "quiet",
+            "natural_window_light": false,
+            "window_distance_ft": 28
+          },
+          {
+            "desk_name": "Spruce Lounge Bench",
+            "availability": "available",
+            "height_adjustment": "electric",
+            "monitor_setup": "dual HDMI",
+            "zone": "quiet",
+            "natural_window_light": true,
+            "window_distance_ft": 6
+          },
+          {
+            "desk_name": "Cedar Window Alcove",
+            "availability": "available",
+            "height_adjustment": "electric",
+            "monitor_setup": "dual USB-C",
+            "zone": "quiet",
+            "natural_window_light": true,
+            "window_distance_ft": 3
+          },
+          {
+            "desk_name": "Willow Courtyard Bay",
+            "availability": "available",
+            "height_adjustment": "manual crank",
+            "monitor_setup": "dual USB-C",
+            "zone": "quiet",
+            "natural_window_light": true,
+            "window_distance_ft": 4
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_standing_desk_bookings",
+      "description": "List all standing desk booking options with height adjustment type, monitor setup, zone designation, window light availability, and distance to window; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Ergonomic Standing Desk Allocation",
+    "entity_scope": "standing desk booking",
+    "ground_truth": {
+      "expected_answer": "Cedar Window Alcove",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Cedar Window Alcove has electric height adjustment, dual USB-C monitors, and is in a quiet zone.",
+        "Only Maple Quiet Corner and Cedar Window Alcove satisfy all three hard constraints.",
+        "Cedar Window Alcove breaks the tie over Maple Quiet Corner because it has natural window light (3 ft from the window) whereas Maple Quiet Corner has no natural window light (28 ft away)."
+      ],
+      "forbidden_hallucinations": [
+        "Alder Atrium Station is in a quiet zone",
+        "Birch Studio Pod has electric height adjustment",
+        "Spruce Lounge Bench has dual USB-C monitors",
+        "Willow Courtyard Bay has electric height adjustment",
+        "Maple Quiet Corner has natural window light"
+      ],
+      "verification_trace": "Hard constraints: height_adjustment == 'electric', monitor_setup == 'dual USB-C', zone == 'quiet'. Tie-breaker: natural_window_light == true (closer window proximity). Row 1 Alder Atrium Station: electric (pass), dual USB-C (pass), collaborative (fail). Row 2 Birch Studio Pod: fixed (fail), dual USB-C (pass), quiet (pass). Row 3 Maple Quiet Corner: electric (pass), dual USB-C (pass), quiet (pass) -> eligible, natural_window_light=false, window_distance_ft=28. Row 4 Spruce Lounge Bench: electric (pass), dual HDMI (fail), quiet (pass). Row 5 Cedar Window Alcove: electric (pass), dual USB-C (pass), quiet (pass) -> eligible, natural_window_light=true, window_distance_ft=3. Row 6 Willow Courtyard Bay: manual crank (fail), dual USB-C (pass), quiet (pass). Between the two eligible desks (Maple Quiet Corner and Cedar Window Alcove), Cedar Window Alcove is the unique winner due to having natural window light."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

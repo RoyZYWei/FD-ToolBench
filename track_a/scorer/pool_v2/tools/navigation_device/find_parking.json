@@ -1,0 +1,36 @@
+{
+  "name": "find_parking",
+  "domain": "navigation_device",
+  "description": "Find parking garages or lots near a place. Returns up to five with hourly price, walking time and whether they are covered. Names are unique, so navigation tools can take the name.",
+  "args": [
+    {
+      "name": "near",
+      "type": "str",
+      "required": true,
+      "doc": "Place name or address",
+      "x_norm": "place"
+    },
+    {
+      "name": "max_price_per_hour",
+      "type": "float",
+      "required": false,
+      "doc": "Highest hourly price in USD",
+      "default": null
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "parking": [
+      {
+        "parking_id": "str",
+        "name": "str",
+        "price_per_hour": "float",
+        "walk_minutes": "int",
+        "covered": "bool"
+      }
+    ]
+  },
+  "x_side_effect": "read",
+  "x_origin": "new",
+  "x_latency_s": 1.5
+}

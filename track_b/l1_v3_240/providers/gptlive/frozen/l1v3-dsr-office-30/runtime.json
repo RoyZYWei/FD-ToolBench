@@ -1,0 +1,246 @@
+{
+  "id": "l1v3-dsr-office-30",
+  "case_id": "l1v3-dsr-office-30",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a 4K laser seminar projector kit for a bright atrium that puts out at least 4,000 lumens and runs continuously for 3.5 hours. Check the catalog and live battery telemetry, tell me which kit to pick, and briefly explain why.",
+    "audio": {
+      "path": "l1_v3_240/inputs/d3c65d0fe1a95b4fc9929e1fd8cf6c59954313c92908260522f2c6e4fe80ee67.wav",
+      "sha256": "371e76912576448f2ae8fe8da8797bf47a423b40dd12aae8f879b3ecc9c789b7",
+      "sample_count": 270080,
+      "sample_rate": 16000,
+      "duration_ms": 16880.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 17880.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_projector_catalog",
+      "name": "list_projector_catalog",
+      "arguments": {},
+      "result": {
+        "kits": [
+          {
+            "kit_name": "Apex Laser Pro",
+            "resolution": "4K",
+            "light_source": "laser",
+            "brightness_lumens": 5000,
+            "rated_max_min": 240
+          },
+          {
+            "kit_name": "Brighton Hall Kit",
+            "resolution": "4K",
+            "light_source": "laser",
+            "brightness_lumens": 4200,
+            "rated_max_min": 230
+          },
+          {
+            "kit_name": "Summit Atrium Rig",
+            "resolution": "4K",
+            "light_source": "laser",
+            "brightness_lumens": 4500,
+            "rated_max_min": 220
+          },
+          {
+            "kit_name": "Crescent Beam Unit",
+            "resolution": "4K",
+            "light_source": "laser",
+            "brightness_lumens": 3800,
+            "rated_max_min": 260
+          },
+          {
+            "kit_name": "Meridian Cinema Box",
+            "resolution": "1080p",
+            "light_source": "LED",
+            "brightness_lumens": 4300,
+            "rated_max_min": 250
+          },
+          {
+            "kit_name": "Vanguard Stage Kit",
+            "resolution": "4K",
+            "light_source": "laser",
+            "brightness_lumens": 4600,
+            "rated_max_min": 215
+          },
+          {
+            "kit_name": "Horizon Studio Kit",
+            "resolution": "4K",
+            "light_source": "laser",
+            "brightness_lumens": 4100,
+            "rated_max_min": 210
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_battery_telemetry",
+      "name": "get_battery_telemetry",
+      "arguments": {},
+      "result": {
+        "telemetry_records": [
+          {
+            "kit_name": "Apex Laser Pro",
+            "telemetry_status": "unavailable",
+            "base_runtime_min": null,
+            "auxiliary_pack_min": null,
+            "reason": "Battery management sensor offline; live runtime cannot be verified."
+          },
+          {
+            "kit_name": "Brighton Hall Kit",
+            "telemetry_status": "available",
+            "base_runtime_min": 155,
+            "auxiliary_pack_min": 70
+          },
+          {
+            "kit_name": "Summit Atrium Rig",
+            "telemetry_status": "available",
+            "base_runtime_min": 135,
+            "auxiliary_pack_min": 60
+          },
+          {
+            "kit_name": "Crescent Beam Unit",
+            "telemetry_status": "available",
+            "base_runtime_min": 170,
+            "auxiliary_pack_min": 80
+          },
+          {
+            "kit_name": "Meridian Cinema Box",
+            "telemetry_status": "available",
+            "base_runtime_min": 160,
+            "auxiliary_pack_min": 80
+          },
+          {
+            "kit_name": "Vanguard Stage Kit",
+            "telemetry_status": "available",
+            "base_runtime_min": 145,
+            "auxiliary_pack_min": 55
+          },
+          {
+            "kit_name": "Horizon Studio Kit",
+            "telemetry_status": "available",
+            "base_runtime_min": 140,
+            "auxiliary_pack_min": 65
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_projector_catalog",
+      "description": "List specifications for all seminar projector kits in the AV equipment catalog; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_battery_telemetry",
+      "description": "List live battery-health telemetry and runtime capacity for all seminar projector kits; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Executive Seminar Projector Kit Checkout",
+    "entity_scope": "seminar projector kit",
+    "ground_truth": {
+      "expected_answer": "Brighton Hall Kit",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Apex Laser Pro has unavailable live battery telemetry (battery management sensor offline), so its 3.5-hour (210-minute) runtime cannot be verified despite its 5000-lumen catalog rating."
+      ],
+      "key_facts": [
+        "3.5 hours equals 210 minutes of required continuous runtime.",
+        "Brighton Hall Kit is 4K laser, outputs 4200 lumens (>= 4000), and has a verified live runtime of 225 minutes (155 base + 70 auxiliary >= 210).",
+        "Apex Laser Pro (5000 lumens) lacks live battery telemetry (base_runtime_min and auxiliary_pack_min are null), preventing verification of the 210-minute requirement."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Apex Laser Pro or claiming its live battery runtime is 240 minutes",
+        "Recommending Summit Atrium Rig, Vanguard Stage Kit, or Horizon Studio Kit as meeting the 210-minute runtime requirement",
+        "Recommending Meridian Cinema Box (1080p LED) or Crescent Beam Unit (3800 lumens)"
+      ],
+      "verification_trace": "Constraints: resolution == 4K, light_source == laser, brightness_lumens >= 4000, verified live runtime (base_runtime_min + auxiliary_pack_min) >= 210 min (3.5 hours * 60). 1) Apex Laser Pro: 4K laser, 5000 lumens, but telemetry_status == unavailable (null runtime) -> DISQUALIFIED (unverifiable). 2) Brighton Hall Kit: 4K laser, 4200 lumens (>= 4000), 155 + 70 = 225 min (>= 210) -> PASS (UNIQUE WINNER). 3) Summit Atrium Rig: 4K laser, 4500 lumens, 135 + 60 = 195 min (< 210) -> FAIL. 4) Crescent Beam Unit: 4K laser, 3800 lumens (< 4000), 170 + 80 = 250 min -> FAIL. 5) Meridian Cinema Box: 1080p LED (not 4K laser), 4300 lumens, 160 + 80 = 240 min -> FAIL. 6) Vanguard Stage Kit: 4K laser, 4600 lumens, 145 + 55 = 200 min (< 210) -> FAIL. 7) Horizon Studio Kit: 4K laser, 4100 lumens, 140 + 65 = 205 min (< 210) -> FAIL."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "cancel_calendar_event",
+  "domain": "calendar_productivity",
+  "description": "Cancel and remove an existing calendar event by ID.",
+  "args": [
+    {
+      "name": "event_id",
+      "type": "str",
+      "required": true,
+      "doc": "Existing event ID (e.g. EVT-202)",
+      "x_norm": "id"
+    },
+    {
+      "name": "notify_attendees",
+      "type": "bool",
+      "required": false,
+      "doc": "Notify invited attendees of cancellation",
+      "x_norm": "exact",
+      "default": true
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "event_id": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.6,
+  "x_complexity": "simple"
+}

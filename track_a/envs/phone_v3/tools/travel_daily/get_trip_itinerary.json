@@ -1,0 +1,15 @@
+{
+  "name": "get_trip_itinerary",
+  "domain": "travel_daily",
+  "description": "Retrieve the user's current booked flights and hotel reservations.",
+  "args": [],
+  "returns": {
+    "status": "success",
+    "flights": "list",
+    "hotels": "list"
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.5,
+  "x_complexity": "simple"
+}

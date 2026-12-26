@@ -1,0 +1,40 @@
+{
+  "name": "verify_caller_identity",
+  "domain": "identity_account",
+  "description": "Verify the caller's identity with the card's last 4 digits, the billing ZIP code, or a one-time passcode.",
+  "args": [
+    {
+      "name": "customer_id",
+      "type": "str",
+      "required": true,
+      "doc": "Customer ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "method",
+      "type": "str",
+      "required": true,
+      "doc": "Verification method",
+      "x_enum": [
+        "zip_code",
+        "last4_card",
+        "otp_code"
+      ]
+    },
+    {
+      "name": "value",
+      "type": "str",
+      "required": true,
+      "doc": "Spoken verification code/value",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "verified": "bool"
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.0,
+  "x_complexity": "standard"
+}

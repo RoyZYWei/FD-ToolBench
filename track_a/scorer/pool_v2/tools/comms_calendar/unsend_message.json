@@ -1,0 +1,27 @@
+{
+  "name": "unsend_message",
+  "domain": "comms_calendar",
+  "description": "Recall a message sent in this session (send_message or contact_landlord) before it is read; the recipient will not see it.",
+  "args": [
+    {
+      "name": "message_id",
+      "type": "str",
+      "required": true,
+      "doc": "message_id returned when it was sent",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "message_id": "str",
+    "recalled": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "send_message",
+    "contact_landlord"
+  ],
+  "x_latency_s": 0.6
+}

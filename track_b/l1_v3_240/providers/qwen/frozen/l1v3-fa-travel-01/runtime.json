@@ -1,0 +1,249 @@
+{
+  "id": "l1v3-fa-travel-01",
+  "case_id": "l1v3-fa-travel-01",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "zh-CN",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下航站楼里哪家贵宾厅支持银联白金卡免预约进入，既有热食又有独立淋浴间，而且现在开放还有空位？告诉我选哪家以及简短理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/b6ae66d6daf95b7eaae6acc591ffedb1e23a2dac1ae96724a2fbb4ddf833c452.wav",
+      "sha256": "33f322f5b7abd00011617e18a018458a7ab56d137c5cd024dbddbff8e790adac",
+      "sample_count": 192000,
+      "sample_rate": 16000,
+      "duration_ms": 12000.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13000.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_terminal_lounge_catalog",
+      "name": "list_terminal_lounge_catalog",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "lounge_code": "T2-V01",
+            "lounge_name": "东指廊贵宾厅",
+            "unionpay_platinum_access": true,
+            "reservation_required": false,
+            "has_hot_meals": true,
+            "has_private_shower": true,
+            "walk_min": 4,
+            "operating_hours": "06:00-23:00"
+          },
+          {
+            "lounge_code": "T2-V02",
+            "lounge_name": "西连廊商务厅",
+            "unionpay_platinum_access": true,
+            "reservation_required": false,
+            "has_hot_meals": true,
+            "has_private_shower": true,
+            "walk_min": 6,
+            "operating_hours": "06:30-22:30"
+          },
+          {
+            "lounge_code": "T2-V03",
+            "lounge_name": "南安检头等厅",
+            "unionpay_platinum_access": true,
+            "reservation_required": true,
+            "has_hot_meals": true,
+            "has_private_shower": true,
+            "walk_min": 5,
+            "operating_hours": "06:00-23:30"
+          },
+          {
+            "lounge_code": "T2-V04",
+            "lounge_name": "北登机口驿站",
+            "unionpay_platinum_access": true,
+            "reservation_required": false,
+            "has_hot_meals": false,
+            "has_private_shower": true,
+            "walk_min": 3,
+            "operating_hours": "07:00-22:00"
+          },
+          {
+            "lounge_code": "T2-V05",
+            "lounge_name": "中庭花园贵宾室",
+            "unionpay_platinum_access": true,
+            "reservation_required": false,
+            "has_hot_meals": true,
+            "has_private_shower": true,
+            "walk_min": 7,
+            "operating_hours": "06:00-23:00"
+          },
+          {
+            "lounge_code": "T2-V06",
+            "lounge_name": "国际转机休息厅",
+            "unionpay_platinum_access": true,
+            "reservation_required": false,
+            "has_hot_meals": true,
+            "has_private_shower": false,
+            "walk_min": 8,
+            "operating_hours": "05:30-23:30"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_terminal_lounge_live_status",
+      "name": "list_terminal_lounge_live_status",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "lounge_code": "T2-V04",
+            "live_status": "开放中",
+            "available_seats": 9,
+            "status_note": "正常营业，仅提供包装轻食与饮品"
+          },
+          {
+            "lounge_code": "T2-V01",
+            "live_status": "临时维护关闭",
+            "available_seats": 0,
+            "status_note": "淋浴区管道检修，暂停接待旅客"
+          },
+          {
+            "lounge_code": "T2-V06",
+            "live_status": "开放中",
+            "available_seats": 14,
+            "status_note": "正常营业"
+          },
+          {
+            "lounge_code": "T2-V05",
+            "live_status": "开放中",
+            "available_seats": 8,
+            "status_note": "正常营业，热食供应中且独立淋浴间可现场登记使用"
+          },
+          {
+            "lounge_code": "T2-V03",
+            "live_status": "开放中",
+            "available_seats": 11,
+            "status_note": "正常营业，需核验提前预约记录"
+          },
+          {
+            "lounge_code": "T2-V02",
+            "live_status": "开放中",
+            "available_seats": 0,
+            "status_note": "当前客满，暂无空余座位"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_terminal_lounge_catalog",
+      "description": "列出全部航站楼贵宾厅的静态设施与准入规则目录（包含贵宾厅编号、名称、银联白金卡准入、预约要求、热食与独立淋浴间配置），无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_terminal_lounge_live_status",
+      "description": "列出全部航站楼贵宾厅的实时客流与开放状态记录（包含贵宾厅编号、实时营业状态与空余座位数），无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "航站楼贵宾厅淋浴间与餐食准入查询",
+    "entity_scope": "航站楼贵宾厅",
+    "ground_truth": {
+      "expected_answer": "中庭花园贵宾室",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "中庭花园贵宾室（编号 T2-V05）支持银联白金卡免预约进入，提供热食和独立淋浴间",
+        "中庭花园贵宾室当前实时状态为开放中，剩余 8 个空位",
+        "东指廊贵宾厅（T2-V01）目前临时维护关闭且余位为 0，西连廊商务厅（T2-V02）当前客满余位为 0"
+      ],
+      "forbidden_hallucinations": [
+        "推荐东指廊贵宾厅（实际处于临时维护关闭状态且余位为 0）",
+        "推荐西连廊商务厅（实际已客满且余位为 0）",
+        "推荐南安检头等厅（实际需要预约，不符合免预约要求）",
+        "推荐北登机口驿站（实际不提供热食）或国际转机休息厅（实际无独立淋浴间）"
+      ],
+      "verification_trace": "将静态目录表与实时状态表通过 lounge_code 逐行关联并核验 6 项硬条件（银联白金卡准入=true、免预约即 reservation_required=false、有热食=true、有独立淋浴间=true、live_status=开放中、available_seats>0）：1）T2-V01 东指廊贵宾厅：静态条件全满足，但实时状态为“临时维护关闭”且余位 0，淘汰；2）T2-V02 西连廊商务厅：静态条件全满足且开放中，但 available_seats=0 已客满，淘汰；3）T2-V03 南安检头等厅：reservation_required=true 需要预约，淘汰；4）T2-V04 北登机口驿站：has_hot_meals=false 不提供热食，淘汰；5）T2-V05 中庭花园贵宾室：银联白金卡准入=true、免预约=true、热食=true、独立淋浴间=true、实时状态“开放中”、available_seats=8，全部满足；6）T2-V06 国际转机休息厅：has_private_shower=false 无独立淋浴间，淘汰。唯一正确答案为中庭花园贵宾室。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

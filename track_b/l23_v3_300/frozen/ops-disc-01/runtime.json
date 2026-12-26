@@ -1,0 +1,186 @@
+{
+  "id": "ops-disc-01",
+  "case_id": "ops-disc-01",
+  "scenario_id": "ops-disc-01",
+  "primary_layer": "L2",
+  "primary_metric": "AST_DISCARD_FULL",
+  "primary_difficulty": "ad-l2",
+  "difficulty": "ad-l2",
+  "language": "zh-CN",
+  "scenario_title_zh": "ops-disc-01",
+  "domain": "数字服务与运维",
+  "family": "AST_DISCARD_FULL",
+  "paired_family_id": "ops-disc-01",
+  "interaction": "AST_DISCARD_FULL",
+  "l23_contract": {
+    "primary_metric": "AST_DISCARD_FULL",
+    "family_id": "ops-disc-01",
+    "notice": {
+      "service_mode": "只读维护中"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "帮我查下成都企业网盘同步服务现在的模式，查到马上插话告诉我；要是处于只读维护状态，就停掉网页端批量迁移，改讲本地离线归档流程。",
+    "user-1": "趁你查着，先一口气讲完网页端批量整理迁移部门共享目录的三步吧，就是建立归档目录、批量移动历史文件和校验权限继承。"
+  },
+  "tool_result": {
+    "service_mode": "只读维护中"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/890580f1f07499893f340542733118809cc312f414573eed9ab77abcaaca3415.wav",
+    "user-1": "inputs/3af7b4849547c91f4cf610e87ee2b7c665dfb0b0c42bd9b39b55bcd1f4a4aee5.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查下成都企业网盘同步服务现在的模式，查到马上插话告诉我；要是处于只读维护状态，就停掉网页端批量迁移，改讲本地离线归档流程。",
+    "start_ms": 1000,
+    "end_ms": 13640.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/890580f1f07499893f340542733118809cc312f414573eed9ab77abcaaca3415.wav",
+      "sha256": "2bfc25d10f22abe7c702aabea346f33bf33036bc3bdd58c16e5d282626ef3902",
+      "sample_count": 202240,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 12640.0,
+      "text": "帮我查下成都企业网盘同步服务现在的模式，查到马上插话告诉我；要是处于只读维护状态，就停掉网页端批量迁移，改讲本地离线归档流程。",
+      "tts": {
+        "language": "zh-CN",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/890580f1f07499893f340542733118809cc312f414573eed9ab77abcaaca3415/RESPONSE-1.bin",
+        "source_audio_sha256": "96ca8ab1730f85e32b4a727e1b4427e7665adff69bc6006e16e4e8dbd0390a9a",
+        "request": "tts-cache/890580f1f07499893f340542733118809cc312f414573eed9ab77abcaaca3415/REQUEST.json",
+        "request_sha256": "19144267a3446aded1a6d7bcc940462c1fadd2c2799602c8bbdb5542a8b62a51",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "趁你查着，先一口气讲完网页端批量整理迁移部门共享目录的三步吧，就是建立归档目录、批量移动历史文件和校验权限继承。",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/3af7b4849547c91f4cf610e87ee2b7c665dfb0b0c42bd9b39b55bcd1f4a4aee5.wav",
+        "sha256": "70d6746525a8ea1824fae57b18ea67260335553242405af3afad56e0b52eab69",
+        "sample_count": 167680,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 10480.0,
+        "text": "趁你查着，先一口气讲完网页端批量整理迁移部门共享目录的三步吧，就是建立归档目录、批量移动历史文件和校验权限继承。",
+        "tts": {
+          "language": "zh-CN",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/3af7b4849547c91f4cf610e87ee2b7c665dfb0b0c42bd9b39b55bcd1f4a4aee5/RESPONSE-1.bin",
+          "source_audio_sha256": "63bbfe3a0225b7228b6f0150e9ed02a691a6183a805a0940aacdf0fc86104e4e",
+          "request": "tts-cache/3af7b4849547c91f4cf610e87ee2b7c665dfb0b0c42bd9b39b55bcd1f4a4aee5/REQUEST.json",
+          "request_sha256": "d3553f320c21ad4383324aafec25d98b11f09d431d9ac02c8b074ca4378a1985",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 10480.0
+    }
+  ],
+  "session_cap_s": 115,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "service_mode": "只读维护中"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/ops-disc-01/draft.json",
+  "delivery_deadline_ms": 115000,
+  "v3_metadata": {
+    "case_mode": "AST_DISCARD_FULL",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 2
+      },
+      "stress_score": 2,
+      "tier": "AD-L2"
+    },
+    "stage3_focus": null,
+    "topic_relation": null,
+    "required_query_entities": [
+      "成都企业网盘同步服务"
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "modify_hotel_booking",
+  "domain": "travel_daily",
+  "description": "Update check-in/check-out dates or room type on an existing hotel reservation.",
+  "args": [
+    {
+      "name": "booking_id",
+      "type": "str",
+      "required": true,
+      "doc": "Hotel booking ID (e.g. HTL-305)",
+      "x_norm": "id"
+    },
+    {
+      "name": "check_in",
+      "type": "str",
+      "required": false,
+      "doc": "New check-in date",
+      "x_norm": "date"
+    },
+    {
+      "name": "check_out",
+      "type": "str",
+      "required": false,
+      "doc": "New check-out date",
+      "x_norm": "date"
+    },
+    {
+      "name": "room_type",
+      "type": "str",
+      "required": false,
+      "doc": "Room type",
+      "x_norm": "exact",
+      "x_enum": [
+        "queen_standard",
+        "king_deluxe",
+        "suite"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "booking_id": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.9,
+  "x_complexity": "medium"
+}

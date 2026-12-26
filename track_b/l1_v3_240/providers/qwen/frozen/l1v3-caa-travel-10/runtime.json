@@ -1,0 +1,225 @@
+{
+  "id": "l1v3-caa-travel-10",
+  "case_id": "l1v3-caa-travel-10",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need covered parking at Terminal West within a five-minute walk of Terminal 1 and under 22 dollars per day. Hold on before recommending, let me check my boarding pass.",
+    "audio": {
+      "path": "l1_v3_240/inputs/790a5a9a1c18ca6472835d02f554cd1c6a527075aaf5ecd78064bd03555dd168.wav",
+      "sha256": "2e4836e1e67b4fbb9d8d41a3ca1473cc90daed336389f044f572ed582749f93c",
+      "sample_count": 180480,
+      "sample_rate": 16000,
+      "duration_ms": 11280.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12280.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, it looks like my flight leaves from Terminal 3, so switch the terminal to Terminal 3 instead. Wait a moment before you recommend anything, I have one more detail to confirm.",
+      "audio": {
+        "path": "l1_v3_240/inputs/82ecb7cf8d476e5a08fbdaced8bce44dee5514ca72f21c4f8418772bca9f84e3.wav",
+        "sha256": "1ce7a21b8c6e776b4dfe125c96cc0b5cabcd19fb24aa63132465db97646368d4",
+        "sample_count": 171520,
+        "sample_rate": 16000,
+        "duration_ms": 10720.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "My mistake, I checked the updated gate and it really is Terminal 1 after all. I also need Level 2 EV charging. Which garage zone should I choose, and briefly why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/bbb66b889e3936520e310e44b65ba79c0041fef3f7224538d78ac1e6897af28a.wav",
+        "sha256": "35bddaf0359abf9544b6eeee308603af58b1fe1f6a35d64f7456d34f13b8a4ca",
+        "sample_count": 197120,
+        "sample_rate": 16000,
+        "duration_ms": 12320.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_terminal_west_parking_zones",
+      "name": "list_terminal_west_parking_zones",
+      "arguments": {},
+      "result": {
+        "facility": "Terminal West parking",
+        "rows": [
+          {
+            "zone_name": "Maple Deck North",
+            "terminal": "Terminal 3",
+            "covered": true,
+            "walk_min": 3,
+            "daily_rate_usd": 18,
+            "ev_charging": "Level 2"
+          },
+          {
+            "zone_name": "Cedar Garage East",
+            "terminal": "Terminal 1",
+            "covered": true,
+            "walk_min": 2,
+            "daily_rate_usd": 17,
+            "ev_charging": "None"
+          },
+          {
+            "zone_name": "Harbor Deck Central",
+            "terminal": "Terminal 1",
+            "covered": false,
+            "walk_min": 4,
+            "daily_rate_usd": 16,
+            "ev_charging": "Level 2"
+          },
+          {
+            "zone_name": "Summit Plaza Lot",
+            "terminal": "Terminal 1",
+            "covered": true,
+            "walk_min": 3,
+            "daily_rate_usd": 24,
+            "ev_charging": "Level 2"
+          },
+          {
+            "zone_name": "Bayside Covered Annex",
+            "terminal": "Terminal 1",
+            "covered": true,
+            "walk_min": 4,
+            "daily_rate_usd": 20,
+            "ev_charging": "Level 2"
+          },
+          {
+            "zone_name": "Oakwood Garage South",
+            "terminal": "Terminal 1",
+            "covered": true,
+            "walk_min": 7,
+            "daily_rate_usd": 19,
+            "ev_charging": "Level 2"
+          },
+          {
+            "zone_name": "Riverfront Express Deck",
+            "terminal": "Terminal 1",
+            "covered": true,
+            "walk_min": 3,
+            "daily_rate_usd": 19,
+            "ev_charging": "Level 1"
+          },
+          {
+            "zone_name": "Pinecrest Terrace Lot",
+            "terminal": "Terminal 3",
+            "covered": false,
+            "walk_min": 4,
+            "daily_rate_usd": 15,
+            "ev_charging": "Level 2"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_terminal_west_parking_zones",
+      "description": "List all long-term garage zones, terminal access, daily rates, walking times, roof coverage, and EV charging levels for Terminal West parking; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Long-Term Airport Parking Garage",
+    "entity_scope": "Terminal West parking",
+    "ground_truth": {
+      "expected_answer": "Bayside Covered Annex",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Bayside Covered Annex serves Terminal 1 and offers covered parking.",
+        "It is a 4-minute walk to Terminal 1 (within the 5-minute limit) and costs 20 dollars per day (under the 22-dollar limit).",
+        "It provides Level 2 EV charging, satisfying the final added requirement."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Maple Deck North or Pinecrest Terrace Lot for Terminal 3 after the rollback to Terminal 1",
+        "Recommending Harbor Deck Central while claiming it is covered",
+        "Recommending Cedar Garage East or Riverfront Express Deck while claiming they have Level 2 EV charging",
+        "Recommending Summit Plaza Lot (24 dollars per day) or Oakwood Garage South (7-minute walk)"
+      ],
+      "verification_trace": "Final active constraints after Turn 2 rollback and addition: terminal == Terminal 1, covered == true, walk_min <= 5, daily_rate_usd < 22, ev_charging == Level 2. Row check: (1) Maple Deck North: fails terminal (Terminal 3). (2) Cedar Garage East: fails ev_charging (None). (3) Harbor Deck Central: fails covered (false). (4) Summit Plaza Lot: fails daily_rate_usd (24 >= 22). (5) Bayside Covered Annex: Terminal 1, covered=true, walk_min=4 <= 5, daily_rate_usd=20 < 22, ev_charging=Level 2 -> PASS. (6) Oakwood Garage South: fails walk_min (7 > 5). (7) Riverfront Express Deck: fails ev_charging (Level 1). (8) Pinecrest Terrace Lot: fails terminal (Terminal 3) and covered (false). Unique winner: Bayside Covered Annex."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

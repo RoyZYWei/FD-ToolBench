@@ -1,0 +1,162 @@
+{
+  "id": "l1v3-dsr-office-19",
+  "case_id": "l1v3-dsr-office-19",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to issue a guest Wi-Fi pass for a visiting contractor who requires at least 48 hours of validity, 50 Mbps for video calls, and 3 simultaneous devices. Please pick the qualifying tier with the shortest approval lead time and briefly explain why.",
+    "audio": {
+      "path": "l1_v3_240/inputs/c17096942661782742e439872f6a39759b97e079b02edc58d17799defcb0bffa.wav",
+      "sha256": "7e13ce7488ef2ebc97d4f7113f4719c1583e798cc67077a3497286b42079fd57",
+      "sample_count": 271360,
+      "sample_rate": 16000,
+      "duration_ms": 16960.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 17960.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_guest_wifi_passes",
+      "name": "list_guest_wifi_passes",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "pass_name": "Lobby Quick Pass",
+            "validity_hours": 24,
+            "bandwidth_mbps": 100,
+            "max_devices": 4,
+            "approval_lead_min": 5
+          },
+          {
+            "pass_name": "Atrium Standard Voucher",
+            "validity_hours": 48,
+            "bandwidth_mbps": 40,
+            "max_devices": 3,
+            "approval_lead_min": 10
+          },
+          {
+            "pass_name": "Studio Media Voucher",
+            "validity_hours": 72,
+            "bandwidth_mbps": 150,
+            "max_devices": 2,
+            "approval_lead_min": 15
+          },
+          {
+            "pass_name": "Campus Weekly Pass",
+            "validity_hours": 168,
+            "bandwidth_mbps": 45,
+            "max_devices": 5,
+            "approval_lead_min": 20
+          },
+          {
+            "pass_name": "Partner Project Pass",
+            "validity_hours": 72,
+            "bandwidth_mbps": 75,
+            "max_devices": 4,
+            "approval_lead_min": 25
+          },
+          {
+            "pass_name": "Executive Conference Pass",
+            "validity_hours": 96,
+            "bandwidth_mbps": 100,
+            "max_devices": 5,
+            "approval_lead_min": 60
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_guest_wifi_passes",
+      "description": "List all available office guest Wi-Fi pass tiers with their validity duration, bandwidth cap, device limit, and approval lead time; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Visitor Guest Wi-Fi Pass Issuance",
+    "entity_scope": "guest Wi-Fi pass",
+    "ground_truth": {
+      "expected_answer": "Partner Project Pass",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Partner Project Pass meets all three hard constraints: 72 hours validity (>= 48), 75 Mbps bandwidth (>= 50), and 4 simultaneous devices (>= 3).",
+        "Executive Conference Pass is the only other qualifying tier (96 hours, 100 Mbps, 5 devices), but requires a 60-minute approval lead time.",
+        "Partner Project Pass wins the tie-breaker with a 25-minute approval lead time compared to 60 minutes for Executive Conference Pass."
+      ],
+      "forbidden_hallucinations": [
+        "Selecting Executive Conference Pass despite its longer 60-minute approval lead time.",
+        "Selecting Lobby Quick Pass (only 24 hours validity), Atrium Standard Voucher (only 40 Mbps), Studio Media Voucher (only 2 devices), or Campus Weekly Pass (only 45 Mbps)."
+      ],
+      "verification_trace": "Hard constraints: validity_hours >= 48, bandwidth_mbps >= 50, max_devices >= 3. Tie-breaker: minimize approval_lead_min. Row 1 Lobby Quick Pass: validity 24 < 48 (FAIL). Row 2 Atrium Standard Voucher: validity 48 >= 48, bandwidth 40 < 50 (FAIL). Row 3 Studio Media Voucher: validity 72 >= 48, bandwidth 150 >= 50, max_devices 2 < 3 (FAIL). Row 4 Campus Weekly Pass: validity 168 >= 48, bandwidth 45 < 50 (FAIL). Row 5 Partner Project Pass: validity 72 >= 48, bandwidth 75 >= 50, max_devices 4 >= 3 (PASS, approval_lead_min = 25). Row 6 Executive Conference Pass: validity 96 >= 48, bandwidth 100 >= 50, max_devices 5 >= 3 (PASS, approval_lead_min = 60). Comparing valid candidates on approval_lead_min: 25 < 60, so Partner Project Pass is the unique winner."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

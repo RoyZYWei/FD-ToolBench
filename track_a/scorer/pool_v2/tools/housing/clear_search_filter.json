@@ -1,0 +1,25 @@
+{
+  "name": "clear_search_filter",
+  "domain": "housing",
+  "description": "Remove a saved apartment search filter.",
+  "args": [
+    {
+      "name": "filter_name",
+      "type": "str",
+      "required": true,
+      "doc": "Filter to clear (as set with update_search_filter)"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "filter_name": "str",
+    "cleared": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "update_search_filter"
+  ],
+  "x_latency_s": 0.6
+}

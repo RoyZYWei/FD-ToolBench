@@ -1,0 +1,41 @@
+{
+  "name": "request_maintenance",
+  "domain": "housing",
+  "description": "File a maintenance request for the user's current home with the property manager.",
+  "args": [
+    {
+      "name": "issue",
+      "type": "str",
+      "required": true,
+      "doc": "What is wrong, e.g. 'kitchen sink leaking'",
+      "x_norm": "words"
+    },
+    {
+      "name": "urgency",
+      "type": "str",
+      "required": false,
+      "doc": "How urgent",
+      "default": "normal",
+      "x_enum": [
+        "normal",
+        "urgent",
+        "emergency"
+      ]
+    },
+    {
+      "name": "entry_permitted",
+      "type": "bool",
+      "required": false,
+      "doc": "May staff enter when nobody is home",
+      "default": false
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "ticket_id": "str",
+    "urgency": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "new",
+  "x_latency_s": 0.8
+}

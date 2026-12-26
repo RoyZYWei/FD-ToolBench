@@ -1,0 +1,26 @@
+{
+  "name": "cancel_return",
+  "domain": "ecommerce",
+  "description": "Cancel a return started with return_item (before it is shipped back).",
+  "args": [
+    {
+      "name": "return_id",
+      "type": "str",
+      "required": true,
+      "doc": "return_id returned by return_item",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "return_id": "str",
+    "cancelled": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "return_item"
+  ],
+  "x_latency_s": 0.6
+}

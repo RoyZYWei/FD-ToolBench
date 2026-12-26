@@ -1,0 +1,248 @@
+{
+  "id": "l1v3-dha-ops-34",
+  "case_id": "l1v3-dha-ops-34",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Before the morning audit, could you check Pediatric Unit B's storage tray capacity, target cold-chain temperature range, and most recent backup alarm test timestamp, and let me know if anything is missing?",
+    "audio": {
+      "path": "l1_v3_240/inputs/e806c9a02b8bcab1606e395322a8335bb55455d91b5ddb77e7283f1dd0d19316.wav",
+      "sha256": "4df296354bd287b5a56593c5449cfedf1c6d37292977cd0291253255d20c8bbc",
+      "sample_count": 198400,
+      "sample_rate": 16000,
+      "duration_ms": 12400.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13400.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_vaccine_fridge_specs",
+      "name": "list_vaccine_fridge_specs",
+      "arguments": {},
+      "result": {
+        "source": "Clinic Asset Specification Registry",
+        "rows": [
+          {
+            "unit_name": "Intake Unit A",
+            "status": "available",
+            "storage_tray_capacity_trays": 8,
+            "cabinet_volume_liters": 180
+          },
+          {
+            "unit_name": "Pediatric Unit B",
+            "status": "available",
+            "storage_tray_capacity_trays": 12,
+            "cabinet_volume_liters": 260
+          },
+          {
+            "unit_name": "Pharmacy Unit C",
+            "status": "available",
+            "storage_tray_capacity_trays": 16,
+            "cabinet_volume_liters": 340
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_cold_chain_storage_rules",
+      "name": "list_cold_chain_storage_rules",
+      "arguments": {},
+      "result": {
+        "source": "Clinic Cold-Chain Policy Table",
+        "rows": [
+          {
+            "unit_name": "Intake Unit A",
+            "status": "available",
+            "target_temp_min_c": 2.0,
+            "target_temp_max_c": 8.0,
+            "storage_class": "standard_refrigerated"
+          },
+          {
+            "unit_name": "Pediatric Unit B",
+            "status": "available",
+            "target_temp_min_c": 2.0,
+            "target_temp_max_c": 8.0,
+            "storage_class": "standard_refrigerated"
+          },
+          {
+            "unit_name": "Pharmacy Unit C",
+            "status": "available",
+            "target_temp_min_c": -25.0,
+            "target_temp_max_c": -15.0,
+            "storage_class": "frozen_vaccine"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_backup_alarm_test_logs",
+      "name": "list_backup_alarm_test_logs",
+      "arguments": {},
+      "result": {
+        "source": "Clinic Maintenance Alarm Test Log",
+        "rows": [
+          {
+            "unit_name": "Intake Unit A",
+            "status": "available",
+            "value": "2026-12-02 08:15",
+            "tested_by": "Facilities Tech"
+          },
+          {
+            "unit_name": "Pediatric Unit B",
+            "status": "not_recorded",
+            "value": null,
+            "reason": "No backup alarm test timestamp has been recorded for Pediatric Unit B since the December sensor replacement."
+          },
+          {
+            "unit_name": "Pharmacy Unit C",
+            "status": "available",
+            "value": "2026-12-05 14:30",
+            "tested_by": "Facilities Tech"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_vaccine_fridge_specs",
+      "description": "List hardware asset specifications including storage tray capacity for all clinic vaccine fridges; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_cold_chain_storage_rules",
+      "description": "List approved target cold-chain temperature range rules for all clinic vaccine fridges; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_backup_alarm_test_logs",
+      "description": "List the most recent backup alarm test timestamps for all clinic vaccine fridges; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Clinic Vaccine Fridge Audit Lookup",
+    "entity_scope": "clinic vaccine fridges",
+    "ground_truth": {
+      "expected_answer": "Pediatric Unit B has a storage tray capacity of 12 trays and a target cold-chain temperature range of 2.0 C to 8.0 C. Its most recent backup alarm test timestamp is not recorded in the maintenance log.",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "The most recent backup alarm test timestamp for Pediatric Unit B is not recorded (status: not_recorded, value: null) since the December sensor replacement."
+      ],
+      "key_facts": [
+        "Pediatric Unit B storage tray capacity is 12 trays.",
+        "Pediatric Unit B target cold-chain temperature range is 2.0 C to 8.0 C.",
+        "Pediatric Unit B most recent backup alarm test timestamp is not recorded in the Clinic Maintenance Alarm Test Log."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming Pediatric Unit B's backup alarm was tested on 2026-12-02 08:15 (belongs to Intake Unit A)",
+        "Claiming Pediatric Unit B's backup alarm was tested on 2026-12-05 14:30 (belongs to Pharmacy Unit C)",
+        "Inventing any date or time for Pediatric Unit B's backup alarm test",
+        "Reporting 8 trays or 16 trays as Pediatric Unit B's capacity",
+        "Reporting -25.0 C to -15.0 C as Pediatric Unit B's target temperature range"
+      ],
+      "verification_trace": "1. list_vaccine_fridge_specs -> Pediatric Unit B has status='available' and storage_tray_capacity_trays=12 (Intake Unit A=8, Pharmacy Unit C=16). 2. list_cold_chain_storage_rules -> Pediatric Unit B has status='available', target_temp_min_c=2.0, target_temp_max_c=8.0 (Pharmacy Unit C is -25.0 to -15.0). 3. list_backup_alarm_test_logs -> Pediatric Unit B has status='not_recorded', value=null, reason='No backup alarm test timestamp has been recorded for Pediatric Unit B since the December sensor replacement.' Therefore, report 12 trays and 2.0 C to 8.0 C, and explicitly disclose that the backup alarm test timestamp is not recorded."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

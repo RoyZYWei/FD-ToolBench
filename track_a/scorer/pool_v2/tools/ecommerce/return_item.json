@@ -1,0 +1,48 @@
+{
+  "name": "return_item",
+  "domain": "ecommerce",
+  "description": "Return a delivered item for a refund.",
+  "args": [
+    {
+      "name": "order_id",
+      "type": "str",
+      "required": true,
+      "doc": "Order ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "product_id",
+      "type": "str",
+      "required": true,
+      "doc": "Product ID of the item being returned",
+      "x_norm": "id"
+    },
+    {
+      "name": "reason",
+      "type": "str",
+      "required": true,
+      "doc": "Short reason, e.g. 'too small'",
+      "x_norm": "words"
+    },
+    {
+      "name": "refund_method",
+      "type": "str",
+      "required": false,
+      "doc": "How to refund",
+      "default": "original_payment",
+      "x_enum": [
+        "original_payment",
+        "store_credit"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "return_id": "str",
+    "refund_amount": "float",
+    "label_url": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "new",
+  "x_latency_s": 1.2
+}

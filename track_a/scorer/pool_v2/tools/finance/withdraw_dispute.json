@@ -1,0 +1,26 @@
+{
+  "name": "withdraw_dispute",
+  "domain": "finance",
+  "description": "Withdraw a transaction dispute filed in this session.",
+  "args": [
+    {
+      "name": "dispute_id",
+      "type": "str",
+      "required": true,
+      "doc": "dispute_id returned by dispute_transaction",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "dispute_id": "str",
+    "withdrawn": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "dispute_transaction"
+  ],
+  "x_latency_s": 0.6
+}

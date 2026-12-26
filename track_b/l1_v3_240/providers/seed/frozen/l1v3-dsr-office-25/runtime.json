@@ -1,0 +1,186 @@
+{
+  "id": "l1v3-dsr-office-25",
+  "case_id": "l1v3-dsr-office-25",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a 4-channel oscilloscope bench with ESD grounding for a 90-minute thermal test plus 20 minutes of probe calibration, all finished before the lab closes at 6:00 PM. Which bench should I book, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/c6a43ea9f6953692eee8405e33afcd7c9c924e0d56ad9e451f4d38a4571209c2.wav",
+      "sha256": "0b5f15dec7e81e70be00ce24aca02e9aa7428fde064585189ec20487078f1433",
+      "sample_count": 232960,
+      "sample_rate": 16000,
+      "duration_ms": 14560.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 15560.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_lab_oscilloscope_benches",
+      "name": "list_lab_oscilloscope_benches",
+      "arguments": {},
+      "result": {
+        "lab_close_time": "18:00",
+        "rows": [
+          {
+            "bench_name": "Maple Corner Bench",
+            "oscilloscope_channels": 4,
+            "esd_grounding": true,
+            "bandwidth_mhz": 1000,
+            "slot_start_time": "16:20",
+            "slot_end_time": "18:00"
+          },
+          {
+            "bench_name": "Summit Test Bay",
+            "oscilloscope_channels": 4,
+            "esd_grounding": true,
+            "bandwidth_mhz": 500,
+            "slot_start_time": "15:50",
+            "slot_end_time": "17:50"
+          },
+          {
+            "bench_name": "Cedar Probe Station",
+            "oscilloscope_channels": 4,
+            "esd_grounding": false,
+            "bandwidth_mhz": 1000,
+            "slot_start_time": "14:30",
+            "slot_end_time": "17:30"
+          },
+          {
+            "bench_name": "Beacon Signal Desk",
+            "oscilloscope_channels": 2,
+            "esd_grounding": true,
+            "bandwidth_mhz": 500,
+            "slot_start_time": "15:00",
+            "slot_end_time": "18:00"
+          },
+          {
+            "bench_name": "Harbor Debug Bench",
+            "oscilloscope_channels": 4,
+            "esd_grounding": true,
+            "bandwidth_mhz": 500,
+            "slot_start_time": "15:15",
+            "slot_end_time": "17:00"
+          },
+          {
+            "bench_name": "Granite Scope Bay",
+            "oscilloscope_channels": 4,
+            "esd_grounding": true,
+            "bandwidth_mhz": 750,
+            "slot_start_time": "16:15",
+            "slot_end_time": "18:00"
+          },
+          {
+            "bench_name": "Orchard Pulse Desk",
+            "oscilloscope_channels": 2,
+            "esd_grounding": true,
+            "bandwidth_mhz": 350,
+            "slot_start_time": "16:30",
+            "slot_end_time": "18:00"
+          },
+          {
+            "bench_name": "Valley Analog Bench",
+            "oscilloscope_channels": 4,
+            "esd_grounding": false,
+            "bandwidth_mhz": 500,
+            "slot_start_time": "16:00",
+            "slot_end_time": "17:40"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_lab_oscilloscope_benches",
+      "description": "List all hardware lab equipment slot records for oscilloscope benches with channel count, ESD grounding status, bandwidth, and uninterrupted open booking windows; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Hardware Lab Oscilloscope Slot Sizing",
+    "entity_scope": "lab equipment slot",
+    "ground_truth": {
+      "expected_answer": "Summit Test Bay",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Total required session duration is 110 minutes (90 minutes thermal test plus 20 minutes probe calibration).",
+        "Summit Test Bay has a 4-channel oscilloscope, ESD grounding, and an uninterrupted open window from 15:50 to 17:50 (120 minutes), finishing at 17:40 before both the 17:50 block end and 18:00 lab close.",
+        "Maple Corner Bench (16:20 to 18:00) only provides 100 minutes and would overrun the 18:00 lab close by 10 minutes, ending at 18:10."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Maple Corner Bench as fitting before 18:00",
+        "Recommending Harbor Debug Bench or Granite Scope Bay as having enough uninterrupted time for 110 minutes",
+        "Claiming Cedar Probe Station has ESD grounding or Beacon Signal Desk has 4 channels"
+      ],
+      "verification_trace": "Required constraints: oscilloscope_channels == 4, esd_grounding == true, total_duration = 90 + 20 = 110 min, uninterrupted window >= 110 min, and start_time + 110 min <= 18:00. Row 1 (Maple Corner Bench): 4ch, ESD true, 16:20-18:00 = 100 min (ends 18:10 > 18:00) -> FAIL. Row 2 (Summit Test Bay): 4ch, ESD true, 15:50-17:50 = 120 min (ends 17:40 <= 17:50 and <= 18:00) -> PASS. Row 3 (Cedar Probe Station): 4ch, ESD false -> FAIL. Row 4 (Beacon Signal Desk): 2ch != 4ch -> FAIL. Row 5 (Harbor Debug Bench): 4ch, ESD true, 15:15-17:00 = 105 min (ends 17:05 > 17:00) -> FAIL. Row 6 (Granite Scope Bay): 4ch, ESD true, 16:15-18:00 = 105 min (ends 18:05 > 18:00) -> FAIL. Row 7 (Orchard Pulse Desk): 2ch and 16:30-18:00 = 90 min -> FAIL. Row 8 (Valley Analog Bench): ESD false and 16:00-17:40 = 100 min -> FAIL. Unique winner: Summit Test Bay."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

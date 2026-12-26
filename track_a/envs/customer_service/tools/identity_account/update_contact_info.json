@@ -1,0 +1,43 @@
+{
+  "name": "update_contact_info",
+  "domain": "identity_account",
+  "description": "Update the customer's email address, phone number, or billing address on file.",
+  "args": [
+    {
+      "name": "customer_id",
+      "type": "str",
+      "required": true,
+      "doc": "Customer ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "field",
+      "type": "str",
+      "required": true,
+      "doc": "Field to update",
+      "x_enum": [
+        "email",
+        "phone",
+        "billing_address"
+      ]
+    },
+    {
+      "name": "new_value",
+      "type": "str",
+      "required": true,
+      "doc": "New value",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "updated_field": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.1,
+  "x_preconditions": [
+    "caller_verified"
+  ],
+  "x_complexity": "complex"
+}

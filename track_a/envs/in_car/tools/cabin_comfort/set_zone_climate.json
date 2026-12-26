@@ -1,0 +1,54 @@
+{
+  "name": "set_zone_climate",
+  "domain": "cabin_comfort",
+  "description": "Set cabin climate temperature and/or fan level for a specific zone or the whole cabin.",
+  "args": [
+    {
+      "name": "zone",
+      "type": "str",
+      "required": true,
+      "doc": "Climate zone",
+      "x_enum": [
+        "driver",
+        "passenger",
+        "rear",
+        "all"
+      ]
+    },
+    {
+      "name": "temperature",
+      "type": "float",
+      "required": false,
+      "doc": "Target temperature in Fahrenheit (60-85)",
+      "default": null
+    },
+    {
+      "name": "fan_level",
+      "type": "int",
+      "required": false,
+      "doc": "Fan level 1-7",
+      "default": null
+    },
+    {
+      "name": "ac",
+      "type": "str",
+      "required": false,
+      "doc": "AC power state",
+      "default": null,
+      "x_enum": [
+        "on",
+        "off",
+        "auto"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "zone": "str",
+    "temperature": "float"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.6,
+  "x_complexity": "complex"
+}

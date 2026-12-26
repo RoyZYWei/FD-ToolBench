@@ -1,0 +1,30 @@
+{
+  "name": "hold_flight",
+  "domain": "travel",
+  "description": "Reserve a seat on a flight for 24 hours without paying. The hold lapses automatically if not ticketed.",
+  "args": [
+    {
+      "name": "flight_id",
+      "type": "str",
+      "required": true,
+      "doc": "flight_id from a search_flights result",
+      "x_norm": "id"
+    },
+    {
+      "name": "passenger_name",
+      "type": "str",
+      "required": true,
+      "doc": "Full name of the traveller",
+      "x_norm": "person"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "hold_id": "str",
+    "flight_id": "str",
+    "expires_in_hours": 24
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "new",
+  "x_latency_s": 0.8
+}

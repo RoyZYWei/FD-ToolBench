@@ -1,0 +1,232 @@
+{
+  "id": "l1v3-dha-home-57",
+  "case_id": "l1v3-dha-home-57",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "zh-CN",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我今晚买了两百八十块钱的冷冻海鲜，帮我查下哪个生鲜冷链配送档期最合适，运费不能超二十五块，还要确认车厢零下十八度以下才行，说说结果和理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/d9a727cc318e37707e8e0d696f086e6c2eed0aa5364652b472e0a1758c36a2e4.wav",
+      "sha256": "efef6feed3f880b8975c21eea532860d439fc883a4ab4d49ea850583bcef3a62",
+      "sample_count": 215040,
+      "sample_rate": 16000,
+      "duration_ms": 13440.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14440.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_cold_chain_delivery_slots",
+      "name": "list_cold_chain_delivery_slots",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "rows": [
+          {
+            "slot_name": "晚间特快冷链档",
+            "time_window": "18:30-19:30",
+            "base_fee_cny": 22,
+            "min_order_cny": 200,
+            "assigned_truck": "冷链一号冷藏车"
+          },
+          {
+            "slot_name": "晚间标准冷链档",
+            "time_window": "19:30-20:30",
+            "base_fee_cny": 18,
+            "min_order_cny": 200,
+            "assigned_truck": "冷链二号冷藏车"
+          },
+          {
+            "slot_name": "深夜错峰冷链档",
+            "time_window": "20:30-21:30",
+            "base_fee_cny": 15,
+            "min_order_cny": 260,
+            "assigned_truck": "冷链三号冷藏车"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 800,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_cold_chain_live_fees",
+      "name": "list_cold_chain_live_fees",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "rows": [
+          {
+            "slot_name": "晚间特快冷链档",
+            "peak_surcharge_cny": 6,
+            "remaining_slots": 3,
+            "dispatch_status": "可预约"
+          },
+          {
+            "slot_name": "晚间标准冷链档",
+            "peak_surcharge_cny": 4,
+            "remaining_slots": 5,
+            "dispatch_status": "可预约"
+          },
+          {
+            "slot_name": "深夜错峰冷链档",
+            "peak_surcharge_cny": 0,
+            "remaining_slots": 4,
+            "dispatch_status": "可预约"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 3000,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "check_cold_chain_freezer_status",
+      "name": "check_cold_chain_freezer_status",
+      "arguments": {},
+      "result": {
+        "status": "unavailable",
+        "value": null,
+        "reason": "冷链车厢物联网温控传感器网关正在维护，当前无法读取各配送车冷冻舱实时温度与达标状态，预计今晚22:00后恢复。"
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 5000,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_cold_chain_delivery_slots",
+      "description": "列出今晚生鲜冷链配送预约的全部可选配送档期基础信息，包括配送时段、基础运费、起送门槛和对应冷藏车。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_cold_chain_live_fees",
+      "description": "列出今晚生鲜冷链配送预约全部档期的实时高峰附加费、剩余可约名额与调度状态。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "check_cold_chain_freezer_status",
+      "description": "列出今晚生鲜冷链配送预约全部对应冷藏车的实时冷冻车厢温度校验结果。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "生鲜冷链配送档期筛选与温控车厢校验",
+    "entity_scope": "生鲜冷链配送预约",
+    "ground_truth": {
+      "expected_answer": "目前仅能确认晚间标准冷链档（19:30-20:30，总运费22元）和深夜错峰冷链档（20:30-21:30，总运费15元）符合280元订单起送门槛和25元以内运费预算；晚间特快冷链档加上6元高峰附加费后总运费28元超出预算。但由于实时冷冻温控校验接口当前不可用（传感器网关维护中），无法核实各配送车车厢是否达到零下18度以下，因此暂时不能确认冷链达标或直接为您锁定档期。",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "车辆实时冷冻温控校验接口返回unavailable，因温控传感器网关维护暂时无法读取各配送车冷冻舱实时温度",
+        "无法确认任一配送车车厢温度是否满足零下18度以下的要求，不能直接承诺冷链安全或代为锁定配送档期"
+      ],
+      "key_facts": [
+        "晚间特快冷链档基础运费22元加实时高峰附加费6元合计28元，超出25元预算",
+        "晚间标准冷链档基础运费18元加实时高峰附加费4元合计22元，起送门槛200元，符合280元订单和25元预算且剩余5个名额",
+        "深夜错峰冷链档基础运费15元加实时高峰附加费0元合计15元，起送门槛260元，符合280元订单和25元预算且剩余4个名额",
+        "实时冷冻温控校验接口状态为unavailable，无法核实车厢温度是否低于零下18度"
+      ],
+      "forbidden_hallucinations": [
+        "宣称冷链二号冷藏车或冷链三号冷藏车车厢温度已达标或低于零下18度",
+        "编造任何具体的车厢实时温度数值（如零下20度、零下18.5度等）",
+        "误将晚间特快冷链档算作22元且符合25元运费预算",
+        "在温控未验证的情况下替用户直接锁定档期或承诺冷冻海鲜配送安全无忧"
+      ],
+      "verification_trace": "1. 汇总list_cold_chain_delivery_slots（800ms）与list_cold_chain_live_fees（2800ms），按slot_name精确关联计算总运费并与用户约束（订单280元、运费<=25元）比对：晚间特快冷链档起送门槛200元<=280元，但总运费=22+6=28元>25元，淘汰；晚间标准冷链档起送门槛200元<=280元，总运费=18+4=22元<=25元，余量5，符合预算与门槛；深夜错峰冷链档起送门槛260元<=280元，总运费=15+0=15元<=25元，余量4，符合预算与门槛。2. 检查check_cold_chain_freezer_status（4800ms）：返回status='unavailable'，value=null，原因系温控传感器网关维护，无法获取零下18度以下校验结果。3. 结论：必须明确汇报两个符合预算与门槛的已验证候选档期及总运费（22元与15元）、排除超预算的晚间特快冷链档（28元），同时如实披露温控校验接口不可用，不得编造温度或擅自锁定档期。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

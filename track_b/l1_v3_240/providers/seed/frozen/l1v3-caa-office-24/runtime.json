@@ -1,0 +1,233 @@
+{
+  "id": "l1v3-caa-office-24",
+  "case_id": "l1v3-caa-office-24",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a same-day contractor replacement badge in the North Tower Lobby, with walk-in service and on-site photo retake. Hold on before recommending, let me check my schedule first.",
+    "audio": {
+      "path": "l1_v3_240/inputs/a990d0a3b13c2ec64a8489e2a7a847d17bf84e9e8f9364767e157d3d31fcb216.wav",
+      "sha256": "31671126e5635785909de87c7191e7e49ab787c6010a0f4ac315ac1af76e2743",
+      "sample_count": 174080,
+      "sample_rate": 16000,
+      "duration_ms": 10880.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 11880.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, switch that to an appointment-only desk instead of walk-in, since I might book a slot. Wait one more second though, my site lead is texting me an update.",
+      "audio": {
+        "path": "l1_v3_240/inputs/177128f63d3324f799cbe6f2f3332a9f96ccd83454b68e3a70d3c2a03b75491a.wav",
+        "sha256": "3aa2fbd928d1654177ae1eaf620b129ee5cf861a00785faf5dab221fb1f9d57a",
+        "sample_count": 165120,
+        "sample_rate": 16000,
+        "duration_ms": 10320.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Scratch the appointment change, let's go back to walk-in service, and move me to the East Annex Lobby instead. Which badge desk should I go to and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/251ee4968c65820c25e4beb2cfa5177cc1f274403ef33e2f42db7c9f287c2ef0.wav",
+        "sha256": "6a4c524e810b9d2c2ab8429fdb07dae0b988091ad07c5de62f83fbe5ca97b292",
+        "sample_count": 157440,
+        "sample_rate": 16000,
+        "duration_ms": 9840.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_badge_replacement_desks",
+      "name": "list_badge_replacement_desks",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "desk_name": "Cedar Gate Counter",
+            "building_lobby": "North Tower Lobby",
+            "service_mode": "walk_in",
+            "photo_retake_available": true,
+            "contractor_eligible": true,
+            "same_day_issuance": true,
+            "hours": "08:00-17:30",
+            "wait_min": 10
+          },
+          {
+            "desk_name": "Harbor Point Kiosk",
+            "building_lobby": "North Tower Lobby",
+            "service_mode": "appointment_only",
+            "photo_retake_available": true,
+            "contractor_eligible": true,
+            "same_day_issuance": true,
+            "hours": "08:30-17:00",
+            "wait_min": 5
+          },
+          {
+            "desk_name": "Summit Ridge Station",
+            "building_lobby": "East Annex Lobby",
+            "service_mode": "appointment_only",
+            "photo_retake_available": true,
+            "contractor_eligible": true,
+            "same_day_issuance": true,
+            "hours": "08:00-18:00",
+            "wait_min": 5
+          },
+          {
+            "desk_name": "Oakwood Express Desk",
+            "building_lobby": "East Annex Lobby",
+            "service_mode": "walk_in",
+            "photo_retake_available": false,
+            "contractor_eligible": true,
+            "same_day_issuance": true,
+            "hours": "07:30-17:00",
+            "wait_min": 8
+          },
+          {
+            "desk_name": "Silverline Badge Window",
+            "building_lobby": "East Annex Lobby",
+            "service_mode": "walk_in",
+            "photo_retake_available": true,
+            "contractor_eligible": true,
+            "same_day_issuance": true,
+            "hours": "08:00-17:30",
+            "wait_min": 12
+          },
+          {
+            "desk_name": "Maple Court Booth",
+            "building_lobby": "East Annex Lobby",
+            "service_mode": "walk_in",
+            "photo_retake_available": true,
+            "contractor_eligible": false,
+            "same_day_issuance": true,
+            "hours": "08:00-17:00",
+            "wait_min": 6
+          },
+          {
+            "desk_name": "Riverfront Security Desk",
+            "building_lobby": "East Annex Lobby",
+            "service_mode": "walk_in",
+            "photo_retake_available": true,
+            "contractor_eligible": true,
+            "same_day_issuance": false,
+            "hours": "08:30-16:30",
+            "wait_min": 7
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_badge_replacement_desks",
+      "description": "List real-time service details for all campus security badge replacement desks, including lobby location, service mode, photo retake availability, contractor eligibility, and same-day issuance; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Security Badge Replacement Desk Routing",
+    "entity_scope": "badge replacement desks",
+    "ground_truth": {
+      "expected_answer": "Silverline Badge Window",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Silverline Badge Window is located in the East Annex Lobby as requested in turn 3.",
+        "It supports walk-in service, honoring the turn 3 rollback from appointment-only.",
+        "It offers on-site photo retake, same-day issuance, and contractor badge replacement, open 08:00-17:30 with a 12-minute wait."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Cedar Gate Counter (stale North Tower Lobby from turn 1)",
+        "Recommending Summit Ridge Station (abandoned appointment-only mode from turn 2)",
+        "Recommending Harbor Point Kiosk (stale North Tower Lobby and abandoned appointment-only mode)",
+        "Recommending Oakwood Express Desk (lacks required on-site photo retake)",
+        "Recommending Maple Court Booth (not eligible for contractors)",
+        "Recommending Riverfront Security Desk (does not offer same-day issuance)"
+      ],
+      "verification_trace": "Final active constraints after turn 3: building_lobby == 'East Annex Lobby' (updated in turn 3), service_mode == 'walk_in' (rolled back from appointment_only in turn 3), photo_retake_available == true (retained from turn 1), contractor_eligible == true (retained from turn 1), same_day_issuance == true (retained from turn 1). Row check: (1) Cedar Gate Counter -> FAIL building_lobby ('North Tower Lobby'); (2) Harbor Point Kiosk -> FAIL building_lobby ('North Tower Lobby') and service_mode ('appointment_only'); (3) Summit Ridge Station -> FAIL service_mode ('appointment_only'); (4) Oakwood Express Desk -> FAIL photo_retake_available (false); (5) Silverline Badge Window -> PASS all five constraints (East Annex Lobby, walk_in, photo_retake_available=true, contractor_eligible=true, same_day_issuance=true); (6) Maple Court Booth -> FAIL contractor_eligible (false); (7) Riverfront Security Desk -> FAIL same_day_issuance (false). Unique winner: Silverline Badge Window."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

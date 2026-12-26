@@ -1,0 +1,44 @@
+{
+  "name": "search_places",
+  "domain": "navigation_device",
+  "description": "Find places (shops, restaurants, gas stations, chargers...) near a location. Returns up to five, ordered by relevance; every name includes its branch, so navigation tools can take the name.",
+  "args": [
+    {
+      "name": "query",
+      "type": "str",
+      "required": true,
+      "doc": "What to look for, e.g. 'gas station'",
+      "x_norm": "words"
+    },
+    {
+      "name": "near",
+      "type": "str",
+      "required": false,
+      "doc": "Near where; default the current location",
+      "default": null,
+      "x_norm": "place"
+    },
+    {
+      "name": "open_now",
+      "type": "bool",
+      "required": false,
+      "doc": "Only places open now",
+      "default": null
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "places": [
+      {
+        "place_id": "str",
+        "name": "str (unique, includes the branch)",
+        "distance_miles": "float",
+        "rating": "float",
+        "open_now": "bool"
+      }
+    ]
+  },
+  "x_side_effect": "read",
+  "x_origin": "new",
+  "x_latency_s": 1.2
+}

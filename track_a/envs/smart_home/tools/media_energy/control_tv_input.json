@@ -1,0 +1,50 @@
+{
+  "name": "control_tv_input",
+  "domain": "media_energy",
+  "description": "Power on/off the living room or bedroom TV or switch its input/app.",
+  "args": [
+    {
+      "name": "room",
+      "type": "str",
+      "required": true,
+      "doc": "TV room",
+      "x_enum": [
+        "living_room",
+        "bedroom"
+      ]
+    },
+    {
+      "name": "power",
+      "type": "str",
+      "required": true,
+      "doc": "Power state",
+      "x_enum": [
+        "on",
+        "off"
+      ]
+    },
+    {
+      "name": "input_or_app",
+      "type": "str",
+      "required": false,
+      "doc": "HDMI input or streaming app",
+      "default": null,
+      "x_enum": [
+        "hdmi1",
+        "hdmi2",
+        "netflix",
+        "youtube",
+        "apple_tv"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "room": "str",
+    "tv_state": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.6,
+  "x_complexity": "standard"
+}

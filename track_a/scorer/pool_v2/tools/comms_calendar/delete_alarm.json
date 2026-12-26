@@ -1,0 +1,26 @@
+{
+  "name": "delete_alarm",
+  "domain": "comms_calendar",
+  "description": "Delete an alarm.",
+  "args": [
+    {
+      "name": "alarm_id",
+      "type": "str",
+      "required": true,
+      "doc": "alarm_id returned by set_alarm",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "alarm_id": "str",
+    "deleted": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "set_alarm"
+  ],
+  "x_latency_s": 0.6
+}

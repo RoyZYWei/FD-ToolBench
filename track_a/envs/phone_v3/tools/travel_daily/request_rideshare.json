@@ -1,0 +1,50 @@
+{
+  "name": "request_rideshare",
+  "domain": "travel_daily",
+  "description": "Request a rideshare pickup (now or scheduled) from pickup location to dropoff location.",
+  "args": [
+    {
+      "name": "pickup",
+      "type": "str",
+      "required": true,
+      "doc": "Pickup address or saved place (home/work/airport)",
+      "x_norm": "place"
+    },
+    {
+      "name": "dropoff",
+      "type": "str",
+      "required": true,
+      "doc": "Dropoff address or saved place (home/work/airport)",
+      "x_norm": "place"
+    },
+    {
+      "name": "tier",
+      "type": "str",
+      "required": false,
+      "doc": "Vehicle tier",
+      "x_norm": "exact",
+      "x_enum": [
+        "standard",
+        "comfort",
+        "xl"
+      ],
+      "default": "standard"
+    },
+    {
+      "name": "scheduled_time",
+      "type": "str",
+      "required": false,
+      "doc": "Optional scheduled pickup time",
+      "x_norm": "time"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "ride_id": "str",
+    "eta_minutes": "int"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.0,
+  "x_complexity": "medium"
+}

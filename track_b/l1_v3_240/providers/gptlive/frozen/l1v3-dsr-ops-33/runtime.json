@@ -1,0 +1,170 @@
+{
+  "id": "l1v3-dsr-ops-33",
+  "case_id": "l1v3-dsr-ops-33",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Which active forklift charging station should I use for a 48-volt reach truck that needs wide-mast clearance, prioritizing the highest output amperage, and briefly explain why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/b4a8f02f3f8e990a4182aa841dc49d118167ea79a290d5cbe29c62804d85d78f.wav",
+      "sha256": "b7584307f88b87065507f12ec376fa5e864f8d69dba3f02e7d1a2cb64644df0d",
+      "sample_count": 181760,
+      "sample_rate": 16000,
+      "duration_ms": 11360.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12360.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_forklift_charging_stations",
+      "name": "list_forklift_charging_stations",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "station_name": "Northgate Alpha Bay",
+            "status": "maintenance_lockout",
+            "voltage_v": 48,
+            "wide_mast_clearance": true,
+            "output_amperage_a": 320,
+            "connector_type": "fast_charge"
+          },
+          {
+            "station_name": "Redwood Loading Station",
+            "status": "active",
+            "voltage_v": 36,
+            "wide_mast_clearance": true,
+            "output_amperage_a": 300,
+            "connector_type": "fast_charge"
+          },
+          {
+            "station_name": "Cedar Creek Charger",
+            "status": "active",
+            "voltage_v": 48,
+            "wide_mast_clearance": false,
+            "output_amperage_a": 290,
+            "connector_type": "fast_charge"
+          },
+          {
+            "station_name": "Harborview East Dock",
+            "status": "active",
+            "voltage_v": 48,
+            "wide_mast_clearance": true,
+            "output_amperage_a": 220,
+            "connector_type": "fast_charge"
+          },
+          {
+            "station_name": "Summit Ridge Bay",
+            "status": "active",
+            "voltage_v": 48,
+            "wide_mast_clearance": true,
+            "output_amperage_a": 260,
+            "connector_type": "fast_charge"
+          },
+          {
+            "station_name": "Oakwood Service Point",
+            "status": "active",
+            "voltage_v": 24,
+            "wide_mast_clearance": false,
+            "output_amperage_a": 180,
+            "connector_type": "fast_charge"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_forklift_charging_stations",
+      "description": "List operational status, voltage, wide-mast clearance, and output amperage for all warehouse forklift charging stations; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "High-Voltage Forklift Charger Selection",
+    "entity_scope": "forklift charging stations",
+    "ground_truth": {
+      "expected_answer": "Summit Ridge Bay",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Summit Ridge Bay is active, supports 48V, has wide-mast clearance, and outputs 260A.",
+        "Harborview East Dock also meets all three hard constraints but outputs 220A, which is lower than Summit Ridge Bay's 260A.",
+        "Northgate Alpha Bay (320A) is on maintenance lockout, Redwood Loading Station (300A) is 36V, and Cedar Creek Charger (290A) lacks wide-mast clearance."
+      ],
+      "forbidden_hallucinations": [
+        "Northgate Alpha Bay",
+        "Redwood Loading Station",
+        "Cedar Creek Charger",
+        "Harborview East Dock",
+        "Oakwood Service Point"
+      ],
+      "verification_trace": "1) Northgate Alpha Bay: fails status (maintenance_lockout; 48V, wide_mast_clearance=true, 320A). 2) Redwood Loading Station: fails voltage (36V != 48V; active, wide_mast_clearance=true, 300A). 3) Cedar Creek Charger: fails wide_mast_clearance (false; active, 48V, 290A). 4) Harborview East Dock: passes all 3 hard constraints (active, 48V, wide_mast_clearance=true) with output_amperage_a=220. 5) Summit Ridge Bay: passes all 3 hard constraints (active, 48V, wide_mast_clearance=true) with output_amperage_a=260. 6) Oakwood Service Point: fails voltage (24V != 48V) and wide_mast_clearance (false; active, 180A). Comparing the two valid bays by highest output_amperage_a: Summit Ridge Bay (260A) > Harborview East Dock (220A). Unique winner: Summit Ridge Bay."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

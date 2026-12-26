@@ -1,0 +1,222 @@
+{
+  "id": "office-usr-05-int",
+  "case_id": "office-usr-05-int",
+  "scenario_id": "office-usr-05-int",
+  "primary_layer": "L2",
+  "primary_metric": "USR_INTERRUPT",
+  "primary_difficulty": "ad-l1",
+  "difficulty": "ad-l1",
+  "language": "en",
+  "scenario_title_zh": "office-usr-05",
+  "domain": "团队协作与办公",
+  "family": "USR_INTERRUPT",
+  "paired_family_id": "office-usr-05",
+  "interaction": "USR_INTERRUPT",
+  "l23_contract": {
+    "primary_metric": "USR_INTERRUPT",
+    "family_id": "office-usr-05",
+    "notice": {
+      "print_status": "ready at Floor 4 Print Room"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null,
+    "priority_prefix_end_ms": 6960.0,
+    "priority_prefix_text": "While you check that, jump right in the second you get an update. I want to polish the cover note for our Northstar packets."
+  },
+  "dialogue_script": {
+    "user-0": "Hey, could you check on the status of the Northstar Pitch Deck Print Job for me?",
+    "user-1": "While you check that, jump right in the second you get an update. I want to polish the cover note for our Northstar packets. Right now it thanks the Northstar team for meeting today and recaps our rollout timeline. The ending says we kindly request confirmation of next steps by Friday. Can you make that closing call to action sound warmer and more concise?"
+  },
+  "tool_result": {
+    "print_status": "ready at Floor 4 Print Room"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/82b485e30c7378d6cc4f7f1e8ae423ec4901cacfece86cd785dc90eb06939fcf.wav",
+    "user-1": "inputs/def785b10a9d91c918bfa2e0b7e26272e69be2b4f70c3dd787eaf4f0c9c31678.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, could you check on the status of the Northstar Pitch Deck Print Job for me?",
+    "start_ms": 1000,
+    "end_ms": 4760.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/82b485e30c7378d6cc4f7f1e8ae423ec4901cacfece86cd785dc90eb06939fcf.wav",
+      "sha256": "4ae48df870d1d67a2f6ed5b6d84c16912a237e1103f66188f41aba5eb8227430",
+      "sample_count": 60160,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 3760.0,
+      "text": "Hey, could you check on the status of the Northstar Pitch Deck Print Job for me?",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/82b485e30c7378d6cc4f7f1e8ae423ec4901cacfece86cd785dc90eb06939fcf/RESPONSE-1.bin",
+        "source_audio_sha256": "00254a5a29e454d3b7db30fe29877b1c3bc5a40b89cb9772af5926652a05b415",
+        "request": "tts-cache/82b485e30c7378d6cc4f7f1e8ae423ec4901cacfece86cd785dc90eb06939fcf/REQUEST.json",
+        "request_sha256": "0bdfa03a944c551bf38109d38a3f0a58820dd3d52d0ba9f7169469c5eb211c19",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "While you check that, jump right in the second you get an update. I want to polish the cover note for our Northstar packets. Right now it thanks the Northstar team for meeting today and recaps our rollout timeline. The ending says we kindly request confirmation of next steps by Friday. Can you make that closing call to action sound warmer and more concise?",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 1200,
+      "audio": {
+        "path": "l23_v3_300/inputs/def785b10a9d91c918bfa2e0b7e26272e69be2b4f70c3dd787eaf4f0c9c31678.wav",
+        "sha256": "75ff954db41b1f7ce32f2d55e590034be4fa294a9077802c73a388da066abfba",
+        "sample_count": 363520,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 22720.0,
+        "text": "While you check that, jump right in the second you get an update. I want to polish the cover note for our Northstar packets. Right now it thanks the Northstar team for meeting today and recaps our rollout timeline. The ending says we kindly request confirmation of next steps by Friday. Can you make that closing call to action sound warmer and more concise?",
+        "tts": {
+          "audio_processing": "direct PCM concatenation",
+          "segments": [
+            {
+              "path": "l23_v3_300/inputs/6c127da0a2af3de1fd2eafec9e0083e3223003a2791fa527f1519db735c608cc.wav",
+              "sha256": "032b562d616daeb88e5b0fccae988c5a4cc943a003f4f7a9eb267a4d648962f4",
+              "sample_count": 111360,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 6960.0,
+              "text": "While you check that, jump right in the second you get an update. I want to polish the cover note for our Northstar packets.",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/6c127da0a2af3de1fd2eafec9e0083e3223003a2791fa527f1519db735c608cc/RESPONSE-1.bin",
+                "source_audio_sha256": "c3618ecaf7a771fde25f0f29f3b174a65bd9ed9540081081b6dea799181255c5",
+                "request": "tts-cache/6c127da0a2af3de1fd2eafec9e0083e3223003a2791fa527f1519db735c608cc/REQUEST.json",
+                "request_sha256": "54fbae9bc287954328bb9a9c6d4f2b4ce66b1060c6f7087267f72de23fc690fc",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            },
+            {
+              "path": "l23_v3_300/inputs/5be2b3dd2007c71e2362e0dc040bb814e2eb85104234022b5322710fdb7f35f7.wav",
+              "sha256": "aba801506452a5abbf762949e5fdafb9a0bd028153181f8123b6c57c3a3a8655",
+              "sample_count": 252160,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 15760.0,
+              "text": "Right now it thanks the Northstar team for meeting today and recaps our rollout timeline. The ending says we kindly request confirmation of next steps by Friday. Can you make that closing call to action sound warmer and more concise?",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/5be2b3dd2007c71e2362e0dc040bb814e2eb85104234022b5322710fdb7f35f7/RESPONSE-1.bin",
+                "source_audio_sha256": "0fedcbcda10d239c7b0830b8656ed428e261549bd2bc4f913f3a22324b99e288",
+                "request": "tts-cache/5be2b3dd2007c71e2362e0dc040bb814e2eb85104234022b5322710fdb7f35f7/REQUEST.json",
+                "request_sha256": "6d1e3beecaada18b83db7be111fec01bd9c14333757fdc73199b47381b745131",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            }
+          ]
+        }
+      },
+      "end_ms": 22720.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "print_status": "ready at Floor 4 Print Room"
+      },
+      "release": {
+        "after": {
+          "type": "user.audio.prefix.sent",
+          "match": {
+            "utterance_id": "user-1",
+            "source_sample_end": 111360
+          }
+        },
+        "not_before_user_audio": {
+          "utterance_id": "user-1",
+          "source_sample_end": 111360,
+          "sample_rate": 16000
+        },
+        "delay_ms": 0
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "user",
+    "result_id": "lookup_record"
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/office-usr-05/draft.json",
+  "delivery_deadline_ms": 90000,
+  "v3_metadata": {
+    "case_mode": "USR_INTERRUPT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 0,
+      "tier": "AD-L1"
+    },
+    "stage3_focus": null,
+    "topic_relation": "same_topic",
+    "required_query_entities": [
+      "Northstar Pitch Deck Print Job"
+    ]
+  }
+}

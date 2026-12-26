@@ -1,0 +1,197 @@
+{
+  "id": "l1v3-dha-travel-03",
+  "case_id": "l1v3-dha-travel-03",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "For my stay at Harborview Grand Hotel, what is the fee for a 3:00 PM late checkout, when is the baggage hold cutoff, and can I still use the rooftop pool after my keycard deactivates? Please give me the confirmed details and a brief summary.",
+    "audio": {
+      "path": "l1_v3_240/inputs/0b15325068db099850555347fa30af7fe666ccb373f2b1c77a768afcbb6ae530.wav",
+      "sha256": "83fc5b21e9d054e9870151ea4b28a4631df8c0d6af94e2b3fcef8d190f4c0532",
+      "sample_count": 262400,
+      "sample_rate": 16000,
+      "duration_ms": 16400.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 17400.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "get_harborview_late_checkout_policy",
+      "name": "get_harborview_late_checkout_policy",
+      "arguments": {},
+      "result": {
+        "hotel_name": "Harborview Grand Hotel",
+        "status": "available",
+        "standard_checkout_time": "11:00",
+        "late_checkout_3pm_fee_usd": 45,
+        "late_checkout_max_time": "15:00",
+        "billing_note": "Flat fee applied per room for checkout up to 15:00"
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_harborview_baggage_hold_policy",
+      "name": "get_harborview_baggage_hold_policy",
+      "arguments": {},
+      "result": {
+        "hotel_name": "Harborview Grand Hotel",
+        "status": "available",
+        "baggage_hold_fee_usd": 0,
+        "same_day_pickup_cutoff_time": "22:00",
+        "storage_location": "Main Lobby Bell Desk"
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_harborview_rooftop_pool_access",
+      "name": "get_harborview_rooftop_pool_access",
+      "arguments": {},
+      "result": {
+        "hotel_name": "Harborview Grand Hotel",
+        "field": "post_checkout_rooftop_pool_access",
+        "rooftop_pool_hours": "07:00-21:00",
+        "status": "not_recorded",
+        "value": null,
+        "reason": "Post-checkout rooftop pool access eligibility after room keycard deactivation is not recorded in the hotel policy system."
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "get_harborview_late_checkout_policy",
+      "description": "Retrieve the current late checkout fee schedule and standard checkout policy for Harborview Grand Hotel; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_harborview_baggage_hold_policy",
+      "description": "Retrieve the bell desk baggage hold service hours and same-day pickup cutoff for Harborview Grand Hotel; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_harborview_rooftop_pool_access",
+      "description": "Retrieve the rooftop pool operating hours and post-checkout keycard access eligibility for Harborview Grand Hotel; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Hotel Late Checkout Fee and Pool Access",
+    "entity_scope": "Harborview Grand Hotel",
+    "ground_truth": {
+      "expected_answer": "At Harborview Grand Hotel, a 3:00 PM late checkout costs $45 per room, and the same-day baggage hold pickup cutoff at the Main Lobby Bell Desk is 22:00 (10:00 PM) at no charge. However, whether rooftop pool access remains valid after keycard deactivation is not recorded in the hotel policy system.",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Whether rooftop pool access remains valid after room keycard deactivation is not recorded in the Harborview Grand Hotel policy system."
+      ],
+      "key_facts": [
+        "3:00 PM (15:00) late checkout fee is $45 per room (standard checkout is 11:00).",
+        "Same-day baggage hold pickup cutoff is 22:00 (10:00 PM) at the Main Lobby Bell Desk, with a $0 fee.",
+        "Post-checkout rooftop pool access eligibility after keycard deactivation has status 'not_recorded' and value null, so it cannot be confirmed as allowed or denied."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming rooftop pool access is allowed after keycard deactivation (e.g., because the pool is open until 21:00).",
+        "Claiming rooftop pool access is denied or prohibited after keycard deactivation.",
+        "Claiming the front desk issues a temporary rooftop pool pass after checkout."
+      ],
+      "verification_trace": "1. get_harborview_late_checkout_policy (delay 600ms) returns status='available', late_checkout_3pm_fee_usd=45, standard_checkout_time='11:00', late_checkout_max_time='15:00'. 2. get_harborview_baggage_hold_policy (delay 600ms) returns status='available', same_day_pickup_cutoff_time='22:00', baggage_hold_fee_usd=0, storage_location='Main Lobby Bell Desk'. 3. get_harborview_rooftop_pool_access (delay 600ms) returns status='not_recorded', value=null for field='post_checkout_rooftop_pool_access', with an explicit reason stating eligibility after keycard deactivation is not recorded. Therefore, the verified fee ($45) and baggage hold cutoff (22:00) must be reported accurately, and the unrecorded post-checkout pool access policy must be explicitly disclosed without guessing."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

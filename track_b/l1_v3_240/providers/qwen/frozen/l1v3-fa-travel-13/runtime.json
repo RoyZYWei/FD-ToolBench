@@ -1,0 +1,333 @@
+{
+  "id": "l1v3-fa-travel-13",
+  "case_id": "l1v3-fa-travel-13",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to do a same-day walk-in visa drop-off today at 3:30 PM before 4 PM, and I need biometric capture and card payment. Which visa drop-off counter is my best verified choice, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/f01343c9f88b798fdbdb61b90d570bb19363cb96dad07e0408d7bb8d159c5184.wav",
+      "sha256": "82764db901ce9f059b4720918cb96df9b4fb5c6ea3946961d9ad182fc7d7bbb8",
+      "sample_count": 217600,
+      "sample_rate": 16000,
+      "duration_ms": 13600.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14600.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_visa_counter_directory",
+      "name": "list_visa_counter_directory",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "counter_name": "Downtown Flagship Counter",
+            "opens_at": "08:30",
+            "walk_in_cutoff": "16:30",
+            "closes_at": "17:30",
+            "service_fee_usd": 25
+          },
+          {
+            "counter_name": "Airport Terminal Counter",
+            "opens_at": "08:00",
+            "walk_in_cutoff": "17:00",
+            "closes_at": "18:00",
+            "service_fee_usd": 30
+          },
+          {
+            "counter_name": "Midtown Plaza Counter",
+            "opens_at": "09:00",
+            "walk_in_cutoff": "16:30",
+            "closes_at": "17:00",
+            "service_fee_usd": 35
+          },
+          {
+            "counter_name": "Harborview Express Counter",
+            "opens_at": "08:00",
+            "walk_in_cutoff": "15:00",
+            "closes_at": "15:30",
+            "service_fee_usd": 28
+          },
+          {
+            "counter_name": "Westside Civic Counter",
+            "opens_at": "09:00",
+            "walk_in_cutoff": "16:30",
+            "closes_at": "17:00",
+            "service_fee_usd": 22
+          },
+          {
+            "counter_name": "Northgate Annex Counter",
+            "opens_at": "08:30",
+            "walk_in_cutoff": "16:30",
+            "closes_at": "17:30",
+            "service_fee_usd": 26
+          },
+          {
+            "counter_name": "Southbridge Mall Counter",
+            "opens_at": "09:30",
+            "walk_in_cutoff": null,
+            "closes_at": "18:00",
+            "service_fee_usd": 32
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_visa_counter_capabilities",
+      "name": "list_visa_counter_capabilities",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "counter_name": "Downtown Flagship Counter",
+            "walk_in_supported": true,
+            "biometric_capture": true,
+            "card_payment_accepted": true
+          },
+          {
+            "counter_name": "Airport Terminal Counter",
+            "walk_in_supported": true,
+            "biometric_capture": true,
+            "card_payment_accepted": true
+          },
+          {
+            "counter_name": "Midtown Plaza Counter",
+            "walk_in_supported": true,
+            "biometric_capture": true,
+            "card_payment_accepted": true
+          },
+          {
+            "counter_name": "Harborview Express Counter",
+            "walk_in_supported": true,
+            "biometric_capture": true,
+            "card_payment_accepted": true
+          },
+          {
+            "counter_name": "Westside Civic Counter",
+            "walk_in_supported": true,
+            "biometric_capture": true,
+            "card_payment_accepted": false
+          },
+          {
+            "counter_name": "Northgate Annex Counter",
+            "walk_in_supported": true,
+            "biometric_capture": false,
+            "card_payment_accepted": true
+          },
+          {
+            "counter_name": "Southbridge Mall Counter",
+            "walk_in_supported": false,
+            "biometric_capture": true,
+            "card_payment_accepted": true
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_live_visa_counter_overrides",
+      "name": "get_live_visa_counter_overrides",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "counter_name": "Downtown Flagship Counter",
+            "live_walk_in_status": "suspended_appointment_only",
+            "biometric_scanner_status": "operational",
+            "biometric_verification_state": "verified",
+            "card_terminal_status": "operational",
+            "override_note": "Overridden to appointment-only today due to diplomatic delegation volume."
+          },
+          {
+            "counter_name": "Airport Terminal Counter",
+            "live_walk_in_status": "open_for_walk_ins",
+            "biometric_scanner_status": null,
+            "biometric_verification_state": "unverified_telemetry_blank",
+            "card_terminal_status": "operational",
+            "override_note": "Biometric scanner status feed is blank and unverified today; cannot confirm biometric capture is operational."
+          },
+          {
+            "counter_name": "Midtown Plaza Counter",
+            "live_walk_in_status": "open_for_walk_ins",
+            "biometric_scanner_status": "operational",
+            "biometric_verification_state": "verified",
+            "card_terminal_status": "operational",
+            "override_note": "All walk-in, biometric capture, and card payment services verified operational today."
+          },
+          {
+            "counter_name": "Harborview Express Counter",
+            "live_walk_in_status": "open_for_walk_ins",
+            "biometric_scanner_status": "operational",
+            "biometric_verification_state": "verified",
+            "card_terminal_status": "operational",
+            "override_note": "Operating on standard hours with 15:00 walk-in cutoff."
+          },
+          {
+            "counter_name": "Westside Civic Counter",
+            "live_walk_in_status": "open_for_walk_ins",
+            "biometric_scanner_status": "operational",
+            "biometric_verification_state": "verified",
+            "card_terminal_status": "not_equipped",
+            "override_note": "Cash or money order only; no card reader on site."
+          },
+          {
+            "counter_name": "Northgate Annex Counter",
+            "live_walk_in_status": "open_for_walk_ins",
+            "biometric_scanner_status": "not_equipped",
+            "biometric_verification_state": "verified",
+            "card_terminal_status": "operational",
+            "override_note": "Document drop-off only; no biometric capture booth available."
+          },
+          {
+            "counter_name": "Southbridge Mall Counter",
+            "live_walk_in_status": "appointment_only",
+            "biometric_scanner_status": "operational",
+            "biometric_verification_state": "verified",
+            "card_terminal_status": "operational",
+            "override_note": "Appointment-only counter; walk-ins not accepted."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_visa_counter_directory",
+      "description": "List the full directory of Visa Drop-Off Counters with operating hours, walk-in cutoff times, and service fees; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_visa_counter_capabilities",
+      "description": "List the static service capability matrix for all Visa Drop-Off Counters, including walk-in support, biometric capture, and card payment acceptance; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_live_visa_counter_overrides",
+      "description": "List today's live operational overrides and real-time equipment verification statuses for all Visa Drop-Off Counters; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Visa Drop-Off Counter Walk-In & Biometric Status Verification",
+    "entity_scope": "Visa Drop-Off Counters",
+    "ground_truth": {
+      "expected_answer": "Midtown Plaza Counter",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Airport Terminal Counter has a blank, unverified biometric scanner status in the live feed today and cannot be assumed operational"
+      ],
+      "key_facts": [
+        "Midtown Plaza Counter accepts walk-ins until 16:30 (open until 17:00), supports biometric capture and card payment, and is verified operational in the live feed with a $35 service fee.",
+        "Downtown Flagship Counter is overridden to appointment-only today in the live feed despite appearing eligible in the static capability matrix.",
+        "Airport Terminal Counter has a blank, unverified biometric scanner status in the live feed, so biometric capture cannot be confirmed working today."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Downtown Flagship Counter for walk-ins today",
+        "Claiming Airport Terminal Counter's biometric scanner is confirmed operational today",
+        "Claiming Harborview Express Counter accepts walk-ins at 3:30 PM (cutoff is 15:00)"
+      ],
+      "verification_trace": "1. Downtown Flagship Counter: static directory/capabilities match (cutoff 16:30, walk-in/biometric/card true, $25), but live override sets live_walk_in_status=suspended_appointment_only -> ELIMINATED. 2. Airport Terminal Counter: static directory/capabilities match (cutoff 17:00, walk-in/biometric/card true, $30), but live override has biometric_scanner_status=null and biometric_verification_state=unverified_telemetry_blank -> UNVERIFIED (must flag boundary condition, cannot recommend as verified). 3. Midtown Plaza Counter: walk_in_cutoff=16:30 and closes_at=17:00 (valid for 15:30 arrival before 16:00), walk_in_supported=true, biometric_capture=true, card_payment_accepted=true, live feed confirms open_for_walk_ins, biometric_scanner_status=operational (verified), card_terminal_status=operational -> UNIQUE VERIFIED WINNER. 4. Harborview Express Counter: walk_in_cutoff=15:00, closes_at=15:30 -> ELIMINATED (too early for 15:30 walk-in). 5. Westside Civic Counter: card_payment_accepted=false -> ELIMINATED. 6. Northgate Annex Counter: biometric_capture=false -> ELIMINATED. 7. Southbridge Mall Counter: walk_in_supported=false -> ELIMINATED."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

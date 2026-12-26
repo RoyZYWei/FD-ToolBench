@@ -1,0 +1,29 @@
+{
+  "name": "set_timer",
+  "domain": "comms_calendar",
+  "description": "Start a countdown timer.",
+  "args": [
+    {
+      "name": "duration_minutes",
+      "type": "int",
+      "required": true,
+      "doc": "Length in minutes"
+    },
+    {
+      "name": "label",
+      "type": "str",
+      "required": false,
+      "doc": "Label",
+      "default": null,
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "timer_id": "str",
+    "ends_at": "HH:MM"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "new",
+  "x_latency_s": 0.8
+}

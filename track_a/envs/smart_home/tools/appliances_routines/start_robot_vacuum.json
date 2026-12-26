@@ -1,0 +1,54 @@
+{
+  "name": "start_robot_vacuum",
+  "domain": "appliances_routines",
+  "description": "Start, pause, or dock the robot vacuum for specific rooms or the whole floor.",
+  "args": [
+    {
+      "name": "action",
+      "type": "str",
+      "required": true,
+      "doc": "Vacuum action",
+      "x_enum": [
+        "clean",
+        "pause",
+        "dock"
+      ]
+    },
+    {
+      "name": "room",
+      "type": "str",
+      "required": false,
+      "doc": "Target room or 'all'",
+      "default": "all",
+      "x_enum": [
+        "living_room",
+        "kitchen",
+        "office",
+        "bedroom",
+        "all"
+      ]
+    },
+    {
+      "name": "mode",
+      "type": "str",
+      "required": false,
+      "doc": "Cleaning mode",
+      "default": "standard",
+      "x_enum": [
+        "quiet",
+        "standard",
+        "mop",
+        "max"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "vacuum_state": "str",
+    "room": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.7,
+  "x_complexity": "standard"
+}

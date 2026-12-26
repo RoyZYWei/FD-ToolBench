@@ -1,0 +1,42 @@
+{
+  "name": "place_order",
+  "domain": "ecommerce",
+  "description": "Buy everything in the shopping cart. Charges the payment method and ships to the given address.",
+  "args": [
+    {
+      "name": "payment_method",
+      "type": "str",
+      "required": true,
+      "doc": "Saved payment method label, e.g. 'Visa ending 4417'",
+      "x_norm": "words"
+    },
+    {
+      "name": "shipping_address",
+      "type": "str",
+      "required": true,
+      "doc": "Saved address label ('home', 'work') or a full address",
+      "x_norm": "place"
+    },
+    {
+      "name": "delivery_speed",
+      "type": "str",
+      "required": false,
+      "doc": "Shipping speed",
+      "default": "standard",
+      "x_enum": [
+        "standard",
+        "express",
+        "next_day"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "order_id": "str",
+    "total_charged": "float",
+    "estimated_delivery": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "new",
+  "x_latency_s": 1.2
+}

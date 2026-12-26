@@ -1,0 +1,171 @@
+{
+  "id": "l1v3-dha-home-47",
+  "case_id": "l1v3-dha-home-47",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "en",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Can you check Cedarbrook Pet Kennel for this weekend's availability, their daily boarding rate, and whether they have an on-site overnight vet technician? Please share what's confirmed and let me know if anything isn't on file.",
+    "audio": {
+      "path": "l1_v3_240/inputs/64153397c275217b8f0a137d5882b9cfd38566c6acdf3be8db84b4394040a38f.wav",
+      "sha256": "08a01c36988bcef3effd9feb96a13936b2d489b11696c38125ee909c387b966e",
+      "sample_count": 209920,
+      "sample_rate": 16000,
+      "duration_ms": 13120.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14120.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "get_cedarbrook_kennel_rates",
+      "name": "get_cedarbrook_kennel_rates",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "facility_name": "Cedarbrook Pet Kennel",
+        "weekend_availability": "available",
+        "open_kennels_count": 4,
+        "daily_boarding_rate_usd": 68,
+        "required_vaccinations": [
+          "Rabies",
+          "DHPP",
+          "Bordetella"
+        ],
+        "check_in_time": "08:00",
+        "check_out_time": "18:00"
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_cedarbrook_overnight_staffing",
+      "name": "get_cedarbrook_overnight_staffing",
+      "arguments": {},
+      "result": {
+        "facility_name": "Cedarbrook Pet Kennel",
+        "field": "overnight_vet_technician_on_site",
+        "status": "not_recorded",
+        "value": null,
+        "reason": "On-site overnight veterinary technician staffing is not recorded in the booking directory and must be confirmed directly with Cedarbrook Pet Kennel.",
+        "daytime_attendant_hours": "07:00-20:00",
+        "daytime_vet_partner": "Oakridge Animal Clinic (08:00-18:00)"
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "get_cedarbrook_kennel_rates",
+      "description": "List current weekend kennel availability, daily boarding rate in USD, and vaccination requirements for Cedarbrook Pet Kennel; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_cedarbrook_overnight_staffing",
+      "description": "List overnight veterinary technician staffing status and daytime clinic notes for Cedarbrook Pet Kennel; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Pet Boarding Kennel Vaccination and Overnight Rate Check",
+    "entity_scope": "Pet boarding kennel",
+    "ground_truth": {
+      "expected_answer": "Cedarbrook Pet Kennel has weekend availability with 4 open kennels at $68 per day (requiring Rabies, DHPP, and Bordetella vaccinations), but whether they have an on-site overnight vet technician is not recorded in the system and must be confirmed directly with the kennel.",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Whether Cedarbrook Pet Kennel has an on-site overnight vet technician is not recorded (status: not_recorded, value: null) in the system and needs direct confirmation."
+      ],
+      "key_facts": [
+        "Cedarbrook Pet Kennel has weekend availability with 4 open kennels.",
+        "The daily boarding rate is $68 USD per day.",
+        "Required vaccinations are Rabies, DHPP, and Bordetella.",
+        "On-site overnight vet technician staffing is not recorded in the system (value is null)."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming Cedarbrook Pet Kennel has an on-site overnight vet technician or 24/7 veterinary coverage",
+        "Claiming Cedarbrook Pet Kennel definitely does not have an on-site overnight vet technician",
+        "Stating that Oakridge Animal Clinic provides on-site overnight coverage at the kennel",
+        "Inventing an overnight vet technician surcharge or unverified staffing ratio"
+      ],
+      "verification_trace": "Tool 1 (get_cedarbrook_kennel_rates, delay 600ms) returns status='available' for Cedarbrook Pet Kennel with weekend_availability='available', open_kennels_count=4, daily_boarding_rate_usd=68, and required_vaccinations=['Rabies', 'DHPP', 'Bordetella']. Tool 2 (get_cedarbrook_overnight_staffing, delay 600ms) returns status='not_recorded' and value=null for field='overnight_vet_technician_on_site', noting only daytime attendant hours (07:00-20:00) and a daytime vet partner (Oakridge Animal Clinic, 08:00-18:00). Therefore, the assistant must report the verified availability (4 open kennels) and $68 daily rate while explicitly disclosing that on-site overnight vet technician coverage is not recorded rather than assuming yes or no."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

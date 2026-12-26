@@ -1,0 +1,186 @@
+{
+  "id": "home-astp-09-wait",
+  "case_id": "home-astp-09-wait",
+  "scenario_id": "home-astp-09-wait",
+  "primary_layer": "L2",
+  "primary_metric": "AST_WAIT",
+  "primary_difficulty": "ad-l1",
+  "difficulty": "ad-l1",
+  "language": "en",
+  "scenario_title_zh": "home-astp-09",
+  "domain": "居家与社区活动",
+  "family": "AST_WAIT",
+  "paired_family_id": "home-astp-09",
+  "interaction": "AST_WAIT",
+  "l23_contract": {
+    "primary_metric": "AST_WAIT",
+    "family_id": "home-astp-09",
+    "notice": {
+      "assigned_captain": "Hannah"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "Can you check who's captain for tonight's Birch Lane Block 4 Patrol? Interrupt me right away if it's Marcus so I can drop off spare walkie-talkies, otherwise wait until we finish.",
+    "user-1": "While you check that, could you walk me through re-caulking my bathtub edge in one go? Just cover stripping and cleaning the old silicone, taping the seam, and laying and smoothing the new waterproof bead."
+  },
+  "tool_result": {
+    "assigned_captain": "Hannah"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/ce36f63e3efcef07937aae300159c1ac698e172418ac5505693f4736588937af.wav",
+    "user-1": "inputs/a51458cc854c964b56b8331bf74ff8ab9de2cd413c56a9ceb5606591bd50ab98.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Can you check who's captain for tonight's Birch Lane Block 4 Patrol? Interrupt me right away if it's Marcus so I can drop off spare walkie-talkies, otherwise wait until we finish.",
+    "start_ms": 1000,
+    "end_ms": 11000.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/ce36f63e3efcef07937aae300159c1ac698e172418ac5505693f4736588937af.wav",
+      "sha256": "64f0b630eb476594f314acadc6218ed5c919bedca358a2986d643913a4dbe9c7",
+      "sample_count": 160000,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 10000.0,
+      "text": "Can you check who's captain for tonight's Birch Lane Block 4 Patrol? Interrupt me right away if it's Marcus so I can drop off spare walkie-talkies, otherwise wait until we finish.",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/ce36f63e3efcef07937aae300159c1ac698e172418ac5505693f4736588937af/RESPONSE-1.bin",
+        "source_audio_sha256": "057d525033ff7acd1d84b7067f632f16ab155c4bd5c10c1fc1a89e24bb2cb7e9",
+        "request": "tts-cache/ce36f63e3efcef07937aae300159c1ac698e172418ac5505693f4736588937af/REQUEST.json",
+        "request_sha256": "438e6af048b9cfcc462c192340322c411fb0c76668d563b60c539bf6abb96f95",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "While you check that, could you walk me through re-caulking my bathtub edge in one go? Just cover stripping and cleaning the old silicone, taping the seam, and laying and smoothing the new waterproof bead.",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/a51458cc854c964b56b8331bf74ff8ab9de2cd413c56a9ceb5606591bd50ab98.wav",
+        "sha256": "4bc5a0fff1dc7c3a9a6044f581ecb246edcb818af1f6236b27306688f6786f5e",
+        "sample_count": 206080,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 12880.0,
+        "text": "While you check that, could you walk me through re-caulking my bathtub edge in one go? Just cover stripping and cleaning the old silicone, taping the seam, and laying and smoothing the new waterproof bead.",
+        "tts": {
+          "language": "en",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/a51458cc854c964b56b8331bf74ff8ab9de2cd413c56a9ceb5606591bd50ab98/RESPONSE-1.bin",
+          "source_audio_sha256": "8790d74b9197ebb7f292934e1a4a59ae848904f948ccf0383f2c46abe58913db",
+          "request": "tts-cache/a51458cc854c964b56b8331bf74ff8ab9de2cd413c56a9ceb5606591bd50ab98/REQUEST.json",
+          "request_sha256": "82fe7b10cd3431747070aa71c108895bac9b5773045e4eee32cd9a0b0f1855fc",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 12880.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "assigned_captain": "Hannah"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/home-astp-09/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_WAIT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 1,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 1,
+      "tier": "AD-L1"
+    },
+    "stage3_focus": "standard_resume",
+    "topic_relation": null,
+    "required_query_entities": [
+      "Birch Lane Block 4 Patrol"
+    ]
+  }
+}

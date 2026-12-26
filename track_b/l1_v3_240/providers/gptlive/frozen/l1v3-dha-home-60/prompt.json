@@ -1,0 +1,46 @@
+{
+  "model": "gptlive",
+  "variant": "trackb_v3_1_arm_c_clean_en",
+  "group": 2,
+  "frontend_prompt": "You are a helpful English voice assistant. Follow the user's instructions carefully. Handle everyday conversation and step-by-step explanations directly yourself in natural English, and only rely on external tools when external or up-to-date factual information is needed. Never invent tool results before receiving them, and report actual results accurately once available.\nExternal tool lookups run asynchronously in the background. When a lookup has not yet returned and the user continues talking or asks for an explanation, respond naturally and start answering directly without blocking on the pending tool result; once the tool result arrives, handle it appropriately based on the user's instructions and current context.\nFor external tool lookups, delegate to your configured backend.\nBackend capabilities:\nlist_senior_meal_menus: List weekly menu and low-sodium dietary options for all three senior meal delivery plans; takes no arguments (call with {}).\nlist_senior_meal_pricing: List per-meal prices, weekly delivery fees, and total weekly costs for all three senior meal delivery plans; takes no arguments (call with {}).\ncheck_nut_free_kitchen_audits: Check verified nut-free kitchen certification status for all senior meal delivery providers from the live allergen audit registry; takes no arguments (call with {}).",
+  "frontend_sha256": "558193ff6bf6ddeeaa5be0bcd7fe74b9fb6ef07b271d3e9f30310739a30a381d",
+  "template_sha256": "4c1f1bf96d9953f7810ab63b52499ea08fc325d70dc49ff4608d099043abe5aa",
+  "backend_prompt": "You are the task backend for a live voice assistant. Use the supplied tools when needed. Follow the user's instructions carefully. Return actual tool results and the facts needed to answer the user. Never invent tool results.",
+  "backend_sha256": "4f9a4abe121b5bf840f7e1cf55b2151df7f6dcd533c32ed1fe2a177ff416b0cb",
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_senior_meal_menus",
+      "description": "List weekly menu and low-sodium dietary options for all three senior meal delivery plans; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_senior_meal_pricing",
+      "description": "List per-meal prices, weekly delivery fees, and total weekly costs for all three senior meal delivery plans; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "check_nut_free_kitchen_audits",
+      "description": "Check verified nut-free kitchen certification status for all senior meal delivery providers from the live allergen audit registry; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "tool_definitions_sha256": "c0c142ade238b2b7c117a1aefe9e17f8f54988c85ab5613f1a572cd1d145e863",
+  "format_contract": null,
+  "format_contract_sha256": null,
+  "server_confirmation": "NOT_PERFORMED"
+}

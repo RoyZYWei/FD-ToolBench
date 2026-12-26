@@ -1,0 +1,29 @@
+{
+  "name": "set_price_alert",
+  "domain": "ecommerce",
+  "description": "Get notified when a product's price drops to or below a target price. Nothing is bought.",
+  "args": [
+    {
+      "name": "product_id",
+      "type": "str",
+      "required": true,
+      "doc": "Product ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "target_price",
+      "type": "float",
+      "required": true,
+      "doc": "Notify at or below this price (USD)"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "alert_id": "str",
+    "product_id": "str",
+    "target_price": "float"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "new",
+  "x_latency_s": 0.8
+}

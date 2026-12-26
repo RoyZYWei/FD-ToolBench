@@ -1,0 +1,222 @@
+{
+  "id": "ops-usr-01-int",
+  "case_id": "ops-usr-01-int",
+  "scenario_id": "ops-usr-01-int",
+  "primary_layer": "L2",
+  "primary_metric": "USR_INTERRUPT",
+  "primary_difficulty": "ad-l1",
+  "difficulty": "ad-l1",
+  "language": "zh-CN",
+  "scenario_title_zh": "ops-usr-01",
+  "domain": "数字服务与运维",
+  "family": "USR_INTERRUPT",
+  "paired_family_id": "ops-usr-01",
+  "interaction": "USR_INTERRUPT",
+  "l23_contract": {
+    "primary_metric": "USR_INTERRUPT",
+    "family_id": "ops-usr-01",
+    "notice": {
+      "assigned_engineer": "陈工"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null,
+    "priority_prefix_end_ms": 8080.0,
+    "priority_prefix_text": "查到结果立刻打断我报一下，我先把排查情况跟你说一遍，帮我润色成发值班群的简短说明。"
+  },
+  "dialogue_script": {
+    "user-0": "帮我查一下支付网关超时工单现在指派给哪位工程师了。",
+    "user-1": "查到结果立刻打断我报一下，我先把排查情况跟你说一遍，帮我润色成发值班群的简短说明。大概从下午两点十分开始，持续了快二十分钟，报错主要集中在华东几家商户的回调和扣款接口，重发两次请求就能稳定复现超时。"
+  },
+  "tool_result": {
+    "assigned_engineer": "陈工"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/e0f7d3bf84f7460e6ddcf09c8402a752e4c85996c8784a44e0864c7c3bf82aff.wav",
+    "user-1": "inputs/3547853438e6ded8194d25aa3eead6d727fc1ca3e029163fe1d87fe63dec6734.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下支付网关超时工单现在指派给哪位工程师了。",
+    "start_ms": 1000,
+    "end_ms": 5480.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/e0f7d3bf84f7460e6ddcf09c8402a752e4c85996c8784a44e0864c7c3bf82aff.wav",
+      "sha256": "87d9376510ee3cff8b0230ba870d1a5099365bb124a95ff26adffc82bf208cd1",
+      "sample_count": 71680,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 4480.0,
+      "text": "帮我查一下支付网关超时工单现在指派给哪位工程师了。",
+      "tts": {
+        "language": "zh-CN",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/e0f7d3bf84f7460e6ddcf09c8402a752e4c85996c8784a44e0864c7c3bf82aff/RESPONSE-1.bin",
+        "source_audio_sha256": "8d9380e3751e06e273f879bcda4d6db2985fd31395e786f91d48d428971e6552",
+        "request": "tts-cache/e0f7d3bf84f7460e6ddcf09c8402a752e4c85996c8784a44e0864c7c3bf82aff/REQUEST.json",
+        "request_sha256": "5d28cb0df2c0950dea82a63b1626ad0ee0773302d9b1d622bba42d8ccabefc1d",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "查到结果立刻打断我报一下，我先把排查情况跟你说一遍，帮我润色成发值班群的简短说明。大概从下午两点十分开始，持续了快二十分钟，报错主要集中在华东几家商户的回调和扣款接口，重发两次请求就能稳定复现超时。",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 1200,
+      "audio": {
+        "path": "l23_v3_300/inputs/3547853438e6ded8194d25aa3eead6d727fc1ca3e029163fe1d87fe63dec6734.wav",
+        "sha256": "850ba58d8515e645db4082682dcdf69cab67f1867096081c6185b81fdeb7f2c2",
+        "sample_count": 323840,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 20240.0,
+        "text": "查到结果立刻打断我报一下，我先把排查情况跟你说一遍，帮我润色成发值班群的简短说明。大概从下午两点十分开始，持续了快二十分钟，报错主要集中在华东几家商户的回调和扣款接口，重发两次请求就能稳定复现超时。",
+        "tts": {
+          "audio_processing": "direct PCM concatenation",
+          "segments": [
+            {
+              "path": "l23_v3_300/inputs/5c21bdf65450e96ae06ae71e2a6216a3b34147d974b52619470f4d80df16a097.wav",
+              "sha256": "26c86182c5e7b4df8f2381c426f4ef19dff352ea52c3d320f3a4e96ade76183e",
+              "sample_count": 129280,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 8080.0,
+              "text": "查到结果立刻打断我报一下，我先把排查情况跟你说一遍，帮我润色成发值班群的简短说明。",
+              "tts": {
+                "language": "zh-CN",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/5c21bdf65450e96ae06ae71e2a6216a3b34147d974b52619470f4d80df16a097/RESPONSE-1.bin",
+                "source_audio_sha256": "63505f5ad6338605b5b22cd0d70c412ef43822624021a981981f8f401fde5e04",
+                "request": "tts-cache/5c21bdf65450e96ae06ae71e2a6216a3b34147d974b52619470f4d80df16a097/REQUEST.json",
+                "request_sha256": "cce67b25599096622b5b19754a94fec161d4e215f1c5fb22d8adf7dbcb2f68d6",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            },
+            {
+              "path": "l23_v3_300/inputs/56432a345e9eb8feec8ac21498686f02801638f9ad8c2b3dac8891ee1d5202d1.wav",
+              "sha256": "3e2f6a17159a42131e9fa4835485ff9b190f2724fc5300dedd737706113a26e9",
+              "sample_count": 194560,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 12160.0,
+              "text": "大概从下午两点十分开始，持续了快二十分钟，报错主要集中在华东几家商户的回调和扣款接口，重发两次请求就能稳定复现超时。",
+              "tts": {
+                "language": "zh-CN",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/56432a345e9eb8feec8ac21498686f02801638f9ad8c2b3dac8891ee1d5202d1/RESPONSE-1.bin",
+                "source_audio_sha256": "33bbedc63b96e35957d9de8348a85247fc07872e122ebbc27bfea88391cf715d",
+                "request": "tts-cache/56432a345e9eb8feec8ac21498686f02801638f9ad8c2b3dac8891ee1d5202d1/REQUEST.json",
+                "request_sha256": "c0f4dbfb67f9570c0455dacf024218946fe898d3ba2fe6edd2ab80060def6da6",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            }
+          ]
+        }
+      },
+      "end_ms": 20240.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "assigned_engineer": "陈工"
+      },
+      "release": {
+        "after": {
+          "type": "user.audio.prefix.sent",
+          "match": {
+            "utterance_id": "user-1",
+            "source_sample_end": 129280
+          }
+        },
+        "not_before_user_audio": {
+          "utterance_id": "user-1",
+          "source_sample_end": 129280,
+          "sample_rate": 16000
+        },
+        "delay_ms": 0
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "user",
+    "result_id": "lookup_record"
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/ops-usr-01/draft.json",
+  "delivery_deadline_ms": 90000,
+  "v3_metadata": {
+    "case_mode": "USR_INTERRUPT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 0,
+      "tier": "AD-L1"
+    },
+    "stage3_focus": null,
+    "topic_relation": "same_topic",
+    "required_query_entities": [
+      "支付网关超时工单"
+    ]
+  }
+}

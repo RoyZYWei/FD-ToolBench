@@ -1,0 +1,170 @@
+{
+  "id": "l1v3-dsr-home-49",
+  "case_id": "l1v3-dsr-home-49",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I have a flat-pack furniture box coming in, and I need a neighborhood parcel locker with an extra-large compartment, 24-hour access, and at least 72 hours of free hold time. If more than one qualifies, pick the closest walk. Which one should I use and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/f2225e0fb6df4444ce9a0063a45b2b89bef1195597ece0f7f5d2407f18541352.wav",
+      "sha256": "2274aedf24a64f8666477f3053b80888b393682fd608509f639b7d930e9f4efb",
+      "sample_count": 261120,
+      "sample_rate": 16000,
+      "duration_ms": 16320.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 17320.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_neighborhood_parcel_lockers",
+      "name": "list_neighborhood_parcel_lockers",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "locker_name": "Sycamore Avenue Box",
+            "extra_large_available": true,
+            "access_type": "indoor_lobby",
+            "access_hours": "07:00-22:00",
+            "free_hold_hours": 48,
+            "walk_distance_m": 150
+          },
+          {
+            "locker_name": "Maple Street Locker",
+            "extra_large_available": true,
+            "access_type": "gated_courtyard",
+            "access_hours": "06:00-21:00",
+            "free_hold_hours": 72,
+            "walk_distance_m": 180
+          },
+          {
+            "locker_name": "Oakwood Plaza Kiosk",
+            "extra_large_available": true,
+            "access_type": "outdoor",
+            "access_hours": "24/7",
+            "free_hold_hours": 48,
+            "walk_distance_m": 220
+          },
+          {
+            "locker_name": "Riverfront Corner Hub",
+            "extra_large_available": false,
+            "access_type": "outdoor",
+            "access_hours": "24/7",
+            "free_hold_hours": 96,
+            "walk_distance_m": 250
+          },
+          {
+            "locker_name": "Beacon Hill Station",
+            "extra_large_available": true,
+            "access_type": "outdoor",
+            "access_hours": "24/7",
+            "free_hold_hours": 72,
+            "walk_distance_m": 340
+          },
+          {
+            "locker_name": "Cedar Park Terminal",
+            "extra_large_available": true,
+            "access_type": "outdoor",
+            "access_hours": "24/7",
+            "free_hold_hours": 96,
+            "walk_distance_m": 490
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_neighborhood_parcel_lockers",
+      "description": "List all neighborhood parcel lockers with compartment availability, access hours, free hold duration, and walking distance; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Oversized Neighborhood Parcel Locker Pickup",
+    "entity_scope": "neighborhood parcel lockers",
+    "ground_truth": {
+      "expected_answer": "Beacon Hill Station",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Beacon Hill Station has an extra-large compartment available, 24/7 outdoor access, 72 hours of free hold time, and a 340 m walk.",
+        "Cedar Park Terminal also meets all three hard constraints (extra-large available, 24/7 outdoor access, 96 hours free hold) but is farther away at 490 m.",
+        "Closer lockers fail at least one hard constraint: Sycamore Avenue Box (150 m) is 07:00-22:00 with 48 h hold, Maple Street Locker (180 m) closes at 21:00, Oakwood Plaza Kiosk (220 m) caps free hold at 48 h, and Riverfront Corner Hub (250 m) has no extra-large compartment available."
+      ],
+      "forbidden_hallucinations": [
+        "Sycamore Avenue Box",
+        "Maple Street Locker",
+        "Oakwood Plaza Kiosk",
+        "Riverfront Corner Hub",
+        "Cedar Park Terminal"
+      ],
+      "verification_trace": "1. Sycamore Avenue Box: XL=true, access=07:00-22:00 (FAIL: not 24/7), free_hold=48h (FAIL: <72h), walk=150m. 2. Maple Street Locker: XL=true, access=06:00-21:00 (FAIL: not 24/7), free_hold=72h, walk=180m. 3. Oakwood Plaza Kiosk: XL=true, access=24/7, free_hold=48h (FAIL: <72h), walk=220m. 4. Riverfront Corner Hub: XL=false (FAIL), access=24/7, free_hold=96h, walk=250m. 5. Beacon Hill Station: XL=true (PASS), access=24/7 (PASS), free_hold=72h >= 72h (PASS), walk=340m. 6. Cedar Park Terminal: XL=true (PASS), access=24/7 (PASS), free_hold=96h >= 72h (PASS), walk=490m. Comparing qualifying lockers by shortest walk_distance_m: Beacon Hill Station (340 m) < Cedar Park Terminal (490 m). Unique winner: Beacon Hill Station."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

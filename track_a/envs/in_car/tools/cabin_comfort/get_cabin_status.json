@@ -1,0 +1,17 @@
+{
+  "name": "get_cabin_status",
+  "domain": "cabin_comfort",
+  "description": "Read current cabin temperatures, fan speed, seat heating/ventilation levels, defrost, and air mode.",
+  "args": [],
+  "returns": {
+    "status": "success",
+    "driver_temp": "float",
+    "passenger_temp": "float",
+    "rear_temp": "float",
+    "fan_level": "int"
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.5,
+  "x_complexity": "basic"
+}

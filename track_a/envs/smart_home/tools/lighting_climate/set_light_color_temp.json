@@ -1,0 +1,43 @@
+{
+  "name": "set_light_color_temp",
+  "domain": "lighting_climate",
+  "description": "Adjust the light color temperature preset (warm/soft/neutral/daylight/night amber) in a room.",
+  "args": [
+    {
+      "name": "room",
+      "type": "str",
+      "required": true,
+      "doc": "Room name",
+      "x_enum": [
+        "living_room",
+        "bedroom",
+        "kitchen",
+        "office",
+        "nursery",
+        "patio"
+      ]
+    },
+    {
+      "name": "preset",
+      "type": "str",
+      "required": true,
+      "doc": "Color preset",
+      "x_enum": [
+        "warm_2700k",
+        "soft_3000k",
+        "neutral_4000k",
+        "daylight_5500k",
+        "night_amber"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "room": "str",
+    "preset": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.5,
+  "x_complexity": "standard"
+}

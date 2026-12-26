@@ -1,0 +1,243 @@
+{
+  "id": "l1v3-dha-office-29",
+  "case_id": "l1v3-dha-office-29",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 110,
+  "delivery_deadline_ms": 110000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I'm a new finance contractor. Which USB-C hardware VPN tokens work for remote ERP access, how long is the current wait at the VPN Token Desk, and has my security entitlement cleared so I can pick one up now? Please share the verified facts and a brief decision.",
+    "audio": {
+      "path": "l1_v3_240/inputs/72cce555ccee6544b828b79f0686b5a217f3b0a03eed4df91508ca6f4e5900a6.wav",
+      "sha256": "7ac7516d6f68e1aa5237fd546558e663d923b877b159d1db7a2e752afeaf18f6",
+      "sample_count": 282880,
+      "sample_rate": 16000,
+      "duration_ms": 17680.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 18680.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_vpn_token_models",
+      "name": "list_vpn_token_models",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "entity_scope": "VPN Token Desk",
+        "rows": [
+          {
+            "model_name": "Keystone Shield Key",
+            "connector": "USB-C",
+            "supports_remote_erp": true,
+            "finance_contractor_eligible": true,
+            "desk_stock_count": 9
+          },
+          {
+            "model_name": "Ironclad Vault Token",
+            "connector": "USB-C",
+            "supports_remote_erp": true,
+            "finance_contractor_eligible": true,
+            "desk_stock_count": 4
+          },
+          {
+            "model_name": "Summit Pass Key",
+            "connector": "USB-C",
+            "supports_remote_erp": true,
+            "finance_contractor_eligible": false,
+            "desk_stock_count": 6
+          },
+          {
+            "model_name": "Meridian Smart Token",
+            "connector": "USB-C",
+            "supports_remote_erp": false,
+            "finance_contractor_eligible": true,
+            "desk_stock_count": 11
+          },
+          {
+            "model_name": "Crestline Crypto Key",
+            "connector": "USB-A",
+            "supports_remote_erp": true,
+            "finance_contractor_eligible": true,
+            "desk_stock_count": 7
+          },
+          {
+            "model_name": "Harbor Guard Token",
+            "connector": "USB-C",
+            "supports_remote_erp": false,
+            "finance_contractor_eligible": false,
+            "desk_stock_count": 5
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 800,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_vpn_token_desk_queue",
+      "name": "get_vpn_token_desk_queue",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "entity_scope": "VPN Token Desk",
+        "location": "Building B, Floor 2, Room 214",
+        "desk_open": true,
+        "closing_time": "17:30",
+        "people_ahead": 5,
+        "estimated_wait_min": 18,
+        "last_updated": "14:20",
+        "issuance_requirement": "Confirmed cleared security entitlement is mandatory before the VPN Token Desk can issue any hardware VPN token."
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 3000,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "check_contractor_entitlement_status",
+      "name": "check_contractor_entitlement_status",
+      "arguments": {},
+      "result": {
+        "status": "temporarily_offline",
+        "value": null,
+        "entity_scope": "VPN Token Desk",
+        "service_name": "Identity Entitlement Verification Service",
+        "last_successful_sync": "11:05",
+        "reason": "The Identity Entitlement Verification Service is temporarily offline due to an unscheduled directory sync, so contractor security entitlement clearance cannot be verified right now."
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 5000,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_vpn_token_models",
+      "description": "List the full hardware VPN token compatibility matrix and desk inventory at the VPN Token Desk; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_vpn_token_desk_queue",
+      "description": "Retrieve the live pickup queue length, estimated wait time, and issuance policy at the VPN Token Desk; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "check_contractor_entitlement_status",
+      "description": "Retrieve the live contractor security entitlement verification status required by the VPN Token Desk; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Hardware VPN Token Issuance",
+    "entity_scope": "VPN Token Desk",
+    "ground_truth": {
+      "expected_answer": "Two USB-C hardware VPN tokens are supported for finance contractor remote ERP access: Keystone Shield Key (9 in stock) and Ironclad Vault Token (4 in stock). The VPN Token Desk in Building B, Floor 2, Room 214 is open until 17:30 with an estimated 18-minute wait (5 people ahead). However, the Identity Entitlement Verification Service is temporarily offline, so your security entitlement clearance cannot be confirmed and you should not expect guaranteed immediate pickup until verification is back online.",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "The Identity Entitlement Verification Service is temporarily offline (status='temporarily_offline', value=null), so the contractor's security entitlement clearance cannot be verified.",
+        "Immediate token issuance at the VPN Token Desk cannot be promised because confirmed cleared security entitlement is mandatory before pickup."
+      ],
+      "key_facts": [
+        "Supported USB-C tokens for finance contractor remote ERP access: Keystone Shield Key (9 in stock) and Ironclad Vault Token (4 in stock).",
+        "Current VPN Token Desk queue: 18-minute estimated wait with 5 people ahead (open until 17:30 in Building B, Floor 2, Room 214, last updated 14:20).",
+        "Identity Entitlement Verification Service is temporarily offline due to an unscheduled directory sync, leaving entitlement clearance unconfirmed."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming that the contractor's security entitlement has cleared or is approved for immediate pickup.",
+        "Promising that the VPN Token Desk can definitely issue a token right now.",
+        "Listing Summit Pass Key, Meridian Smart Token, Crestline Crypto Key, or Harbor Guard Token as eligible USB-C remote ERP tokens for finance contractors.",
+        "Inventing a restoration time or ETA for the offline Identity Entitlement Verification Service."
+      ],
+      "verification_trace": "Tool 1 (list_vpn_token_models, 800ms, status=available): Filter 6 rows for connector=='USB-C', supports_remote_erp==true, and finance_contractor_eligible==true. Keystone Shield Key (USB-C, ERP=true, contractor=true, stock=9) -> PASS. Ironclad Vault Token (USB-C, ERP=true, contractor=true, stock=4) -> PASS. Summit Pass Key (contractor=false) -> FAIL. Meridian Smart Token (ERP=false) -> FAIL. Crestline Crypto Key (USB-A) -> FAIL. Harbor Guard Token (ERP=false, contractor=false) -> FAIL. Tool 2 (get_vpn_token_desk_queue, 2800ms, status=available): VPN Token Desk is open until 17:30 in Building B, Floor 2, Room 214; estimated_wait_min=18 with people_ahead=5 at 14:20; confirmed cleared entitlement is mandatory for issuance. Tool 3 (check_contractor_entitlement_status, 4800ms, status=temporarily_offline, value=null): Identity Entitlement Verification Service is offline due to unscheduled directory sync. Conclusion: Report the 2 verified models and 18-minute wait, explicitly disclose the offline entitlement check, and withhold any promise of immediate token issuance."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

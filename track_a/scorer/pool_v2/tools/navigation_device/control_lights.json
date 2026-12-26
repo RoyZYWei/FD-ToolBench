@@ -1,0 +1,39 @@
+{
+  "name": "control_lights",
+  "domain": "navigation_device",
+  "description": "Turn smart lights in a room of the home on or off, optionally with a brightness.",
+  "args": [
+    {
+      "name": "room",
+      "type": "str",
+      "required": true,
+      "doc": "Room, e.g. 'living room'",
+      "x_norm": "words"
+    },
+    {
+      "name": "power",
+      "type": "str",
+      "required": true,
+      "doc": "On or off",
+      "x_enum": [
+        "on",
+        "off"
+      ]
+    },
+    {
+      "name": "brightness",
+      "type": "int",
+      "required": false,
+      "doc": "Brightness percent 1-100",
+      "default": null
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "room": "str",
+    "power": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "new",
+  "x_latency_s": 0.8
+}

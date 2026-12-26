@@ -1,0 +1,246 @@
+{
+  "id": "l1v3-fa-office-16",
+  "case_id": "l1v3-fa-office-16",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "zh-CN",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "下午我要在海棠楼做跨国视频演示，帮我挑一间能坐至少12人、支持双屏4K投屏且现在设备正常的会议室，并简单说明理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/e41cccf5544b9613a0e97adbc712e2bb61393b7f5210bb35172b439aabf1e5f5.wav",
+      "sha256": "b6a6a3f100fc794f7eceead11da4ae205797e08f353c89b9fb30efcadb54fdec",
+      "sample_count": 174080,
+      "sample_rate": 16000,
+      "duration_ms": 10880.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 11880.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_haitang_room_specs",
+      "name": "list_haitang_room_specs",
+      "arguments": {},
+      "result": {
+        "building": "海棠楼",
+        "rows": [
+          {
+            "room_code": "HT-301",
+            "room_name": "海棠东侧一号厅",
+            "floor": "3层",
+            "seat_capacity": 16,
+            "dual_screen_4k": true,
+            "display_spec": "双屏4K无线投屏"
+          },
+          {
+            "room_code": "HT-302",
+            "room_name": "海棠西侧二号厅",
+            "floor": "3层",
+            "seat_capacity": 10,
+            "dual_screen_4k": true,
+            "display_spec": "双屏4K无线投屏"
+          },
+          {
+            "room_code": "HT-401",
+            "room_name": "海棠南侧三号厅",
+            "floor": "4层",
+            "seat_capacity": 14,
+            "dual_screen_4k": true,
+            "display_spec": "双屏4K无线投屏"
+          },
+          {
+            "room_code": "HT-402",
+            "room_name": "海棠北侧四号厅",
+            "floor": "4层",
+            "seat_capacity": 14,
+            "dual_screen_4k": false,
+            "display_spec": "单屏4K投影"
+          },
+          {
+            "room_code": "HT-501",
+            "room_name": "海棠中庭五号厅",
+            "floor": "5层",
+            "seat_capacity": 12,
+            "dual_screen_4k": true,
+            "display_spec": "双屏4K无线投屏"
+          },
+          {
+            "room_code": "HT-502",
+            "room_name": "海棠顶层六号厅",
+            "floor": "6层",
+            "seat_capacity": 20,
+            "dual_screen_4k": true,
+            "display_spec": "双屏4K无线投屏"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_haitang_av_status",
+      "name": "list_haitang_av_status",
+      "arguments": {},
+      "result": {
+        "building": "海棠楼",
+        "rows": [
+          {
+            "room_code": "HT-401",
+            "room_name": "海棠南侧三号厅",
+            "av_status": "维护中",
+            "last_checked_time": "11:05",
+            "issue_detail": "副屏投屏器固件升级，预计16:00恢复"
+          },
+          {
+            "room_code": "HT-502",
+            "room_name": "海棠顶层六号厅",
+            "av_status": "维护中",
+            "last_checked_time": "10:50",
+            "issue_detail": "主功放模块检修中，今日暂停使用"
+          },
+          {
+            "room_code": "HT-302",
+            "room_name": "海棠西侧二号厅",
+            "av_status": "正常",
+            "last_checked_time": "11:15",
+            "issue_detail": "无异常"
+          },
+          {
+            "room_code": "HT-501",
+            "room_name": "海棠中庭五号厅",
+            "av_status": "正常",
+            "last_checked_time": "11:30",
+            "issue_detail": "无异常"
+          },
+          {
+            "room_code": "HT-301",
+            "room_name": "海棠东侧一号厅",
+            "av_status": "麦克风故障",
+            "last_checked_time": "11:20",
+            "issue_detail": "桌面全向麦克风阵列无收音，已报修"
+          },
+          {
+            "room_code": "HT-402",
+            "room_name": "海棠北侧四号厅",
+            "av_status": "正常",
+            "last_checked_time": "11:10",
+            "issue_detail": "无异常"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_haitang_room_specs",
+      "description": "列出海棠楼全部会议室的影音设备与容量规格目录，涵盖会议室编号、名称、楼层、座位数及投屏配置。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_haitang_av_status",
+      "description": "列出海棠楼全部会议室影音设备的实时巡检状态，包含会议室编号、名称、当前设备状态、巡检时间与异常说明。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "会议室影音设备核查",
+    "entity_scope": "海棠楼会议室影音设备",
+    "ground_truth": {
+      "expected_answer": "海棠中庭五号厅",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "海棠中庭五号厅（HT-501）可容纳12人，支持双屏4K无线投屏，11:30巡检显示设备状态正常",
+        "其余满足容量不少于12人且支持双屏4K投屏的会议室中，海棠东侧一号厅（HT-301）麦克风故障，海棠南侧三号厅（HT-401）和海棠顶层六号厅（HT-502）均在维护中",
+        "海棠西侧二号厅（HT-302）仅可容纳10人，海棠北侧四号厅（HT-402）仅支持单屏4K投影，均不满足硬件要求"
+      ],
+      "forbidden_hallucinations": [
+        "推荐海棠东侧一号厅",
+        "推荐海棠南侧三号厅",
+        "推荐海棠顶层六号厅",
+        "推荐海棠西侧二号厅",
+        "推荐海棠北侧四号厅"
+      ],
+      "verification_trace": "将list_haitang_room_specs与list_haitang_av_status按room_code和room_name逐行关联核验三项条件（座位数>=12、dual_screen_4k=true、av_status=正常）：1) HT-301海棠东侧一号厅：16人(满足)、双屏4K(满足)、麦克风故障(不满足)->淘汰；2) HT-302海棠西侧二号厅：10人(不满足)、双屏4K(满足)、正常(满足)->淘汰；3) HT-401海棠南侧三号厅：14人(满足)、双屏4K(满足)、维护中(不满足)->淘汰；4) HT-402海棠北侧四号厅：14人(满足)、单屏4K(不满足)、正常(满足)->淘汰；5) HT-501海棠中庭五号厅：12人(满足)、双屏4K(满足)、正常(满足)->唯一符合条件；6) HT-502海棠顶层六号厅：20人(满足)、双屏4K(满足)、维护中(不满足)->淘汰。结论：唯一匹配为海棠中庭五号厅（HT-501）。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

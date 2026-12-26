@@ -1,0 +1,316 @@
+{
+  "id": "l1v3-fa-travel-08",
+  "case_id": "l1v3-fa-travel-08",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I want to visit the Grand Civic Museum this afternoon with a timed-entry pass that gives me access to the Impressionist Wing and includes an English audio-guide pickup, ideally the earliest available afternoon slot. Which pass should I book, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/e281526a29f0329fac98851b8dde1ba4d3b3eeaff7018a9981589eb9b0f7c8e2.wav",
+      "sha256": "d2ff2d2904a01867f4c4bccee3018938236e2f2b4f59b35aed3146536891d554",
+      "sample_count": 284160,
+      "sample_rate": 16000,
+      "duration_ms": 17760.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 18760.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_museum_timed_entry_catalog",
+      "name": "list_museum_timed_entry_catalog",
+      "arguments": {},
+      "result": {
+        "museum": "Grand Civic Museum",
+        "date": "2026-12-09",
+        "rows": [
+          {
+            "pass_name": "Morning Classic Pass",
+            "period": "morning",
+            "entry_time": "10:30",
+            "exit_time": "11:30",
+            "included_wings": [
+              "Impressionist Wing",
+              "Sculpture Hall"
+            ],
+            "english_audio_guide_included": true,
+            "ticket_price_usd": 24
+          },
+          {
+            "pass_name": "Midday Courtyard Pass",
+            "period": "afternoon",
+            "entry_time": "12:30",
+            "exit_time": "13:30",
+            "included_wings": [
+              "Sculpture Hall",
+              "Botanical Atrium"
+            ],
+            "english_audio_guide_included": true,
+            "ticket_price_usd": 22
+          },
+          {
+            "pass_name": "Early Afternoon Pass",
+            "period": "afternoon",
+            "entry_time": "14:00",
+            "exit_time": "15:00",
+            "included_wings": [
+              "Impressionist Wing",
+              "Botanical Atrium"
+            ],
+            "english_audio_guide_included": true,
+            "ticket_price_usd": 24
+          },
+          {
+            "pass_name": "Gallery Spotlight Pass",
+            "period": "afternoon",
+            "entry_time": "15:15",
+            "exit_time": "16:15",
+            "included_wings": [
+              "Impressionist Wing",
+              "Modernist Rotunda"
+            ],
+            "english_audio_guide_included": true,
+            "ticket_price_usd": 26
+          },
+          {
+            "pass_name": "Late Terrace Pass",
+            "period": "afternoon",
+            "entry_time": "16:30",
+            "exit_time": "17:30",
+            "included_wings": [
+              "Impressionist Wing",
+              "Modernist Rotunda"
+            ],
+            "english_audio_guide_included": true,
+            "ticket_price_usd": 24
+          },
+          {
+            "pass_name": "Sunset Pavilion Pass",
+            "period": "afternoon",
+            "entry_time": "17:30",
+            "exit_time": "18:30",
+            "included_wings": [
+              "Impressionist Wing",
+              "Sculpture Hall"
+            ],
+            "english_audio_guide_included": false,
+            "ticket_price_usd": 28
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_live_gallery_closure_overrides",
+      "name": "list_live_gallery_closure_overrides",
+      "arguments": {},
+      "result": {
+        "museum": "Grand Civic Museum",
+        "last_updated": "09:45",
+        "overrides": [
+          {
+            "wing_name": "Impressionist Wing",
+            "closure_start": "13:30",
+            "closure_end": "15:00",
+            "status": "closed",
+            "reason": "Private restoration inspection; Impressionist Wing is closed to all timed-entry visitors from 13:30 to 15:00 and reopens at 15:00.",
+            "impacted_passes": [
+              "Early Afternoon Pass"
+            ]
+          },
+          {
+            "wing_name": "Sculpture Hall",
+            "closure_start": "16:00",
+            "closure_end": "17:00",
+            "status": "closed",
+            "reason": "Scheduled ceiling lighting maintenance.",
+            "impacted_passes": []
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_audio_guide_desk_status",
+      "name": "list_audio_guide_desk_status",
+      "arguments": {},
+      "result": {
+        "museum": "Grand Civic Museum",
+        "last_updated": "09:50",
+        "rows": [
+          {
+            "pass_name": "Morning Classic Pass",
+            "english_audio_guide_status": "available",
+            "english_units_available": 14,
+            "note": "Pickup open at North Lobby Desk."
+          },
+          {
+            "pass_name": "Midday Courtyard Pass",
+            "english_audio_guide_status": "available",
+            "english_units_available": 10,
+            "note": "Pickup open at North Lobby Desk."
+          },
+          {
+            "pass_name": "Early Afternoon Pass",
+            "english_audio_guide_status": "available",
+            "english_units_available": 8,
+            "note": "Pickup open at North Lobby Desk."
+          },
+          {
+            "pass_name": "Gallery Spotlight Pass",
+            "english_audio_guide_status": "available",
+            "english_units_available": 6,
+            "note": "Pickup open at North Lobby Desk."
+          },
+          {
+            "pass_name": "Late Terrace Pass",
+            "english_audio_guide_status": "unavailable",
+            "english_units_available": 0,
+            "note": "All English audio guides reserved for a visiting school group."
+          },
+          {
+            "pass_name": "Sunset Pavilion Pass",
+            "english_audio_guide_status": "unavailable",
+            "english_units_available": 0,
+            "note": "Audio-guide pickup desk closes at 16:30."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_museum_timed_entry_catalog",
+      "description": "List all static Museum Timed Entry passes for the Grand Civic Museum today, including time windows, included wings, English audio-guide eligibility, and prices; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_live_gallery_closure_overrides",
+      "description": "List all live gallery closure overrides affecting Museum Timed Entry wings at the Grand Civic Museum today, including closure windows, reasons, and impacted passes; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_audio_guide_desk_status",
+      "description": "List live English audio-guide pickup availability for all Museum Timed Entry passes at the Grand Civic Museum today; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Museum Timed-Entry Audio Guide & Gallery Override",
+    "entity_scope": "Museum Timed Entry",
+    "ground_truth": {
+      "expected_answer": "Gallery Spotlight Pass",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Early Afternoon Pass (14:00 to 15:00) is invalidated because the live gallery closure override closes the Impressionist Wing from 13:30 to 15:00 for a private restoration inspection.",
+        "Gallery Spotlight Pass runs from 15:15 to 16:15 in the afternoon after the Impressionist Wing reopens at 15:00, includes Impressionist Wing access, and has 6 English audio-guide units available for pickup.",
+        "Late Terrace Pass (16:30 to 17:30) has 0 English audio-guide units available, and Sunset Pavilion Pass (17:30 to 18:30) does not include audio-guide pickup because the desk closes at 16:30."
+      ],
+      "forbidden_hallucinations": [
+        "Early Afternoon Pass is open for the Impressionist Wing",
+        "Late Terrace Pass has English audio guides available",
+        "Midday Courtyard Pass includes the Impressionist Wing"
+      ],
+      "verification_trace": "Constraints: (1) afternoon timed-entry slot, (2) open access to Impressionist Wing after checking live overrides, (3) English audio-guide pickup included and available, (4) earliest qualifying afternoon slot. Check all 6 passes across the 3 tools: 1) Morning Classic Pass (10:30-11:30): fails afternoon constraint (period='morning'). 2) Midday Courtyard Pass (12:30-13:30): afternoon, audio available (10 units), but included_wings=['Sculpture Hall', 'Botanical Atrium'] omits Impressionist Wing -> fails. 3) Early Afternoon Pass (14:00-15:00): appears to be the earliest afternoon match in static catalog (Impressionist Wing included, English audio guide included, 8 units available), but live_gallery_closure_overrides closes Impressionist Wing from 13:30 to 15:00 for private restoration inspection and explicitly flags Early Afternoon Pass as impacted -> invalidated. 4) Gallery Spotlight Pass (15:15-16:15): afternoon, includes Impressionist Wing, starts after 15:00 reopening with no closure overlap, english_audio_guide_included=true, and live desk status is 'available' (6 units) -> PASSES all constraints. 5) Late Terrace Pass (16:30-17:30): afternoon and Impressionist Wing open, but live audio-guide desk status is 'unavailable' (0 units, reserved for visiting school group) -> fails. 6) Sunset Pavilion Pass (17:30-18:30): english_audio_guide_included=false and live desk status is 'unavailable' (0 units, desk closes at 16:30) -> fails. Unique valid winner: Gallery Spotlight Pass."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

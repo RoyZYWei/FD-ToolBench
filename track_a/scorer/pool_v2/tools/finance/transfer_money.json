@@ -1,0 +1,49 @@
+{
+  "name": "transfer_money",
+  "domain": "finance",
+  "description": "Move money between the user's OWN accounts.",
+  "args": [
+    {
+      "name": "from_account",
+      "type": "str",
+      "required": true,
+      "doc": "Account to take money from",
+      "x_enum": [
+        "checking",
+        "savings"
+      ]
+    },
+    {
+      "name": "to_account",
+      "type": "str",
+      "required": true,
+      "doc": "Account to put money in",
+      "x_enum": [
+        "checking",
+        "savings"
+      ]
+    },
+    {
+      "name": "amount",
+      "type": "float",
+      "required": true,
+      "doc": "Amount in USD"
+    },
+    {
+      "name": "memo",
+      "type": "str",
+      "required": false,
+      "doc": "Optional note",
+      "default": null,
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "transfer_id": "str",
+    "amount": "float"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "new",
+  "x_latency_s": 1.2
+}

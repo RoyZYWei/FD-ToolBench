@@ -1,0 +1,30 @@
+{
+  "name": "update_delivery_address",
+  "domain": "orders_logistics",
+  "description": "Change the shipping address on an order that has not yet been delivered.",
+  "args": [
+    {
+      "name": "order_id",
+      "type": "str",
+      "required": true,
+      "doc": "Order ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "new_address",
+      "type": "str",
+      "required": true,
+      "doc": "Full new delivery address",
+      "x_norm": "place"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "order_id": "str",
+    "new_address": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.1,
+  "x_complexity": "basic"
+}

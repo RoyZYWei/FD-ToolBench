@@ -1,0 +1,23 @@
+{
+  "name": "track_order",
+  "domain": "ecommerce",
+  "description": "Get the shipping status of an order.",
+  "args": [
+    {
+      "name": "order_id",
+      "type": "str",
+      "required": true,
+      "doc": "Order ID",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "order_id": "str",
+    "shipping_status": "str",
+    "estimated_delivery": "str"
+  },
+  "x_side_effect": "read",
+  "x_origin": "fdbv3",
+  "x_latency_s": 1.5
+}

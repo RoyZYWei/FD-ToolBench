@@ -1,0 +1,26 @@
+{
+  "name": "delete_price_alert",
+  "domain": "ecommerce",
+  "description": "Delete the price alert on a product.",
+  "args": [
+    {
+      "name": "product_id",
+      "type": "str",
+      "required": true,
+      "doc": "Product ID the alert is on",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "product_id": "str",
+    "deleted": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "set_price_alert"
+  ],
+  "x_latency_s": 0.6
+}

@@ -1,0 +1,5450 @@
+{
+ "note": "char offsets into spoken_text (the annotated utterance with the pause marker removed); onset_char = first recognisable part of the value, end_char = end of its last part",
+ "items": [
+  {
+   "id": "v31_A1_PH01",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, text Claire Blake that I am grabbing coffee near Third Avenue and will be home, umm by six.",
+   "pause_char": 98,
+   "pause_s": 1.6,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "send_sms",
+     "gold_args": {
+      "recipient_name": "Claire Blake",
+      "message": "Grabbing coffee near Third Avenue, will be home by 6"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "recipient_name": "Claire Blake",
+        "message": "Grabbing coffee near Third Avenue, will be home by 6"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "message",
+       "value": "Grabbing coffee near Third Avenue, will be home by 6",
+       "onset_char": 102,
+       "end_char": 105
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_PH05",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, set an alarm for six thirty AM labeled Morning Run that repeats, umm on weekdays.",
+   "pause_char": 83,
+   "pause_s": 1.6,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_phone_alarm",
+     "gold_args": {
+      "time": "6:30 AM",
+      "label": "Morning Run",
+      "repeat_days": "weekdays"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "time": "6:30 AM",
+        "label": "Morning Run",
+        "repeat_days": "weekdays"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "repeat_days",
+       "value": "weekdays",
+       "onset_char": 87,
+       "end_char": 95
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_PH06",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, start a twelve-minute countdown timer labeled, uhh Boil Pasta.",
+   "pause_char": 65,
+   "pause_s": 1.8,
+   "filler": "uhh",
+   "split_kind": "value_onset",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_countdown_timer",
+     "gold_args": {
+      "duration_minutes": 12,
+      "label": "Boil Pasta"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "duration_minutes": 12,
+        "label": "Boil Pasta"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "label",
+       "value": "Boil Pasta",
+       "onset_char": 66,
+       "end_char": 76
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_PH07",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, add a high-priority reminder to pack my passport on Sunday, May seventeenth, uhh at eight PM.",
+   "pause_char": 95,
+   "pause_s": 1.6,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "create_reminder",
+     "gold_args": {
+      "title": "Pack passport",
+      "due_date": "2026-05-17",
+      "due_time": "8:00 PM",
+      "priority": "high"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "title": "Pack passport",
+        "due_date": "2026-05-17",
+        "due_time": "8:00 PM",
+        "priority": "high"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "due_time",
+       "value": "8:00 PM",
+       "onset_char": 99,
+       "end_char": 104
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_PH09",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, put a sixty-minute calendar event titled Budget Lunch on Friday, May fifteenth at twelve thirty PM, umm with Marcus Chen.",
+   "pause_char": 118,
+   "pause_s": 1.6,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "create_calendar_event",
+     "gold_args": {
+      "title": "Budget Lunch",
+      "date": "2026-05-15",
+      "start_time": "12:30 PM",
+      "attendee": "Marcus Chen"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "title": "Budget Lunch",
+        "date": "2026-05-15",
+        "start_time": "12:30 PM",
+        "attendee": "Marcus Chen"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "attendee",
+       "value": "Marcus Chen",
+       "onset_char": 124,
+       "end_char": 135
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_PH10",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, move four hundred dollars from my savings account over, umm to checking.",
+   "pause_char": 74,
+   "pause_s": 1.8,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "transfer_between_accounts",
+     "gold_args": {
+      "from_account": "savings",
+      "to_account": "checking",
+      "amount": 400.0
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "from_account": "savings",
+        "to_account": "checking",
+        "amount": 400.0
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "to_account",
+       "value": "checking",
+       "onset_char": 78,
+       "end_char": 86
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_PH11",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, send forty-eight dollars to Priya Nair, uhh with the memo Ferry Tickets.",
+   "pause_char": 58,
+   "pause_s": 2.0,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "send_p2p_payment",
+     "gold_args": {
+      "recipient_name": "Priya Nair",
+      "amount": 48.0,
+      "memo": "Ferry Tickets"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "recipient_name": "Priya Nair",
+        "amount": 48.0,
+        "memo": "Ferry Tickets"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "memo",
+       "value": "Ferry Tickets",
+       "onset_char": 73,
+       "end_char": 86
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_PH12",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, pay bill B I L L, umm three zero one for Seattle City Light, one hundred eighteen dollars and forty cents.",
+   "pause_char": 36,
+   "pause_s": 1.8,
+   "filler": "umm",
+   "split_kind": "value_onset",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "pay_utility_bill",
+     "gold_args": {
+      "bill_id": "BILL-301",
+      "amount": 118.4
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "bill_id": "BILL-301",
+        "amount": 118.4
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "bill_id",
+       "value": "BILL-301",
+       "onset_char": 37,
+       "end_char": 51
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_PH14",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, add two units of product P R D, uhh one zero one to my shopping cart.",
+   "pause_char": 50,
+   "pause_s": 1.8,
+   "filler": "uhh",
+   "split_kind": "value_onset",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "add_item_to_cart",
+     "gold_args": {
+      "product_id": "PRD-101",
+      "quantity": 2
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "product_id": "PRD-101",
+        "quantity": 2
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "product_id",
+       "value": "PRD-101",
+       "onset_char": 51,
+       "end_char": 63
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_PH15",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, order one pack of product P R D one zero five, uhh with express shipping.",
+   "pause_char": 65,
+   "pause_s": 1.8,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "place_mobile_order",
+     "gold_args": {
+      "product_id": "PRD-105",
+      "shipping_speed": "express"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "product_id": "PRD-105",
+        "shipping_speed": "express"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "shipping_speed",
+       "value": "express",
+       "onset_char": 71,
+       "end_char": 78
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_PH17",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, book a comfort rideshare from work, uhh to the airport.",
+   "pause_char": 54,
+   "pause_s": 2.0,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "request_rideshare",
+     "gold_args": {
+      "pickup": "work",
+      "dropoff": "airport",
+      "tier": "comfort"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "pickup": "work",
+        "dropoff": "airport",
+        "tier": "comfort"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "dropoff",
+       "value": "airport",
+       "onset_char": 62,
+       "end_char": 69
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_PH18",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, update hotel booking H T L three zero five, uhh to a king deluxe room.",
+   "pause_char": 62,
+   "pause_s": 1.8,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "modify_hotel_booking",
+     "gold_args": {
+      "booking_id": "HTL-305",
+      "room_type": "king_deluxe"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "booking_id": "HTL-305",
+        "room_type": "king_deluxe"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "room_type",
+       "value": "king_deluxe",
+       "onset_char": 68,
+       "end_char": 79
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_PH19",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, play the, umm Acquired podcast on my earbuds.",
+   "pause_char": 28,
+   "pause_s": 1.6,
+   "filler": "umm",
+   "split_kind": "value_onset",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "play_phone_audio",
+     "gold_args": {
+      "query": "Acquired"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "query": "Acquired"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "query",
+       "value": "Acquired",
+       "onset_char": 29,
+       "end_char": 37
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_PH02",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, I am in a quiet library so do not dial him; just send Marcus Chen a quick text saying I will join the room, uhh in five minutes.",
+   "pause_char": 126,
+   "pause_s": 1.6,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "send_sms",
+     "gold_args": {
+      "recipient_name": "Marcus Chen",
+      "message": "I will join the room in five minutes"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "recipient_name": "Marcus Chen",
+        "message": "I will join the room in five minutes"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "message",
+       "value": "I will join the room in five minutes",
+       "onset_char": 130,
+       "end_char": 142
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_PH06",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, Do not set a clock alarm, just start a twenty-five-minute countdown timer labeled, umm Deep Focus.",
+   "pause_char": 101,
+   "pause_s": 1.6,
+   "filler": "umm",
+   "split_kind": "value_onset",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_countdown_timer",
+     "gold_args": {
+      "duration_minutes": 25,
+      "label": "Deep Focus"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "duration_minutes": 25,
+        "label": "Deep Focus"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "label",
+       "value": "Deep Focus",
+       "onset_char": 102,
+       "end_char": 112
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_PH07",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, set a wake-up alarm, umm for five forty-five AM labeled Airport Shuttle; I do not need a calendar invite for it.",
+   "pause_char": 39,
+   "pause_s": 2.0,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_phone_alarm",
+     "gold_args": {
+      "time": "5:45 AM",
+      "label": "Airport Shuttle"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "time": "5:45 AM",
+        "label": "Airport Shuttle"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "time",
+       "value": "5:45 AM",
+       "onset_char": 44,
+       "end_char": 59
+      },
+      {
+       "arg": "label",
+       "value": "Airport Shuttle",
+       "onset_char": 71,
+       "end_char": 86
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_PH09",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, add a reminder, not a plain note, to renew my parking permit on Monday, May eighteenth, umm at nine AM.",
+   "pause_char": 106,
+   "pause_s": 2.0,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "create_reminder",
+     "gold_args": {
+      "title": "Renew parking permit",
+      "due_date": "2026-05-18",
+      "due_time": "9:00 AM"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "title": "Renew parking permit",
+        "due_date": "2026-05-18",
+        "due_time": "9:00 AM"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "due_time",
+       "value": "9:00 AM",
+       "onset_char": 110,
+       "end_char": 114
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_PH10",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, move existing event E V T two zero one to Thursday, May fourteenth, umm at four PM instead of creating a duplicate meeting.",
+   "pause_char": 86,
+   "pause_s": 1.8,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "reschedule_calendar_event",
+     "gold_args": {
+      "event_id": "EVT-201",
+      "new_date": "2026-05-14",
+      "new_start_time": "4:00 PM"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "event_id": "EVT-201",
+        "new_date": "2026-05-14",
+        "new_start_time": "4:00 PM"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "new_start_time",
+       "value": "4:00 PM",
+       "onset_char": 90,
+       "end_char": 94
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_PH15",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, transfer six hundred fifty dollars from checking, umm into my own savings account.",
+   "pause_char": 68,
+   "pause_s": 1.6,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "transfer_between_accounts",
+     "gold_args": {
+      "from_account": "checking",
+      "to_account": "savings",
+      "amount": 650.0
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "from_account": "checking",
+        "to_account": "savings",
+        "amount": 650.0
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "to_account",
+       "value": "savings",
+       "onset_char": 81,
+       "end_char": 88
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_PH16",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, send thirty-five dollars to Noah Brooks for splitting the lawn aeration.",
+   "pause_char": 54,
+   "pause_s": 1.8,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "send_p2p_payment",
+     "gold_args": {
+      "recipient_name": "Noah Brooks",
+      "amount": 35.0,
+      "memo": "lawn aeration"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "recipient_name": "Noah Brooks",
+        "amount": 35.0,
+        "memo": "lawn aeration"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "memo",
+       "value": "lawn aeration",
+       "onset_char": 73,
+       "end_char": 86
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_PH19",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, my running vest from order O R D four one zero two already arrived and runs tight, so request a return, uhh because the sizing is too small.",
+   "pause_char": 122,
+   "pause_s": 2.0,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "request_order_return",
+     "gold_args": {
+      "order_id": "ORD-4102",
+      "reason": "sizing too small"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "order_id": "ORD-4102",
+        "reason": "sizing too small"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "reason",
+       "value": "sizing too small",
+       "onset_char": 135,
+       "end_char": 154
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_PH02",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, set a six AM alarm labeled Flight Day and start a fifteen-minute timer labeled, umm Brew Coffee.",
+   "pause_char": 98,
+   "pause_s": 1.3,
+   "filler": "umm",
+   "split_kind": "value_onset",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "set_countdown_timer",
+     "gold_args": {
+      "duration_minutes": 15,
+      "label": "Brew Coffee"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "duration_minutes": 15,
+        "label": "Brew Coffee"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "label",
+       "value": "Brew Coffee",
+       "onset_char": 99,
+       "end_char": 110
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_PH03",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, move two hundred dollars from savings, umm to checking and pay Rainier Auto Insurance bill B I L L three zero four for one hundred sixty-two dollars.",
+   "pause_char": 57,
+   "pause_s": 1.8,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "transfer_between_accounts",
+     "gold_args": {
+      "from_account": "savings",
+      "to_account": "checking",
+      "amount": 200.0
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "from_account": "savings",
+        "to_account": "checking",
+        "amount": 200.0
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "to_account",
+       "value": "checking",
+       "onset_char": 61,
+       "end_char": 69
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_PH05",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, add a ninety-minute calendar event titled Sprint Demo on Tuesday, May nineteenth at three PM in Room 12A, and create a high-priority reminder to upload slides on Monday, May eighteenth, umm at six PM.",
+   "pause_char": 204,
+   "pause_s": 1.8,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "create_reminder",
+     "gold_args": {
+      "title": "Upload slides",
+      "due_date": "2026-05-18",
+      "due_time": "6:00 PM",
+      "priority": "high"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "title": "Upload slides",
+        "due_date": "2026-05-18",
+        "due_time": "6:00 PM",
+        "priority": "high"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "due_time",
+       "value": "6:00 PM",
+       "onset_char": 208,
+       "end_char": 211
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_PH06",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, add one MagSafe wallet P R D one zero six and one luggage tracker pack P R D one zero eight to my cart, and save a shopping note titled Packing Extras, umm with spare charging cable.",
+   "pause_char": 170,
+   "pause_s": 1.6,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 2,
+     "function": "create_note",
+     "gold_args": {
+      "title": "Packing Extras",
+      "content": "spare charging cable",
+      "folder": "shopping"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 2,
+       "args": {
+        "title": "Packing Extras",
+        "content": "spare charging cable",
+        "folder": "shopping"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "content",
+       "value": "spare charging cable",
+       "onset_char": 176,
+       "end_char": 196
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_PH08",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, extend my hotel booking H T L three zero five, umm so check-out is Friday, May twenty-second, and play the Atomic Habits audiobook on my earbuds.",
+   "pause_char": 65,
+   "pause_s": 1.6,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "modify_hotel_booking",
+     "gold_args": {
+      "booking_id": "HTL-305",
+      "check_out": "2026-05-22"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "booking_id": "HTL-305",
+        "check_out": "2026-05-22"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "check_out",
+       "value": "2026-05-22",
+       "onset_char": 94,
+       "end_char": 107
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_PH12",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, report my Visa card four eight two one compromised for fraud, temporarily lock my debit card one one nine zero, and save a personal note titled Bank Followup with call fraud desk, uhh at nine AM.",
+   "pause_char": 198,
+   "pause_s": 1.6,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 2,
+     "function": "create_note",
+     "gold_args": {
+      "title": "Bank Followup",
+      "content": "call fraud desk at 9 AM"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 2,
+       "args": {
+        "title": "Bank Followup",
+        "content": "call fraud desk at 9 AM"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "content",
+       "value": "call fraud desk at 9 AM",
+       "onset_char": 202,
+       "end_char": 206
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_PH13",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, call an XL rideshare from home to Pike Place Market and text Leo Blake to meet us outside the main entrance, umm in ten minutes.",
+   "pause_char": 127,
+   "pause_s": 1.6,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "send_sms",
+     "gold_args": {
+      "recipient_name": "Leo Blake",
+      "message": "Meet us outside the main entrance in ten minutes"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "recipient_name": "Leo Blake",
+        "message": "Meet us outside the main entrance in ten minutes"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "message",
+       "value": "Meet us outside the main entrance in ten minutes",
+       "onset_char": 131,
+       "end_char": 142
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_PH14",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, cancel calendar event E V T two zero five with attendee notification on, and set a reminder to stretch knees on Saturday, May sixteenth at nine AM.",
+   "pause_char": 150,
+   "pause_s": 1.8,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "create_reminder",
+     "gold_args": {
+      "title": "Stretch knees",
+      "due_date": "2026-05-16",
+      "due_time": "9:00 AM"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "title": "Stretch knees",
+        "due_date": "2026-05-16",
+        "due_time": "9:00 AM"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "due_time",
+       "value": "9:00 AM",
+       "onset_char": 154,
+       "end_char": 158
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_PH15",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, turn on Do Not Disturb, uhh for thirty minutes with allow favorites turned off, and start a thirty-minute timer labeled Podcast Recording.",
+   "pause_char": 42,
+   "pause_s": 1.6,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "toggle_do_not_disturb",
+     "gold_args": {
+      "enabled": true,
+      "duration_minutes": 30,
+      "allow_favorites": false
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "enabled": true,
+        "duration_minutes": 30,
+        "allow_favorites": false
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "duration_minutes",
+       "value": 30,
+       "onset_char": 47,
+       "end_char": 53
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A5_PH02",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, check my unread messages from Claire and save the grocery items she asked for into a shopping note titled, umm Dinner Groceries.",
+   "pause_char": 125,
+   "pause_s": 2.0,
+   "filler": "umm",
+   "split_kind": "value_onset",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "create_note",
+     "gold_args": {
+      "title": "Dinner Groceries",
+      "content": "sourdough and oat milk",
+      "folder": "shopping"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "title": "Dinner Groceries",
+        "content": "sourdough and oat milk",
+        "folder": "shopping"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "title",
+       "value": "Dinner Groceries",
+       "onset_char": 126,
+       "end_char": 142
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A5_PH03",
+   "environment": "phone_v3",
+   "spoken_text": "Hey, my phone, check my calendar for Friday, May fifteenth and move the Q3 Roadmap Review to Monday, May eighteenth, umm at nine thirty AM.",
+   "pause_char": 120,
+   "pause_s": 2.0,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "reschedule_calendar_event",
+     "gold_args": {
+      "event_id": "EVT-203",
+      "new_date": "2026-05-18",
+      "new_start_time": "9:30 AM"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "event_id": "EVT-203",
+        "new_date": "2026-05-18",
+        "new_start_time": "9:30 AM"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "new_start_time",
+       "value": "9:30 AM",
+       "onset_char": 124,
+       "end_char": 135
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_CAR02_r2",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, my fingers are totally numb from scraping frost off the mirror this morning. Go ahead and turn the steering wheel heater on high, level two.",
+   "pause_char": 133,
+   "pause_s": 2.0,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_steering_wheel_heat",
+     "gold_args": {
+      "level": 2
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "level": 2
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "level",
+       "value": 2,
+       "onset_char": 149,
+       "end_char": 152
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_CAR05",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, supposed to be freezing tomorrow morning when I leave for the airport. Schedule cabin preconditioning for seven thirty AM, uhh at seventy-two degrees with defrost enabled.",
+   "pause_char": 139,
+   "pause_s": 2.0,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_cabin_precondition",
+     "gold_args": {
+      "departure_time": "07:30",
+      "temperature": 72.0,
+      "defrost_enabled": true
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "departure_time": "07:30",
+        "temperature": 72.0,
+        "defrost_enabled": true
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "temperature",
+       "value": 72.0,
+       "onset_char": 143,
+       "end_char": 154
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_CAR07",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, we're actually twenty minutes ahead of schedule for dinner in Waco, so there's no rush at all. Switch our active route option, uhh to the scenic route.",
+   "pause_char": 143,
+   "pause_s": 1.1,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "switch_route_option",
+     "gold_args": {
+      "option": "scenic"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "option": "scenic"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "option",
+       "value": "scenic",
+       "onset_char": 151,
+       "end_char": 157
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_CAR11",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, we're coming up on the steep downhill stretch into the hill country and I don't want to ride the brakes the whole way. Set regenerative braking to high.",
+   "pause_char": 156,
+   "pause_s": 1.6,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_regen_braking",
+     "gold_args": {
+      "level": "high"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "level": "high"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "level",
+       "value": "high",
+       "onset_char": 160,
+       "end_char": 164
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_CAR13",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, alright, I'm parked in pickup bay three at HEB and the clerk is walking over with the bags. Pop open the, umm rear trunk.",
+   "pause_char": 122,
+   "pause_s": 0.9,
+   "filler": "umm",
+   "split_kind": "value_onset",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "control_trunk",
+     "gold_args": {
+      "compartment": "rear_trunk",
+      "action": "open"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "compartment": "rear_trunk",
+        "action": "open"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "compartment",
+       "value": "rear_trunk",
+       "onset_char": 123,
+       "end_char": 133
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_CAR04",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, just got out of a brutal spin class and my shirt is soaked against the leather. Don't warm the seat, turn on driver seat ventilation to level three.",
+   "pause_char": 145,
+   "pause_s": 2.0,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_seat_ventilation",
+     "gold_args": {
+      "seat": "driver",
+      "level": 3
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "seat": "driver",
+        "level": 3
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "level",
+       "value": 3,
+       "onset_char": 155,
+       "end_char": 160
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_CAR05",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, Emma's sitting in the back left seat with a stiff lower back today. Turn on seat heating for the rear left seat to level two.",
+   "pause_char": 124,
+   "pause_s": 1.6,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_seat_heating",
+     "gold_args": {
+      "seat": "rear_left",
+      "level": 2
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "seat": "rear_left",
+        "level": 2
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "level",
+       "value": 2,
+       "onset_char": 134,
+       "end_char": 137
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_CAR06_r2",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, the seat feels fine already, it's just the wheel that feels like an ice block. Put the steering wheel heater, umm on low, level one.",
+   "pause_char": 126,
+   "pause_s": 1.8,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_steering_wheel_heat",
+     "gold_args": {
+      "level": 1
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "level": 1
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "level",
+       "value": 1,
+       "onset_char": 141,
+       "end_char": 144
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_CAR10",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, don't touch the AC right now, I'm almost home anyway. Just schedule cabin preconditioning for weekdays at eight AM, uhh to sixty-nine degrees.",
+   "pause_char": 132,
+   "pause_s": 1.6,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_cabin_precondition",
+     "gold_args": {
+      "departure_time": "08:00",
+      "temperature": 69.0,
+      "repeat": "weekdays"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "departure_time": "08:00",
+        "temperature": 69.0,
+        "repeat": "weekdays"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "temperature",
+       "value": 69.0,
+       "onset_char": 136,
+       "end_char": 146
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_CAR11",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, the kids in the third row say it's way too cold back there right now. Bump the rear climate zone up, umm to seventy-four degrees.",
+   "pause_char": 117,
+   "pause_s": 1.8,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_zone_climate",
+     "gold_args": {
+      "zone": "rear",
+      "temperature": 74.0
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "zone": "rear",
+        "temperature": 74.0
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "temperature",
+       "value": 74.0,
+       "onset_char": 121,
+       "end_char": 133
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_CAR15",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, Emma's probably in her yoga class so definitely don't ring her phone. Just send Emma Morgan an SMS saying I'll be home, uhh by seven.",
+   "pause_char": 136,
+   "pause_s": 1.6,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "send_car_voice_reply",
+     "gold_args": {
+      "recipient": "Emma Morgan",
+      "text": "home seven",
+      "channel": "sms"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "recipient": "Emma Morgan",
+        "text": "home seven",
+        "channel": "sms"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "text",
+       "value": "home seven",
+       "onset_char": 140,
+       "end_char": 145
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_CAR16",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, this is too complicated to dictate in a text while I'm merging onto the highway. Call, umm Marco Diaz on his mobile.",
+   "pause_char": 103,
+   "pause_s": 2.0,
+   "filler": "umm",
+   "split_kind": "value_onset",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "place_car_call",
+     "gold_args": {
+      "recipient": "Marco Diaz",
+      "number_type": "mobile"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "recipient": "Marco Diaz",
+        "number_type": "mobile"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "recipient",
+       "value": "Marco Diaz",
+       "onset_char": 104,
+       "end_char": 114
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_CAR18",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, I have plenty of battery to get home, I just want it to charge overnight at the garage. Set my charge schedule for home only starting at midnight, umm to ninety percent.",
+   "pause_char": 163,
+   "pause_s": 2.0,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_charge_schedule",
+     "gold_args": {
+      "target_pct": 90,
+      "start_time": "00:00",
+      "location_rule": "home_only"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "target_pct": 90,
+        "start_time": "00:00",
+        "location_rule": "home_only"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "target_pct",
+       "value": 90,
+       "onset_char": 167,
+       "end_char": 173
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CAR01",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, whoa, a huge thunderstorm just rolled over I-thirty-five. Put wipers on high, turn headlights on low, switch drive mode, umm to snow, and turn on the front windshield defrost.",
+   "pause_char": 137,
+   "pause_s": 2.0,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 2,
+     "function": "set_drive_mode",
+     "gold_args": {
+      "mode": "snow"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 2,
+       "args": {
+        "mode": "snow"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "mode",
+       "value": "snow",
+       "onset_char": 141,
+       "end_char": 145
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CAR03",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, we're settling in for the long haul up north. Update my route preferences to avoid tolls, allow HOV lanes, and enable auto charging stops; turn on adaptive cruise control at seventy-two miles per hour with medium following distance; and play Chill Road Trip on Spotify, umm at volume forty.",
+   "pause_char": 286,
+   "pause_s": 2.0,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 2,
+     "function": "play_car_media",
+     "gold_args": {
+      "query": "Chill Road Trip",
+      "source": "spotify",
+      "volume": 40
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 2,
+       "args": {
+        "query": "Chill Road Trip",
+        "source": "spotify",
+        "volume": 40
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "volume",
+       "value": 40,
+       "onset_char": 297,
+       "end_char": 302
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CAR04",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, I noticed a nail in the rear tire before we left Austin, so let's get it sorted when we're back. Schedule a tire service appointment for Friday May fifteenth, umm at nine thirty AM at Austin South Service Center.",
+   "pause_char": 175,
+   "pause_s": 1.8,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "schedule_service_appointment",
+     "gold_args": {
+      "service_type": "tire_service",
+      "date": "May 15",
+      "time": "09:30",
+      "center": "Austin South Service Center"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "service_type": "tire_service",
+        "date": "May 15",
+        "time": "09:30",
+        "center": "Austin South Service Center"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "time",
+       "value": "09:30",
+       "onset_char": 179,
+       "end_char": 190
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CAR05",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, Emma always runs colder than I do on long drives. Set driver climate to sixty-seven, set passenger climate to seventy-four, and put driver seat ventilation, uhh on level two.",
+   "pause_char": 173,
+   "pause_s": 1.6,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 2,
+     "function": "set_seat_ventilation",
+     "gold_args": {
+      "seat": "driver",
+      "level": 2
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 2,
+       "args": {
+        "seat": "driver",
+        "level": 2
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "level",
+       "value": 2,
+       "onset_char": 183,
+       "end_char": 186
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CAR07",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, almost pulling into our driveway now, let's get tomorrow ready. Set my charge schedule at home only from eleven PM to six AM up to eighty percent, and schedule cabin preconditioning for weekdays at seven forty-five AM at seventy-one degrees with defrost enabled.",
+   "pause_char": 230,
+   "pause_s": 0.9,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "set_cabin_precondition",
+     "gold_args": {
+      "departure_time": "07:45",
+      "temperature": 71.0,
+      "defrost_enabled": true,
+      "repeat": "weekdays"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "departure_time": "07:45",
+        "temperature": 71.0,
+        "defrost_enabled": true,
+        "repeat": "weekdays"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "temperature",
+       "value": 71.0,
+       "onset_char": 234,
+       "end_char": 245
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CAR08",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, the baby finally fell asleep in the car seat, so let's keep the ride super smooth and dim. Set ambient lighting on to amber at fifteen percent brightness, switch drive mode to chill, and play Soft Jazz on Spotify at volume twenty.",
+   "pause_char": 225,
+   "pause_s": 1.3,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 2,
+     "function": "play_car_media",
+     "gold_args": {
+      "query": "Soft Jazz",
+      "source": "spotify",
+      "volume": 20
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 2,
+       "args": {
+        "query": "Soft Jazz",
+        "source": "spotify",
+        "volume": 20
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "volume",
+       "value": 20,
+       "onset_char": 236,
+       "end_char": 242
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CAR10",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, we finally made it to the trailhead parking lot and put the car in park. Open the frunk, open the rear trunk, switch cabin air mode to camp mode, and play Acoustic Campfire on Spotify, uhh at volume sixty.",
+   "pause_char": 201,
+   "pause_s": 2.0,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 3,
+     "function": "play_car_media",
+     "gold_args": {
+      "query": "Acoustic Campfire",
+      "source": "spotify",
+      "volume": 60
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 3,
+       "args": {
+        "query": "Acoustic Campfire",
+        "source": "spotify",
+        "volume": 60
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "volume",
+       "value": 60,
+       "onset_char": 212,
+       "end_char": 217
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CAR11",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, I'm parked at Congress Garage Level Two and grabbing lunch with our dog waiting inside. Pay parking for Congress Garage, uhh for sixty minutes, turn on dog mode, and lock all doors.",
+   "pause_char": 137,
+   "pause_s": 0.9,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "pay_parking_or_toll",
+     "gold_args": {
+      "zone_or_garage": "Congress Garage",
+      "duration_minutes": 60
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "zone_or_garage": "Congress Garage",
+        "duration_minutes": 60
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "duration_minutes",
+       "value": 60,
+       "onset_char": 142,
+       "end_char": 147
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CAR13",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, range seemed to drop faster than usual this week. Schedule a battery diagnostic appointment for Monday May eighteenth at two PM at Austin North Service Center, switch drive mode, uhh to eco, and send Priya Shah an SMS saying I'm taking the car in Monday afternoon.",
+   "pause_char": 195,
+   "pause_s": 2.0,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "set_drive_mode",
+     "gold_args": {
+      "mode": "eco"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "mode": "eco"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "mode",
+       "value": "eco",
+       "onset_char": 199,
+       "end_char": 202
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CAR14",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, this car was baking in the parking lot at ninety-five degrees. Set the whole cabin to sixty-five degrees, umm with fan level six and AC on, and close the sunroof shade.",
+   "pause_char": 122,
+   "pause_s": 1.1,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_zone_climate",
+     "gold_args": {
+      "zone": "all",
+      "temperature": 65.0,
+      "fan_level": 6,
+      "ac": "on"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "zone": "all",
+        "temperature": 65.0,
+        "fan_level": 6,
+        "ac": "on"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "fan_level",
+       "value": 6,
+       "onset_char": 138,
+       "end_char": 141
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CAR15",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, thick fog is rolling across the bridge and visibility just dropped. Turn headlights to fog mode, set wipers to auto, and turn on front defrost.",
+   "pause_char": 120,
+   "pause_s": 1.8,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "set_headlights_wipers",
+     "gold_args": {
+      "subsystem": "wipers",
+      "mode": "auto"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "subsystem": "headlights",
+        "mode": "fog"
+       }
+      },
+      {
+       "call_ix": 1,
+       "args": {
+        "subsystem": "wipers",
+        "mode": "auto"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "mode",
+       "value": "auto",
+       "onset_char": 124,
+       "end_char": 128
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CAR17",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, the office garage finally activated the free EV chargers from nine AM to three PM. Set my charge schedule for work only starting at nine AM ending at three PM to ninety percent, and precondition the cabin daily at five fifteen PM to sixty-eight degrees.",
+   "pause_char": 242,
+   "pause_s": 1.8,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "set_cabin_precondition",
+     "gold_args": {
+      "departure_time": "17:15",
+      "temperature": 68.0,
+      "repeat": "daily"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "departure_time": "17:15",
+        "temperature": 68.0,
+        "repeat": "daily"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "temperature",
+       "value": 68.0,
+       "onset_char": 246,
+       "end_char": 257
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CAR18",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, turning onto Lime Creek Road for a fun drive. Switch drive mode to sport, set regen braking to high, turn ambient lighting on to purple at seventy percent, and play Classic Rewind on SiriusXM, umm at volume sixty-five.",
+   "pause_char": 209,
+   "pause_s": 1.8,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 3,
+     "function": "play_car_media",
+     "gold_args": {
+      "query": "Classic Rewind",
+      "source": "siriusxm",
+      "volume": 65
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 3,
+       "args": {
+        "query": "Classic Rewind",
+        "source": "siriusxm",
+        "volume": 65
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "volume",
+       "value": 65,
+       "onset_char": 220,
+       "end_char": 230
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A5_CAR07",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, I'm going to miss the start of the afternoon sync. Look up my coworker in car contacts and send her an SMS saying I'm stuck on I-thirty-five.",
+   "pause_char": 119,
+   "pause_s": 1.8,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "send_car_voice_reply",
+     "gold_args": {
+      "recipient": "Priya Shah",
+      "text": "stuck",
+      "channel": "sms"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "recipient": "Priya Shah",
+        "text": "stuck",
+        "channel": "sms"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "text",
+       "value": "stuck",
+       "onset_char": 131,
+       "end_char": 136
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A5_CAR10",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, feels a bit warm up front after that hill climb. Check cabin status, and if the driver temperature is above seventy, set driver climate down, umm to sixty-eight.",
+   "pause_char": 158,
+   "pause_s": 1.8,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "set_zone_climate",
+     "gold_args": {
+      "zone": "driver",
+      "temperature": 68.0
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "zone": "driver",
+        "temperature": 68.0
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "temperature",
+       "value": 68.0,
+       "onset_char": 162,
+       "end_char": 173
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A5_CAR14",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, almost done driving for the day. Check my battery range, and if it's below thirty percent, set my home charge schedule starting at eleven PM to ninety percent.",
+   "pause_char": 153,
+   "pause_s": 1.8,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "set_charge_schedule",
+     "gold_args": {
+      "target_pct": 90,
+      "start_time": "23:00",
+      "location_rule": "home_only"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "target_pct": 90,
+        "start_time": "23:00",
+        "location_rule": "home_only"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "target_pct",
+       "value": 90,
+       "onset_char": 157,
+       "end_char": 163
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A6_CAR01",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, the ride feels a bit spongy on the rear left. Check my tire pressure and list my upcoming service appointments, and if any tire is under thirty-five PSI and I don't already have a tire visit, schedule tire service for Friday May fifteenth, umm at nine AM.",
+   "pause_char": 256,
+   "pause_s": 2.0,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 2,
+     "function": "schedule_service_appointment",
+     "gold_args": {
+      "service_type": "tire_service",
+      "date": "May 15",
+      "time": "09:00"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 2,
+       "args": {
+        "service_type": "tire_service",
+        "date": "May 15",
+        "time": "09:00"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "time",
+       "value": "09:00",
+       "onset_char": 260,
+       "end_char": 264
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A6_CAR05",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, Emma gets nervous when I let the EV run low. Check my battery range and look up my wife in contacts, then send her an SMS letting her know I'm stopping, uhh to charge because range is under eighty miles.",
+   "pause_char": 169,
+   "pause_s": 1.8,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 2,
+     "function": "send_car_voice_reply",
+     "gold_args": {
+      "recipient": "Emma Morgan",
+      "text": "charge",
+      "channel": "sms"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 2,
+       "args": {
+        "recipient": "Emma Morgan",
+        "text": "charge",
+        "channel": "sms"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "text",
+       "value": "charge",
+       "onset_char": 173,
+       "end_char": 179
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A6_CAR09",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, something feels off with the back tire and I might miss Priya's meeting. Check my tire pressure and look up my coworker in contacts; if a tire is low, book tire service for tomorrow May thirteenth at eight thirty AM and text her I'll be late.",
+   "pause_char": 209,
+   "pause_s": 1.8,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 2,
+     "function": "schedule_service_appointment",
+     "gold_args": {
+      "service_type": "tire_service",
+      "date": "May 13",
+      "time": "08:30"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 2,
+       "args": {
+        "service_type": "tire_service",
+        "date": "May 13",
+        "time": "08:30"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "time",
+       "value": "08:30",
+       "onset_char": 213,
+       "end_char": 225
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A6_CAR14",
+   "environment": "in_car",
+   "spoken_text": "Hey, my car, I want to stay warm without burning tons of battery. Check my battery range and cabin status; if battery is under forty percent, set the driver side to sixty-eight and turn driver seat heating, umm to level two instead.",
+   "pause_char": 210,
+   "pause_s": 1.8,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 3,
+     "function": "set_seat_heating",
+     "gold_args": {
+      "seat": "driver",
+      "level": 2
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 3,
+       "args": {
+        "seat": "driver",
+        "level": 2
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "level",
+       "value": 2,
+       "onset_char": 220,
+       "end_char": 223
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_SH01",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, the overhead fixtures feel way too harsh now that the sun went down. Turn the living room lights on, umm at thirty-five percent brightness.",
+   "pause_char": 118,
+   "pause_s": 1.6,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_room_lights",
+     "gold_args": {
+      "room": "living_room",
+      "power": "on",
+      "brightness": 35
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "room": "living_room",
+        "power": "on",
+        "brightness": 35
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "brightness",
+       "value": 35,
+       "onset_char": 122,
+       "end_char": 133
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_SH02",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, simmering pasta sauce all evening really warmed up the first floor. Set the downstairs thermostat to seventy-one degrees, uhh on cool mode.",
+   "pause_char": 139,
+   "pause_s": 2.0,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_hvac_zone",
+     "gold_args": {
+      "zone": "downstairs",
+      "temperature": 71.0,
+      "mode": "cool"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "zone": "downstairs",
+        "temperature": 71.0,
+        "mode": "cool"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "mode",
+       "value": "cool",
+       "onset_char": 143,
+       "end_char": 147
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_SH05",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, I carried two bags of groceries in earlier and completely forgot to throw the deadbolt behind me. Lock the, umm front door right now.",
+   "pause_char": 125,
+   "pause_s": 1.8,
+   "filler": "umm",
+   "split_kind": "value_onset",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_door_lock",
+     "gold_args": {
+      "door": "front_door",
+      "locked": true
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "door": "front_door",
+        "locked": true
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "door",
+       "value": "front_door",
+       "onset_char": 126,
+       "end_char": 136
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_SH07",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, everyone is home for the night and lounging around in pajamas. Turn the privacy shutters on, uhh for all indoor cameras.",
+   "pause_char": 110,
+   "pause_s": 2.0,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_privacy_shutter",
+     "gold_args": {
+      "camera": "all_indoor",
+      "privacy_on": true
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "camera": "all_indoor",
+        "privacy_on": true
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "camera",
+       "value": "all_indoor",
+       "onset_char": 115,
+       "end_char": 125
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_SH10",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, dinner left a bunch of crumbs and sauce drops around the island counter. Start the robot vacuum to clean the kitchen, uhh on mop mode.",
+   "pause_char": 135,
+   "pause_s": 1.8,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "start_robot_vacuum",
+     "gold_args": {
+      "action": "clean",
+      "room": "kitchen",
+      "mode": "mop"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "action": "clean",
+        "room": "kitchen",
+        "mode": "mop"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "mode",
+       "value": "mop",
+       "onset_char": 139,
+       "end_char": 142
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_SH12",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, I just finished loading our wool sweaters into the drum downstairs. Start the washer, umm on the delicate cycle.",
+   "pause_char": 103,
+   "pause_s": 2.0,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "control_washer_dryer",
+     "gold_args": {
+      "machine": "washer",
+      "action": "start",
+      "cycle": "delicate"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "machine": "washer",
+        "action": "start",
+        "cycle": "delicate"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "cycle",
+       "value": "delicate",
+       "onset_char": 111,
+       "end_char": 119
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_SH14",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, the evening news is wrapping up and we are ready to watch a documentary. Switch the living room TV on, umm to Netflix.",
+   "pause_char": 120,
+   "pause_s": 1.8,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "control_tv_input",
+     "gold_args": {
+      "room": "living_room",
+      "power": "on",
+      "input_or_app": "netflix"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "room": "living_room",
+        "power": "on",
+        "input_or_app": "netflix"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "input_or_app",
+       "value": "netflix",
+       "onset_char": 124,
+       "end_char": 131
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_SH01",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, the office lights are plenty bright already, they just look way too cold and clinical for evening work. Change the office light color temperature, uhh to warm twenty-seven hundred kelvin, keep the brightness as is.",
+   "pause_char": 164,
+   "pause_s": 1.8,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_light_color_temp",
+     "gold_args": {
+      "room": "office",
+      "preset": "warm_2700k"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "room": "office",
+        "preset": "warm_2700k"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "preset",
+       "value": "warm_2700k",
+       "onset_char": 168,
+       "end_char": 172
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_SH03",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, I like the crisp daylight tone in the kitchen, it is just glaring off the countertops right now. Leave the color tone alone and dim the kitchen lights, umm to fifty percent.",
+   "pause_char": 169,
+   "pause_s": 1.6,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_room_lights",
+     "gold_args": {
+      "room": "kitchen",
+      "power": "on",
+      "brightness": 50
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "room": "kitchen",
+        "power": "on",
+        "brightness": 50
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "brightness",
+       "value": 50,
+       "onset_char": 173,
+       "end_char": 178
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_SH04",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, before bedtime I want to cut blue light in the living room without pulling the curtains or shutting the lamps off. Switch the living room light color temperature, uhh to night amber.",
+   "pause_char": 180,
+   "pause_s": 1.8,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_light_color_temp",
+     "gold_args": {
+      "room": "living_room",
+      "preset": "night_amber"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "room": "living_room",
+        "preset": "night_amber"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "preset",
+       "value": "night_amber",
+       "onset_char": 184,
+       "end_char": 195
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_SH05",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, some smoky garlic smell drifted in from the stovetop and the air feels hazy, though the room temperature is fine. Set the living room air purifier, uhh to turbo mode.",
+   "pause_char": 165,
+   "pause_s": 1.6,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_air_purifier",
+     "gold_args": {
+      "room": "living_room",
+      "mode": "turbo"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "room": "living_room",
+        "mode": "turbo"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "mode",
+       "value": "turbo",
+       "onset_char": 169,
+       "end_char": 174
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_SH06",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, the nursery air is super clean and already a nice temperature, it is just way too dry for a stuffy nose. Turn on the nursery humidifier to fifty percent humidity.",
+   "pause_char": 149,
+   "pause_s": 1.6,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_humidifier",
+     "gold_args": {
+      "room": "nursery",
+      "power": "on",
+      "target_humidity_pct": 50
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "room": "nursery",
+        "power": "on",
+        "target_humidity_pct": 50
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "target_humidity_pct",
+       "value": 50,
+       "onset_char": 153,
+       "end_char": 158
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_SH07",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, humidity feels fine in the master suite tonight, I just want the room a touch cooler before sleep. Set the master suite thermostat, umm to sixty-nine degrees on cool mode.",
+   "pause_char": 149,
+   "pause_s": 1.8,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_hvac_zone",
+     "gold_args": {
+      "zone": "master_suite",
+      "temperature": 69.0,
+      "mode": "cool"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "zone": "master_suite",
+        "temperature": 69.0,
+        "mode": "cool"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "temperature",
+       "value": 69.0,
+       "onset_char": 153,
+       "end_char": 163
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_SH08",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, cedar pollen is heavy outside today and I want quiet filtration while I finish reading emails. Switch the office air purifier from auto down, umm to sleep mode.",
+   "pause_char": 159,
+   "pause_s": 1.8,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_air_purifier",
+     "gold_args": {
+      "room": "office",
+      "mode": "sleep"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "room": "office",
+        "mode": "sleep"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "mode",
+       "value": "sleep",
+       "onset_char": 163,
+       "end_char": 168
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_SH13",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, don't play any songs, I just need to call Emma out for dinner while she is still on her laptop. Broadcast on the office intercom, umm that dinner is hot on the table.",
+   "pause_char": 147,
+   "pause_s": 1.8,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "broadcast_intercom",
+     "gold_args": {
+      "target_room": "office",
+      "announcement": "dinner hot"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "target_room": "office",
+        "announcement": "dinner hot"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "announcement",
+       "value": "dinner hot",
+       "onset_char": 153,
+       "end_char": 166
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_SH14",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, keep the exact same thing playing in the living room, it is just way too loud while I am on the hallway phone. Set the living room speaker volume down, uhh to twenty.",
+   "pause_char": 169,
+   "pause_s": 1.6,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_speaker_volume",
+     "gold_args": {
+      "room": "living_room",
+      "volume": 20
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "room": "living_room",
+        "volume": 20
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "volume",
+       "value": 20,
+       "onset_char": 173,
+       "end_char": 179
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_SH15",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, I don't want to make an announcement in there, I just need gentle background sound for sleep. Play soft rain white noise on the nursery speaker, uhh at volume twenty-five.",
+   "pause_char": 162,
+   "pause_s": 1.8,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "play_room_audio",
+     "gold_args": {
+      "room": "nursery",
+      "query": "soft rain white noise",
+      "volume": 25
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "room": "nursery",
+        "query": "soft rain white noise",
+        "volume": 25
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "volume",
+       "value": 25,
+       "onset_char": 173,
+       "end_char": 184
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_SH16",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, skip the bedroom smart speaker tonight, I want to watch a woodworking tutorial on the screen instead. Turn the bedroom TV on and open YouTube.",
+   "pause_char": 138,
+   "pause_s": 1.6,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "control_tv_input",
+     "gold_args": {
+      "room": "bedroom",
+      "power": "on",
+      "input_or_app": "youtube"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "room": "bedroom",
+        "power": "on",
+        "input_or_app": "youtube"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "input_or_app",
+       "value": "youtube",
+       "onset_char": 148,
+       "end_char": 155
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_SH01",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, it has been a really long Thursday and I want the bedroom cozy before I head up. Close the bedroom blinds to zero percent, switch the bedroom lights to warm twenty-seven hundred kelvin, and set the upstairs thermostat to seventy degrees, uhh on cool mode.",
+   "pause_char": 255,
+   "pause_s": 1.8,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 2,
+     "function": "set_hvac_zone",
+     "gold_args": {
+      "zone": "upstairs",
+      "temperature": 70.0,
+      "mode": "cool"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 2,
+       "args": {
+        "zone": "upstairs",
+        "temperature": 70.0,
+        "mode": "cool"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "mode",
+       "value": "cool",
+       "onset_char": 259,
+       "end_char": 263
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_SH03",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, I am about to roast salmon and veggies for dinner in the kitchen. Preheat the oven to four hundred degrees, set the kitchen light color temperature to soft three thousand kelvin, and play acoustic jazz on the kitchen speaker, uhh at volume forty.",
+   "pause_char": 243,
+   "pause_s": 2.0,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 2,
+     "function": "play_room_audio",
+     "gold_args": {
+      "room": "kitchen",
+      "query": "acoustic jazz",
+      "volume": 40
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 2,
+       "args": {
+        "room": "kitchen",
+        "query": "acoustic jazz",
+        "volume": 40
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "volume",
+       "value": 40,
+       "onset_char": 254,
+       "end_char": 259
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_SH04",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, we are getting the nursery ready for quiet time tonight. Turn the nursery lights on at fifteen percent brightness, turn on the nursery humidifier to fifty percent, and play ocean waves in the nursery, umm at volume twenty.",
+   "pause_char": 218,
+   "pause_s": 1.1,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 2,
+     "function": "play_room_audio",
+     "gold_args": {
+      "room": "nursery",
+      "query": "ocean waves",
+      "volume": 20
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 2,
+       "args": {
+        "room": "nursery",
+        "query": "ocean waves",
+        "volume": 20
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "volume",
+       "value": 20,
+       "onset_char": 229,
+       "end_char": 235
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_SH05",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, we found a great sci-fi movie to stream on the couch tonight. Switch the living room TV to Apple TV, close the living room blinds to zero percent, and dim the living room lights, umm to twenty percent.",
+   "pause_char": 196,
+   "pause_s": 1.6,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 2,
+     "function": "set_room_lights",
+     "gold_args": {
+      "room": "living_room",
+      "power": "on",
+      "brightness": 20
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 2,
+       "args": {
+        "room": "living_room",
+        "power": "on",
+        "brightness": 20
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "brightness",
+       "value": 20,
+       "onset_char": 200,
+       "end_char": 206
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_SH08",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, let's take full advantage of the cheap midnight power window tonight. Schedule the EV wall charger to start at eleven PM targeting eighty percent, and schedule the home battery to start, umm at eleven thirty PM targeting ninety-five percent.",
+   "pause_char": 204,
+   "pause_s": 1.1,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "set_eco_charge_schedule",
+     "gold_args": {
+      "device": "home_battery",
+      "start_time": "23:30",
+      "target_pct": 95
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "device": "ev_wall_charger",
+        "start_time": "23:00",
+        "target_pct": 80
+       }
+      },
+      {
+       "call_ix": 1,
+       "args": {
+        "device": "home_battery",
+        "start_time": "23:30",
+        "target_pct": 95
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "start_time",
+       "value": "23:30",
+       "onset_char": 208,
+       "end_char": 221
+      },
+      {
+       "arg": "target_pct",
+       "value": 95,
+       "onset_char": 235,
+       "end_char": 246
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_SH09",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, I have one more design doc to finish before calling it a night. Set the office light color temperature to daylight fifty-five hundred kelvin, set the office blinds to fifty percent, and play lo-fi focus beats in the office, umm at volume thirty.",
+   "pause_char": 241,
+   "pause_s": 2.0,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 2,
+     "function": "play_room_audio",
+     "gold_args": {
+      "room": "office",
+      "query": "lo-fi focus beats",
+      "volume": 30
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 2,
+       "args": {
+        "room": "office",
+        "query": "lo-fi focus beats",
+        "volume": 30
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "volume",
+       "value": 30,
+       "onset_char": 252,
+       "end_char": 258
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_SH10",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, friends are dropping by for board games in a few minutes and we want some privacy inside. Turn privacy shutters on, uhh for the living room camera and lock the front door until they knock.",
+   "pause_char": 133,
+   "pause_s": 2.0,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_privacy_shutter",
+     "gold_args": {
+      "camera": "living_room_cam",
+      "privacy_on": true
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "camera": "living_room_cam",
+        "privacy_on": true
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "camera",
+       "value": "living_room_cam",
+       "onset_char": 142,
+       "end_char": 153
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_SH11",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, the laundry room is right next to the den and the tumbling is distracting during our call. Pause the dryer right now, and delay-start the washer on heavy cycle, uhh by three hours.",
+   "pause_char": 178,
+   "pause_s": 1.8,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "control_washer_dryer",
+     "gold_args": {
+      "machine": "washer",
+      "action": "delay_start",
+      "cycle": "heavy",
+      "delay_hours": 3
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "machine": "dryer",
+        "action": "pause"
+       }
+      },
+      {
+       "call_ix": 1,
+       "args": {
+        "machine": "washer",
+        "action": "delay_start",
+        "cycle": "heavy",
+        "delay_hours": 3
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "delay_hours",
+       "value": 3,
+       "onset_char": 182,
+       "end_char": 187
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_SH12",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, food is ready and nobody can hear me over the TV. Drop the living room speaker volume to fifteen and broadcast to all rooms that dinner is served, uhh in the kitchen.",
+   "pause_char": 164,
+   "pause_s": 1.8,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "broadcast_intercom",
+     "gold_args": {
+      "target_room": "all_rooms",
+      "announcement": "dinner kitchen"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "target_room": "all_rooms",
+        "announcement": "dinner kitchen"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "announcement",
+       "value": "dinner kitchen",
+       "onset_char": 172,
+       "end_char": 179
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_SH13",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, the breeze finally cooled off out back so we are taking our tea onto the deck. Turn the patio lights on, uhh at seventy percent brightness and unlock the back door.",
+   "pause_char": 122,
+   "pause_s": 1.6,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "set_room_lights",
+     "gold_args": {
+      "room": "patio",
+      "power": "on",
+      "brightness": 70
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "room": "patio",
+        "power": "on",
+        "brightness": 70
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "brightness",
+       "value": 70,
+       "onset_char": 126,
+       "end_char": 133
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_SH14",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, Emma's parents just texted that they will be over in twenty minutes. Send the robot vacuum to clean the living room on quiet mode, set the living room air purifier, uhh to auto, and turn the living room lights to one hundred percent.",
+   "pause_char": 182,
+   "pause_s": 1.8,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "set_air_purifier",
+     "gold_args": {
+      "room": "living_room",
+      "mode": "auto"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "room": "living_room",
+        "mode": "auto"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "mode",
+       "value": "auto",
+       "onset_char": 186,
+       "end_char": 190
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_SH16",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, I am done watching TV downstairs and heading to bed with a book. Turn the living room TV off and play evening piano jazz on the bedroom speaker, uhh at volume twenty-five.",
+   "pause_char": 162,
+   "pause_s": 1.8,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "play_room_audio",
+     "gold_args": {
+      "room": "bedroom",
+      "query": "evening piano jazz",
+      "volume": 25
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "room": "bedroom",
+        "query": "evening piano jazz",
+        "volume": 25
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "volume",
+       "value": 25,
+       "onset_char": 173,
+       "end_char": 184
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_SH18",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, time to get Leo into pajamas upstairs. Turn the nursery camera privacy shutter on, turn on the bedroom humidifier to forty-five percent, and broadcast to the bedroom that bedtime starts, umm in ten minutes.",
+   "pause_char": 204,
+   "pause_s": 2.0,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 2,
+     "function": "broadcast_intercom",
+     "gold_args": {
+      "target_room": "bedroom",
+      "announcement": "bedtime ten minutes"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 2,
+       "args": {
+        "target_room": "bedroom",
+        "announcement": "bedtime ten minutes"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "announcement",
+       "value": "bedtime ten minutes",
+       "onset_char": 208,
+       "end_char": 219
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_SH20",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, let's get a couple things queued up before I forget. Schedule a timer to turn the lawn sprinkler on at six AM, turn the bedroom TV on to HDMI two, and set all speakers volume, umm to thirty.",
+   "pause_char": 193,
+   "pause_s": 1.3,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 2,
+     "function": "set_speaker_volume",
+     "gold_args": {
+      "room": "all_speakers",
+      "volume": 30
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 2,
+       "args": {
+        "room": "all_speakers",
+        "volume": 30
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "volume",
+       "value": 30,
+       "onset_char": 197,
+       "end_char": 203
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A5_SH02",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, frying onions earlier might have left cooking fumes lingering downstairs. Check the kitchen room environment, and if the air quality index is over seventy, set the living room air purifier to turbo mode.",
+   "pause_char": 202,
+   "pause_s": 1.6,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "set_air_purifier",
+     "gold_args": {
+      "room": "living_room",
+      "mode": "turbo"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "room": "living_room",
+        "mode": "turbo"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "mode",
+       "value": "turbo",
+       "onset_char": 206,
+       "end_char": 211
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A5_SH03",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, before bedtime I want to be sure the baby's room isn't too dry. Check the nursery room environment, and if the humidity is under thirty-eight percent, turn the nursery humidifier on, uhh to fifty percent.",
+   "pause_char": 200,
+   "pause_s": 0.9,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "set_humidifier",
+     "gold_args": {
+      "room": "nursery",
+      "power": "on",
+      "target_humidity_pct": 50
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "room": "nursery",
+        "power": "on",
+        "target_humidity_pct": 50
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "target_humidity_pct",
+       "value": 50,
+       "onset_char": 204,
+       "end_char": 209
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A5_SH07",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, I was expecting a brown UPS parcel sometime around sunset today. Check the front porch camera events, and if a package was delivered, broadcast, uhh to the kitchen that a package is waiting on the front porch.",
+   "pause_char": 162,
+   "pause_s": 2.0,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "broadcast_intercom",
+     "gold_args": {
+      "target_room": "kitchen",
+      "announcement": "package porch"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "target_room": "kitchen",
+        "announcement": "package porch"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "target_room",
+       "value": "kitchen",
+       "onset_char": 170,
+       "end_char": 177
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A5_SH15",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, storms might roll through tomorrow so I want plenty of backup power. Check our energy usage, and if the home battery is under seventy-five percent, schedule the home battery to charge to ninety-five percent starting at the off-peak start time.",
+   "pause_char": 197,
+   "pause_s": 1.8,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "set_eco_charge_schedule",
+     "gold_args": {
+      "device": "home_battery",
+      "start_time": "23:00",
+      "target_pct": 95
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "device": "home_battery",
+        "start_time": "23:00",
+        "target_pct": 95
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "target_pct",
+       "value": 95,
+       "onset_char": 201,
+       "end_char": 212
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A5_SH16",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, the evening news sounds a bit booming from down the hall. Check what is playing in the living room, and if the volume is above thirty-five, turn the living room speaker volume down, uhh to twenty-five.",
+   "pause_char": 199,
+   "pause_s": 2.0,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "set_speaker_volume",
+     "gold_args": {
+      "room": "living_room",
+      "volume": 25
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "room": "living_room",
+        "volume": 25
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "volume",
+       "value": 25,
+       "onset_char": 203,
+       "end_char": 214
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A6_SH04",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, one of the downstairs workspaces feels bright and warm tonight. Check both the kitchen and office room environments, and dim the lights, uhh to fifty percent in whichever room is warmer.",
+   "pause_char": 154,
+   "pause_s": 1.8,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 2,
+     "function": "set_room_lights",
+     "gold_args": {
+      "room": "kitchen",
+      "power": "on",
+      "brightness": 50
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 2,
+       "args": {
+        "room": "kitchen",
+        "power": "on",
+        "brightness": 50
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "brightness",
+       "value": 50,
+       "onset_char": 158,
+       "end_char": 163
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A6_SH06",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, I want to wrap up the outside perimeter before dark. Check the security status and the backyard camera events; if the garage door is open, close it, and if an animal was spotted in the backyard, turn the patio lights on, uhh at eighty percent.",
+   "pause_char": 238,
+   "pause_s": 2.0,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 3,
+     "function": "set_room_lights",
+     "gold_args": {
+      "room": "patio",
+      "power": "on",
+      "brightness": 80
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 3,
+       "args": {
+        "room": "patio",
+        "power": "on",
+        "brightness": 80
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "brightness",
+       "value": 80,
+       "onset_char": 242,
+       "end_char": 248
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A6_SH08",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, I want to run the laundry when power is cheaper later tonight. Check our energy usage and the washer status; if the current rate is above twenty cents per kilowatt hour and the washer is idle, delay-start the washer on normal cycle, uhh by three hours.",
+   "pause_char": 250,
+   "pause_s": 2.0,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 2,
+     "function": "control_washer_dryer",
+     "gold_args": {
+      "machine": "washer",
+      "action": "delay_start",
+      "cycle": "normal",
+      "delay_hours": 3
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 2,
+       "args": {
+        "machine": "washer",
+        "action": "delay_start",
+        "cycle": "normal",
+        "delay_hours": 3
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "delay_hours",
+       "value": 3,
+       "onset_char": 254,
+       "end_char": 259
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A6_SH12",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, dinner made a mess and might have hazed up the first floor. Check the robot vacuum status and the kitchen environment; if the vacuum battery is over eighty percent, send it to clean the kitchen on standard mode, and if kitchen AQI is over seventy, set the living room air purifier, uhh to turbo.",
+   "pause_char": 299,
+   "pause_s": 2.0,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 3,
+     "function": "set_air_purifier",
+     "gold_args": {
+      "room": "living_room",
+      "mode": "turbo"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 3,
+       "args": {
+        "room": "living_room",
+        "mode": "turbo"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "mode",
+       "value": "turbo",
+       "onset_char": 303,
+       "end_char": 308
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A6_SH15",
+   "environment": "smart_home",
+   "spoken_text": "Hey, my home, let's trim peak usage before bedtime. Check our energy usage and the office room environment; if office lights are above seventy percent, dim them to forty percent, and schedule the EV wall charger to start, umm at the off-peak start time targeting eighty percent.",
+   "pause_char": 225,
+   "pause_s": 1.8,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 3,
+     "function": "set_eco_charge_schedule",
+     "gold_args": {
+      "device": "ev_wall_charger",
+      "start_time": "23:00",
+      "target_pct": 80
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 3,
+       "args": {
+        "device": "ev_wall_charger",
+        "start_time": "23:00",
+        "target_pct": 80
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "target_pct",
+       "value": 80,
+       "onset_char": 263,
+       "end_char": 269
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_CS08_r2",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, I accidentally left my old street address on the smart hub speaker I ordered yesterday. Update the delivery address, umm on order C S eight nine five five zero to four ten Barton Springs Road, Austin.",
+   "pause_char": 142,
+   "pause_s": 1.6,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "update_delivery_address",
+     "gold_args": {
+      "order_id": "CS-89550",
+      "new_address": "410 Barton Springs Road, Austin"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "order_id": "CS-89550",
+        "new_address": "410 Barton Springs Road, Austin"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "order_id",
+       "value": "CS-89550",
+       "onset_char": 156,
+       "end_char": 181
+      },
+      {
+       "arg": "new_address",
+       "value": "410 Barton Springs Road, Austin",
+       "onset_char": 194,
+       "end_char": 221
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_CS13",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, my phone slipped right out of my pocket onto the concrete driveway this morning and cracked the screen. File an insurance claim on device D E V three zero one for an accidental drop, umm on Wednesday May thirteenth.",
+   "pause_char": 208,
+   "pause_s": 1.8,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "file_insurance_claim",
+     "gold_args": {
+      "device_id": "DEV-301",
+      "damage_type": "accidental_drop",
+      "incident_date": "May 13"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "device_id": "DEV-301",
+        "damage_type": "accidental_drop",
+        "incident_date": "May 13"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "incident_date",
+       "value": "May 13",
+       "onset_char": 222,
+       "end_char": 236
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A1_CS15",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, I don't have a pen handy while walking out of the coffee shop. Please send a confirmation SMS to customer C U S T five zero one saying your support ticket is active and, uhh under review.",
+   "pause_char": 195,
+   "pause_s": 1.8,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "send_confirmation_sms",
+     "gold_args": {
+      "customer_id": "CUST-501",
+      "message": "ticket active review"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "customer_id": "CUST-501",
+        "message": "ticket active review"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "message",
+       "value": "ticket active review",
+       "onset_char": 202,
+       "end_char": 208
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_CS01",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, I do not want store credit sitting on my account balance; I want the cash back on my Visa card. Issue a refund of two hundred forty-nine dollars for order C S eight eight four one two, umm because the mesh router arrived defective.",
+   "pause_char": 210,
+   "pause_s": 1.6,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "issue_refund",
+     "gold_args": {
+      "order_id": "CS-88412",
+      "amount": 249.0,
+      "reason": "defective"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "order_id": "CS-88412",
+        "amount": 249.0,
+        "reason": "defective"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "reason",
+       "value": "defective",
+       "onset_char": 243,
+       "end_char": 252
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_CS02",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, no need to refund my credit card, just knock twenty dollars off my upcoming Northstar bill. Apply a twenty-dollar account credit to customer C U S T five zero one, uhh for the service outage in ZIP seven eight seven zero four.",
+   "pause_char": 189,
+   "pause_s": 1.6,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "apply_account_credit",
+     "gold_args": {
+      "customer_id": "CUST-501",
+      "amount": 20.0,
+      "reason": "outage"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "customer_id": "CUST-501",
+        "amount": 20.0,
+        "reason": "outage"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "reason",
+       "value": "outage",
+       "onset_char": 206,
+       "end_char": 212
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_CS03",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, rather than applying a future statement credit, send the money directly back to my original payment method. Issue a refund of eighty-nine dollars and fifty cents for order C S eight nine one zero five, uhh for a cancelled delivery.",
+   "pause_char": 227,
+   "pause_s": 1.8,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "issue_refund",
+     "gold_args": {
+      "order_id": "CS-89105",
+      "amount": 89.5,
+      "reason": "cancel|cancellation"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "order_id": "CS-89105",
+        "amount": 89.5,
+        "reason": "cancel|cancellation"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "reason",
+       "value": "cancel|cancellation",
+       "onset_char": 234,
+       "end_char": 243
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_CS04",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, the smart hub speaker I placed yesterday is still sitting in processing and has not shipped yet. Cancel pending order C S eight nine five five zero, umm because I ordered the wrong color.",
+   "pause_char": 174,
+   "pause_s": 1.8,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "cancel_pending_order",
+     "gold_args": {
+      "order_id": "CS-89550",
+      "reason": "wrong color"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "order_id": "CS-89550",
+        "reason": "wrong color"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "reason",
+       "value": "wrong color",
+       "onset_char": 197,
+       "end_char": 208
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_CS05",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, UPS already picked up my indoor camera and it is currently in transit to my old address, so it is too late for a normal cancel. Intercept shipment C S, uhh eight nine one zero five right away.",
+   "pause_char": 177,
+   "pause_s": 2.0,
+   "filler": "uhh",
+   "split_kind": "value_onset",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "intercept_shipment",
+     "gold_args": {
+      "order_id": "CS-89105"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "order_id": "CS-89105"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "order_id",
+       "value": "CS-89105",
+       "onset_char": 178,
+       "end_char": 202
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_CS07",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, I do not want my money back and I need internet working fast, so just send out a brand-new unit. Issue an expedited replacement order, uhh for order C S eight eight four one two, item S K U R T R nine.",
+   "pause_char": 160,
+   "pause_s": 1.6,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "issue_replacement_order",
+     "gold_args": {
+      "order_id": "CS-88412",
+      "item_sku": "SKU-RTR9",
+      "expedited": true
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "order_id": "CS-88412",
+        "item_sku": "SKU-RTR9",
+        "expedited": true
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "order_id",
+       "value": "CS-88412",
+       "onset_char": 175,
+       "end_char": 199
+      },
+      {
+       "arg": "item_sku",
+       "value": "SKU-RTR9",
+       "onset_char": 206,
+       "end_char": 222
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_CS10",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, I want to keep my Plus tier intact while I travel abroad next month, not change plans permanently. Pause the subscription on customer C U S T five zero one for thirty days.",
+   "pause_char": 177,
+   "pause_s": 2.0,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "pause_or_suspend_service",
+     "gold_args": {
+      "customer_id": "CUST-501",
+      "action": "pause_subscription",
+      "duration_days": 30
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "customer_id": "CUST-501",
+        "action": "pause_subscription",
+        "duration_days": 30
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "duration_days",
+       "value": 30,
+       "onset_char": 182,
+       "end_char": 188
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_CS11",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, I started working from home full-time and need faster bandwidth right away. Change the subscription plan on customer C U S T five zero one, umm to Pro effective immediately.",
+   "pause_char": 165,
+   "pause_s": 1.8,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "change_subscription_plan",
+     "gold_args": {
+      "customer_id": "CUST-501",
+      "new_plan": "pro",
+      "effective": "immediate"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "customer_id": "CUST-501",
+        "new_plan": "pro",
+        "effective": "immediate"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "new_plan",
+       "value": "pro",
+       "onset_char": 169,
+       "end_char": 172
+      },
+      {
+       "arg": "effective",
+       "value": "immediate",
+       "onset_char": 183,
+       "end_char": 194
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_CS13",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, I am not asking for a courtesy fee waiver — I was billed twice for the same international roaming add-on. File a billing dispute on charge C H G nine zero three, umm for a duplicate charge.",
+   "pause_char": 187,
+   "pause_s": 1.8,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "file_billing_dispute",
+     "gold_args": {
+      "charge_id": "CHG-903",
+      "reason": "duplicate_charge"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "charge_id": "CHG-903",
+        "reason": "duplicate_charge"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "reason",
+       "value": "duplicate_charge",
+       "onset_char": 194,
+       "end_char": 203
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_CS14",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, I know the payment went through two days late because my bank switched routing numbers, so I am not disputing the bill as fraudulent. Please waive the late fee on customer C U S T five zero one, uhh for charge C H G nine zero two.",
+   "pause_char": 220,
+   "pause_s": 2.0,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "waive_late_fee",
+     "gold_args": {
+      "customer_id": "CUST-501",
+      "charge_id": "CHG-902"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "customer_id": "CUST-501",
+        "charge_id": "CHG-902"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "charge_id",
+       "value": "CHG-902",
+       "onset_char": 232,
+       "end_char": 251
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_CS16",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, I have already called three times about my evening drops and a routine note isn't enough anymore. Escalate ticket T K T seven seven one to a supervisor, uhh because the packet loss has gone unresolved for two weeks.",
+   "pause_char": 178,
+   "pause_s": 1.8,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "escalate_to_supervisor",
+     "gold_args": {
+      "ticket_id": "TKT-771",
+      "reason": "unresolved"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "ticket_id": "TKT-771",
+        "reason": "unresolved"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "reason",
+       "value": "unresolved",
+       "onset_char": 212,
+       "end_char": 222
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_CS17",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, this is totally separate from my open internet packet-loss ticket, so please open a fresh case. Create a high-priority billing support ticket for customer C U S T five zero one summarizing autopay failed after card renewal.",
+   "pause_char": 225,
+   "pause_s": 2.0,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "create_support_ticket",
+     "gold_args": {
+      "customer_id": "CUST-501",
+      "category": "billing",
+      "summary": "autopay failed card renewal",
+      "priority": "high"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "customer_id": "CUST-501",
+        "category": "billing",
+        "summary": "autopay failed card renewal",
+        "priority": "high"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "summary",
+       "value": "autopay failed card renewal",
+       "onset_char": 232,
+       "end_char": 244
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A2_CS18",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, I don't need a password reset link — I just switched to a new personal email inbox. Update the contact email on customer C U S T five zero one to jordan dot new, umm at example dot com.",
+   "pause_char": 187,
+   "pause_s": 1.6,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "update_contact_info",
+     "gold_args": {
+      "customer_id": "CUST-501",
+      "field": "email",
+      "new_value": "jordan.new@example.com"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "customer_id": "CUST-501",
+        "field": "email",
+        "new_value": "jordan.new@example.com"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "new_value",
+       "value": "jordan.new@example.com",
+       "onset_char": 191,
+       "end_char": 206
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CS02",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, I noticed two issues on my May statement that I want cleared up on this call. Waive the late fee on customer C U S T five zero one for charge C H G nine zero two, and file a billing dispute on charge C H G nine zero three, umm for a duplicate charge.",
+   "pause_char": 248,
+   "pause_s": 2.0,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "file_billing_dispute",
+     "gold_args": {
+      "charge_id": "CHG-903",
+      "reason": "duplicate_charge"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "charge_id": "CHG-903",
+        "reason": "duplicate_charge"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "reason",
+       "value": "duplicate_charge",
+       "onset_char": 255,
+       "end_char": 264
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CS03",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, my sister is joining my plan next month and I got a new work phone. Verify my identity on customer C U S T five zero one with card last four eight eight two one, change my subscription plan, umm to Family effective next cycle, and update my phone number to five one two, five five five, zero eight nine zero.",
+   "pause_char": 216,
+   "pause_s": 2.0,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "change_subscription_plan",
+     "gold_args": {
+      "customer_id": "CUST-501",
+      "new_plan": "family",
+      "effective": "next_cycle"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "customer_id": "CUST-501",
+        "new_plan": "family",
+        "effective": "next_cycle"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "new_plan",
+       "value": "family",
+       "onset_char": 220,
+       "end_char": 226
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CS04",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, our office move just got pushed back so I need to stop both open shipments. Cancel pending order C S eight nine five five zero, and intercept shipment C S, uhh eight nine one zero five.",
+   "pause_char": 181,
+   "pause_s": 2.0,
+   "filler": "uhh",
+   "split_kind": "value_onset",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "intercept_shipment",
+     "gold_args": {
+      "order_id": "CS-89105"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "order_id": "CS-89105"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "order_id",
+       "value": "CS-89105",
+       "onset_char": 182,
+       "end_char": 206
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CS05_r2",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, my new mesh router keeps overheating and dropping Wi-Fi. Initiate a return label for order C S eight eight four one two, uhh item S K U R T R nine, reason defective; issue an expedited replacement for the same order and SKU; and send a confirmation SMS to customer C U S T five zero one saying replacement router shipped.",
+   "pause_char": 146,
+   "pause_s": 1.8,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "initiate_return_label",
+     "gold_args": {
+      "order_id": "CS-88412",
+      "item_sku": "SKU-RTR9",
+      "reason": "defective"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "order_id": "CS-88412",
+        "item_sku": "SKU-RTR9",
+        "reason": "defective"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "reason",
+       "value": "defective",
+       "onset_char": 177,
+       "end_char": 186
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CS09",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, I want to clean up my overdue balance without falling behind again. Waive the late fee for customer C U S T five zero one on charge C H G nine zero two, and set up a payment plan, uhh for four monthly installments starting Monday May twenty-fifth.",
+   "pause_char": 205,
+   "pause_s": 0.9,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "setup_payment_plan",
+     "gold_args": {
+      "customer_id": "CUST-501",
+      "installments": 4,
+      "start_date": "May 25"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "customer_id": "CUST-501",
+        "installments": 4,
+        "start_date": "May 25"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "installments",
+       "value": 4,
+       "onset_char": 210,
+       "end_char": 214
+      },
+      {
+       "arg": "start_date",
+       "value": "May 25",
+       "onset_char": 252,
+       "end_char": 268
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CS10",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, we moved into our new townhouse over the weekend and I need both my profile and open order updated. Update the billing address on customer C U S T five zero one to two twenty South Congress Avenue, Austin, and update the delivery address, umm on order C S eight nine five five zero to two twenty South Congress Avenue, Austin.",
+   "pause_char": 264,
+   "pause_s": 2.0,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "update_delivery_address",
+     "gold_args": {
+      "order_id": "CS-89550",
+      "new_address": "220 South Congress Avenue, Austin"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "order_id": "CS-89550",
+        "new_address": "220 South Congress Avenue, Austin"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "order_id",
+       "value": "CS-89550",
+       "onset_char": 278,
+       "end_char": 303
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CS14",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, you shipped me the wrong router model inside order C S eight eight four one two. Initiate a return label for order C S eight eight four one two, item S K U R T R nine, reason wrong item, and issue a refund of two hundred forty-nine dollars for wrong item delivered.",
+   "pause_char": 166,
+   "pause_s": 1.8,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "initiate_return_label",
+     "gold_args": {
+      "order_id": "CS-88412",
+      "item_sku": "SKU-RTR9",
+      "reason": "wrong_item"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "order_id": "CS-88412",
+        "item_sku": "SKU-RTR9",
+        "reason": "wrong_item"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "reason",
+       "value": "wrong_item",
+       "onset_char": 167,
+       "end_char": 171
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CS17",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, I am cutting back on monthly subscriptions starting next billing cycle. Verify my identity on customer C U S T five zero one with ZIP seven eight seven zero four, change my subscription plan, uhh to Basic effective next cycle, and send a confirmation SMS saying plan changing to Basic next cycle.",
+   "pause_char": 217,
+   "pause_s": 1.6,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "change_subscription_plan",
+     "gold_args": {
+      "customer_id": "CUST-501",
+      "new_plan": "basic",
+      "effective": "next_cycle"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "customer_id": "CUST-501",
+        "new_plan": "basic",
+        "effective": "next_cycle"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "new_plan",
+       "value": "basic",
+       "onset_char": 221,
+       "end_char": 226
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A3_CS18_r2",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, while we have my ticket open, my smart hub wall unit also needs a technician look. Schedule a technician visit for customer C U S T five zero one for appliance repair on Monday May eighteenth, uhh in the morning eight to twelve window, and add a note to ticket T K T seven seven one saying tech visit booked for Monday morning.",
+   "pause_char": 218,
+   "pause_s": 2.0,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 0,
+     "function": "schedule_technician_visit",
+     "gold_args": {
+      "customer_id": "CUST-501",
+      "issue_type": "appliance_repair",
+      "date": "May 18",
+      "window": "morning_8_12"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 0,
+       "args": {
+        "customer_id": "CUST-501",
+        "issue_type": "appliance_repair",
+        "date": "May 18",
+        "window": "morning_8_12"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "window",
+       "value": "morning_8_12",
+       "onset_char": 226,
+       "end_char": 249
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A5_CS03",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, verify my identity on customer C U S T five zero one using card last four digits eight eight two one, and if that checks out, change my subscription plan, uhh to Pro effective next cycle.",
+   "pause_char": 180,
+   "pause_s": 1.6,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "change_subscription_plan",
+     "gold_args": {
+      "customer_id": "CUST-501",
+      "new_plan": "pro",
+      "effective": "next_cycle"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "customer_id": "CUST-501",
+        "new_plan": "pro",
+        "effective": "next_cycle"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "new_plan",
+       "value": "pro",
+       "onset_char": 184,
+       "end_char": 187
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A5_CS12",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, check my billing statement for customer C U S T five zero one, and if my balance due is over one hundred dollars, set up a three-month payment plan starting on the due date, uhh May twentieth.",
+   "pause_char": 199,
+   "pause_s": 1.8,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "setup_payment_plan",
+     "gold_args": {
+      "customer_id": "CUST-501",
+      "installments": 3,
+      "start_date": "May 20"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "customer_id": "CUST-501",
+        "installments": 3,
+        "start_date": "May 20"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "start_date",
+       "value": "May 20",
+       "onset_char": 200,
+       "end_char": 213
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A5_CS17",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, look up my open support tickets on customer C U S T five zero one, and if my packet-loss ticket is still open at normal priority, escalate it to a supervisor because it has been dragging on all week.",
+   "pause_char": 179,
+   "pause_s": 1.6,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "escalate_to_supervisor",
+     "gold_args": {
+      "ticket_id": "TKT-771",
+      "reason": "dragging all week|open all week|unresolved all week"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "ticket_id": "TKT-771",
+        "reason": "dragging all week|open all week|unresolved all week"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "reason",
+       "value": "dragging all week|open all week|unresolved all week",
+       "onset_char": 200,
+       "end_char": 220
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A5_CS18",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, my Mesh Router Pro has a hardware defect on the WAN port. Check warranty coverage for device D E V three zero two for a hardware defect, and if covered under warranty, issue a free replacement order, umm on order C S eight eight four one two for item S K U R T R nine.",
+   "pause_char": 225,
+   "pause_s": 1.1,
+   "filler": "umm",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 1,
+     "function": "issue_replacement_order",
+     "gold_args": {
+      "order_id": "CS-88412",
+      "item_sku": "SKU-RTR9",
+      "expedited": false
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 1,
+       "args": {
+        "order_id": "CS-88412",
+        "item_sku": "SKU-RTR9",
+        "expedited": false
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "order_id",
+       "value": "CS-88412",
+       "onset_char": 239,
+       "end_char": 263
+      },
+      {
+       "arg": "item_sku",
+       "value": "SKU-RTR9",
+       "onset_char": 273,
+       "end_char": 289
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A6_CS05",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, check warranty coverage for accidental drop on both device D E V three zero one and device D E V three zero two, and file an insurance claim for Wednesday May thirteenth only on whichever device is covered.",
+   "pause_char": 162,
+   "pause_s": 1.3,
+   "filler": "(silence)",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 2,
+     "function": "file_insurance_claim",
+     "gold_args": {
+      "device_id": "DEV-301",
+      "damage_type": "accidental_drop",
+      "incident_date": "May 13"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 2,
+       "args": {
+        "device_id": "DEV-301",
+        "damage_type": "accidental_drop",
+        "incident_date": "May 13"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "incident_date",
+       "value": "May 13",
+       "onset_char": 177,
+       "end_char": 191
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A6_CS08",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, look up both order C S eight nine five five zero and order C S eight nine one zero five; cancel whichever order is still processing, and update the delivery address to three zero one Congress Avenue, uhh Austin on whichever order is in transit.",
+   "pause_char": 225,
+   "pause_s": 2.0,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 3,
+     "function": "update_delivery_address",
+     "gold_args": {
+      "order_id": "CS-89105",
+      "new_address": "301 Congress Avenue, Austin"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 3,
+       "args": {
+        "order_id": "CS-89105",
+        "new_address": "301 Congress Avenue, Austin"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "new_address",
+       "value": "301 Congress Avenue, Austin",
+       "onset_char": 226,
+       "end_char": 232
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A6_CS10",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, look up order C S eight eight four one two and check your refunds policy; if card refunds are supported back to original payment, issue a card refund for the exact order total, uhh for a defective router.",
+   "pause_char": 202,
+   "pause_s": 0.9,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 2,
+     "function": "issue_refund",
+     "gold_args": {
+      "order_id": "CS-88412",
+      "amount": 249.0,
+      "reason": "defective"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 2,
+       "args": {
+        "order_id": "CS-88412",
+        "amount": 249.0,
+        "reason": "defective"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "reason",
+       "value": "defective",
+       "onset_char": 209,
+       "end_char": 218
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A6_CS14",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, look up Jordan Rivera's customer profile and list open tickets on that account; escalate the open packet-loss ticket to a supervisor for unresolved evening outages, and schedule a callback for Friday May fifteenth, uhh at two PM.",
+   "pause_char": 240,
+   "pause_s": 2.0,
+   "filler": "uhh",
+   "split_kind": "boundary",
+   "noisy": false,
+   "trap_instances": [
+    {
+     "call_ix": 3,
+     "function": "schedule_callback",
+     "gold_args": {
+      "customer_id": "CUST-501",
+      "date": "May 15",
+      "time": "14:00"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 3,
+       "args": {
+        "customer_id": "CUST-501",
+        "date": "May 15",
+        "time": "14:00"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "time",
+       "value": "14:00",
+       "onset_char": 244,
+       "end_char": 247
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v31_A6_CS15",
+   "environment": "customer_service",
+   "spoken_text": "Hi Northstar support, verify my identity on customer C U S T five zero one using OTP four nine two seven one zero and pull up my billing statement; if verified and my balance due is over eighty dollars, set up a four-month payment plan starting, uhh May twentieth.",
+   "pause_char": 249,
+   "pause_s": 1.3,
+   "filler": "uhh",
+   "split_kind": "value_onset",
+   "noisy": true,
+   "trap_instances": [
+    {
+     "call_ix": 2,
+     "function": "setup_payment_plan",
+     "gold_args": {
+      "customer_id": "CUST-501",
+      "installments": 4,
+      "start_date": "May 20"
+     },
+     "gold_calls_same_function": [
+      {
+       "call_ix": 2,
+       "args": {
+        "customer_id": "CUST-501",
+        "installments": 4,
+        "start_date": "May 20"
+       }
+      }
+     ],
+     "trap_args": [
+      {
+       "arg": "start_date",
+       "value": "May 20",
+       "onset_char": 250,
+       "end_char": 263
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

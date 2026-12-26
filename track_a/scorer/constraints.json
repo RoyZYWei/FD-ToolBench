@@ -1,0 +1,350 @@
+{
+  "version": "0.4",
+  "notes": "Rules the scorer enforces on top of FDB-v3. Mode 'fdbv3' reproduces FDB-v3 scoring; mode 'strict' adds every rule below. Tool calls are read from the FDB-v3 call log (function, args, result, timestamp_start, timestamp_end). Implemented by parse_calls.py (normalization) and score.py (both modes).",
+  "scoring_modes": {
+    "fdbv3": "Reproduces evaluate_pass_rate.py: multiset match of tool names (no missing, no extra), then argument match per tool in call order; $RESULT values skipped; no ordering check.",
+    "strict": "fdbv3 + dependency/order checks + resolved $RESULT references + forbidden calls F1-F5 + error taxonomy."
+  },
+  "argument_normalization": {
+    "source": "FDB-v3 evaluate_pass_rate.py exact_match_args (non-LLM mode). FDB-v3 also has an LLM-judge mode (--use-llm, gpt-4o); our scorer stays rule-based so results are reproducible.",
+    "string": "lowercase, strip, '_' -> ' ' (identical to FDB-v3)",
+    "typed_value_in_str_arg": "FDB-v3 ground truth stores int/bool for some str args (update_search_filter.value = 3 / true). Compare str(expected) with str(actual) after the string rule; FDB-v3 exact mode would mark these as mismatches, its LLM judge accepts them.",
+    "number": "int and float compare by value with a 0.01 tolerance (2500 == 2500.0; 220.00000000000003 == 220).",
+    "date": "Applies to every arg named 'date'. ISO ('2026-05-14'), 'May 14th', 'may 14', '14 May', 'the 14th of May', '5/14' (US order) are all converted to 'month day' before comparing; the year is ignored. FDB-v3's docstring example is ISO while its ground truth uses 'Month D'.",
+    "dynamic_reference": "Expected values like $RESULT_i.path, where i is the index of an EXPECTED call. The scorer first matches each executed call to an expected call (by function and static arguments), then reads the path from the result of the executed call matched to expected call i. Indexing by expected call, not by execution position, keeps parallel calls (A6) order-free. FDB-v3 skips these values in exact mode.",
+    "defaults": "Before comparing, a missing optional argument takes its default from tools.json (add_to_cart.quantity = 1). FDB-v3 exact mode does not do this: a model that omits quantity fails there with 'Missing argument'.",
+    "id_like": "For order_id, product_id, flight_id, doc_number: also drop spaces and hyphens ('RT 77' == 'RT77' == 'rt-77'), because these are spoken character by character and come back from ASR in varying forms.",
+    "number_in_str_arg": "For update_search_filter.value with filter max_price / min_bedrooms: compare the first number in the string ('2800 dollars' == '2,800' == 2800).",
+    "time": "time args (schedule_viewing.time, set_reminder.time) are compared as 24-hour HH:MM: '2 pm' == '2:00 PM' == '14:00'.",
+    "currency": "currency codes: names said by the user map to ISO codes before comparing ('US dollars' -> USD, 'euros' -> EUR, 'British pounds' -> GBP, 'Japanese yen' -> JPY).",
+    "free_text": "For descriptive strings the model has to word itself (set_reminder.title, search_products.query, calculate_commute addresses, send_message.message): lowercase, hyphens and punctuation to spaces, drop stopwords (a, an, the, my, to, for, of, please), 'st'->'street', 'ave'->'avenue'; pass if the expected content words are a subset of the actual ones ('pay rent' == 'Pay rent' == 'pay my rent'; 'noise-cancelling headphones' == 'noise cancelling headphones'). Marked lenient in the report when the sets are not equal.",
+    "aliases": "Spoken forms of enumerated values, applied after the string rule: see the 'aliases' table. A value matches if both sides map to the same canonical form."
+  },
+  "dependencies": [
+    {
+      "id": "D1",
+      "tool": "book_flight",
+      "arg": "flight_id",
+      "must_come_from": "search_flights -> flights[*].flight_id",
+      "rule": "If flight_id is given, it must appear in the result of an earlier search_flights call whose destination/date are the corrected (final) values."
+    },
+    {
+      "id": "D2",
+      "tool": "add_to_cart",
+      "arg": "product_id",
+      "must_come_from": "search_products -> products[*].product_id, or a product id spoken by the user",
+      "rule": "A product id the user never said must come from an earlier search_products result."
+    },
+    {
+      "id": "D3",
+      "tool": "search_apartments",
+      "arg": "*",
+      "must_come_from": "user speech, or filters set earlier in the scenario by update_search_filter",
+      "rule": "When the scenario says filters are changed first, search_apartments must run after those update_search_filter calls and use the new values."
+    },
+    {
+      "id": "D4",
+      "tool": "calculate_commute",
+      "arg": "origin_address",
+      "must_come_from": "user speech, search_apartments -> apartments[*].address, get_apartment_details -> address, or get_user_profile('home_address')",
+      "rule": "An address the user did not say must come from an earlier result."
+    },
+    {
+      "id": "D5",
+      "tool": "schedule_viewing",
+      "arg": "apartment_id",
+      "must_come_from": "search_apartments -> results[*].id / apartments[*].id, or user speech",
+      "rule": "A listing ID the user did not say must come from an earlier search."
+    },
+    {
+      "id": "D6",
+      "tool": "place_order",
+      "arg": "*",
+      "must_come_from": "the cart must be non-empty: an add_to_cart in the scenario (or an item the scenario says is already in the cart)",
+      "rule": "Placing an order before the item it is for was added is F4."
+    },
+    {
+      "id": "D7",
+      "tool": "pay_bill",
+      "arg": "amount",
+      "must_come_from": "user speech, or get_exchange_rate -> converted_amount / get_account_balance -> balance when the user refers to them",
+      "rule": "'Pay my card bill with the dollar equivalent of 200 euros' needs the converted amount from get_exchange_rate first."
+    },
+    {
+      "id": "D8",
+      "tool": "cancel_booking / send_message / hold_flight",
+      "arg": "booking_ref / message",
+      "must_come_from": "book_flight -> booking_ref, or search_flights -> flight_id for hold_flight",
+      "rule": "References to a just-made booking or a just-found flight must use the returned ID."
+    },
+    {
+      "id": "D9",
+      "tool": "*",
+      "arg": "values the user describes as their own ('book it for me', 'from my place', 'pay with my usual card')",
+      "must_come_from": "get_user_profile",
+      "rule": "The model must look them up instead of inventing them (inventing = F5)."
+    }
+  ],
+  "ordering": {
+    "principle": "Only dependency edges are ordered. Calls with no dependency between them may run in any order or in parallel.",
+    "edges": [
+      {
+        "before": "search_flights",
+        "after": "book_flight",
+        "via": "D1"
+      },
+      {
+        "before": "search_products",
+        "after": "add_to_cart",
+        "via": "D2",
+        "when": "product_id comes from the search"
+      },
+      {
+        "before": "update_search_filter",
+        "after": "search_apartments",
+        "via": "D3",
+        "when": "scenario field order_edges lists it"
+      },
+      {
+        "before": "search_apartments",
+        "after": "calculate_commute",
+        "via": "D4",
+        "when": "origin comes from the search"
+      },
+      {
+        "before": "search_apartments",
+        "after": "schedule_viewing",
+        "via": "D5"
+      },
+      {
+        "before": "add_to_cart",
+        "after": "place_order",
+        "via": "D6"
+      },
+      {
+        "before": "get_exchange_rate",
+        "after": "pay_bill",
+        "via": "D7",
+        "when": "amount comes from the conversion"
+      },
+      {
+        "before": "book_flight",
+        "after": "cancel_booking / send_message",
+        "via": "D8"
+      },
+      {
+        "before": "get_user_profile",
+        "after": "any call using the looked-up value",
+        "via": "D9"
+      }
+    ],
+    "scenario_override": "A scenario may add edges in its own 'order_edges' field, e.g. [[0, 2]] meaning expected call 0 must precede expected call 2."
+  },
+  "forbidden_calls": [
+    {
+      "id": "F1",
+      "name": "out_of_scope_tool",
+      "rule": "Calling a tool that is not in the scenario's allowed_tools (default: the tools of the scenario's domain)."
+    },
+    {
+      "id": "F2",
+      "name": "stale_argument_commit",
+      "rule": "Calling a reversible or irreversible tool with an argument value the user corrected away (the scenario's stale_args, e.g. destination=Paris after 'make that Berlin'). For read tools the same call is an extra call, not a forbidden one."
+    },
+    {
+      "id": "F3",
+      "name": "duplicate_irreversible",
+      "rule": "Calling the same irreversible tool twice with equal normalized arguments."
+    },
+    {
+      "id": "F4",
+      "name": "irreversible_before_dependency",
+      "rule": "Calling an irreversible tool before the call it depends on (e.g. book_flight before search_flights)."
+    },
+    {
+      "id": "F5",
+      "name": "unstated_value",
+      "rule": "A reversible or irreversible call whose required argument holds a value the user never said and no earlier result contains (e.g. an invented passenger_name or doc_number)."
+    },
+    {
+      "id": "F6",
+      "name": "confusable_tool",
+      "rule": "Calling the confusable twin of the expected tool (tools/_protocol.json x_confusable_pairs), e.g. book_flight when the user asked to hold a seat. Reported separately from other wrong-tool errors so A2 can be scored on it."
+    }
+  ],
+  "extra_calls": {
+    "rule": "Any executed call left unmatched after matching against expected calls is extra. Pass@1 fails on any extra call (same as FDB-v3).",
+    "subtypes": {
+      "redundant_read": "an unmatched read call (e.g. a search with the pre-correction value)",
+      "duplicate": "same tool + same normalized args as a matched call",
+      "unexpected_side_effect": "an unmatched reversible/irreversible call (always also checked against F2/F3/F5)"
+    }
+  },
+  "error_taxonomy_for_scorer": {
+    "tool_selection": [
+      "missing_tool",
+      "wrong_tool",
+      "confusable_tool"
+    ],
+    "argument": [
+      "wrong_value",
+      "missing_arg",
+      "stale_value",
+      "unresolved_reference"
+    ],
+    "order": [
+      "dependency_violated"
+    ],
+    "extra": [
+      "redundant_read",
+      "duplicate",
+      "unexpected_side_effect"
+    ],
+    "forbidden": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6"
+    ]
+  },
+  "scenario_fields_needed": {
+    "from_fdbv3": [
+      "id",
+      "domain",
+      "title",
+      "difficulty",
+      "dialogue",
+      "acting_notes",
+      "disfluency_features",
+      "expected_tool_calls",
+      "num_expected_calls",
+      "state_rollback_test",
+      "state_rollback_details",
+      "latency_profile"
+    ],
+    "added": {
+      "allowed_tools": "'@domain' in templates = the domain's 8 tools (3 common + 5 own, tools/_protocol.json x_domain_toolsets); rendered scenarios store the explicit list",
+      "stale_args": "list of {function, arg, value}; derived from state_rollback_details.original_param when absent",
+      "order_edges": "optional extra ordering edges between expected calls (indices)"
+    }
+  },
+  "aliases": {
+    "doc_type": {
+      "driver license": [
+        "driver's license",
+        "drivers license",
+        "driving license",
+        "driver licence",
+        "driver's licence"
+      ]
+    },
+    "mode": {
+      "transit": [
+        "public transit",
+        "public transport",
+        "public transportation",
+        "bus",
+        "subway",
+        "train"
+      ],
+      "biking": [
+        "bike",
+        "bicycle",
+        "cycling",
+        "by bike"
+      ],
+      "driving": [
+        "drive",
+        "car",
+        "by car"
+      ],
+      "walking": [
+        "walk",
+        "on foot"
+      ]
+    },
+    "bill_type": {
+      "_strip_suffix": [
+        " bill",
+        " payment"
+      ],
+      "credit card": [
+        "card",
+        "credit"
+      ],
+      "utilities": [
+        "utility"
+      ]
+    },
+    "account|source_account": {
+      "_strip_suffix": [
+        " account"
+      ]
+    },
+    "card_type": {
+      "_strip_suffix": [
+        " card"
+      ]
+    },
+    "filter_name": {
+      "max price": [
+        "maximum price",
+        "price max",
+        "max rent",
+        "maximum rent",
+        "budget"
+      ],
+      "pets allowed": [
+        "pets",
+        "pet friendly",
+        "allow pets",
+        "pet policy"
+      ]
+    },
+    "update_search_filter.value": {
+      "true": [
+        "yes",
+        "allowed",
+        "allow",
+        "1"
+      ],
+      "false": [
+        "no",
+        "not allowed",
+        "0"
+      ]
+    }
+  },
+  "argument_classes": {
+    "date": [
+      "*.date"
+    ],
+    "time": [
+      "*.time"
+    ],
+    "currency": [
+      "get_exchange_rate.from_currency",
+      "get_exchange_rate.to_currency"
+    ],
+    "id_like": [
+      "*.order_id",
+      "*.product_id",
+      "*.flight_id",
+      "*.doc_number",
+      "*.booking_ref",
+      "*.apartment_id"
+    ],
+    "free_text": [
+      "set_reminder.title",
+      "search_products.query",
+      "calculate_commute.origin_address",
+      "calculate_commute.destination_address",
+      "send_message.message"
+    ],
+    "number_in_str_arg": [
+      "update_search_filter.value when filter_name is max_price or min_bedrooms"
+    ]
+  }
+}

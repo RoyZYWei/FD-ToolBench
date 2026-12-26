@@ -1,0 +1,47 @@
+{
+  "name": "schedule_device_timer",
+  "domain": "appliances_routines",
+  "description": "Schedule a device (lights, purifier, sprinkler, coffee_maker) to turn on or off after a delay or at a set time.",
+  "args": [
+    {
+      "name": "device",
+      "type": "str",
+      "required": true,
+      "doc": "Device name",
+      "x_norm": "words"
+    },
+    {
+      "name": "action",
+      "type": "str",
+      "required": true,
+      "doc": "Turn on or off",
+      "x_enum": [
+        "on",
+        "off"
+      ]
+    },
+    {
+      "name": "delay_minutes",
+      "type": "int",
+      "required": false,
+      "doc": "Delay in minutes",
+      "default": null
+    },
+    {
+      "name": "at_time",
+      "type": "str",
+      "required": false,
+      "doc": "Exact clock time e.g. '07:00'",
+      "default": null,
+      "x_norm": "time"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "timer_id": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.7,
+  "x_complexity": "complex"
+}

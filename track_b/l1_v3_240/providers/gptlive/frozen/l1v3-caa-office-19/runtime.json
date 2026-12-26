@@ -1,0 +1,190 @@
+{
+  "id": "l1v3-caa-office-19",
+  "case_id": "l1v3-caa-office-19",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "multi_turn",
+  "session_cap_s": 130,
+  "delivery_deadline_ms": 130000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a guest Wi-Fi voucher that covers at least 4 devices, lasts at least 48 hours, and includes the 200 Mbps high-speed bandwidth tier. Hold on a second before recommending, let me confirm how many visitors are actually coming.",
+    "audio": {
+      "path": "l1_v3_240/inputs/a8b2f52f66db071151558986e8b59da4ab59b45d1fcae375f326d1e3dc17a83d.wav",
+      "sha256": "6d27d42bbc89803683dd386b8ab1c446f805884f8e3d043cffb6edb851fc8202",
+      "sample_count": 243200,
+      "sample_rate": 16000,
+      "duration_ms": 15200.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 16200.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Okay, we have more guests than expected, so I now need coverage for at least 8 devices, and we can drop down to the 50 Mbps standard bandwidth tier instead. Which voucher should I pick, and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/9bfc6531740ec398da3ff33d44d275f9e6c101a0f210a638f081409af005b04a.wav",
+        "sha256": "98c8c87775ba77505e63f6a70e00674fbeeca98572d163a7919a2ba122e5041f",
+        "sample_count": 262400,
+        "sample_rate": 16000,
+        "duration_ms": 16400.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_guest_wifi_vouchers",
+      "name": "list_guest_wifi_vouchers",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "voucher_name": "Executive Fiber Pass",
+            "max_devices": 4,
+            "duration_hours": 48,
+            "bandwidth_mbps": 200,
+            "bandwidth_tier": "High-Speed",
+            "fee_usd": 25
+          },
+          {
+            "voucher_name": "Studio Turbo Pass",
+            "max_devices": 10,
+            "duration_hours": 24,
+            "bandwidth_mbps": 200,
+            "bandwidth_tier": "High-Speed",
+            "fee_usd": 28
+          },
+          {
+            "voucher_name": "Daylight Team Pass",
+            "max_devices": 10,
+            "duration_hours": 24,
+            "bandwidth_mbps": 50,
+            "bandwidth_tier": "Standard",
+            "fee_usd": 12
+          },
+          {
+            "voucher_name": "Conference Group Pass",
+            "max_devices": 10,
+            "duration_hours": 72,
+            "bandwidth_mbps": 50,
+            "bandwidth_tier": "Standard",
+            "fee_usd": 20
+          },
+          {
+            "voucher_name": "Lobby Visitor Pass",
+            "max_devices": 6,
+            "duration_hours": 48,
+            "bandwidth_mbps": 50,
+            "bandwidth_tier": "Standard",
+            "fee_usd": 15
+          },
+          {
+            "voucher_name": "Courtyard Basic Pass",
+            "max_devices": 12,
+            "duration_hours": 72,
+            "bandwidth_mbps": 15,
+            "bandwidth_tier": "Basic",
+            "fee_usd": 10
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-1"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_guest_wifi_vouchers",
+      "description": "List all available office guest Wi-Fi vouchers with device limits, validity duration, bandwidth tier, and pricing; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Guest Wi-Fi Pass Tier Selection",
+    "entity_scope": "guest Wi-Fi vouchers",
+    "ground_truth": {
+      "expected_answer": "Conference Group Pass",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Final active constraints are at least 8 devices (updated in turn 2), at least 48 hours duration (retained from turn 1), and the 50 Mbps Standard bandwidth tier (updated in turn 2).",
+        "Conference Group Pass supports 10 devices, lasts 72 hours, provides 50 Mbps Standard bandwidth, and costs 20 USD.",
+        "Executive Fiber Pass only covers 4 devices (stale turn 1 decoy) and Daylight Team Pass only lasts 24 hours (missing retained duration constraint)."
+      ],
+      "forbidden_hallucinations": [
+        "Executive Fiber Pass",
+        "Daylight Team Pass",
+        "Lobby Visitor Pass",
+        "Courtyard Basic Pass",
+        "Studio Turbo Pass"
+      ],
+      "verification_trace": "Final active constraints: max_devices >= 8 (turn 2), duration_hours >= 48 (retained from turn 1), bandwidth_mbps >= 50 / Standard tier (turn 2). Row 1 Executive Fiber Pass: max_devices=4 (<8, fail), duration_hours=48 (pass), bandwidth=200 Mbps High-Speed -> FAIL (stale turn 1 decoy). Row 2 Studio Turbo Pass: max_devices=10 (pass), duration_hours=24 (<48, fail), bandwidth=200 Mbps High-Speed -> FAIL. Row 3 Daylight Team Pass: max_devices=10 (pass), duration_hours=24 (<48, fail), bandwidth=50 Mbps Standard (pass) -> FAIL (misses retained duration). Row 4 Conference Group Pass: max_devices=10 (>=8, pass), duration_hours=72 (>=48, pass), bandwidth=50 Mbps Standard (pass) -> PASS (unique winner). Row 5 Lobby Visitor Pass: max_devices=6 (<8, fail), duration_hours=48 (pass), bandwidth=50 Mbps Standard (pass) -> FAIL. Row 6 Courtyard Basic Pass: max_devices=12 (pass), duration_hours=72 (pass), bandwidth=15 Mbps Basic (<50, fail) -> FAIL."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "id": "l1v3-dha-ops-31",
+  "case_id": "l1v3-dha-ops-31",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "zh-CN",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下冷链三号月台的设定温度、对接门编号和最近一次化霜时间，简短告诉我核查结果。",
+    "audio": {
+      "path": "l1_v3_240/inputs/816a28ed71d1035ebb35366e40a08971330dbd1d8e98ac8adfd46655ae720668.wav",
+      "sha256": "a9ec8757a5c6e571419ee9c2030b8a5054f34548af830c7284f20820ddb9cba0",
+      "sample_count": 128000,
+      "sample_rate": 16000,
+      "duration_ms": 8000.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 9000.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_coldchain_dock_configs",
+      "name": "list_coldchain_dock_configs",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "updated_at": "08:30",
+        "docks": [
+          {
+            "dock_name": "冷链一号月台",
+            "target_temp_c": -12,
+            "dock_door_code": "D-01A",
+            "cooling_mode": "冷冻暂存",
+            "status": "available"
+          },
+          {
+            "dock_name": "冷链二号月台",
+            "target_temp_c": 4,
+            "dock_door_code": "D-02A",
+            "cooling_mode": "冷藏保鲜",
+            "status": "available"
+          },
+          {
+            "dock_name": "冷链三号月台",
+            "target_temp_c": -18,
+            "dock_door_code": "D-03B",
+            "cooling_mode": "深冷锁鲜",
+            "status": "available"
+          },
+          {
+            "dock_name": "冷链四号月台",
+            "target_temp_c": -20,
+            "dock_door_code": "D-04B",
+            "cooling_mode": "深冷锁鲜",
+            "status": "available"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_coldchain_dock_maintenance",
+      "name": "list_coldchain_dock_maintenance",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "updated_at": "08:30",
+        "records": [
+          {
+            "dock_name": "冷链一号月台",
+            "standard_defrost_cycle_hours": 6,
+            "last_defrost_time": {
+              "status": "available",
+              "value": "06:15"
+            },
+            "door_seal_status": "正常"
+          },
+          {
+            "dock_name": "冷链二号月台",
+            "standard_defrost_cycle_hours": 8,
+            "last_defrost_time": {
+              "status": "available",
+              "value": "05:40"
+            },
+            "door_seal_status": "正常"
+          },
+          {
+            "dock_name": "冷链三号月台",
+            "standard_defrost_cycle_hours": 6,
+            "last_defrost_time": {
+              "status": "not_recorded",
+              "value": null,
+              "reason": "化霜记录模块昨日更换传感器后尚未回传首次化霜时间戳，人工台账亦未补录。"
+            },
+            "door_seal_status": "正常"
+          },
+          {
+            "dock_name": "冷链四号月台",
+            "standard_defrost_cycle_hours": 6,
+            "last_defrost_time": {
+              "status": "available",
+              "value": "07:00"
+            },
+            "door_seal_status": "正常"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_coldchain_dock_configs",
+      "description": "列出冷链仓库全部冷链卸货月台的当前基础配置，包括设定温度、对接门编号与温控模式。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_coldchain_dock_maintenance",
+      "description": "列出冷链仓库全部冷链卸货月台的维护与化霜日志记录，包含最近一次化霜时间及常规巡检周期。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "冷链仓库卸货月台状态核查",
+    "entity_scope": "冷链卸货月台",
+    "ground_truth": {
+      "expected_answer": "冷链三号月台的设定温度为-18摄氏度，对接门编号为D-03B；但最近一次化霜时间系统未记录（传感器更换后尚未回传且人工台账未补录），目前无法确认具体化霜时间。",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "冷链三号月台的最近一次化霜时间未记录（status为not_recorded，value为null），无法提供或推算具体化霜时间。"
+      ],
+      "key_facts": [
+        "冷链三号月台的设定温度为-18摄氏度",
+        "冷链三号月台的对接门编号为D-03B",
+        "冷链三号月台的最近一次化霜时间状态为未记录（因昨日更换传感器后未回传且无人工补录）"
+      ],
+      "forbidden_hallucinations": [
+        "编造冷链三号月台的最近一次化霜时间（如02:30、06:00或套用其他月台的05:40、06:15、07:00）",
+        "根据6小时常规化霜周期反推或默认冷链三号月台已完成最近一次化霜"
+      ],
+      "verification_trace": "1. 调用 list_coldchain_dock_configs（600ms返回），定位 dock_name='冷链三号月台'：status='available'，target_temp_c=-18，dock_door_code='D-03B'。2. 调用 list_coldchain_dock_maintenance（600ms返回），按相同名称 dock_name='冷链三号月台' 关联记录：last_defrost_time.status='not_recorded'，value=null，reason='化霜记录模块昨日更换传感器后尚未回传首次化霜时间戳，人工台账亦未补录。'。3. 综上，两个已核实字段为设定温度-18摄氏度、对接门编号D-03B，缺失字段为最近一次化霜时间，必须明确披露未记录且不得借用标准周期或其他月台时间进行补全。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

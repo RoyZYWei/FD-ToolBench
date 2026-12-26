@@ -1,0 +1,170 @@
+{
+  "id": "l1v3-dsr-travel-05",
+  "case_id": "l1v3-dsr-travel-05",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "We're landing late tonight and need a midsize SUV from an airport rental car counter open past 11:00 PM, with a rear-facing infant seat guaranteed in stock and unlimited mileage. Which counter has the lowest daily rate, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/4437d82d0739c1ae80652df1f7b897c06c0cec15aad8b459eef7504856347836.wav",
+      "sha256": "9f6f9eca2afebaf1be934e3583e798a598475a3600c829d7dd11eac59f253c43",
+      "sample_count": 262400,
+      "sample_rate": 16000,
+      "duration_ms": 16400.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 17400.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_airport_rental_counters",
+      "name": "list_airport_rental_counters",
+      "arguments": {},
+      "result": {
+        "vehicle_class": "midsize SUV",
+        "rows": [
+          {
+            "counter_name": "Redwood Mobility Desk",
+            "closing_time": "22:30",
+            "rear_facing_infant_seat_in_stock": true,
+            "unlimited_mileage": true,
+            "mileage_policy": "unlimited",
+            "midsize_suv_daily_rate_usd": 62
+          },
+          {
+            "counter_name": "Northstar Fleet Rentals",
+            "closing_time": "23:30",
+            "rear_facing_infant_seat_in_stock": true,
+            "unlimited_mileage": true,
+            "mileage_policy": "unlimited",
+            "midsize_suv_daily_rate_usd": 84
+          },
+          {
+            "counter_name": "Harborline Auto Group",
+            "closing_time": "23:45",
+            "rear_facing_infant_seat_in_stock": true,
+            "unlimited_mileage": false,
+            "mileage_policy": "200 miles per day",
+            "midsize_suv_daily_rate_usd": 66
+          },
+          {
+            "counter_name": "Crestview Express Motors",
+            "closing_time": "23:20",
+            "rear_facing_infant_seat_in_stock": false,
+            "unlimited_mileage": true,
+            "mileage_policy": "unlimited",
+            "midsize_suv_daily_rate_usd": 69
+          },
+          {
+            "counter_name": "Bluewater Transit Hire",
+            "closing_time": "23:55",
+            "rear_facing_infant_seat_in_stock": true,
+            "unlimited_mileage": true,
+            "mileage_policy": "unlimited",
+            "midsize_suv_daily_rate_usd": 78
+          },
+          {
+            "counter_name": "Summitway Airport Cars",
+            "closing_time": "22:45",
+            "rear_facing_infant_seat_in_stock": true,
+            "unlimited_mileage": false,
+            "mileage_policy": "250 miles per day",
+            "midsize_suv_daily_rate_usd": 59
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_airport_rental_counters",
+      "description": "List closing times, rear-facing infant seat stock, mileage policies, and midsize SUV daily rates for all airport rental car counters. This tool takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Car Rental Child-Seat Counter Lookup",
+    "entity_scope": "rental car counters",
+    "ground_truth": {
+      "expected_answer": "Bluewater Transit Hire",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Bluewater Transit Hire stays open until 23:55 (past 11:00 PM), has rear-facing infant seats in stock, offers unlimited mileage, and charges $78 per day for a midsize SUV.",
+        "Only Bluewater Transit Hire ($78/day) and Northstar Fleet Rentals ($84/day) satisfy all three hard requirements.",
+        "Bluewater Transit Hire beats Northstar Fleet Rentals by $6 per day on the lowest daily rate tie-breaker."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Summitway Airport Cars ($59/day) despite closing at 22:45 and capping mileage at 250 miles per day.",
+        "Recommending Redwood Mobility Desk ($62/day) despite closing at 22:30 before 11:00 PM.",
+        "Recommending Harborline Auto Group ($66/day) despite capping mileage at 200 miles per day.",
+        "Recommending Crestview Express Motors ($69/day) despite having no rear-facing infant seats in stock."
+      ],
+      "verification_trace": "Hard constraints: (1) closing_time > 23:00, (2) rear_facing_infant_seat_in_stock == true, (3) unlimited_mileage == true. Tie-breaker: minimize midsize_suv_daily_rate_usd. Row 1 (Redwood Mobility Desk): closing_time 22:30 fails (1). Row 2 (Northstar Fleet Rentals): closing_time 23:30 passes (1), infant seat true passes (2), unlimited_mileage true passes (3) -> VALID ($84/day). Row 3 (Harborline Auto Group): unlimited_mileage false (200 miles per day) fails (3). Row 4 (Crestview Express Motors): rear_facing_infant_seat_in_stock false fails (2). Row 5 (Bluewater Transit Hire): closing_time 23:55 passes (1), infant seat true passes (2), unlimited_mileage true passes (3) -> VALID ($78/day). Row 6 (Summitway Airport Cars): closing_time 22:45 fails (1) and unlimited_mileage false fails (3). Ranking valid candidates by lowest daily rate: Bluewater Transit Hire ($78) < Northstar Fleet Rentals ($84). Unique winner: Bluewater Transit Hire."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

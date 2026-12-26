@@ -1,0 +1,30 @@
+{
+  "name": "set_call_forwarding",
+  "domain": "comms_messaging",
+  "description": "Enable or disable call forwarding on the user's phone line.",
+  "args": [
+    {
+      "name": "enabled",
+      "type": "bool",
+      "required": true,
+      "doc": "True to enable forwarding, False to disable",
+      "x_norm": "exact"
+    },
+    {
+      "name": "forward_to",
+      "type": "str",
+      "required": false,
+      "doc": "Target phone number or contact name when enabling",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "enabled": "bool",
+    "forward_to": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.6,
+  "x_complexity": "simple"
+}

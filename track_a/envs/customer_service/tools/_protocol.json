@@ -1,0 +1,62 @@
+{
+  "version": "3.0",
+  "environment": "customer_service",
+  "x_domains": [
+    "identity_account",
+    "orders_logistics",
+    "billing_claims",
+    "tickets_policy"
+  ],
+  "x_side_effect_levels": {
+    "read": "No state change.",
+    "reversible": "Updates ticket/delivery/service state.",
+    "irreversible": "Issues refund/credit, cancels/replaces order, files claim/dispute, or escalates."
+  },
+  "x_confusable_families": [
+    {
+      "tools": [
+        "issue_refund",
+        "apply_account_credit"
+      ],
+      "how_to_tell": "issue_refund = return cash to card; apply_account_credit = store/bill credit only."
+    },
+    {
+      "tools": [
+        "cancel_pending_order",
+        "intercept_shipment",
+        "initiate_return_label"
+      ],
+      "how_to_tell": "cancel = not yet shipped; intercept = currently in transit; return_label = already delivered."
+    },
+    {
+      "tools": [
+        "issue_replacement_order",
+        "initiate_return_label",
+        "issue_refund"
+      ],
+      "how_to_tell": "replacement = ship new item; return_label = send back; refund = money back."
+    },
+    {
+      "tools": [
+        "change_subscription_plan",
+        "pause_or_suspend_service"
+      ],
+      "how_to_tell": "change_plan = switch tier; pause_or_suspend = temporarily halt without changing tier."
+    },
+    {
+      "tools": [
+        "file_billing_dispute",
+        "waive_late_fee"
+      ],
+      "how_to_tell": "dispute = challenge erroneous/duplicate charge; waive_late_fee = courtesy fee removal."
+    },
+    {
+      "tools": [
+        "create_support_ticket",
+        "escalate_to_supervisor",
+        "add_ticket_note"
+      ],
+      "how_to_tell": "create = new ticket; escalate = move to Tier-2 supervisor; add_note = update existing ticket."
+    }
+  ]
+}

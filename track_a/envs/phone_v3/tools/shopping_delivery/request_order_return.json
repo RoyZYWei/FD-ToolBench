@@ -1,0 +1,29 @@
+{
+  "name": "request_order_return",
+  "domain": "shopping_delivery",
+  "description": "Initiate a return for a delivered order within the 30-day return window.",
+  "args": [
+    {
+      "name": "order_id",
+      "type": "str",
+      "required": true,
+      "doc": "Delivered order ID (e.g. ORD-4102)",
+      "x_norm": "id"
+    },
+    {
+      "name": "reason",
+      "type": "str",
+      "required": true,
+      "doc": "Short return reason",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "return_id": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.1,
+  "x_complexity": "medium"
+}

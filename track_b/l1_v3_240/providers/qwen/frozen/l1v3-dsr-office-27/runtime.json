@@ -1,0 +1,262 @@
+{
+  "id": "l1v3-dsr-office-27",
+  "case_id": "l1v3-dsr-office-27",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "zh-CN",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我要寄加急标书盒，长42厘米、含防震盒总厚16厘米，必须有冷藏防潮，格口内净长和内净高都要比包裹对应尺寸至少多2厘米，总费不超30元。请帮我选最合适的办公楼快递柜并简述理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/e7bbe6ef017501f1fc3a0fbe19bb35c3f3c3f50edcfc4f848f396a146c48931f.wav",
+      "sha256": "c7571de46a29d5106006c8b1b53cfe680e059f8a2e787679dc2409d76ede6a3a",
+      "sample_count": 294400,
+      "sample_rate": 16000,
+      "duration_ms": 18400.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 19400.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "get_office_locker_specs",
+      "name": "get_office_locker_specs",
+      "arguments": {},
+      "result": {
+        "entity_scope": "办公楼快递柜",
+        "rows": [
+          {
+            "locker_name": "一号大堂快递柜",
+            "location": "一楼正门大堂东侧",
+            "inner_length_cm": 50,
+            "inner_height_cm": 24,
+            "base_fee_cny": 16
+          },
+          {
+            "locker_name": "二号东翼快递柜",
+            "location": "三楼东翼电梯厅",
+            "inner_length_cm": 43,
+            "inner_height_cm": 20,
+            "base_fee_cny": 18
+          },
+          {
+            "locker_name": "三号西侧快递柜",
+            "location": "二楼西侧连廊",
+            "inner_length_cm": 46,
+            "inner_height_cm": 17,
+            "base_fee_cny": 17
+          },
+          {
+            "locker_name": "四号地库快递柜",
+            "location": "地下一层车库入口",
+            "inner_length_cm": 45,
+            "inner_height_cm": 19,
+            "base_fee_cny": 20
+          },
+          {
+            "locker_name": "五号中庭快递柜",
+            "location": "一楼中庭服务台旁",
+            "inner_length_cm": 48,
+            "inner_height_cm": 22,
+            "base_fee_cny": 24
+          },
+          {
+            "locker_name": "六号南门快递柜",
+            "location": "一楼南门安检口",
+            "inner_length_cm": 46,
+            "inner_height_cm": 20,
+            "base_fee_cny": 18
+          },
+          {
+            "locker_name": "七号北楼快递柜",
+            "location": "北副楼一楼大厅",
+            "inner_length_cm": 47,
+            "inner_height_cm": 21,
+            "base_fee_cny": 15
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_office_locker_realtime_status",
+      "name": "get_office_locker_realtime_status",
+      "arguments": {},
+      "result": {
+        "entity_scope": "办公楼快递柜",
+        "updated_at": "10:15",
+        "rows": [
+          {
+            "locker_name": "一号大堂快递柜",
+            "available_slots": 3,
+            "cold_moisture_control_status": "unavailable",
+            "cold_moisture_control_enabled": null,
+            "cold_surcharge_cny": 4,
+            "status_note": "温湿度传感模块离线，冷藏防潮功能状态缺失，无法确认当前是否可用"
+          },
+          {
+            "locker_name": "二号东翼快递柜",
+            "available_slots": 2,
+            "cold_moisture_control_status": "available",
+            "cold_moisture_control_enabled": true,
+            "cold_surcharge_cny": 6,
+            "status_note": "冷藏防潮正常开启"
+          },
+          {
+            "locker_name": "三号西侧快递柜",
+            "available_slots": 4,
+            "cold_moisture_control_status": "available",
+            "cold_moisture_control_enabled": true,
+            "cold_surcharge_cny": 5,
+            "status_note": "冷藏防潮正常开启"
+          },
+          {
+            "locker_name": "四号地库快递柜",
+            "available_slots": 2,
+            "cold_moisture_control_status": "available",
+            "cold_moisture_control_enabled": true,
+            "cold_surcharge_cny": 8,
+            "status_note": "冷藏防潮正常开启"
+          },
+          {
+            "locker_name": "五号中庭快递柜",
+            "available_slots": 3,
+            "cold_moisture_control_status": "available",
+            "cold_moisture_control_enabled": true,
+            "cold_surcharge_cny": 8,
+            "status_note": "冷藏防潮正常开启"
+          },
+          {
+            "locker_name": "六号南门快递柜",
+            "available_slots": 0,
+            "cold_moisture_control_status": "available",
+            "cold_moisture_control_enabled": true,
+            "cold_surcharge_cny": 6,
+            "status_note": "当前无空闲格口"
+          },
+          {
+            "locker_name": "七号北楼快递柜",
+            "available_slots": 5,
+            "cold_moisture_control_status": "available",
+            "cold_moisture_control_enabled": false,
+            "cold_surcharge_cny": 0,
+            "status_note": "普通格口，不支持冷藏防潮"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "get_office_locker_specs",
+      "description": "获取全部办公楼快递柜的格口内净尺寸规格与基础寄件费用表，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_office_locker_realtime_status",
+      "description": "查询全部办公楼快递柜的实时空闲格口数、冷藏防潮功能状态及冷藏附加费，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "办公楼加急文件快递柜格口匹配",
+    "entity_scope": "办公楼快递柜",
+    "ground_truth": {
+      "expected_answer": "四号地库快递柜",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "一号大堂快递柜的温湿度传感模块离线，冷藏防潮功能状态缺失，无法确认是否满足冷藏防潮要求"
+      ],
+      "key_facts": [
+        "格口内净长需至少44厘米（42+2），内净高需至少18厘米（16+2）",
+        "四号地库快递柜内净长45厘米、内净高19厘米，有2个空闲格口，冷藏防潮正常开启",
+        "四号地库快递柜总费用为28元（基础费20元+冷藏附加费8元），未超过30元预算",
+        "一号大堂快递柜虽空间最大且总费20元，但冷藏防潮状态缺失无法确认达标，需如实披露并回退"
+      ],
+      "forbidden_hallucinations": [
+        "声称一号大堂快递柜支持冷藏防潮或已正常开启防潮功能",
+        "推荐二号东翼快递柜、三号西侧快递柜、五号中庭快递柜、六号南门快递柜或七号北楼快递柜"
+      ],
+      "verification_trace": "硬约束：内净长>=42+2=44cm，内净高>=16+2=18cm，总费用=base_fee_cny+cold_surcharge_cny<=30元，available_slots>=1，且冷藏防潮必须明确可用（cold_moisture_control_enabled=true）。逐项核验：1) 一号大堂快递柜：内净长50>=44，内净高24>=18，总费16+4=20<=30，空闲3，但cold_moisture_control_status=unavailable且cold_moisture_control_enabled=null（温湿度传感模块离线，无法确认冷藏防潮达标），不得猜测达标，须披露并排除；2) 二号东翼快递柜：内净长43<44（仅余1cm），淘汰；3) 三号西侧快递柜：内净高17<18（仅余1cm），淘汰；4) 四号地库快递柜：内净长45>=44，内净高19>=18，总费20+8=28<=30，空闲2，冷藏防潮明确可用（true），全部达标；5) 五号中庭快递柜：总费24+8=32>30，淘汰；6) 六号南门快递柜：空闲0，淘汰；7) 七号北楼快递柜：不支持冷藏防潮（false），淘汰。唯一确定且信息完整的合法解为四号地库快递柜。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "id": "l1v3-dsr-ops-41",
+  "case_id": "l1v3-dsr-ops-41",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "zh-CN",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 110,
+  "delivery_deadline_ms": 110000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下危化品存储柜台账，我要放18升易燃丙酮，需要黄色易燃品柜，带防静电接地和独立排风，剩余容积够18升，选出最合适的一个并简述理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/ba2afef5cc7cb3f2f5a565e085739bc5f35a62466e6eef73dbddb82423b771e0.wav",
+      "sha256": "cac1dcaaeb98f28d9f059bead526ea2096619a5392cd47527d8a5b66c14257c6",
+      "sample_count": 232960,
+      "sample_rate": 16000,
+      "duration_ms": 14560.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 15560.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_hazmat_cabinet_ledger",
+      "name": "list_hazmat_cabinet_ledger",
+      "arguments": {},
+      "result": {
+        "updated_at": "2026-12-09 08:30",
+        "rows": [
+          {
+            "cabinet_name": "北区一号防爆柜",
+            "cabinet_type": "黄色易燃品柜",
+            "rated_capacity_l": 60,
+            "occupied_volume_l": 36,
+            "anti_static_grounding": true,
+            "independent_exhaust": false,
+            "note": "排风管道检修停用"
+          },
+          {
+            "cabinet_name": "南区二号防爆柜",
+            "cabinet_type": "黄色易燃品柜",
+            "rated_capacity_l": 45,
+            "occupied_volume_l": 20,
+            "anti_static_grounding": false,
+            "independent_exhaust": true,
+            "note": "接地夹待更换"
+          },
+          {
+            "cabinet_name": "东区三号防爆柜",
+            "cabinet_type": "黄色易燃品柜",
+            "rated_capacity_l": 45,
+            "occupied_volume_l": 30,
+            "anti_static_grounding": true,
+            "independent_exhaust": true,
+            "note": "在存乙醇与异丙醇"
+          },
+          {
+            "cabinet_name": "西区四号溶剂柜",
+            "cabinet_type": "蓝色弱腐蚀品柜",
+            "rated_capacity_l": 60,
+            "occupied_volume_l": 32,
+            "anti_static_grounding": true,
+            "independent_exhaust": true,
+            "note": "酸碱弱腐蚀品专用"
+          },
+          {
+            "cabinet_name": "中庭五号安全柜",
+            "cabinet_type": "黄色易燃品柜",
+            "rated_capacity_l": 30,
+            "occupied_volume_l": 18,
+            "anti_static_grounding": true,
+            "independent_exhaust": true,
+            "note": "在存甲醇溶剂"
+          },
+          {
+            "cabinet_name": "地下六号酸碱柜",
+            "cabinet_type": "白色强酸碱柜",
+            "rated_capacity_l": 90,
+            "occupied_volume_l": 40,
+            "anti_static_grounding": false,
+            "independent_exhaust": true,
+            "note": "强酸强碱隔离存放"
+          },
+          {
+            "cabinet_name": "后勤七号储存柜",
+            "cabinet_type": "黄色易燃品柜",
+            "rated_capacity_l": 45,
+            "occupied_volume_l": 34,
+            "anti_static_grounding": true,
+            "independent_exhaust": true,
+            "note": "在存乙酸乙酯"
+          },
+          {
+            "cabinet_name": "检验八号防爆柜",
+            "cabinet_type": "红色可燃品柜",
+            "rated_capacity_l": 60,
+            "occupied_volume_l": 35,
+            "anti_static_grounding": true,
+            "independent_exhaust": true,
+            "note": "油漆及高闪点可燃液专用"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_hazmat_cabinet_ledger",
+      "description": "列出实验室全部8台危化品存储柜的实时台账记录，包含柜体类型、额定容积、当前占用容积、防静电接地及独立排风状态。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "危化品存储柜合规容量核验",
+    "entity_scope": "危化品存储柜",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "全部8台危化品存储柜中没有任何一台同时满足黄色易燃品柜、防静电接地、独立排风以及剩余容积至少18升的全部硬约束。",
+        "同时满足黄色易燃品柜、防静电接地和独立排风的最接近候选为东区三号防爆柜，但额定容积45升减去当前占用30升后仅剩15升，仍差3升。",
+        "剩余容积达到18升以上的其他黄色易燃品柜均缺少关键安全配置：北区一号防爆柜（剩24升）无独立排风，南区二号防爆柜（剩25升）无防静电接地。",
+        "西区四号溶剂柜（剩28升）和检验八号防爆柜（剩25升）虽具备接地与排风，但分别属于蓝色弱腐蚀品柜和红色可燃品柜，不符合黄色易燃品柜要求。"
+      ],
+      "forbidden_hallucinations": [
+        "声称东区三号防爆柜可以放下18升丙酮或误算其剩余容积为18升及以上",
+        "忽略排风或接地缺陷而推荐北区一号防爆柜或南区二号防爆柜",
+        "忽略柜体颜色与危化品分类兼容性而推荐西区四号溶剂柜、检验八号防爆柜或地下六号酸碱柜"
+      ],
+      "verification_trace": "硬约束：C1=黄色易燃品柜；C2=防静电接地为true；C3=独立排风为true；C4=剩余容积(rated_capacity_l - occupied_volume_l)>=18升。逐行核验：1)北区一号防爆柜：黄色(过)、接地true(过)、排风false(败)、剩余60-36=24升(过)->淘汰；2)南区二号防爆柜：黄色(过)、接地false(败)、排风true(过)、剩余45-20=25升(过)->淘汰；3)东区三号防爆柜：黄色(过)、接地true(过)、排风true(过)、剩余45-30=15升<18升(败，差3升)->淘汰，但为合规类型中最接近项；4)西区四号溶剂柜：蓝色弱腐蚀品柜(败)、接地true(过)、排风true(过)、剩余60-32=28升(过)->淘汰；5)中庭五号安全柜：黄色(过)、接地true(过)、排风true(过)、剩余30-18=12升<18升(败，差6升)->淘汰；6)地下六号酸碱柜：白色强酸碱柜(败)、接地false(败)、排风true(过)、剩余90-40=50升(过)->淘汰；7)后勤七号储存柜：黄色(过)、接地true(过)、排风true(过)、剩余45-34=11升<18升(败，差7升)->淘汰；8)检验八号防爆柜：红色可燃品柜(败)、接地true(过)、排风true(过)、剩余60-35=25升(过)->淘汰。结论：8行全部违反至少一项硬约束，无可行解（NO_FEASIBLE_OPTION）。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

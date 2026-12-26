@@ -1,0 +1,33 @@
+{
+  "name": "set_home_thermostat",
+  "domain": "navigation_device",
+  "description": "Set the home thermostat.",
+  "args": [
+    {
+      "name": "temperature",
+      "type": "float",
+      "required": true,
+      "doc": "Target temperature in °F"
+    },
+    {
+      "name": "mode",
+      "type": "str",
+      "required": false,
+      "doc": "Heating or cooling mode",
+      "default": null,
+      "x_enum": [
+        "heat",
+        "cool",
+        "auto"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "temperature": "float",
+    "mode": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "new",
+  "x_latency_s": 0.8
+}

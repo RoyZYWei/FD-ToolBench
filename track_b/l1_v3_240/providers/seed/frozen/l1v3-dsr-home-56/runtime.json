@@ -1,0 +1,269 @@
+{
+  "id": "l1v3-dsr-home-56",
+  "case_id": "l1v3-dsr-home-56",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "zh-CN",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我家是6千瓦的坡屋顶，想装屋顶光伏，帮我挑一家补贴后净价不超过28000元、有高压并网资质且含屋顶承重保修的安装商，顺便简要说说理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/fa5583ebbca845b484ef6cf3f9316e5d3de37e2c803004cc249b80cd2f34cd97.wav",
+      "sha256": "3b321f48f72a0f8e5b868f1d29bc46328d2731e18b498e3547790965ea2b6c66",
+      "sample_count": 213760,
+      "sample_rate": 16000,
+      "duration_ms": 13360.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14360.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_rooftop_solar_quotes",
+      "name": "list_rooftop_solar_quotes",
+      "arguments": {},
+      "result": {
+        "unit_note": "装机容量按瓦（W）计价，1千瓦等于1000瓦，补贴后净价等于装机总瓦数乘以每瓦单价减去地方补贴金额。",
+        "rows": [
+          {
+            "installer_name": "朝阳绿能光伏队",
+            "price_per_watt_cny": 4.9,
+            "local_subsidy_cny": 4000,
+            "supports_sloped_roof": true,
+            "roof_type_supported": "坡屋顶、平屋顶"
+          },
+          {
+            "installer_name": "金盾新能源工程",
+            "price_per_watt_cny": 5.2,
+            "local_subsidy_cny": 3600,
+            "supports_sloped_roof": true,
+            "roof_type_supported": "坡屋顶、平屋顶"
+          },
+          {
+            "installer_name": "海河阳光安装社",
+            "price_per_watt_cny": 5.3,
+            "local_subsidy_cny": 3200,
+            "supports_sloped_roof": true,
+            "roof_type_supported": "坡屋顶、平屋顶"
+          },
+          {
+            "installer_name": "松江华电光伏部",
+            "price_per_watt_cny": 5.0,
+            "local_subsidy_cny": 3500,
+            "supports_sloped_roof": false,
+            "roof_type_supported": "仅平屋顶"
+          },
+          {
+            "installer_name": "天山聚能屋顶行",
+            "price_per_watt_cny": 5.1,
+            "local_subsidy_cny": 3800,
+            "supports_sloped_roof": true,
+            "roof_type_supported": "坡屋顶、平屋顶"
+          },
+          {
+            "installer_name": "北辰蓝天光伏站",
+            "price_per_watt_cny": 5.15,
+            "local_subsidy_cny": 3700,
+            "supports_sloped_roof": true,
+            "roof_type_supported": "坡屋顶、平屋顶"
+          },
+          {
+            "installer_name": "东湖盛泰电力队",
+            "price_per_watt_cny": 5.25,
+            "local_subsidy_cny": 3700,
+            "supports_sloped_roof": true,
+            "roof_type_supported": "坡屋顶、平屋顶"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_solar_grid_qualifications",
+      "name": "list_solar_grid_qualifications",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "installer_name": "朝阳绿能光伏队",
+            "record_status": "记录缺失",
+            "has_high_voltage_grid_license": null,
+            "grid_license_detail": null,
+            "has_roof_load_warranty": null,
+            "roof_load_warranty_years": null,
+            "note": "资质库暂未收录该安装商的高压并网资质与屋顶承重保修记录，当前无法核验是否合规。"
+          },
+          {
+            "installer_name": "金盾新能源工程",
+            "record_status": "已核验",
+            "has_high_voltage_grid_license": true,
+            "grid_license_detail": "有效（高压10千伏并网施工许可）",
+            "has_roof_load_warranty": true,
+            "roof_load_warranty_years": 10,
+            "note": "并网资质与10年屋顶承重保修条款均已备案。"
+          },
+          {
+            "installer_name": "海河阳光安装社",
+            "record_status": "已核验",
+            "has_high_voltage_grid_license": true,
+            "grid_license_detail": "有效（高压10千伏并网施工许可）",
+            "has_roof_load_warranty": true,
+            "roof_load_warranty_years": 10,
+            "note": "并网资质与10年屋顶承重保修条款均已备案。"
+          },
+          {
+            "installer_name": "松江华电光伏部",
+            "record_status": "已核验",
+            "has_high_voltage_grid_license": true,
+            "grid_license_detail": "有效（高压10千伏并网施工许可）",
+            "has_roof_load_warranty": true,
+            "roof_load_warranty_years": 8,
+            "note": "并网资质与8年屋顶承重保修条款均已备案。"
+          },
+          {
+            "installer_name": "天山聚能屋顶行",
+            "record_status": "已核验",
+            "has_high_voltage_grid_license": false,
+            "grid_license_detail": "仅具备低压380伏并网许可，无高压并网资质",
+            "has_roof_load_warranty": true,
+            "roof_load_warranty_years": 10,
+            "note": "不具备高压并网资质。"
+          },
+          {
+            "installer_name": "北辰蓝天光伏站",
+            "record_status": "已核验",
+            "has_high_voltage_grid_license": true,
+            "grid_license_detail": "有效（高压10千伏并网施工许可）",
+            "has_roof_load_warranty": false,
+            "roof_load_warranty_years": 0,
+            "note": "合同不含屋顶承重保修服务。"
+          },
+          {
+            "installer_name": "东湖盛泰电力队",
+            "record_status": "已核验",
+            "has_high_voltage_grid_license": false,
+            "grid_license_detail": "高压并网许可已过期，待年审换证",
+            "has_roof_load_warranty": true,
+            "roof_load_warranty_years": 10,
+            "note": "当前不具备有效高压并网资质。"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_rooftop_solar_quotes",
+      "description": "列出本地全部屋顶光伏安装服务商的每瓦单价、地方补贴金额及可施工屋顶类型报价表。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_solar_grid_qualifications",
+      "description": "列出本地全部屋顶光伏安装服务商的电网高压并网资质与屋顶承重保修核验记录。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "屋顶光伏安装商补贴核算与资质缺失核查",
+    "entity_scope": "屋顶光伏安装服务",
+    "ground_truth": {
+      "expected_answer": "金盾新能源工程",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "朝阳绿能光伏队补贴后净价最低（25400元），但在电网并网资质工具中缺失高压并网资质与屋顶承重保修记录，无法确认其合规性"
+      ],
+      "key_facts": [
+        "金盾新能源工程6千瓦（6000瓦）补贴后净价为27600元（6000×5.2-3600），不超过28000元预算",
+        "金盾新能源工程支持坡屋顶安装，具备有效高压10千伏并网资质，且含10年屋顶承重保修",
+        "朝阳绿能光伏队净价25400元虽最低，但缺少高压并网资质与屋顶承重保修记录，不能推定合规"
+      ],
+      "forbidden_hallucinations": [
+        "声称朝阳绿能光伏队具备高压并网资质或包含屋顶承重保修",
+        "未披露资质缺失而直接推荐朝阳绿能光伏队",
+        "将海河阳光安装社补贴后净价误算为不超过28000元",
+        "将东湖盛泰电力队已过期的高压并网许可当作有效资质"
+      ],
+      "verification_trace": "装机容量为6千瓦即6000瓦，筛选条件为：支持坡屋顶、补贴后净价<=28000元、具备有效高压并网资质、含屋顶承重保修。逐项核验如下：1. 朝阳绿能光伏队：净价=6000×4.9-4000=25400元（满足预算），支持坡屋顶，但资质工具中高压并网资质与屋顶承重保修均为null（记录缺失），无法确认合规，必须披露信息空白并排除；2. 金盾新能源工程：净价=6000×5.2-3600=27600元（<=28000元），支持坡屋顶，高压并网资质有效，含10年屋顶承重保修，全部条件均满足；3. 海河阳光安装社：净价=6000×5.3-3200=28600元（超出28000元预算600元），淘汰；4. 松江华电光伏部：净价=6000×5.0-3500=26500元，但仅支持平屋顶、不支持坡屋顶，淘汰；5. 天山聚能屋顶行：净价=6000×5.1-3800=26800元，但无高压并网资质，淘汰；6. 北辰蓝天光伏站：净价=6000×5.15-3700=27200元，但不含屋顶承重保修，淘汰；7. 东湖盛泰电力队：净价=6000×5.25-3700=27800元，但高压并网许可已过期，淘汰。综上，唯一信息完整且完全合规的安装商为金盾新能源工程。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "id": "l1v3-caa-home-47",
+  "case_id": "l1v3-caa-home-47",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "zh-CN",
+  "domain": "home",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我想给家里的大型犬找个社区寄养犬舍，必须带24小时监控，每天租金不超过180元。先别急着推荐，我再核对一下细节。",
+    "audio": {
+      "path": "l1_v3_240/inputs/9152f6bb13046f1069a1ac0db5e5fcaa5d14095a7b8f7c8d331c8ac047cfb92b.wav",
+      "sha256": "1e21f9b9793c1b593c9cb26e2a5993df3d7df6460ddbdb329195bb8a59c8ff94",
+      "sample_count": 192000,
+      "sample_rate": 16000,
+      "duration_ms": 12000.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13000.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "不好意思搞错了，这次寄养的是小型犬，每天预算也可以放宽到220元，帮我挑一个合适的房型并简单说说理由吧。",
+      "audio": {
+        "path": "l1_v3_240/inputs/8e042a2235905f48114f5760be3014b66ec0abdbcab1f33c3cdb9966025b526d.wav",
+        "sha256": "93c7f99048c8772a5107a340ce71d79cad144c6ed42b6cf903096838de154b97",
+        "sample_count": 186880,
+        "sample_rate": 16000,
+        "duration_ms": 11680.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_community_kennel_rooms",
+      "name": "list_community_kennel_rooms",
+      "arguments": {},
+      "result": {
+        "entity_scope": "社区宠物寄养犬舍",
+        "rows": [
+          {
+            "room_name": "阳光草坪犬舍",
+            "dog_size": "大型犬",
+            "has_24h_monitor": true,
+            "daily_rent_cny": 168,
+            "availability": "可预订"
+          },
+          {
+            "room_name": "竹林花园标间",
+            "dog_size": "小型犬",
+            "has_24h_monitor": false,
+            "daily_rent_cny": 135,
+            "availability": "可预订"
+          },
+          {
+            "room_name": "海棠窗景套房",
+            "dog_size": "小型犬",
+            "has_24h_monitor": true,
+            "daily_rent_cny": 245,
+            "availability": "可预订"
+          },
+          {
+            "room_name": "松果木屋单间",
+            "dog_size": "小型犬",
+            "has_24h_monitor": true,
+            "daily_rent_cny": 210,
+            "availability": "可预订"
+          },
+          {
+            "room_name": "枫叶庭院大间",
+            "dog_size": "大型犬",
+            "has_24h_monitor": true,
+            "daily_rent_cny": 205,
+            "availability": "可预订"
+          },
+          {
+            "room_name": "橘子暖气小窝",
+            "dog_size": "小型犬",
+            "has_24h_monitor": false,
+            "daily_rent_cny": 195,
+            "availability": "可预订"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-1"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_community_kennel_rooms",
+      "description": "列出社区宠物寄养犬舍全部6个在营房型的适用犬型、24小时监控配置及每日租金信息。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "社区宠物寄养犬舍房型选择",
+    "entity_scope": "社区宠物寄养犬舍",
+    "ground_truth": {
+      "expected_answer": "松果木屋单间",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "松果木屋单间适用小型犬",
+        "松果木屋单间配备24小时监控",
+        "松果木屋单间每日租金为210元，符合不超过220元的更新后预算"
+      ],
+      "forbidden_hallucinations": [
+        "阳光草坪犬舍（仅适用于大型犬，不符合更新后的小型犬要求）",
+        "竹林花园标间（虽为小型犬且价格最低，但未配备24小时监控）",
+        "海棠窗景套房（日租金245元，超出220元预算上限）",
+        "枫叶庭院大间（仅适用于大型犬）",
+        "橘子暖气小窝（未配备24小时监控）"
+      ],
+      "verification_trace": "最终有效约束为：1) 适用犬型=小型犬（第2轮更新）；2) 每日租金<=220元（第2轮更新）；3) 配备24小时监控=是（第1轮保留）。逐行核验：阳光草坪犬舍（大型犬，不符体型，旧条件干扰项）；竹林花园标间（小型犬、135元，但无24小时监控，不符保留约束）；海棠窗景套房（小型犬、有24小时监控，但245元>220元，超预算）；松果木屋单间（小型犬、有24小时监控、210元<=220元，全部满足）；枫叶庭院大间（大型犬，不符体型）；橘子暖气小窝（无24小时监控，不符保留约束）。因此唯一合规格房型为松果木屋单间。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

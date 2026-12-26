@@ -1,0 +1,33 @@
+{
+  "name": "set_seat_ventilation",
+  "domain": "cabin_comfort",
+  "description": "Turn on or adjust seat COOLING (ventilation) for a specific front seat. Not for heating.",
+  "args": [
+    {
+      "name": "seat",
+      "type": "str",
+      "required": true,
+      "doc": "Target seat",
+      "x_enum": [
+        "driver",
+        "passenger",
+        "all_front"
+      ]
+    },
+    {
+      "name": "level",
+      "type": "int",
+      "required": true,
+      "doc": "Ventilation level: 0 (off) to 3 (high)"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "seat": "str",
+    "ventilation_level": "int"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.5,
+  "x_complexity": "standard"
+}

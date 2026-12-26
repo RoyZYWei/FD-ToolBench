@@ -1,0 +1,59 @@
+{
+  "name": "create_event",
+  "domain": "comms_calendar",
+  "description": "Put an event on the user's calendar, optionally inviting people.",
+  "args": [
+    {
+      "name": "title",
+      "type": "str",
+      "required": true,
+      "doc": "Event title",
+      "x_norm": "words"
+    },
+    {
+      "name": "date",
+      "type": "str",
+      "required": true,
+      "doc": "Date",
+      "x_norm": "date"
+    },
+    {
+      "name": "start_time",
+      "type": "str",
+      "required": true,
+      "doc": "Start time",
+      "x_norm": "time"
+    },
+    {
+      "name": "duration_minutes",
+      "type": "int",
+      "required": false,
+      "doc": "Length in minutes",
+      "default": 60
+    },
+    {
+      "name": "attendees",
+      "type": "str",
+      "required": false,
+      "doc": "Comma-separated contact names to invite",
+      "default": null,
+      "x_norm": "people"
+    },
+    {
+      "name": "location",
+      "type": "str",
+      "required": false,
+      "doc": "Where",
+      "default": null,
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "event_id": "str",
+    "title": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "new",
+  "x_latency_s": 0.8
+}

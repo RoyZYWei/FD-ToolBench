@@ -1,0 +1,29 @@
+{
+  "name": "add_ticket_note",
+  "domain": "tickets_policy",
+  "description": "Append a timestamped note or customer update to an existing support ticket.",
+  "args": [
+    {
+      "name": "ticket_id",
+      "type": "str",
+      "required": true,
+      "doc": "Ticket ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "note",
+      "type": "str",
+      "required": true,
+      "doc": "Note content",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "ticket_id": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.8,
+  "x_complexity": "standard"
+}

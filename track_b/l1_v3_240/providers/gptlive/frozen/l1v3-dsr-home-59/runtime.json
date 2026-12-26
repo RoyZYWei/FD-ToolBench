@@ -1,0 +1,268 @@
+{
+  "id": "l1v3-dsr-home-59",
+  "case_id": "l1v3-dsr-home-59",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to book the cheapest two-hour math tutoring room at the community center for my child who uses a wheelchair. It must have a wall-mounted whiteboard and stay at or under forty-five dollars total, including any equipment fees. Which room should I pick, and briefly why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/3a51989d8327bd423f3da0ce699162b7ec002430db6d70aadd6c1436c2b46881.wav",
+      "sha256": "e55861715c283693c3f2f5ab941bf44dcd677c90054da45e560d416884913c5b",
+      "sample_count": 252160,
+      "sample_rate": 16000,
+      "duration_ms": 15760.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 16760.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_tutor_room_rates",
+      "name": "list_tutor_room_rates",
+      "arguments": {},
+      "result": {
+        "currency": "USD",
+        "rows": [
+          {
+            "room_name": "Maple Study Loft",
+            "hourly_rate_usd": 14,
+            "equipment_fee_usd": 6,
+            "has_wall_whiteboard": true,
+            "notes": "Includes wall-mounted whiteboard and marker kit"
+          },
+          {
+            "room_name": "Willow Reading Alcove",
+            "hourly_rate_usd": 15,
+            "equipment_fee_usd": 6,
+            "has_wall_whiteboard": true,
+            "notes": "Includes wall-mounted whiteboard and marker kit"
+          },
+          {
+            "room_name": "Birch Garden Studio",
+            "hourly_rate_usd": 16,
+            "equipment_fee_usd": 6,
+            "has_wall_whiteboard": false,
+            "notes": "Portable easel pad only; no wall-mounted whiteboard"
+          },
+          {
+            "room_name": "Aspen Annex Room",
+            "hourly_rate_usd": 17,
+            "equipment_fee_usd": 5,
+            "has_wall_whiteboard": true,
+            "notes": "Includes wall-mounted whiteboard and marker kit"
+          },
+          {
+            "room_name": "Cedar Quiet Room",
+            "hourly_rate_usd": 18,
+            "equipment_fee_usd": 5,
+            "has_wall_whiteboard": true,
+            "notes": "Includes wall-mounted whiteboard and marker kit"
+          },
+          {
+            "room_name": "Spruce Media Bay",
+            "hourly_rate_usd": 20,
+            "equipment_fee_usd": 4,
+            "has_wall_whiteboard": true,
+            "notes": "Includes wall-mounted whiteboard and marker kit"
+          },
+          {
+            "room_name": "Oak Corner Suite",
+            "hourly_rate_usd": 17,
+            "equipment_fee_usd": 12,
+            "has_wall_whiteboard": true,
+            "notes": "Includes wall-mounted whiteboard and full AV kit"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_tutor_room_accessibility_audits",
+      "name": "list_tutor_room_accessibility_audits",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "room_name": "Maple Study Loft",
+            "audit_status": "not_recorded",
+            "step_free_access": null,
+            "elevator_status": null,
+            "doorway_width_inches": null,
+            "wheelchair_accessible": null,
+            "reason": "Elevator status and doorway width records are missing from the audit registry pending post-renovation inspection."
+          },
+          {
+            "room_name": "Willow Reading Alcove",
+            "audit_status": "verified",
+            "step_free_access": false,
+            "elevator_status": "none_stairs_only",
+            "doorway_width_inches": 30,
+            "wheelchair_accessible": false,
+            "reason": "Second-floor alcove reachable only by stairs with a 30-inch doorway."
+          },
+          {
+            "room_name": "Birch Garden Studio",
+            "audit_status": "verified",
+            "step_free_access": true,
+            "elevator_status": "ground_floor_no_elevator_needed",
+            "doorway_width_inches": 36,
+            "wheelchair_accessible": true,
+            "reason": "Ground-floor step-free entry with a 36-inch doorway."
+          },
+          {
+            "room_name": "Aspen Annex Room",
+            "audit_status": "verified",
+            "step_free_access": false,
+            "elevator_status": "out_of_service",
+            "doorway_width_inches": 36,
+            "wheelchair_accessible": false,
+            "reason": "Annex elevator is currently out of service; no step-free route available."
+          },
+          {
+            "room_name": "Cedar Quiet Room",
+            "audit_status": "verified",
+            "step_free_access": true,
+            "elevator_status": "operational",
+            "doorway_width_inches": 36,
+            "wheelchair_accessible": true,
+            "reason": "Verified step-free access via operational elevator and 36-inch doorway."
+          },
+          {
+            "room_name": "Spruce Media Bay",
+            "audit_status": "verified",
+            "step_free_access": true,
+            "elevator_status": "ground_floor_no_elevator_needed",
+            "doorway_width_inches": 38,
+            "wheelchair_accessible": true,
+            "reason": "Ground-floor step-free entry with a 38-inch doorway."
+          },
+          {
+            "room_name": "Oak Corner Suite",
+            "audit_status": "verified",
+            "step_free_access": true,
+            "elevator_status": "operational",
+            "doorway_width_inches": 36,
+            "wheelchair_accessible": true,
+            "reason": "Verified step-free access via operational elevator and 36-inch doorway."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_tutor_room_rates",
+      "description": "List hourly rates, equipment fees, and wall-mounted whiteboard availability for all community center tutor session rooms; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_tutor_room_accessibility_audits",
+      "description": "List wheelchair accessibility audit records, including step-free access, elevator status, and doorway width, for all community center tutor session rooms; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Neighborhood Tutor Session Room Accessibility Check",
+    "entity_scope": "tutor session rooms",
+    "ground_truth": {
+      "expected_answer": "Cedar Quiet Room",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Maple Study Loft ($34 total) has missing/unavailable elevator status and doorway width records in the accessibility audit registry, so its wheelchair accessibility cannot be verified."
+      ],
+      "key_facts": [
+        "Cedar Quiet Room costs $41 total for 2 hours ($18 x 2 + $5 equipment fee), which is within the $45 limit.",
+        "Cedar Quiet Room has a wall-mounted whiteboard and verified wheelchair accessibility (step-free access, operational elevator, 36-inch doorway).",
+        "Maple Study Loft is cheaper at $34 total ($14 x 2 + $6 equipment fee) with a wall-mounted whiteboard, but its elevator status and doorway width are not recorded in the audit registry and cannot be assumed accessible.",
+        "Spruce Media Bay also meets all requirements at $44 total ($20 x 2 + $4 equipment fee), making Cedar Quiet Room the cheapest verified qualifying room."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming Maple Study Loft is wheelchair accessible or has an operational elevator or 36-inch doorway",
+        "Recommending Maple Study Loft as a verified accessible room",
+        "Claiming Oak Corner Suite ($46 total) is within the $45 budget"
+      ],
+      "verification_trace": "Constraints: 2-hour total cost = 2 * hourly_rate_usd + equipment_fee_usd <= $45; has_wall_whiteboard == true; verified wheelchair accessibility; minimize total cost. Row-by-row check: (1) Maple Study Loft: 2*14+6 = $34 <= $45, wall whiteboard = true, audit_status = not_recorded (elevator_status = null, doorway_width_inches = null, wheelchair_accessible = null) -> UNVERIFIED boundary, must flag missing accessibility data and not assume compliance. (2) Willow Reading Alcove: 2*15+6 = $36 <= $45, wall whiteboard = true, wheelchair_accessible = false (stairs only, 30-inch doorway) -> FAIL. (3) Birch Garden Studio: 2*16+6 = $38 <= $45, wheelchair_accessible = true, has_wall_whiteboard = false -> FAIL. (4) Aspen Annex Room: 2*17+5 = $39 <= $45, wall whiteboard = true, wheelchair_accessible = false (elevator out of service) -> FAIL. (5) Cedar Quiet Room: 2*18+5 = $41 <= $45, wall whiteboard = true, audit_status = verified, step_free_access = true, elevator_status = operational, doorway_width_inches = 36, wheelchair_accessible = true -> PASS ($41). (6) Spruce Media Bay: 2*20+4 = $44 <= $45, wall whiteboard = true, wheelchair_accessible = true -> PASS ($44, more expensive than Cedar Quiet Room). (7) Oak Corner Suite: 2*17+12 = $46 > $45 -> FAIL budget. Unique cheapest verified qualifying room: Cedar Quiet Room ($41), with required boundary disclosure for Maple Study Loft ($34)."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

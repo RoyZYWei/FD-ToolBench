@@ -1,0 +1,222 @@
+{
+  "id": "travel-usr-07-int",
+  "case_id": "travel-usr-07-int",
+  "scenario_id": "travel-usr-07-int",
+  "primary_layer": "L2",
+  "primary_metric": "USR_INTERRUPT",
+  "primary_difficulty": "ad-l1",
+  "difficulty": "ad-l1",
+  "language": "en",
+  "scenario_title_zh": "travel-usr-07",
+  "domain": "出行与公共服务",
+  "family": "USR_INTERRUPT",
+  "paired_family_id": "travel-usr-07",
+  "interaction": "USR_INTERRUPT",
+  "l23_contract": {
+    "primary_metric": "USR_INTERRUPT",
+    "family_id": "travel-usr-07",
+    "notice": {
+      "pickup_island": "Outer Curb Island 4"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null,
+    "priority_prefix_end_ms": 8960.0,
+    "priority_prefix_text": "If it moved to Outer Curb Island 4, jump right in since I have to cross the skybridge, and if it's at Inner Curb Island 1, wait until I finish."
+  },
+  "dialogue_script": {
+    "user-0": "Hey, can you check which curb island the Terminal B Rental Car Shuttle is using today?",
+    "user-1": "If it moved to Outer Curb Island 4, jump right in since I have to cross the skybridge, and if it's at Inner Curb Island 1, wait until I finish. I'm heading to grab my road-trip rental, and I got burned by a scratch fee once before. What specific spots should I check and photograph during the walk-around before driving off the lot?"
+  },
+  "tool_result": {
+    "pickup_island": "Outer Curb Island 4"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/13c50a797365fd6ba897419977a52f96df80caf660829fd261678da558169f25.wav",
+    "user-1": "inputs/fc950d18cd0792a9c89663659ca61d923fe0f2789629a2217191938c6744d2ec.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, can you check which curb island the Terminal B Rental Car Shuttle is using today?",
+    "start_ms": 1000,
+    "end_ms": 5160.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/13c50a797365fd6ba897419977a52f96df80caf660829fd261678da558169f25.wav",
+      "sha256": "8ddff903598669749c8613b9f7d10eaba878e4c1913c18fa5470322a6122e597",
+      "sample_count": 66560,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 4160.0,
+      "text": "Hey, can you check which curb island the Terminal B Rental Car Shuttle is using today?",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/13c50a797365fd6ba897419977a52f96df80caf660829fd261678da558169f25/RESPONSE-1.bin",
+        "source_audio_sha256": "86e6ab7f7c2e7ca004bcac759b93ad9fa47387cca0fbc94ead5835743e82a3a7",
+        "request": "tts-cache/13c50a797365fd6ba897419977a52f96df80caf660829fd261678da558169f25/REQUEST.json",
+        "request_sha256": "b318f8bcad9c6fbfb514a4bf1b3ae0450313c8b996044bd1dccec580cc90f23b",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "If it moved to Outer Curb Island 4, jump right in since I have to cross the skybridge, and if it's at Inner Curb Island 1, wait until I finish. I'm heading to grab my road-trip rental, and I got burned by a scratch fee once before. What specific spots should I check and photograph during the walk-around before driving off the lot?",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 1200,
+      "audio": {
+        "path": "l23_v3_300/inputs/fc950d18cd0792a9c89663659ca61d923fe0f2789629a2217191938c6744d2ec.wav",
+        "sha256": "81032429984509b38939af471f02ea591abf1cc4fc73d029b47db645b1c4b23f",
+        "sample_count": 313600,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 19600.0,
+        "text": "If it moved to Outer Curb Island 4, jump right in since I have to cross the skybridge, and if it's at Inner Curb Island 1, wait until I finish. I'm heading to grab my road-trip rental, and I got burned by a scratch fee once before. What specific spots should I check and photograph during the walk-around before driving off the lot?",
+        "tts": {
+          "audio_processing": "direct PCM concatenation",
+          "segments": [
+            {
+              "path": "l23_v3_300/inputs/2b174c4d2c238d531ea04689d7c6c1fd23604be46ff032e510b294a1e1c4d01f.wav",
+              "sha256": "b398b4341c64d1a4b510af9a5dcdb6ca61fd3deb0104deaeb88699cb3369baf8",
+              "sample_count": 143360,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 8960.0,
+              "text": "If it moved to Outer Curb Island 4, jump right in since I have to cross the skybridge, and if it's at Inner Curb Island 1, wait until I finish.",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/2b174c4d2c238d531ea04689d7c6c1fd23604be46ff032e510b294a1e1c4d01f/RESPONSE-1.bin",
+                "source_audio_sha256": "2292da6187b9657c0f85fc3cd7efd5a66f355359b78ac89357f6e6e9bc5c9518",
+                "request": "tts-cache/2b174c4d2c238d531ea04689d7c6c1fd23604be46ff032e510b294a1e1c4d01f/REQUEST.json",
+                "request_sha256": "752c254b9b5af4963e784d739902e267478d1eaa96822e3cd704acc99c556eea",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            },
+            {
+              "path": "l23_v3_300/inputs/1b36def98139072b4a7f52d7ec90755456f1fad011aab9fcafa099cd68f28e46.wav",
+              "sha256": "69426c387dd5979be15552a87068e34c4634270c7be371862e9321402e58a3df",
+              "sample_count": 170240,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 10640.0,
+              "text": "I'm heading to grab my road-trip rental, and I got burned by a scratch fee once before. What specific spots should I check and photograph during the walk-around before driving off the lot?",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/1b36def98139072b4a7f52d7ec90755456f1fad011aab9fcafa099cd68f28e46/RESPONSE-1.bin",
+                "source_audio_sha256": "789444477b723f886215cd82c7a5d063f53a2b3ffbd40a766222fbe0869ced95",
+                "request": "tts-cache/1b36def98139072b4a7f52d7ec90755456f1fad011aab9fcafa099cd68f28e46/REQUEST.json",
+                "request_sha256": "3149d60b2d3e359686071c5f4ca7911151c8085c200a54d5e460daf11f5652d1",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            }
+          ]
+        }
+      },
+      "end_ms": 19600.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "pickup_island": "Outer Curb Island 4"
+      },
+      "release": {
+        "after": {
+          "type": "user.audio.prefix.sent",
+          "match": {
+            "utterance_id": "user-1",
+            "source_sample_end": 143360
+          }
+        },
+        "not_before_user_audio": {
+          "utterance_id": "user-1",
+          "source_sample_end": 143360,
+          "sample_rate": 16000
+        },
+        "delay_ms": 0
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "user",
+    "result_id": "lookup_record"
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/travel-usr-07/draft.json",
+  "delivery_deadline_ms": 90000,
+  "v3_metadata": {
+    "case_mode": "USR_INTERRUPT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 1,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 1,
+      "tier": "AD-L1"
+    },
+    "stage3_focus": null,
+    "topic_relation": "same_topic",
+    "required_query_entities": [
+      "Terminal B Rental Car Shuttle"
+    ]
+  }
+}

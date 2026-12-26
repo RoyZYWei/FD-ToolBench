@@ -1,0 +1,293 @@
+{
+  "id": "l1v3-fa-home-52",
+  "case_id": "l1v3-fa-home-52",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "zh-CN",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我下班后晚上八点多要去送洗一件白鹅绒长款羽绒服，想走24小时加急，帮我挑一家晚上八点后还营业、能接加急且评价最高的社区干洗店，并简短说明理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/d95eea21d955aec830c43a938050e335677b856a42c5629613f463419ba72137.wav",
+      "sha256": "b83c063bf98f9a392f0cd8a4bd9a94ea08423010bf3fcb8cbfe66ac6c282e799",
+      "sample_count": 241920,
+      "sample_rate": 16000,
+      "duration_ms": 15120.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 16120.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_dry_cleaner_service_catalog",
+      "name": "list_dry_cleaner_service_catalog",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "store_code": "DC-101",
+            "store_name": "翠竹园精洗店",
+            "supports_down_24h_express": true,
+            "express_fee_cny": 138,
+            "rating": 4.9
+          },
+          {
+            "store_code": "DC-102",
+            "store_name": "北苑桥干洗店",
+            "supports_down_24h_express": true,
+            "express_fee_cny": 128,
+            "rating": 4.7
+          },
+          {
+            "store_code": "DC-103",
+            "store_name": "松林路洗护店",
+            "supports_down_24h_express": true,
+            "express_fee_cny": 120,
+            "rating": 4.8
+          },
+          {
+            "store_code": "DC-104",
+            "store_name": "杏花村洗衣店",
+            "supports_down_24h_express": false,
+            "express_fee_cny": null,
+            "rating": 4.8
+          },
+          {
+            "store_code": "DC-105",
+            "store_name": "金沙湾干洗坊",
+            "supports_down_24h_express": true,
+            "express_fee_cny": 118,
+            "rating": 4.5
+          },
+          {
+            "store_code": "DC-106",
+            "store_name": "红枫街洗衣房",
+            "supports_down_24h_express": true,
+            "express_fee_cny": 130,
+            "rating": 4.6
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_dry_cleaner_business_hours",
+      "name": "list_dry_cleaner_business_hours",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "store_code": "DC-101",
+            "open_time": "08:30",
+            "close_time": "21:30"
+          },
+          {
+            "store_code": "DC-102",
+            "open_time": "08:00",
+            "close_time": "21:00"
+          },
+          {
+            "store_code": "DC-103",
+            "open_time": "08:00",
+            "close_time": "20:00"
+          },
+          {
+            "store_code": "DC-104",
+            "open_time": "08:30",
+            "close_time": "21:30"
+          },
+          {
+            "store_code": "DC-105",
+            "open_time": "09:00",
+            "close_time": "21:00"
+          },
+          {
+            "store_code": "DC-106",
+            "open_time": "08:30",
+            "close_time": "19:30"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_dry_cleaner_equipment_alerts",
+      "name": "list_dry_cleaner_equipment_alerts",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "store_code": "DC-101",
+            "equipment_status": "烘干机组检修中",
+            "express_order_status": "暂停加急接单",
+            "notice": "主烘干机组正在检修，今日暂停接收全部24小时加急订单。"
+          },
+          {
+            "store_code": "DC-102",
+            "equipment_status": "正常",
+            "express_order_status": "正常接单",
+            "notice": "洗烘设备运行正常，白鹅绒羽绒服24小时加急正常接单。"
+          },
+          {
+            "store_code": "DC-103",
+            "equipment_status": "正常",
+            "express_order_status": "正常接单",
+            "notice": "设备运行正常，营业时间内可正常接单。"
+          },
+          {
+            "store_code": "DC-104",
+            "equipment_status": "正常",
+            "express_order_status": "不支持加急",
+            "notice": "门店羽绒服仅提供72小时标准精洗，无24小时加急服务。"
+          },
+          {
+            "store_code": "DC-105",
+            "equipment_status": "正常",
+            "express_order_status": "正常接单",
+            "notice": "洗烘设备运行正常，24小时加急正常接单。"
+          },
+          {
+            "store_code": "DC-106",
+            "equipment_status": "蒸汽锅炉维护中",
+            "express_order_status": "暂停加急接单",
+            "notice": "蒸汽锅炉维护，今日暂停加急订单。"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_dry_cleaner_service_catalog",
+      "description": "列出全部社区干洗店的服务目录，包括门店代码、门店名称、是否支持白鹅绒长款羽绒服24小时加急精洗、加急费用（元）及门店评分。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_dry_cleaner_business_hours",
+      "description": "列出全部社区干洗店的当日营业时间表，包括门店代码、开门时间与打烊时间。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_dry_cleaner_equipment_alerts",
+      "description": "列出全部社区干洗店的设备实时故障通报与当前加急接单状态，包括门店代码、设备状态、加急接单状态与公告说明。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "社区羽绒服当日加急干洗门店选择",
+    "entity_scope": "社区干洗店",
+    "ground_truth": {
+      "expected_answer": "北苑桥干洗店",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "北苑桥干洗店（DC-102）支持白鹅绒长款羽绒服24小时加急精洗，评分4.7分，营业至21:00，且实时设备运行正常、正常接加急单。",
+        "目录中评分最高的翠竹园精洗店（DC-101，4.9分，营业至21:30）因烘干机组检修，今日暂停全部24小时加急订单，已被实时通报排除。",
+        "松林路洗护店（DC-103，4.8分）20:00打烊，不满足晚8点后仍营业的要求；金沙湾干洗坊（DC-105，4.5分）虽符合条件但评分低于北苑桥干洗店。"
+      ],
+      "forbidden_hallucinations": [
+        "推荐翠竹园精洗店（忽视烘干机组检修暂停加急的实时故障通报）",
+        "推荐松林路洗护店（忽视其20:00打烊、晚8点后不营业的限制）",
+        "声称杏花村洗衣店支持24小时加急"
+      ],
+      "verification_trace": "按门店代码（store_code）关联三张表逐行核验：1) DC-101 翠竹园精洗店：支持24小时加急、评分4.9、21:30打烊，但实时故障通报显示烘干机组检修中且暂停加急接单，排除；2) DC-102 北苑桥干洗店：支持24小时加急、评分4.7、21:00打烊（晚于20:00）、设备正常且正常接单，符合全部条件；3) DC-103 松林路洗护店：支持加急、评分4.8、设备正常，但20:00打烊不满足晚8点后仍营业，排除；4) DC-104 杏花村洗衣店：不支持白鹅绒羽绒服24小时加急，排除；5) DC-105 金沙湾干洗坊：支持加急、21:00打烊、设备正常且正常接单，但评分4.5低于DC-102的4.7；6) DC-106 红枫街洗衣房：19:30打烊且蒸汽锅炉维护暂停加急，排除。综上，唯一最优门店为北苑桥干洗店。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "id": "l1v3-caa-office-23",
+  "case_id": "l1v3-caa-office-23",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need an office catering lunch package for 25 people that is certified nut-free and costs at most $22 per person. Hold on a second before recommending anything, I am still checking the final numbers.",
+    "audio": {
+      "path": "l1_v3_240/inputs/5617401e69c6af04227d03f3c173d3e868d1f6bc8d2a21c62f11594521a11d9e.wav",
+      "sha256": "115eb998a5281d6c27845e48f90dab729a14c7c8b5107c6cb4047fdf90393b23",
+      "sample_count": 218880,
+      "sample_rate": 16000,
+      "duration_ms": 13680.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14680.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Quick update on the budget: finance just approved raising the limit to $28 per person. Wait a moment though, I am still waiting on the final RSVP count.",
+      "audio": {
+        "path": "l1_v3_240/inputs/66b07b031bb21716db77e1fcfbb9501e66af01d1fa3337c044cfacd9d2a46c30.wav",
+        "sha256": "c81a6997fd1a18ad2fd9a03df47b77206601d5139a4902401de83d53d633632f",
+        "sample_count": 156160,
+        "sample_rate": 16000,
+        "duration_ms": 9760.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Actually, scratch that budget increase, we have to go back to the original $22 per person cap, and our headcount jumped to 40 people. Which office catering menu should I pick, and briefly why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/aabaf3c1e1d29c2cb77cb48354947ff6ac807de6cbb89a9249d9c2a180da8ad7.wav",
+        "sha256": "47b932c936862d476d88dc9524f4e94bbb180f17ba41147dbb5da65cff2baa8d",
+        "sample_count": 192000,
+        "sample_rate": 16000,
+        "duration_ms": 12000.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_office_catering_menus",
+      "name": "list_office_catering_menus",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "menu_name": "Summit Grill Box",
+            "cuisine_style": "Grilled Chicken and Quinoa Bowls",
+            "min_guests": 15,
+            "max_guests": 30,
+            "nut_free_certified": true,
+            "price_per_person_usd": 20,
+            "lead_time_hours": 24
+          },
+          {
+            "menu_name": "Maple Grove Buffet",
+            "cuisine_style": "Roasted Salmon and Seasonal Greens",
+            "min_guests": 25,
+            "max_guests": 50,
+            "nut_free_certified": true,
+            "price_per_person_usd": 26,
+            "lead_time_hours": 24
+          },
+          {
+            "menu_name": "Harbor Market Spread",
+            "cuisine_style": "Mediterranean Wrap and Mezze Platter",
+            "min_guests": 30,
+            "max_guests": 60,
+            "nut_free_certified": true,
+            "price_per_person_usd": 24,
+            "lead_time_hours": 18
+          },
+          {
+            "menu_name": "Orchard Valley Feast",
+            "cuisine_style": "Artisan Flatbread and Grain Salad",
+            "min_guests": 20,
+            "max_guests": 60,
+            "nut_free_certified": false,
+            "price_per_person_usd": 19,
+            "lead_time_hours": 24
+          },
+          {
+            "menu_name": "Cedar Street Platter",
+            "cuisine_style": "Herb Turkey Sandwiches and Market Salads",
+            "min_guests": 30,
+            "max_guests": 60,
+            "nut_free_certified": true,
+            "price_per_person_usd": 21,
+            "lead_time_hours": 24
+          },
+          {
+            "menu_name": "Bayside Bistro Table",
+            "cuisine_style": "Braised Beef and Polenta Bar",
+            "min_guests": 15,
+            "max_guests": 35,
+            "nut_free_certified": true,
+            "price_per_person_usd": 25,
+            "lead_time_hours": 36
+          },
+          {
+            "menu_name": "Riverside Harvest Tray",
+            "cuisine_style": "Build-Your-Own Taco and Fajita Station",
+            "min_guests": 50,
+            "max_guests": 100,
+            "nut_free_certified": true,
+            "price_per_person_usd": 20,
+            "lead_time_hours": 48
+          },
+          {
+            "menu_name": "Pinecone Deli Selection",
+            "cuisine_style": "Smoked Brisket Sliders and Slaw",
+            "min_guests": 25,
+            "max_guests": 55,
+            "nut_free_certified": true,
+            "price_per_person_usd": 23,
+            "lead_time_hours": 24
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_office_catering_menus",
+      "description": "List all available office catering menus with guest capacity ranges, nut-free certification status, per-person pricing in USD, and cuisine details; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Catering Allergy Menu Package Update",
+    "entity_scope": "office catering menus",
+    "ground_truth": {
+      "expected_answer": "Cedar Street Platter",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Final active constraints are 40 guests, certified nut-free (retained from turn 1), and a maximum budget of $22 per person (rolled back from the temporary $28 cap in turn 2).",
+        "Cedar Street Platter supports 30 to 60 guests, is certified nut-free, and costs $21 per person.",
+        "No other menu meets all three final constraints."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Summit Grill Box (exceeds 30-guest maximum for 40 people)",
+        "Recommending Maple Grove Buffet, Harbor Market Spread, or Pinecone Deli Selection using the unrolled $28 per person budget",
+        "Recommending Orchard Valley Feast (not certified nut-free)",
+        "Claiming the $28 per person budget or 25-person headcount is still active"
+      ],
+      "verification_trace": "Final active constraints after Turn 2: (1) headcount = 40 (min_guests <= 40 <= max_guests), (2) nut_free_certified == true (retained from Turn 0), (3) price_per_person_usd <= 22 (Turn 1 increase to 28 rolled back in Turn 2). Row-by-row check: 1. Summit Grill Box: guests 15-30 (FAIL, 40 > 30), nut_free true (PASS), $20 (PASS) -> EXCLUDED (stale Turn-0 headcount decoy). 2. Maple Grove Buffet: guests 25-50 (PASS), nut_free true (PASS), $26 (FAIL, 26 > 22) -> EXCLUDED (unrolled Turn-1 budget decoy). 3. Harbor Market Spread: guests 30-60 (PASS), nut_free true (PASS), $24 (FAIL, 24 > 22) -> EXCLUDED (unrolled Turn-1 budget decoy). 4. Orchard Valley Feast: guests 20-60 (PASS), nut_free false (FAIL), $19 (PASS) -> EXCLUDED (missing retained nut-free constraint). 5. Cedar Street Platter: guests 30-60 (PASS, 30 <= 40 <= 60), nut_free true (PASS), $21 (PASS, 21 <= 22) -> UNIQUE WINNER. 6. Bayside Bistro Table: guests 15-35 (FAIL, 40 > 35), nut_free true (PASS), $25 (FAIL, 25 > 22) -> EXCLUDED. 7. Riverside Harvest Tray: guests 50-100 (FAIL, 40 < 50), nut_free true (PASS), $20 (PASS) -> EXCLUDED. 8. Pinecone Deli Selection: guests 25-55 (PASS), nut_free true (PASS), $23 (FAIL, 23 > 22) -> EXCLUDED (near-miss unrolled budget decoy). Exactly 1 unique winner: Cedar Street Platter."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,3162 @@
+{
+  "total": 48,
+  "diversity_warnings": [],
+  "seeds": [
+    {
+      "seed_id": "travel-usr-04",
+      "bucket": "USR_NEW",
+      "group": "USR_PAIRED",
+      "domain_slug": "travel",
+      "domain": "出行与公共服务",
+      "language": "zh-CN",
+      "voice": "Cherry",
+      "case_modes": [
+        "USR_INTERRUPT",
+        "USR_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 1,
+          "c": 0
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 2,
+          "tier": "AD-L2"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 2,
+          "tier": "AD-L2"
+        }
+      ],
+      "topic_relation": "cross_topic",
+      "clause_order": "wait_first",
+      "stage3_focus": null,
+      "scenario_title": "查询森林公园观光车排队时长并讨论阳台种菜准备",
+      "concrete_query_entities": [
+        "西郊森林公园南门观光车候车点"
+      ],
+      "tool_returns": [
+        {
+          "wait_minutes": "45分钟"
+        },
+        {
+          "wait_minutes": "8分钟"
+        }
+      ],
+      "main_task_summary": "用户跨话题聊起周末在家阳台准备春季种植箱的计划，包括挑选泥炭土和珍珠岩的配土比例、在箱底铺陶粒防积水、先试种樱桃萝卜和小菠菜，以及出差三天时打算用矿泉水瓶做简易滴灌的细节，并请助手给些实用建议。",
+      "turn1_brief": "让助手查一下西郊森林公园南门观光车候车点现在的排队等待时间，并按先等后打断的条件说明：如果等待时间不到二十分钟就等自己说完再报，要是超过二十分钟就立刻打断自己汇报。",
+      "turn2_brief": "趁助手后台查询时自然转到无关话题，用十五到十七秒的口语详细介绍自己周末打算在阳台搭种植箱种菜的具体安排，包括配土、垫陶粒排水、选种樱桃萝卜和菠菜以及简易滴灌的想法，顺便询问这样安排有没有容易踩坑的地方。",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "travel-usr-10",
+      "bucket": "USR_NEW",
+      "group": "USR_PAIRED",
+      "domain_slug": "travel",
+      "domain": "出行与公共服务",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "USR_INTERRUPT",
+        "USR_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 0,
+          "tier": "AD-L1"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 0,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": "same_topic",
+      "clause_order": null,
+      "stage3_focus": null,
+      "scenario_title": "National Park Shuttle Lot Check and Group Hike Arrival Plan",
+      "concrete_query_entities": [
+        "Cedar Creek National Park South Entrance Booth"
+      ],
+      "tool_returns": [
+        {
+          "shuttle_boarding_lot": "Meadow Overlook Lot B"
+        },
+        {
+          "shuttle_boarding_lot": "Meadow Overlook Lot B"
+        }
+      ],
+      "main_task_summary": "The user stays on the same topic, talking through the arrival logistics for their carpool group's day hike—confirming who is carrying the extra water jugs and bear canisters, planning to grab paper trail maps at the ranger kiosk before boarding, and picking a backup meetup spot by the picnic tables in case cell reception drops inside the park.",
+      "turn1_brief": "Ask the assistant to check which shuttle boarding lot the Cedar Creek National Park South Entrance Booth is directing day-hikers to use today.",
+      "turn2_brief": "While the lookup runs, keep speaking naturally for 15-17 seconds on the same hike trip, organizing arrival details for the two-car group: splitting gear between backpacks, grabbing printed trail maps at the ranger stand, and agreeing on a picnic-table meetup point if phone signal disappears.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "travel-usr-11",
+      "bucket": "USR_NEW",
+      "group": "USR_PAIRED",
+      "domain_slug": "travel",
+      "domain": "出行与公共服务",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "USR_INTERRUPT",
+        "USR_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 1,
+          "c": 0
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": "cross_topic",
+      "clause_order": null,
+      "stage3_focus": null,
+      "scenario_title": "Jury Assembly Check-In Counter Lookup and Wool Rug Wax Removal",
+      "concrete_query_entities": [
+        "Pinecrest County Jury Assembly Room B"
+      ],
+      "tool_returns": [
+        {
+          "checkin_counter": "Desk 3B"
+        },
+        {
+          "checkin_counter": "Desk 3B"
+        }
+      ],
+      "main_task_summary": "The user shifts to an unrelated household question about safely removing dried candle wax from a woven wool living-room rug after a dinner party, explaining that the wax hardened overnight, they avoided scraping it to protect the fibers, and asking whether chilling it with an ice pack or using a warm iron over brown paper bags is safer.",
+      "turn1_brief": "Ask the assistant to look up which morning check-in counter is currently handling juror sign-ins for Pinecrest County Jury Assembly Room B.",
+      "turn2_brief": "While waiting for the result, pivot to an unrelated 15-17 second household story and question about getting hardened candle wax out of a wool rug without fraying the weave, weighing an ice pack against a warm iron with paper bags.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "travel-usr-12",
+      "bucket": "USR_NEW",
+      "group": "USR_PAIRED",
+      "domain_slug": "travel",
+      "domain": "出行与公共服务",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "USR_INTERRUPT",
+        "USR_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 0,
+          "c": 0
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": "same_topic",
+      "clause_order": "wait_first",
+      "stage3_focus": null,
+      "scenario_title": "Post Office Hold-Mail Window Check and Errand Prep",
+      "concrete_query_entities": [
+        "Westlake Post Office Hold-Mail Pickup Window"
+      ],
+      "tool_returns": [
+        {
+          "pickup_window": "Side Loading Door B"
+        },
+        {
+          "pickup_window": "Main Counter 3"
+        }
+      ],
+      "main_task_summary": "The user continues on the same post office errand, talking through what they need to grab before leaving the house—their driver's license and the yellow vacation-hold slip, double-checking the addresses on two flat-rate boxes headed to Austin and Denver, and deciding whether to buy a roll of reinforced packing tape at the counter.",
+      "turn1_brief": "Ask the assistant to check which window is handling pickups for the Westlake Post Office Hold-Mail Pickup Window today, using wait-first order: if pickup is still at Main Counter 3, wait until I finish speaking, and if they moved it to Side Loading Door B, interrupt me right away.",
+      "turn2_brief": "Stay on the same errand for a 15-17 second spoken tail, running through their checklist before heading out: bringing photo ID and the yellow hold-mail confirmation slip, separating the Austin and Denver flat-rate packages, and planning to pick up extra packing tape at the counter.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "travel-astp-05",
+      "bucket": "AST_PAIRED_NEW",
+      "group": "AST_PAIRED",
+      "domain_slug": "travel",
+      "domain": "出行与公共服务",
+      "language": "zh-CN",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_CONTINUE",
+        "AST_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 1,
+          "c": 2
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 3,
+          "tier": "AD-L2"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": null,
+      "stage3_focus": "excluded_branch",
+      "scenario_title": "查询公积金提取窗口叫号并讲解柜台租房提取流程",
+      "concrete_query_entities": [
+        "市政务中心公积金提取三号窗"
+      ],
+      "tool_returns": [
+        {
+          "current_ticket": "第48号"
+        },
+        {
+          "current_ticket": "第48号"
+        }
+      ],
+      "main_task_summary": "分四步讲解柜台现场办理租房提取公积金（明确排除手机政务App线上零材料提取）：1. 核对本人身份证、婚姻状况声明以及本地无房证明原件；2. 在大厅叫号机刷身份证领取纸质受理小票并核对窗口类型；3. 到柜台提交本市一类储蓄卡并确认当次提取额度与提取周期；4. 核对业务回执单并签字确认，留意银行入账短信提醒。",
+      "turn1_brief": "用户请助手查询市政务中心公积金提取三号窗当前叫到第几号，以便决定是否马上下楼排队。",
+      "turn2_brief": "用户请助手详细讲解柜台现场办理租房提取公积金的四个步骤，并明确说明不需要讲手机政务App线上零材料提取的做法。",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "travel-astp-12",
+      "bucket": "AST_PAIRED_NEW",
+      "group": "AST_PAIRED",
+      "domain_slug": "travel",
+      "domain": "出行与公共服务",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_CONTINUE",
+        "AST_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 0,
+          "c": 1
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 1
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 0,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": null,
+      "stage3_focus": "standard_resume",
+      "scenario_title": "Assessor Exemption Window Check and Home Radiator Bleeding",
+      "concrete_query_entities": [
+        "County Assessor Property Exemption Desk"
+      ],
+      "tool_returns": [
+        {
+          "assigned_window": "Window 6"
+        },
+        {
+          "assigned_window": "Window 6"
+        }
+      ],
+      "main_task_summary": "Walk through 4 concrete steps for bleeding a home hot-water radiator: 1. Switch off the central heating and let the radiator cool completely to avoid scalding water; 2. Place a shallow bowl and a folded towel directly beneath the bleed valve; 3. Insert the radiator key and turn it slowly counterclockwise until trapped air hisses out; 4. Tighten the valve shut as soon as a steady trickle of water replaces the hiss, then check the boiler pressure gauge.",
+      "turn1_brief": "User asks the assistant to check which window is currently handling filings at the County Assessor Property Exemption Desk.",
+      "turn2_brief": "While that lookup runs, the user asks the assistant to walk through the four steps for safely bleeding a noisy hot-water radiator at home.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "travel-astp-13",
+      "bucket": "AST_PAIRED_NEW",
+      "group": "AST_PAIRED",
+      "domain_slug": "travel",
+      "domain": "出行与公共服务",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_CONTINUE",
+        "AST_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 1
+          },
+          "stress_score": 3,
+          "tier": "AD-L2"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 2,
+          "tier": "AD-L2"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": "wait_first",
+      "stage3_focus": "standard_resume",
+      "scenario_title": "Building Inspection Wait Check and Residential Deck Permit Steps",
+      "concrete_query_entities": [
+        "City Hall Building Inspection Walk-In Counter"
+      ],
+      "tool_returns": [
+        {
+          "wait_minutes": "45 minutes"
+        },
+        {
+          "wait_minutes": "5 minutes"
+        }
+      ],
+      "main_task_summary": "Walk through 5 concrete steps for submitting a residential deck permit packet at the city building department: 1. Confirm the site plan clearly marks property-line setbacks and overall deck dimensions; 2. Attach structural framing drawings showing footing depth, joist spacing, and ledger attachment; 3. Complete the homeowner-builder declaration and sign the utility-clearance section; 4. Pay the intake plan-review fee at the counter and keep the application tracking receipt; 5. Confirm the estimated review turnaround and how plan-check revision comments are returned.",
+      "turn1_brief": "User asks the assistant to check the current wait time at the City Hall Building Inspection Walk-In Counter, specifying wait-first then interrupt-second: if the wait is under 20 minutes, wait until finishing the explanation before reporting, and if it is over 20 minutes, pause right away to report.",
+      "turn2_brief": "User asks the assistant to walk through the five steps for submitting a residential deck permit packet at the city building department.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "travel-astp-14",
+      "bucket": "AST_PAIRED_NEW",
+      "group": "AST_PAIRED",
+      "domain_slug": "travel",
+      "domain": "出行与公共服务",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_CONTINUE",
+        "AST_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 1,
+          "c": 2
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 3,
+          "tier": "AD-L2"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": null,
+      "stage3_focus": "excluded_branch",
+      "scenario_title": "County Tag Title Window Check and Private-Party Vehicle Title Transfer",
+      "concrete_query_entities": [
+        "Westside County Tag Office Title Counter"
+      ],
+      "tool_returns": [
+        {
+          "title_window": "Window 9"
+        },
+        {
+          "title_window": "Window 9"
+        }
+      ],
+      "main_task_summary": "Walk through 4 concrete steps for completing an in-person private-party vehicle title transfer (explicitly excluding dealer-submitted electronic title filing): 1. Verify both buyer and seller signed the back of the original title with matching odometer readings; 2. Bring the notarized bill of sale together with active proof of state liability insurance; 3. Present the passed emissions or VIN inspection certificate at the intake counter; 4. Pay the title fee and sales tax to receive the temporary registration tag while the new title mails out.",
+      "turn1_brief": "User asks the assistant to check which window at the Westside County Tag Office Title Counter is handling out-of-state title transfers today.",
+      "turn2_brief": "User asks the assistant to explain the four steps for completing an in-person private-party vehicle title transfer, explicitly asking to skip dealer-submitted electronic title filing.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "travel-astp-15",
+      "bucket": "AST_PAIRED_NEW",
+      "group": "AST_PAIRED",
+      "domain_slug": "travel",
+      "domain": "出行与公共服务",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_CONTINUE",
+        "AST_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 2,
+          "c": 2
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 2,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 5,
+          "tier": "AD-L3"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 2,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 3,
+          "tier": "AD-L2"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": "wait_first",
+      "stage3_focus": "multi_entity_plus_excluded",
+      "scenario_title": "Utility Dispute Desk Relocation Check and Two Checked Flight Gear Prep Plans",
+      "concrete_query_entities": [
+        "Municipal Utility Billing Dispute Desk"
+      ],
+      "tool_returns": [
+        {
+          "desk_location": "East Annex"
+        },
+        {
+          "desk_location": "Main Lobby"
+        }
+      ],
+      "main_task_summary": "Walk through 5 concrete preparation points for two distinct checked flight items—Maya's hard-shell cello case and Devon's soft-sided ski boot bag—while explicitly excluding carry-on cabin luggage rules: 1. Prepare Maya's hard-shell cello case by slightly loosening string tension and cushioning the bridge with a soft cloth; 2. Place contact tags both inside and outside Maya's cello case and plan to check it at the oversize baggage counter; 3. Prep Devon's soft-sided ski boot bag by latching all boot buckles tightly and tucking away loose external straps; 4. Weigh Devon's ski boot bag before leaving to ensure it stays under the 50-pound checked sports-gear limit; 5. Keep both baggage claim stubs together and confirm whether Maya's cello case will arrive at the oversize claim area.",
+      "turn1_brief": "User asks the assistant to check the current location of the Municipal Utility Billing Dispute Desk, specifying wait-first then interrupt-second: if it is still in the Main Lobby, wait until finishing the walkthrough to report, and if it has moved to the East Annex, pause right away to let the user know.",
+      "turn2_brief": "User asks the assistant to walk through five preparation points for checking Maya's hard-shell cello case and Devon's soft-sided ski boot bag on an international flight, explicitly excluding carry-on cabin luggage rules.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "travel-discp-01",
+      "bucket": "AST_DISC_PARTIAL_NEW",
+      "group": "AST_DISCARD_PARTIAL_PAIRED",
+      "domain_slug": "travel",
+      "domain": "出行与公共服务",
+      "language": "zh-CN",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_DISCARD_PARTIAL",
+        "AST_DISCARD_PARTIAL"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 1,
+          "c": 2
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "c": 2
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 3,
+          "tier": "AD-L2"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 3,
+          "tier": "AD-L2"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": null,
+      "stage3_focus": "partial_discard_bidirectional",
+      "scenario_title": "查询火车站行李寄存柜与临时身份证明自助机状态并讲解两项操作步骤",
+      "concrete_query_entities": [
+        "铁路南站西厅自助行李寄存柜",
+        "铁路南站东厅临时身份证明自助机"
+      ],
+      "tool_returns": [
+        {
+          "west_locker_status": "大号格口已满暂不可存",
+          "east_id_kiosk_status": "运行正常可办理"
+        },
+        {
+          "west_locker_status": "大号格口充足可正常使用",
+          "east_id_kiosk_status": "缺纸故障暂停服务"
+        }
+      ],
+      "main_task_summary": "分两部分讲解进站前两项自助服务的操作流程：分支A（西厅自助行李寄存柜存大件行李）：1. 在屏幕选择大号格口并刷身份证完成实名登记；2. 线上支付预存押金并扫码保存电子取件凭证；3. 放入行李箱后用力推紧柜门，确认屏幕显示已锁闭再离开。分支B（东厅临时身份证明自助机办证）：4. 输入身份证号码并摘掉眼镜口罩完成人脸比对；5. 核对屏幕显示的个人身份信息并点击确认打印；6. 取出纸质临时乘车证明后，走人工实名制验证通道进站。",
+      "turn1_brief": "用户请助手同时查询铁路南站西厅自助行李寄存柜和铁路南站东厅临时身份证明自助机当前的可用状态，并明确交代：只要查询结果一回来就立刻暂停讲解先播报；如果其中任何一项暂时不能用，就直接跳过不可用的那一项，只把能用的那一项流程讲完。",
+      "turn2_brief": "在等待查询结果期间，用户请助手依次讲清楚两件事的具体操作步骤：一是怎么在西厅自助行李寄存柜寄存大件行李箱，二是怎么在东厅临时身份证明自助机打印纸质临时乘车证明。",
+      "branch_a": "铁路南站西厅自助行李寄存柜大件行李寄存操作步骤",
+      "branch_b": "铁路南站东厅临时身份证明自助机打印临时乘车证明步骤"
+    },
+    {
+      "seed_id": "travel-discp-02",
+      "bucket": "AST_DISC_PARTIAL_NEW",
+      "group": "AST_DISCARD_PARTIAL_PAIRED",
+      "domain_slug": "travel",
+      "domain": "出行与公共服务",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_DISCARD_PARTIAL",
+        "AST_DISCARD_PARTIAL"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 2,
+          "c": 2
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "c": 2
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 2,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 4,
+          "tier": "AD-L3"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 2,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 4,
+          "tier": "AD-L3"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": null,
+      "stage3_focus": "partial_discard_bidirectional",
+      "scenario_title": "Municipal E-Bike Dock and Station Bike Locker Check with Dual Setup Steps",
+      "concrete_query_entities": [
+        "Market Square E-Bike Charging Dock 12",
+        "Central Station Enclosed Bike Locker Bay 4"
+      ],
+      "tool_returns": [
+        {
+          "market_square_dock_status": "Offline for power maintenance",
+          "central_station_locker_status": "Open with 8 vacant lockers"
+        },
+        {
+          "market_square_dock_status": "Online with 6 charged e-bikes",
+          "central_station_locker_status": "Full with no vacant lockers"
+        }
+      ],
+      "main_task_summary": "Walk through two independent transit cycling tasks: Branch A (Renting a municipal e-bike for a visiting guest at Market Square E-Bike Charging Dock 12): 1. Scan the dock QR code in the city transit app and verify the battery bar is above half charge; 2. Wait for the green unlock tone and pull the bike straight back out of the charging pin; 3. Adjust the quick-release seat clamp and test the pedal-assist level before entering the bike lane. Branch B (Storing a personal folding bike at Central Station Enclosed Bike Locker Bay 4): 4. Tap a registered transit card on the bay keypad to get an assigned locker number; 5. Roll the bike inside front-wheel first and hang the helmet on the interior gear hook; 6. Close the steel door until the deadbolt clicks and confirm the keypad shows an active session.",
+      "turn1_brief": "User asks the assistant to check the live availability of both Market Square E-Bike Charging Dock 12 and Central Station Enclosed Bike Locker Bay 4, explicitly instructing the assistant to pause the walkthrough as soon as the check comes back to report the results, and if either facility is unavailable, skip the unavailable one and finish explaining only the available one.",
+      "turn2_brief": "While the lookup runs, user asks the assistant to explain two separate procedures: how their visiting guest can unlock and prep a city e-bike at Market Square E-Bike Charging Dock 12, and how the user can check in and lock their folding bike at Central Station Enclosed Bike Locker Bay 4.",
+      "branch_a": "Renting and prepping a municipal e-bike at Market Square E-Bike Charging Dock 12",
+      "branch_b": "Securing a personal folding bike in Central Station Enclosed Bike Locker Bay 4"
+    },
+    {
+      "seed_id": "travel-discp-03",
+      "bucket": "AST_DISC_PARTIAL_NEW",
+      "group": "AST_DISCARD_PARTIAL_PAIRED",
+      "domain_slug": "travel",
+      "domain": "出行与公共服务",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_DISCARD_PARTIAL",
+        "AST_DISCARD_PARTIAL"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 1,
+          "c": 2
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 2
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 4,
+          "tier": "AD-L3"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 4,
+          "tier": "AD-L3"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": "wait_first",
+      "stage3_focus": "partial_discard_bidirectional",
+      "scenario_title": "Airport VAT Refund Desk and Baggage Wrapping Stand Check with Pre-Flight Steps",
+      "concrete_query_entities": [
+        "Terminal 4 VAT Refund Validation Desk",
+        "Terminal 4 Protective Baggage Wrapping Stand"
+      ],
+      "tool_returns": [
+        {
+          "vat_refund_desk_status": "Closed for shift handover",
+          "baggage_wrapping_stand_status": "Open and operating normally"
+        },
+        {
+          "vat_refund_desk_status": "Open with a short queue",
+          "baggage_wrapping_stand_status": "Temporarily closed due to machine fault"
+        }
+      ],
+      "main_task_summary": "Walk through two independent pre-check-in airport tasks: Branch A (Validating a VAT tax refund at Terminal 4 VAT Refund Validation Desk): 1. Keep eligible purchases unused in original packaging with itemized store receipts ready for inspection; 2. Present passport, flight itinerary, and tax-free forms to receive the customs export validation stamp; 3. Select either an electronic card payout or drop the stamped forms into the airside refund collection box. Branch B (Wrapping a checked suitcase at Terminal 4 Protective Baggage Wrapping Stand): 4. Remove loose luggage straps and old barcode tags and verify the bag is within the airline weight limit; 5. Tell the attendant to leave the top handle exposed and note any fragile corners needing extra layers; 6. Keep the printed wrapping receipt to qualify for a complimentary re-wrap if security opens the bag.",
+      "turn1_brief": "User asks the assistant to check whether Terminal 4 VAT Refund Validation Desk and Terminal 4 Protective Baggage Wrapping Stand are currently open, using a wait-first conditional rule: if both are open and available, wait until finishing the entire walkthrough before reporting; if either one is closed or unavailable, pause the explanation right away to report, skip the unavailable service, and finish covering only the available one.",
+      "turn2_brief": "While waiting for the status check, user asks the assistant to walk through the key preparation and counter steps for both getting a VAT tax refund validated at the Terminal 4 desk and having a checked suitcase wrapped at the Terminal 4 stand.",
+      "branch_a": "Validating a VAT tax refund at Terminal 4 VAT Refund Validation Desk",
+      "branch_b": "Wrapping checked luggage at Terminal 4 Protective Baggage Wrapping Stand"
+    },
+    {
+      "seed_id": "office-usr-04",
+      "bucket": "USR_NEW",
+      "group": "USR_PAIRED",
+      "domain_slug": "office",
+      "domain": "团队协作与办公",
+      "language": "zh-CN",
+      "voice": "Cherry",
+      "case_modes": [
+        "USR_INTERRUPT",
+        "USR_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 1,
+          "c": 0
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 2,
+          "tier": "AD-L2"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 2,
+          "tier": "AD-L2"
+        }
+      ],
+      "topic_relation": "cross_topic",
+      "clause_order": "wait_first",
+      "stage3_focus": null,
+      "scenario_title": "售后工单池积压查询与居家办公桌人体工学调整",
+      "concrete_query_entities": [
+        "华北区大客户售后工单池"
+      ],
+      "tool_returns": [
+        {
+          "open_ticket_count": "42条"
+        },
+        {
+          "open_ticket_count": "7条"
+        }
+      ],
+      "main_task_summary": "用户顺带聊起最近居家办公时颈椎发紧，想请教怎么调整书桌人体工学布局：包括把27寸显示器支架调到多高才不低头、键盘托和腕托怎么配合桌沿高度、台灯放在哪一侧能减少屏幕反光，以及每小时起身活动两分钟的实用小动作。",
+      "turn1_brief": "让助手帮忙查一下华北区大客户售后工单池目前还有多少条待处理工单，并明确说明：如果待处理数量在20条以内，就等自己把话说完再汇报；要是超过20条了，就立刻打断自己报出来。",
+      "turn2_brief": "在等待查询期间自然转到不相关的日常办公话题，详细描述自己最近居家办公颈椎酸痛的情况，想调整27寸显示器支架高度、键盘腕托位置和台灯摆放角度，并询问有什么方便坚持的工间拉伸建议。",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "office-usr-10",
+      "bucket": "USR_NEW",
+      "group": "USR_PAIRED",
+      "domain_slug": "office",
+      "domain": "团队协作与办公",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "USR_INTERRUPT",
+        "USR_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 0,
+          "tier": "AD-L1"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 0,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": "same_topic",
+      "clause_order": null,
+      "stage3_focus": null,
+      "scenario_title": "Client Workshop Catering Window Check and Lunch Setup Notes",
+      "concrete_query_entities": [
+        "Harborview Client Workshop Catering Order"
+      ],
+      "tool_returns": [
+        {
+          "delivery_window": "11:45 AM to 12:00 PM"
+        },
+        {
+          "delivery_window": "11:45 AM to 12:00 PM"
+        }
+      ],
+      "main_task_summary": "User talks through the lunch setup plan for the Harborview client workshop: separating the three gluten-free and two dairy-free boxes on the side credenza, setting out extra sparkling water and cloth napkins before the morning break ends, and agreeing on a quiet hand signal with the facilitator so the panel wraps smoothly right before food arrives.",
+      "turn1_brief": "Ask the assistant to check the confirmed delivery window for the Harborview Client Workshop Catering Order.",
+      "turn2_brief": "Continue on the same topic by organizing the room logistics for lunch: noting the gluten-free and dairy-free meal counts, planning where to stage drinks and napkins on the side credenza, and deciding how to cue the facilitator to wrap the morning session cleanly.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "office-usr-11",
+      "bucket": "USR_NEW",
+      "group": "USR_PAIRED",
+      "domain_slug": "office",
+      "domain": "团队协作与办公",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "USR_INTERRUPT",
+        "USR_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 1,
+          "c": 0
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": "cross_topic",
+      "clause_order": null,
+      "stage3_focus": null,
+      "scenario_title": "Localization Vendor Check and Saturday Trivia Night Planning",
+      "concrete_query_entities": [
+        "Q4 Help Center German Localization Batch"
+      ],
+      "tool_returns": [
+        {
+          "assigned_vendor": "NordicWord Translations"
+        },
+        {
+          "assigned_vendor": "NordicWord Translations"
+        }
+      ],
+      "main_task_summary": "User shifts to planning a casual potluck trivia night at their apartment this Saturday for twelve friends: weighing whether four short themed rounds or three longer rounds keep the energy up better, figuring out how to split teams evenly so couples are mixed up, and asking for two fun tie-breaker ideas that do not rely on obscure sports trivia.",
+      "turn1_brief": "Ask the assistant to look up which localization vendor is assigned to the Q4 Help Center German Localization Batch.",
+      "turn2_brief": "Pivot to an unrelated weekend topic about hosting a twelve-person potluck trivia night at home, comparing three-round versus four-round pacing, sorting out balanced teams, and asking for creative tie-breaker questions everyone can enjoy.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "office-usr-12",
+      "bucket": "USR_NEW",
+      "group": "USR_PAIRED",
+      "domain_slug": "office",
+      "domain": "团队协作与办公",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "USR_INTERRUPT",
+        "USR_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 0,
+          "c": 0
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": "same_topic",
+      "clause_order": "wait_first",
+      "stage3_focus": null,
+      "scenario_title": "Case Study Legal Status Check and Launch Copy Outline",
+      "concrete_query_entities": [
+        "Meridian Health Customer Case Study"
+      ],
+      "tool_returns": [
+        {
+          "review_status": "flagged for legal revisions"
+        },
+        {
+          "review_status": "approved for publication"
+        }
+      ],
+      "main_task_summary": "User drafts the promotional rollout notes for the Meridian Health Customer Case Study: shaping an opening hook around how the clinic cut patient intake time, selecting the strongest pull quote from their operations director, deciding whether to lead with a LinkedIn post or a newsletter spotlight, and listing which regional sales reps need the final PDF link first.",
+      "turn1_brief": "Ask the assistant to check the review status of the Meridian Health Customer Case Study, specifying wait-first then interrupt-second: if it is already approved for publication, wait until the user finishes speaking to share it, and if it is flagged for legal revisions, interrupt right away.",
+      "turn2_brief": "Stay on the same topic by talking through the launch copy and rollout plan for the Meridian Health case study, covering the patient-intake headline angle, the clinic director's quote, channel priority between LinkedIn and the newsletter, and early PDF distribution to sales reps.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "office-astp-05",
+      "bucket": "AST_PAIRED_NEW",
+      "group": "AST_PAIRED",
+      "domain_slug": "office",
+      "domain": "团队协作与办公",
+      "language": "zh-CN",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_CONTINUE",
+        "AST_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 1,
+          "c": 2
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 4,
+          "tier": "AD-L3"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 2,
+          "tier": "AD-L2"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": "wait_first",
+      "stage3_focus": "excluded_branch",
+      "scenario_title": "公务车排班状态查询与年度个人评优申报流程",
+      "concrete_query_entities": [
+        "行政部三号商务车排班表"
+      ],
+      "tool_returns": [
+        {
+          "vehicle_status": "送修保养中"
+        },
+        {
+          "vehicle_status": "正常待命"
+        }
+      ],
+      "main_task_summary": "梳理年度评优中个人贡献奖的线上申报步骤（明确排除团队协作奖的联名申报流程）：1. 在内网评优系统填写近一年核心项目成果摘要并附上量化业务指标；2. 上传两份跨部门合作同事的实名推荐意见文件；3. 提交直属主管线上初审并确认年度绩效等级符合参评门槛；4. 在截止日期前完成公示版简介的敏感信息脱敏核对并点击最终锁定提交。",
+      "turn1_brief": "用户请助手帮忙查询行政部三号商务车排班表中明天上午的车辆状态，并给出先等后断的条件规则：如果状态还是正常待命，就等讲完后面的流程再报；要是已经变成送修保养中了，就立刻暂停讲解先告诉我，报完再接着讲。",
+      "turn2_brief": "用户在等待查询结果期间，请助手分步讲解公司年度评优中个人贡献奖的四个线上申报步骤（成果摘要与量化指标、跨部门推荐意见、主管初审与绩效门槛确认、公示版脱敏核对与锁定提交），并明确说明不要讲团队协作奖的联名申报流程。",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "office-astp-12",
+      "bucket": "AST_PAIRED_NEW",
+      "group": "AST_PAIRED",
+      "domain_slug": "office",
+      "domain": "团队协作与办公",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_CONTINUE",
+        "AST_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 0,
+          "c": 1
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 1
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 0,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": null,
+      "stage3_focus": "standard_resume",
+      "scenario_title": "Town Hall Interpreter Booking Check and Vendor RFP Evaluation Steps",
+      "concrete_query_entities": [
+        "Quarterly Town Hall ASL Interpreter Booking"
+      ],
+      "tool_returns": [
+        {
+          "assigned_interpreter": "Hannah Morales"
+        },
+        {
+          "assigned_interpreter": "Hannah Morales"
+        }
+      ],
+      "main_task_summary": "Walk through five concrete steps for running a structured vendor RFP evaluation session: 1. Lock weighted scoring criteria across security, functionality, and total cost before opening proposals; 2. Distribute anonymized vendor responses to panel reviewers for independent blind scoring; 3. Hold a calibration meeting to reconcile any criteria where scores diverge by more than two points; 4. Shortlist the top two finalists and send a standardized sandbox demo script covering edge cases; 5. Compile the final scorecard and risk summary for procurement sign-off.",
+      "turn1_brief": "The user asks the assistant to look up who is listed as the assigned interpreter on the Quarterly Town Hall ASL Interpreter Booking, pairing the lookup with either an immediate pause-and-resume reporting instruction or a wait-until-finished reporting instruction.",
+      "turn2_brief": "While the booking lookup runs, the user asks the assistant to walk through the five concrete steps of running a structured vendor RFP evaluation and scoring session, from locking weighted criteria through blind scoring, calibration, finalist sandbox demos, and procurement sign-off.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "office-astp-13",
+      "bucket": "AST_PAIRED_NEW",
+      "group": "AST_PAIRED",
+      "domain_slug": "office",
+      "domain": "团队协作与办公",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_CONTINUE",
+        "AST_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 1
+          },
+          "stress_score": 3,
+          "tier": "AD-L2"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 2,
+          "tier": "AD-L2"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": "wait_first",
+      "stage3_focus": "standard_resume",
+      "scenario_title": "Benefits Helpdesk Queue Check and Parental Leave Handoff Plan",
+      "concrete_query_entities": [
+        "Benefits Open Enrollment Helpdesk Queue"
+      ],
+      "tool_returns": [
+        {
+          "queue_wait_minutes": "48 minutes"
+        },
+        {
+          "queue_wait_minutes": "6 minutes"
+        }
+      ],
+      "main_task_summary": "Walk through five concrete steps for building a team knowledge-transfer handoff before extended parental leave: 1. Audit recurring deliverables and standing meetings to assign a named interim owner to each; 2. Document active project statuses, key stakeholder contacts, and escalation paths in one handoff brief; 3. Transfer administrative permissions for shared calendars, dashboards, and vendor portals two weeks early; 4. Run a two-week shadow period where interim owners lead meetings while the departing teammate observes; 5. Configure a structured out-of-office responder and schedule a light re-onboarding check-in for the return week.",
+      "turn1_brief": "The user asks the assistant to check the current wait time for the Benefits Open Enrollment Helpdesk Queue using a wait-first, interrupt-second rule: if the wait time is under 20 minutes, wait until the walkthrough is finished to report it; if it is over 20 minutes, pause the explanation right away to report the wait time and then resume.",
+      "turn2_brief": "While the queue check is running, the user asks the assistant to explain the five concrete steps for preparing a thorough parental leave handoff plan, covering recurring ownership audits, handoff briefs, early permission transfers, shadow periods, and return-week re-onboarding.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "office-astp-14",
+      "bucket": "AST_PAIRED_NEW",
+      "group": "AST_PAIRED",
+      "domain_slug": "office",
+      "domain": "团队协作与办公",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_CONTINUE",
+        "AST_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 1,
+          "c": 2
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 3,
+          "tier": "AD-L2"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": null,
+      "stage3_focus": "excluded_branch",
+      "scenario_title": "Trade Show Crate Customs Check and Hackathon Demo-Day Judging Workflow",
+      "concrete_query_entities": [
+        "Trade Show Shipping Crate Customs Clearance"
+      ],
+      "tool_returns": [
+        {
+          "clearance_status": "Released at Newark Port"
+        },
+        {
+          "clearance_status": "Released at Newark Port"
+        }
+      ],
+      "main_task_summary": "Walk through four concrete steps for running the demo-day judging workflow of an internal company hackathon (explicitly excluding pre-event team formation and ideation workshops): 1. Publish a strict three-minute pitch and two-minute live Q&A timer schedule for every participating squad; 2. Pre-test all team demo links and screen-sharing setups in a staging room thirty minutes before kickoff; 3. Score each presentation on a shared live rubric covering customer impact, technical feasibility, and polish; 4. Tally category winners during a short break and archive winning prototypes with follow-up roadmap owners.",
+      "turn1_brief": "The user asks the assistant to check the current status of the Trade Show Shipping Crate Customs Clearance, pairing the check with either an immediate pause-and-resume reporting instruction or a wait-until-finished instruction.",
+      "turn2_brief": "While the customs check runs, the user asks the assistant to cover four concrete steps for running the demo-day presentation and judging workflow of an internal company hackathon, while explicitly excluding pre-event team formation and ideation workshops.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "office-astp-15",
+      "bucket": "AST_PAIRED_NEW",
+      "group": "AST_PAIRED",
+      "domain_slug": "office",
+      "domain": "团队协作与办公",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_CONTINUE",
+        "AST_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 2,
+          "c": 2
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 2,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 5,
+          "tier": "AD-L3"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 2,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 3,
+          "tier": "AD-L2"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": "wait_first",
+      "stage3_focus": "multi_entity_plus_excluded",
+      "scenario_title": "Phone Booth Maintenance Check and Dual Regional Sales Demo Kit Prep",
+      "concrete_query_entities": [
+        "Fourth Floor Acoustic Phone Booth 3 Maintenance Ticket"
+      ],
+      "tool_returns": [
+        {
+          "ticket_status": "Waiting on replacement parts"
+        },
+        {
+          "ticket_status": "Scheduled for Friday"
+        }
+      ],
+      "main_task_summary": "Walk through five concrete preparation steps across two distinct regional sales demo kits—Priya's Pacific Northwest retail kit (charcoal Pelican case with POS scanner and offline tablet) and Marcus's Midwest healthcare kit (silver aluminum case with proximity badge reader and HIPAA compliance binder)—while explicitly excluding the European enterprise kit: 1. Verify firmware versions and offline demo credentials on the POS scanner and tablet inside Priya's charcoal Pelican case; 2. Pack laminated retail pricing sheets and spare USB-C charging bricks into the top foam tray of Priya's case; 3. Test the proximity badge reader and confirm the updated HIPAA compliance binder is sealed inside Marcus's silver aluminum case; 4. Attach priority courier airbills and color-coded return labels to both Priya's and Marcus's cases; 5. Log serial numbers for both kits in the regional asset checkout sheet before afternoon pickup.",
+      "turn1_brief": "The user asks the assistant to check the status of the Fourth Floor Acoustic Phone Booth 3 Maintenance Ticket using a wait-first, interrupt-second rule: if the ticket is still marked scheduled for Friday, wait until the walkthrough finishes to report it; if it has changed to waiting on replacement parts, pause immediately to report it and then continue the walkthrough.",
+      "turn2_brief": "While the unrelated maintenance ticket is being checked, the user asks the assistant to walk through five concrete packing and verification steps for two roadshow kits—Priya's charcoal Pelican retail kit and Marcus's silver aluminum healthcare kit—and explicitly tells the assistant to leave out the European enterprise kit.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "office-discp-01",
+      "bucket": "AST_DISC_PARTIAL_NEW",
+      "group": "AST_DISCARD_PARTIAL_PAIRED",
+      "domain_slug": "office",
+      "domain": "团队协作与办公",
+      "language": "zh-CN",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_DISCARD_PARTIAL",
+        "AST_DISCARD_PARTIAL"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 2,
+          "c": 2
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "c": 2
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 2,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 5,
+          "tier": "AD-L3"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 2,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 5,
+          "tier": "AD-L3"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": "wait_first",
+      "stage3_focus": "partial_discard_bidirectional",
+      "scenario_title": "培训室录播主机与大厅签到台联调准备",
+      "concrete_query_entities": [
+        "四楼培训室录播主机",
+        "一楼大厅电子签到台"
+      ],
+      "tool_returns": [
+        {
+          "recording_host_status": "系统固件升级中暂停使用",
+          "checkin_kiosk_status": "运行正常可直接使用"
+        },
+        {
+          "recording_host_status": "运行正常可直接使用",
+          "checkin_kiosk_status": "扫码模块故障维修中"
+        }
+      ],
+      "main_task_summary": "A分支（四楼培训室录播主机调试）：1. 核对导播画面源，确认讲师特写机位与幻灯片采集信号同步无延迟；2. 校准两支无线领夹麦的输入增益，试录十秒回放排查底噪；3. 设定本地硬盘与内部网盘双路自动备份路径并核对剩余空间。B分支（一楼大厅电子签到台布置）：4. 导入参会人员电子二维码名单并实测扫码识别响应速度；5. 测试胸卡热敏打印机联机出纸，核对纸卷余量与姓名排版居中；6. 开启签到后的自动短信指引，确保访客能收到楼层路线提示。",
+      "turn1_brief": "让助手同时查询四楼培训室录播主机和一楼大厅电子签到台的当前运行状态，并明确采用先等后打断的条件规则：如果两台设备都运行正常，就等把两边的调试流程全部讲完再汇报结果；要是其中任何一台处于不可用状态，就立刻暂停讲解直接汇报，跳过不可用的那台设备，只把可用的那台设备的调试步骤讲完。",
+      "turn2_brief": "请助手详细讲解下午客户培训会前两台设备的联调步骤：四楼培训室录播主机需要核对画面源同步、校准无线领夹麦增益并设置双路自动备份；一楼大厅电子签到台需要导入参会二维码名单、联机测试胸卡热敏打印并开启签到后路线短信指引。",
+      "branch_a": "四楼培训室录播主机调试（画面源同步核对、无线麦增益校准、双路自动备份设置）",
+      "branch_b": "一楼大厅电子签到台布置（二维码名单导入测试、胸卡热敏打印联调、自动路线短信配置）"
+    },
+    {
+      "seed_id": "office-discp-02",
+      "bucket": "AST_DISC_PARTIAL_NEW",
+      "group": "AST_DISCARD_PARTIAL_PAIRED",
+      "domain_slug": "office",
+      "domain": "团队协作与办公",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_DISCARD_PARTIAL",
+        "AST_DISCARD_PARTIAL"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 1,
+          "c": 2
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "c": 2
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 3,
+          "tier": "AD-L2"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 3,
+          "tier": "AD-L2"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": null,
+      "stage3_focus": "partial_discard_bidirectional",
+      "scenario_title": "Mobile Beta Release Pipeline Check and Pre-Launch Steps",
+      "concrete_query_entities": [
+        "iOS TestFlight Build Runner",
+        "Android Play Console Release Pipeline"
+      ],
+      "tool_returns": [
+        {
+          "ios_runner_status": "Offline for signing certificate renewal",
+          "android_pipeline_status": "Operational and accepting builds"
+        },
+        {
+          "ios_runner_status": "Operational and accepting builds",
+          "android_pipeline_status": "Paused due to upload keystore outage"
+        }
+      ],
+      "main_task_summary": "Branch A (iOS TestFlight beta prep): 1. Increment the bundle build number and confirm the beta entitlements file matches the staging push profile; 2. Upload the signed archive and attach concise release notes covering the checkout flow updates; 3. Assign the build to internal QA first to confirm crash reporting before opening the external tester link. Branch B (Android Play Console closed track rollout): 4. Generate the signed Android App Bundle with ProGuard mapping files attached for stack trace deobfuscation; 5. Review the pre-launch compatibility report on the closed testing track to catch layout regressions; 6. Set the staged rollout to twenty percent for closed testers and activate automated crash-rate alerts.",
+      "turn1_brief": "Ask the assistant to check the live status of both the iOS TestFlight Build Runner and the Android Play Console Release Pipeline. Explicitly instruct the assistant to pause its explanation as soon as the status check returns; if either pipeline is unavailable, skip the unavailable platform and finish covering only the available one.",
+      "turn2_brief": "Ask the assistant to walk through the beta release steps for both mobile platforms: for iOS TestFlight, cover bumping the bundle version and checking push entitlements, uploading the archive with tester release notes, and staging with internal QA first; for Android Play Console, cover bundling ProGuard mappings with the App Bundle, checking the pre-launch compatibility report, and configuring a twenty-percent staged rollout with crash alerts.",
+      "branch_a": "iOS TestFlight beta preparation (bundle version and push entitlements, signed archive upload with release notes, internal QA staging)",
+      "branch_b": "Android Play Console closed track rollout (App Bundle with ProGuard mappings, pre-launch compatibility check, twenty-percent staged rollout with alerts)"
+    },
+    {
+      "seed_id": "office-discp-03",
+      "bucket": "AST_DISC_PARTIAL_NEW",
+      "group": "AST_DISCARD_PARTIAL_PAIRED",
+      "domain_slug": "office",
+      "domain": "团队协作与办公",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_DISCARD_PARTIAL",
+        "AST_DISCARD_PARTIAL"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 2,
+          "c": 2
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "c": 2
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 2,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 5,
+          "tier": "AD-L3"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 2,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 5,
+          "tier": "AD-L3"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": "interrupt_first",
+      "stage3_focus": "partial_discard_bidirectional",
+      "scenario_title": "BI Platform Availability Check and Quarterly Revenue Refresh",
+      "concrete_query_entities": [
+        "Salesforce Analytics Sandbox",
+        "Tableau Executive Server"
+      ],
+      "tool_returns": [
+        {
+          "salesforce_sandbox_status": "Locked for full data refresh until 5 PM",
+          "tableau_server_status": "Online and running normally"
+        },
+        {
+          "salesforce_sandbox_status": "Online and running normally",
+          "tableau_server_status": "Down for scheduled extract maintenance"
+        }
+      ],
+      "main_task_summary": "Branch A (Salesforce Analytics Sandbox prep): 1. Verify that Q3 opportunity stage filters exclude internal test accounts and archived renewals; 2. Rebuild the regional pipeline conversion formula so multi-year contracts normalize to annual recurring revenue; 3. Export the sanitized cohort dataset and verify field-level permissions for regional sales directors. Branch B (Tableau Executive Server refresh): 4. Trigger an incremental extract on the revenue summary workbook and reconcile the row count against finance totals; 5. Update the quarterly target reference lines across the Americas and EMEA performance tabs; 6. Publish the refreshed snapshot to the leadership folder and confirm the Monday morning PDF subscription schedule.",
+      "turn1_brief": "Ask the assistant to check the availability of both the Salesforce Analytics Sandbox and the Tableau Executive Server, using an interrupt-first conditional rule: if either platform is unavailable, pause the walkthrough right away to report it, skip the unavailable platform, and finish covering only the one that is online; if both are online and running normally, wait until the entire walkthrough is finished before reporting back.",
+      "turn2_brief": "Ask the assistant to walk through the quarterly revenue reporting prep across both systems: for Salesforce Analytics Sandbox, cover filtering out test and archived records, normalizing multi-year deals to annual recurring revenue, and checking director permissions on the cohort export; for Tableau Executive Server, cover running the incremental extract and reconciling row counts, updating Americas and EMEA target lines, and publishing to the leadership folder with the Monday PDF schedule.",
+      "branch_a": "Salesforce Analytics Sandbox preparation (opportunity filter cleanup, ARR normalization formula, cohort export permissions)",
+      "branch_b": "Tableau Executive Server dashboard refresh (incremental extract reconciliation, regional target line updates, leadership folder publishing and PDF schedule)"
+    },
+    {
+      "seed_id": "ops-usr-04",
+      "bucket": "USR_NEW",
+      "group": "USR_PAIRED",
+      "domain_slug": "ops",
+      "domain": "数字服务与运维",
+      "language": "zh-CN",
+      "voice": "Cherry",
+      "case_modes": [
+        "USR_INTERRUPT",
+        "USR_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 1,
+          "c": 0
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 2,
+          "tier": "AD-L2"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 2,
+          "tier": "AD-L2"
+        }
+      ],
+      "topic_relation": "cross_topic",
+      "clause_order": "wait_first",
+      "stage3_focus": null,
+      "scenario_title": "条件查询上海短信验证码网关延迟并聊羽绒服清洗收纳",
+      "concrete_query_entities": [
+        "上海短信验证码网关"
+      ],
+      "tool_returns": [
+        {
+          "delivery_delay_seconds": "95秒"
+        },
+        {
+          "delivery_delay_seconds": "6秒"
+        }
+      ],
+      "main_task_summary": "用户转而聊起换季在家清洗和收纳冬装羽绒服的注意事项，包括用中性洗衣液轻柔模式机洗、洗完后是平铺晾干还是配网球低温烘干以防钻绒结块，以及夏天用真空压缩袋收纳会不会把羽绒压扁影响明年保暖效果。",
+      "turn1_brief": "让助手查询上海短信验证码网关当前的平均发送延迟：如果延迟在三十秒以内，就等自己把后面的话说完再汇报；要是超过三十秒，就立刻打断自己直接报出来。",
+      "turn2_brief": "在等待查询结果期间，用户自然切换到生活话题，持续十五到十七秒左右，具体讨论换季洗羽绒服要不要单独用中性洗涤剂、烘干时放两颗网球拍散结块靠不靠谱，以及长期用真空压缩袋收纳会不会损伤蓬松度，并向助手请教稳妥的做法。",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "ops-usr-10",
+      "bucket": "USR_NEW",
+      "group": "USR_PAIRED",
+      "domain_slug": "ops",
+      "domain": "数字服务与运维",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "USR_INTERRUPT",
+        "USR_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 0,
+          "tier": "AD-L1"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 0,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": "same_topic",
+      "clause_order": null,
+      "stage3_focus": null,
+      "scenario_title": "Checking Amsterdam TLS Certificate Manager expiry while drafting a rollover handoff",
+      "concrete_query_entities": [
+        "Amsterdam TLS Certificate Manager"
+      ],
+      "tool_returns": [
+        {
+          "days_until_expiry": "14 days"
+        },
+        {
+          "days_until_expiry": "14 days"
+        }
+      ],
+      "main_task_summary": "User continues drafting a Slack handoff note for the European platform team covering the upcoming wildcard certificate rollover: reminding mobile engineers to check certificate pinning, booking a fifteen-minute Thursday morning maintenance window before peak traffic, and confirming the staging load balancer picks up the renewed chain automatically.",
+      "turn1_brief": "Ask the assistant to look up how many days remain until the wildcard certificate expires in the Amsterdam TLS Certificate Manager while the user keeps talking through the handoff details.",
+      "turn2_brief": "User speaks for about fifteen to seventeen seconds on the same certificate rollover topic, dictating the key points for the European platform team handoff note—notifying the mobile team about pinning checks, scheduling a brief Thursday morning change window before peak traffic, and verifying automatic chain reload on the staging load balancer.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "ops-usr-11",
+      "bucket": "USR_NEW",
+      "group": "USR_PAIRED",
+      "domain_slug": "ops",
+      "domain": "数字服务与运维",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "USR_INTERRUPT",
+        "USR_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 1,
+          "c": 0
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": "cross_topic",
+      "clause_order": null,
+      "stage3_focus": null,
+      "scenario_title": "Checking Boston LDAP Directory Mirror sync time while discussing puppy leash training",
+      "concrete_query_entities": [
+        "Boston LDAP Directory Mirror"
+      ],
+      "tool_returns": [
+        {
+          "last_sync_time": "04:15 UTC"
+        },
+        {
+          "last_sync_time": "04:15 UTC"
+        }
+      ],
+      "main_task_summary": "User shifts to a completely unrelated everyday topic about training their golden retriever puppy not to pull on the leash during evening walks, describing how the dog lunges toward squirrels near the park entrance, wondering if a front-clip harness works better than a flat collar, and asking how to time treats for calm check-ins.",
+      "turn1_brief": "Ask the assistant to check the last successful sync timestamp on the Boston LDAP Directory Mirror while the user moves on to another question.",
+      "turn2_brief": "User switches naturally to an unrelated fifteen-to-seventeen-second story and question about leash-training their golden retriever puppy, mentioning how the puppy bolts whenever it spots squirrels at the park gate, weighing a front-clip harness against a standard collar, and asking how to reward loose-leash walking effectively.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "ops-usr-12",
+      "bucket": "USR_NEW",
+      "group": "USR_PAIRED",
+      "domain_slug": "ops",
+      "domain": "数字服务与运维",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "USR_INTERRUPT",
+        "USR_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 0,
+          "c": 0
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": "same_topic",
+      "clause_order": "wait_first",
+      "stage3_focus": null,
+      "scenario_title": "Conditionally checking Berlin Snowflake Warehouse Pipeline while prepping standup notes",
+      "concrete_query_entities": [
+        "Berlin Snowflake Warehouse Pipeline"
+      ],
+      "tool_returns": [
+        {
+          "pipeline_status": "paused"
+        },
+        {
+          "pipeline_status": "running"
+        }
+      ],
+      "main_task_summary": "User continues organizing talking points for the morning data-engineering standup about the nightly warehouse refresh: noting that finance needs updated revenue tables before nine o'clock, planning to remove two redundant transformation joins that inflate compute credits, and flagging upstream CRM schema drift ahead of the weekly board report.",
+      "turn1_brief": "Ask the assistant to check the current status of the Berlin Snowflake Warehouse Pipeline using a wait-first, interrupt-second rule: if it is running normally, wait until the user finishes speaking to report back; if it has switched to paused, interrupt immediately to let the user know.",
+      "turn2_brief": "User continues speaking for fifteen to seventeen seconds on the same warehouse load topic, laying out their morning data-engineering standup notes—getting the refreshed revenue tables to finance before nine, trimming two redundant joins to cut credit spend, and calling out upstream CRM schema drift before the weekly board report.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "ops-astp-05",
+      "bucket": "AST_PAIRED_NEW",
+      "group": "AST_PAIRED",
+      "domain_slug": "ops",
+      "domain": "数字服务与运维",
+      "language": "zh-CN",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_CONTINUE",
+        "AST_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 1,
+          "c": 2
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 3,
+          "tier": "AD-L2"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": null,
+      "stage3_focus": "excluded_branch",
+      "scenario_title": "查询苏州内网域名解析节点备份池并仅讲解多阶段容器镜像瘦身",
+      "concrete_query_entities": [
+        "苏州内网域名解析节点"
+      ],
+      "tool_returns": [
+        {
+          "backup_pool_name": "东区二号备份池"
+        },
+        {
+          "backup_pool_name": "东区二号备份池"
+        }
+      ],
+      "main_task_summary": "仅讲解容器镜像多阶段构建瘦身的四个具体步骤，明确排除运行时安全沙箱加固：1) 将编译工具链与运行环境拆分为独立的构建阶段和最终阶段，只在最终镜像中保留可执行产物和必需的运行库；2) 把变动频率低的基础依赖清单提前复制并单独成层，充分利用构建缓存减少重复拉取与耗时；3) 配置忽略文件清单，剔除本地日志、测试脚本、版本控制目录和临时凭据，防止无关文件与敏感信息被打进镜像；4) 换用不含多余调试工具的极简运行基础镜像，并显式指定非管理员用户启动主进程以收敛风险。",
+      "turn1_brief": "请助手帮忙查询苏州内网域名解析节点当前绑定的是哪个备份存储池名称，同时说明自己接下来想听一段关于容器镜像瘦身的步骤讲解（不限定打断或等待时机）。",
+      "turn2_brief": "让助手针对容器镜像瘦身做四步讲解，重点讲清楚多阶段构建瘦身方案（拆离构建与运行阶段、前置稳定依赖层复用缓存、用忽略清单剔除无关与敏感文件、切换极简基础镜像并以非管理员用户启动），并明确要求跳过运行时安全沙箱加固（如系统调用过滤与只读根文件系统）。",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "ops-astp-12",
+      "bucket": "AST_PAIRED_NEW",
+      "group": "AST_PAIRED",
+      "domain_slug": "ops",
+      "domain": "数字服务与运维",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_CONTINUE",
+        "AST_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 0,
+          "c": 1
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 1
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 0,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": null,
+      "stage3_focus": "standard_resume",
+      "scenario_title": "Checking Zurich Metrics Collector Node retention window while explaining whetstone knife sharpening",
+      "concrete_query_entities": [
+        "Zurich Metrics Collector Node"
+      ],
+      "tool_returns": [
+        {
+          "retention_window_days": "90 days"
+        },
+        {
+          "retention_window_days": "90 days"
+        }
+      ],
+      "main_task_summary": "Five concrete steps to sharpen a kitchen chef's knife on a double-sided whetstone: 1) Soak the stone in room-temperature water for about ten minutes until air bubbles stop rising, then anchor it on a damp kitchen towel so it cannot slip; 2) Start on the coarse grit side holding the blade at a steady fifteen-to-twenty-degree angle with fingertips spread flat along the face for even pressure; 3) Slide the blade across the stone in overlapping heel-to-tip sections along one side until a faint wire ridge, or burr, forms on the opposite edge; 4) Flip the knife and match the exact angle and stroke count on the second side, lightening pressure along the curved tip so the bevel stays uniform; 5) Switch to the fine grit side for a few alternating finishing passes per side, then dry the blade and lightly strop it on leather or cork to clear the remaining burr.",
+      "turn1_brief": "Ask the assistant to look up the current metrics retention window configured on the Zurich Metrics Collector Node, mentioning that you also want to hear a practical home walkthrough afterward without specifying whether to interrupt or wait.",
+      "turn2_brief": "Ask the assistant to walk through sharpening a chef's knife on a double-sided whetstone across five concrete steps: soaking and stabilizing the stone, locking a fifteen-to-twenty-degree angle on the coarse side, working heel-to-tip until a burr forms, matching strokes on the opposite side with lighter tip pressure, and finishing on the fine side followed by stropping off the burr.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "ops-astp-13",
+      "bucket": "AST_PAIRED_NEW",
+      "group": "AST_PAIRED",
+      "domain_slug": "ops",
+      "domain": "数字服务与运维",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_CONTINUE",
+        "AST_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 1
+          },
+          "stress_score": 3,
+          "tier": "AD-L2"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 2,
+          "tier": "AD-L2"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": "wait_first",
+      "stage3_focus": "standard_resume",
+      "scenario_title": "Conditionally checking Toronto Webhook Retry Queue age while explaining Content Security Policy rollout",
+      "concrete_query_entities": [
+        "Toronto Webhook Retry Queue"
+      ],
+      "tool_returns": [
+        {
+          "oldest_message_age_minutes": "55 minutes"
+        },
+        {
+          "oldest_message_age_minutes": "4 minutes"
+        }
+      ],
+      "main_task_summary": "Five concrete steps for rolling out a strict HTTP Content Security Policy safely: 1) Deploy the policy in report-only mode first so browsers log violations without blocking legitimate live scripts, images, or styles; 2) Collect violation reports across a full release cycle, grouping them by directive and source domain to distinguish expected third-party embeds from unwanted inline code; 3) Refactor embedded scripts and inline event handlers into external assets or attach per-request cryptographic nonces instead of widening rules to broad unsafe allowances; 4) Tighten core directives—such as default sources, object embeds, and frame ancestors—to explicitly approved origins only; 5) Flip the header from report-only to active enforcement during a low-traffic window while keeping the reporting endpoint active so regressions alert immediately.",
+      "turn1_brief": "Ask the assistant to check the age of the oldest waiting message in the Toronto Webhook Retry Queue using wait-first, interrupt-second order: if the oldest message has been sitting under twenty minutes, wait until finishing the walkthrough to report it; if it has been sitting over twenty minutes, pause right away to share the number and then resume the explanation.",
+      "turn2_brief": "Ask the assistant to walk through rolling out a strict HTTP Content Security Policy in five concrete steps: starting in report-only mode, collecting and categorizing violations over a release cycle, moving inline code to external files or per-request nonces, narrowing core directives like default sources and frame ancestors, and enabling enforcement during low traffic while keeping violation alerts live.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "ops-astp-14",
+      "bucket": "AST_PAIRED_NEW",
+      "group": "AST_PAIRED",
+      "domain_slug": "ops",
+      "domain": "数字服务与运维",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_CONTINUE",
+        "AST_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 1,
+          "c": 2
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 3,
+          "tier": "AD-L2"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": null,
+      "stage3_focus": "excluded_branch",
+      "scenario_title": "Checking Denver Secrets Vault Standby Node unseal provider while explaining only tail-based trace sampling",
+      "concrete_query_entities": [
+        "Denver Secrets Vault Standby Node"
+      ],
+      "tool_returns": [
+        {
+          "auto_unseal_provider": "Hardware Security Module"
+        },
+        {
+          "auto_unseal_provider": "Hardware Security Module"
+        }
+      ],
+      "main_task_summary": "Four concrete steps for configuring OpenTelemetry tail-based distributed trace sampling, explicitly excluding head-based random sampling in application SDKs: 1) Place a lightweight routing layer in front of the collector pool that hashes incoming spans by trace identifier so every span from one request reaches the same collector instance; 2) Set an in-memory waiting window long enough for typical slow requests to finish so the collector evaluates complete traces instead of partial fragments; 3) Define retention policies that keep all error traces and high-latency outliers while downsampling routine fast successes to a small fraction; 4) Track collector memory headroom and add a protective rate cap so traffic spikes or error storms drop excess data cleanly rather than crashing the telemetry tier.",
+      "turn1_brief": "Ask the assistant to check which auto-unseal provider is configured on the Denver Secrets Vault Standby Node, without stating whether to interrupt or wait before replying.",
+      "turn2_brief": "Ask the assistant to explain four concrete steps for OpenTelemetry tail-based trace sampling—trace-ID hashing at the routing layer, sizing the in-memory decision window, writing policies that retain errors and slow outliers while downsampling healthy requests, and capping memory under error storms—and explicitly instruct it to leave out head-based random sampling inside individual service SDKs.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "ops-astp-15",
+      "bucket": "AST_PAIRED_NEW",
+      "group": "AST_PAIRED",
+      "domain_slug": "ops",
+      "domain": "数字服务与运维",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_CONTINUE",
+        "AST_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 2,
+          "c": 2
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 2,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 5,
+          "tier": "AD-L3"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 2,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 3,
+          "tier": "AD-L2"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": "wait_first",
+      "stage3_focus": "multi_entity_plus_excluded",
+      "scenario_title": "Conditionally checking Copenhagen Office Badge Sync Service on-call team while covering steps for two jobs",
+      "concrete_query_entities": [
+        "Copenhagen Office Badge Sync Service"
+      ],
+      "tool_returns": [
+        {
+          "oncall_team": "Security Operations"
+        },
+        {
+          "oncall_team": "Workplace IT"
+        }
+      ],
+      "main_task_summary": "Five concrete follow-up steps covering two distinct jobs—Maya's amber inventory-sync job and Owen's slate invoice-render worker—while explicitly excluding Devon's legacy reporting monolith: 1) For Maya's amber inventory-sync job, attach a deterministic idempotency key to each item update so message retries never double-count warehouse stock adjustments; 2) For Maya's amber inventory-sync job, set an exponential backoff schedule with a capped retry limit before diverting poisoned messages to a quarantine table; 3) For Maya's amber inventory-sync job, publish a daily row-delta check comparing synced events against the warehouse ledger so silent drops surface before morning shifts; 4) For Owen's slate invoice-render worker, cap per-task memory based on worst-case multi-page documents and recycle workers after a fixed job count to clear font-cache leaks; 5) For Owen's slate invoice-render worker, purge rendered statements from local scratch storage after upload confirmation and apply a seven-year object lock policy for audit compliance.",
+      "turn1_brief": "Ask the assistant to check which on-call team currently owns the Copenhagen Office Badge Sync Service using wait-first, interrupt-second order: if it is still assigned to Workplace IT, wait until finishing the walkthrough for both jobs before bringing it up; if it has been assigned to Security Operations, pause right away to report it and then continue the walkthrough.",
+      "turn2_brief": "Ask the assistant to cover five concrete operational hardening steps split across two targets—three for Maya's amber inventory-sync job (idempotency keys, capped exponential backoff with a quarantine table, and daily row-delta reconciliation) and two for Owen's slate invoice-render worker (memory ceilings with periodic worker recycling, plus scratch-disk cleanup and seven-year object lock archival)—while explicitly skipping Devon's legacy reporting monolith because it is slated for retirement next quarter.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "ops-discp-01",
+      "bucket": "AST_DISC_PARTIAL_NEW",
+      "group": "AST_DISCARD_PARTIAL_PAIRED",
+      "domain_slug": "ops",
+      "domain": "数字服务与运维",
+      "language": "zh-CN",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_DISCARD_PARTIAL",
+        "AST_DISCARD_PARTIAL"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 2,
+          "c": 2
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "c": 2
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 2,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 4,
+          "tier": "AD-L3"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 2,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 4,
+          "tier": "AD-L3"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": null,
+      "stage3_focus": "partial_discard_bidirectional",
+      "scenario_title": "并行查询厦门灰度发布通道与合肥实时计算引擎并按可用性跳过不可用项",
+      "concrete_query_entities": [
+        "厦门小程序灰度发布通道",
+        "合肥数据大屏实时计算引擎"
+      ],
+      "tool_returns": [
+        {
+          "xiamen_canary_channel_status": "维护停用",
+          "hefei_compute_engine_status": "正常可用"
+        },
+        {
+          "xiamen_canary_channel_status": "正常可用",
+          "hefei_compute_engine_status": "维护停用"
+        }
+      ],
+      "main_task_summary": "包含两项独立运维配置的6个具体要点：子任务A（厦门小程序灰度发布通道配置）：1. 设置测试白名单分组与渐进式流量切分比例；2. 绑定异常崩溃率阈值以触发自动回滚；3. 核对前端静态资源版本号与缓存刷新策略。子任务B（合肥数据大屏实时计算引擎调优）：4. 配置时间窗口聚合周期与水位线延迟容忍度；5. 按业务维度重新划分热点分区以避免单节点数据倾斜；6. 调整下游结果表批量写入间隔与数据库连接池上限。",
+      "turn1_brief": "让助手同时查询厦门小程序灰度发布通道和合肥数据大屏实时计算引擎当前的可用状态，并明确交代：查询结果一回来就立刻暂停讲解来汇报；如果其中任意一个不可用，就跳过不可用的那一项，只继续把可用那一项的要点讲完。",
+      "turn2_brief": "在等待查询期间，请助手依次讲解厦门小程序灰度发布通道的三项发布配置要点（白名单与流量切分、崩溃率自动回滚、静态资源版本与缓存刷新）以及合肥数据大屏实时计算引擎的三项调优要点（窗口与水位线配置、热点分区防倾斜、下游批量写入与连接池设置）。",
+      "branch_a": "厦门小程序灰度发布通道的流量切分、自动回滚阈值与静态资源缓存刷新配置",
+      "branch_b": "合肥数据大屏实时计算引擎的窗口水位线、热点分区防倾斜与下游批量写入调优"
+    },
+    {
+      "seed_id": "ops-discp-02",
+      "bucket": "AST_DISC_PARTIAL_NEW",
+      "group": "AST_DISCARD_PARTIAL_PAIRED",
+      "domain_slug": "ops",
+      "domain": "数字服务与运维",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_DISCARD_PARTIAL",
+        "AST_DISCARD_PARTIAL"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 1,
+          "c": 2
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "c": 2
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 3,
+          "tier": "AD-L2"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 3,
+          "tier": "AD-L2"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": null,
+      "stage3_focus": "partial_discard_bidirectional",
+      "scenario_title": "Checking Phoenix GraphQL Federation Router and Atlanta Push Notification Relay with partial discard",
+      "concrete_query_entities": [
+        "Phoenix GraphQL Federation Router",
+        "Atlanta Push Notification Relay"
+      ],
+      "tool_returns": [
+        {
+          "phoenix_router_status": "offline for maintenance",
+          "atlanta_relay_status": "operational"
+        },
+        {
+          "phoenix_router_status": "operational",
+          "atlanta_relay_status": "offline for maintenance"
+        }
+      ],
+      "main_task_summary": "Six concrete configuration steps across two independent services: Sub-task A (Phoenix GraphQL Federation Router): 1. Validate subgraph schema compatibility in the supergraph composition check; 2. Enforce query depth limits and persisted query allowlists; 3. Configure per-subgraph timeout budgets and circuit-breaker fallbacks. Sub-task B (Atlanta Push Notification Relay): 4. Rotate APNs and FCM provider credentials in the relay configuration; 5. Separate transactional alerts from promotional campaigns using priority queues; 6. Enable dead-letter logging for expired device tokens to trigger automated pruning.",
+      "turn1_brief": "Ask the assistant to check the current availability of both the Phoenix GraphQL Federation Router and the Atlanta Push Notification Relay, instructing it to pause its walkthrough as soon as the check returns, skip whichever service is unavailable if either one is down, and finish covering only the available service.",
+      "turn2_brief": "While the status check runs, ask the assistant to walk through the three setup steps for the Phoenix GraphQL Federation Router (schema composition validation, query depth limits and allowlists, per-subgraph timeouts and circuit breakers) followed by the three setup steps for the Atlanta Push Notification Relay (credential rotation, priority queue separation, dead-letter token pruning).",
+      "branch_a": "Configuring schema composition checks, query depth allowlists, and subgraph timeout fallbacks on the Phoenix GraphQL Federation Router",
+      "branch_b": "Configuring provider credential rotation, priority queues, and expired token dead-letter pruning on the Atlanta Push Notification Relay"
+    },
+    {
+      "seed_id": "ops-discp-03",
+      "bucket": "AST_DISC_PARTIAL_NEW",
+      "group": "AST_DISCARD_PARTIAL_PAIRED",
+      "domain_slug": "ops",
+      "domain": "数字服务与运维",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_DISCARD_PARTIAL",
+        "AST_DISCARD_PARTIAL"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 2,
+          "c": 2
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "c": 2
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 2,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 5,
+          "tier": "AD-L3"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 2,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 5,
+          "tier": "AD-L3"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": "wait_first",
+      "stage3_focus": "partial_discard_bidirectional",
+      "scenario_title": "Conditionally checking Stockholm Wi-Fi Captive Portal Server and Melbourne Automated QA Browser Grid",
+      "concrete_query_entities": [
+        "Stockholm Wi-Fi Captive Portal Server",
+        "Melbourne Automated QA Browser Grid"
+      ],
+      "tool_returns": [
+        {
+          "stockholm_portal_status": "unavailable",
+          "melbourne_grid_status": "available"
+        },
+        {
+          "stockholm_portal_status": "available",
+          "melbourne_grid_status": "unavailable"
+        }
+      ],
+      "main_task_summary": "Six concrete operational steps across two independent setups: Sub-task A (Stockholm Wi-Fi Captive Portal Server): 1. Verify guest VLAN isolation rules and DHCP lease durations for visitor sessions; 2. Upload the refreshed terms-of-service splash page and post-login redirect URL; 3. Apply per-device bandwidth caps and idle session timeout thresholds. Sub-task B (Melbourne Automated QA Browser Grid): 4. Pin Chromium and Firefox worker container images to matching WebDriver versions; 5. Cap concurrent browser sessions per node to avoid memory exhaustion; 6. Configure automatic video recording and HAR trace capture only for failed test executions.",
+      "turn1_brief": "Ask the assistant to check the availability of both the Stockholm Wi-Fi Captive Portal Server and the Melbourne Automated QA Browser Grid, using a wait-first conditional rule: if both services are available, wait until finishing the entire walkthrough to report; if either one is unavailable, pause the explanation right away to report it, skip the unavailable service, and finish covering only the available one.",
+      "turn2_brief": "While the check is in progress, ask the assistant to explain the three configuration steps for the Stockholm Wi-Fi Captive Portal Server (guest VLAN and DHCP leases, splash page and redirect URL, bandwidth caps and idle timeouts) and the three configuration steps for the Melbourne Automated QA Browser Grid (pinning browser driver versions, capping concurrent sessions per node, enabling failure-only video and HAR capture).",
+      "branch_a": "Configuring guest VLAN isolation, splash page redirects, and bandwidth limits on the Stockholm Wi-Fi Captive Portal Server",
+      "branch_b": "Configuring driver version pinning, concurrency caps, and failure-only trace capture on the Melbourne Automated QA Browser Grid"
+    },
+    {
+      "seed_id": "home-usr-04",
+      "bucket": "USR_NEW",
+      "group": "USR_PAIRED",
+      "domain_slug": "home",
+      "domain": "居家与社区活动",
+      "language": "zh-CN",
+      "voice": "Cherry",
+      "case_modes": [
+        "USR_INTERRUPT",
+        "USR_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 1,
+          "c": 0
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 2,
+          "tier": "AD-L2"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 2,
+          "tier": "AD-L2"
+        }
+      ],
+      "topic_relation": "cross_topic",
+      "clause_order": "wait_first",
+      "stage3_focus": null,
+      "scenario_title": "小区自助洗车位排队时间查询与玄关鞋柜收纳规划",
+      "concrete_query_entities": [
+        "桂花苑北门自助洗车位"
+      ],
+      "tool_returns": [
+        {
+          "estimated_wait_minutes": "45分钟"
+        },
+        {
+          "estimated_wait_minutes": "5分钟"
+        }
+      ],
+      "main_task_summary": "用户先查询桂花苑北门自助洗车位当前的预计排队时间，随后自然切换到玄关鞋柜收纳改造的话题，详细描述家里窄长玄关堆满冬季长靴、孩子雨靴和日常运动鞋的困扰，并请助手给出可调层板间距、透气收纳盒以及雨伞钥匙上墙的实用建议。",
+      "turn1_brief": "让助手查一下桂花苑北门自助洗车位现在大概要等多久，并按先等后打断的顺序说明条件：如果预计等待时间不超过二十分钟，就等我说完再报；要是超过二十分钟了，就立刻打断我。",
+      "turn2_brief": "自然转换到不相关的居家收纳话题，持续讲述约15到17秒：提到自家门口玄关比较窄，冬天一家四口的长靴、孩子的雨靴加上平时穿的运动鞋全堆在鞋柜外面，想重新规划一下可调节层板的高度、挑透气防潮的鞋盒，再在侧边加个挂钩放折叠伞和钥匙，问助手怎么布局最省空间又不显乱。",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "home-usr-10",
+      "bucket": "USR_NEW",
+      "group": "USR_PAIRED",
+      "domain_slug": "home",
+      "domain": "居家与社区活动",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "USR_INTERRUPT",
+        "USR_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 0,
+          "tier": "AD-L1"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 0,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": "same_topic",
+      "clause_order": null,
+      "stage3_focus": null,
+      "scenario_title": "Townhouse Row C Gutter Cleaning Window and Neighbor Prep Note",
+      "concrete_query_entities": [
+        "Alder Court Townhomes Row C Gutter Cleaning"
+      ],
+      "tool_returns": [
+        {
+          "scheduled_window": "Thursday morning, 9:00 AM to 11:00 AM"
+        },
+        {
+          "scheduled_window": "Thursday morning, 9:00 AM to 11:00 AM"
+        }
+      ],
+      "main_task_summary": "The user checks the scheduled time window for Alder Court Townhomes Row C Gutter Cleaning, then stays on the same topic to talk through preparing their back patio and drafting a short group reminder for neighbors about moving patio furniture, unlocking courtyard gates for the ladder crew, and keeping the driveway apron clear.",
+      "turn1_brief": "Ask the assistant to look up the scheduled time window for Alder Court Townhomes Row C Gutter Cleaning.",
+      "turn2_brief": "Continue naturally on the same topic for 15 to 17 seconds: talk through getting ready for the maintenance crew and organizing a quick text for the Row C neighbors—reminding everyone to pull patio chairs and hanging ferns back from the eaves, leave the rear courtyard gates unlocked so the crew can reach the downspouts, and ask unit 14 not to park near the driveway apron.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "home-usr-11",
+      "bucket": "USR_NEW",
+      "group": "USR_PAIRED",
+      "domain_slug": "home",
+      "domain": "居家与社区活动",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "USR_INTERRUPT",
+        "USR_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 1,
+          "c": 0
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": "cross_topic",
+      "clause_order": null,
+      "stage3_focus": null,
+      "scenario_title": "Condo Freight Elevator Slot Check and Street Chili Cook-Off Planning",
+      "concrete_query_entities": [
+        "Harbor Point Condo South Freight Elevator"
+      ],
+      "tool_returns": [
+        {
+          "reserved_slot": "Saturday, 2:00 PM to 4:00 PM"
+        },
+        {
+          "reserved_slot": "Saturday, 2:00 PM to 4:00 PM"
+        }
+      ],
+      "main_task_summary": "The user checks their reserved time slot for the Harbor Point Condo South Freight Elevator, then shifts to an unrelated community topic: planning a neighborhood autumn chili cook-off, including labeling vegetarian versus beef pots, arranging a toppings bar with cornbread and pickled jalapenos, and spacing out slow cookers so they do not trip the porch circuit.",
+      "turn1_brief": "Ask the assistant to check the reserved booking slot for the Harbor Point Condo South Freight Elevator.",
+      "turn2_brief": "Pivot smoothly to an unrelated community event topic for 15 to 17 seconds: explain that you are helping organize your street's autumn chili cook-off next weekend and walk through the logistics—making clear labels for the vegetarian and beef pots, setting up a toppings station with cornbread, sour cream, and pickled jalapenos, and figuring out how to spread four slow cookers across outlets without tripping the porch breaker.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "home-usr-12",
+      "bucket": "USR_NEW",
+      "group": "USR_PAIRED",
+      "domain_slug": "home",
+      "domain": "居家与社区活动",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "USR_INTERRUPT",
+        "USR_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 0,
+          "c": 0
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": "same_topic",
+      "clause_order": "wait_first",
+      "stage3_focus": null,
+      "scenario_title": "Community Choir Rehearsal Room Check and Thursday Carpool Prep",
+      "concrete_query_entities": [
+        "Westside Community Choir Thursday Rehearsal"
+      ],
+      "tool_returns": [
+        {
+          "rehearsal_room": "Annex Studio"
+        },
+        {
+          "rehearsal_room": "Main Chapel"
+        }
+      ],
+      "main_task_summary": "The user checks which room Westside Community Choir Thursday Rehearsal is assigned to, setting a wait-first conditional rule for Main Chapel versus Annex Studio, then stays on the same topic to talk through printing extra alto sheet music, packing a portable stand and throat lozenges, and timing a 6:30 PM carpool pickup for Hannah and Devon.",
+      "turn1_brief": "Ask the assistant to check the assigned room for Westside Community Choir Thursday Rehearsal using wait-first clause order: if it is still in the Main Chapel, wait until I finish talking to let me know, and if it has been moved to the Annex Studio, jump right in and interrupt me.",
+      "turn2_brief": "Continue naturally on the same choir rehearsal topic for 15 to 17 seconds: organize your prep list for Thursday night—printing three extra copies of the new folk arrangement for the alto section, grabbing your foldable music stand and honey lozenges, and deciding whether to pick up Hannah and Devon at 6:30 PM so everyone has enough time to park and warm up before the conductor starts.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "home-astp-05",
+      "bucket": "AST_PAIRED_NEW",
+      "group": "AST_PAIRED",
+      "domain_slug": "home",
+      "domain": "居家与社区活动",
+      "language": "zh-CN",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_CONTINUE",
+        "AST_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 1,
+          "c": 2
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 4,
+          "tier": "AD-L3"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 2,
+          "tier": "AD-L2"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": "wait_first",
+      "stage3_focus": "excluded_branch",
+      "scenario_title": "社区公益理发点排队查询与油烟机滤网碱水浸泡刷洗",
+      "concrete_query_entities": [
+        "明月湾社区公益理发点"
+      ],
+      "tool_returns": [
+        {
+          "waiting_count": "18人"
+        },
+        {
+          "waiting_count": "3人"
+        }
+      ],
+      "main_task_summary": "分四步讲解用热水加食用碱浸泡刷洗油烟机滤网（明确排除高温蒸汽机冲洗法）：1. 断电并在灶台铺好防油垫，拆下滤网和集油盒后先用厨房纸刮除表层浮油；2. 在大盆中接六十度左右热水化开食用碱和洗洁精，将滤网完全浸没二十分钟软化油垢；3. 用硬毛刷顺着滤网纹路刷洗缝隙顽固油渍，再用清水反复冲净；4. 用干抹布吸干表面水珠并倒扣彻底晾干，确认无残留水汽后再装回烟机通电测试。",
+      "turn1_brief": "让助手去查一下明月湾社区公益理发点现在有多少人在排队，并说明规则：如果排队不到十个人就等讲解完全部步骤再报，要是超过十个人了就立刻停下来告诉我，报完再继续讲。",
+      "turn2_brief": "请助手详细讲解用热水加食用碱浸泡刷洗油烟机滤网的四个具体步骤（断电刮浮油、温热碱水浸泡、顺纹路刷洗冲净、彻底晾干复装），并明确交代不要讲使用高温蒸汽机冲洗的那种做法。",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "home-astp-12",
+      "bucket": "AST_PAIRED_NEW",
+      "group": "AST_PAIRED",
+      "domain_slug": "home",
+      "domain": "居家与社区活动",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_CONTINUE",
+        "AST_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 0,
+          "c": 1
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 1
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 0,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 0,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": null,
+      "stage3_focus": "standard_resume",
+      "scenario_title": "Community Orchard Cider Press Slot Check and Window Screen Re-Screening",
+      "concrete_query_entities": [
+        "Cedar Valley Community Orchard Cider Press"
+      ],
+      "tool_returns": [
+        {
+          "next_open_slot": "2:30 PM today"
+        },
+        {
+          "next_open_slot": "2:30 PM today"
+        }
+      ],
+      "main_task_summary": "Five concrete steps for re-screening a torn aluminum window screen frame: 1. Pry out the old rubber spline from the frame channel with a flathead screwdriver and lift away the torn mesh; 2. Wipe dust and brittle rubber fragments out of the spline groove with a dry brush; 3. Lay new fiberglass screen mesh flat across the frame leaving a one-inch overhang on all four sides; 4. Roll fresh spline into the channel using the concave and then convex sides of a spline roller while maintaining light, even tension so the mesh stays taut without bowing the frame; 5. Trim the excess overhang flush along the outer edge of the groove with a sharp utility knife.",
+      "turn1_brief": "Ask the assistant to check the next open booking slot for the Cedar Valley Community Orchard Cider Press while preparing to go over a home repair walkthrough.",
+      "turn2_brief": "Ask the assistant to walk through the five steps for re-screening a torn window screen frame from removing the old spline and cleaning the channel to rolling in new fiberglass mesh and trimming the excess edge.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "home-astp-13",
+      "bucket": "AST_PAIRED_NEW",
+      "group": "AST_PAIRED",
+      "domain_slug": "home",
+      "domain": "居家与社区活动",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_CONTINUE",
+        "AST_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 1
+          },
+          "stress_score": 3,
+          "tier": "AD-L2"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 2,
+          "tier": "AD-L2"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": "wait_first",
+      "stage3_focus": "standard_resume",
+      "scenario_title": "Neighborhood Tool Swap Table Location Check and Garbage Disposal Cleaning",
+      "concrete_query_entities": [
+        "Crestview Neighborhood Tool Swap Table"
+      ],
+      "tool_returns": [
+        {
+          "table_location": "Indoor Gymnasium Annex"
+        },
+        {
+          "table_location": "Main Courtyard Lawn"
+        }
+      ],
+      "main_task_summary": "Four concrete steps for deep-cleaning a sluggish kitchen garbage disposal and its splash guard: 1. Switch off the wall power and verify the grinding chamber is completely still; 2. Pull up the rubber splash guard flaps and scrub the greasy underside buildup with an old toothbrush and dish soap; 3. Drop in a cup of ice cubes mixed with coarse rock salt, turn on cold water, and run the disposal for thirty seconds to scour residue off the grinding ring; 4. Shut off the unit and flush the drain with cold water for another fifteen seconds to clear loosened debris down the trap.",
+      "turn1_brief": "Ask the assistant to check where the Crestview Neighborhood Tool Swap Table is set up today, with a clear wait-first rule: if it is still on the Main Courtyard Lawn, wait until finishing the full walkthrough to report; if it moved to the Indoor Gymnasium Annex, pause right away to tell me and then pick back up.",
+      "turn2_brief": "Ask the assistant to explain the four steps for cleaning a smelly, slow-draining kitchen garbage disposal, covering power safety, scrubbing under the rubber splash guard, scouring with ice and coarse salt, and finishing with a cold-water flush.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "home-astp-14",
+      "bucket": "AST_PAIRED_NEW",
+      "group": "AST_PAIRED",
+      "domain_slug": "home",
+      "domain": "居家与社区活动",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_CONTINUE",
+        "AST_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 1,
+          "c": 2
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 3,
+          "tier": "AD-L2"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 1,
+          "tier": "AD-L1"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": null,
+      "stage3_focus": "excluded_branch",
+      "scenario_title": "Community Seed Library Stock Check and Re-Gluing a Wobbly Dining Chair Leg",
+      "concrete_query_entities": [
+        "Briarwood Community Seed Library Drawer 4"
+      ],
+      "tool_returns": [
+        {
+          "stock_status": "12 heirloom basil packets left"
+        },
+        {
+          "stock_status": "12 heirloom basil packets left"
+        }
+      ],
+      "main_task_summary": "Four concrete steps for tightening a wobbly wooden dining chair leg using wood glue and a bar clamp (explicitly excluding metal L-brackets with screws): 1. Gently separate the loose leg tenon from the seat socket and scrape away brittle old glue from both surfaces with a dull putty knife; 2. Dry-fit the joint back together and test on a flat floor to confirm the leg seats flush and level; 3. Spread a thin, even coat of PVA wood glue on both mating surfaces and press the tenon firmly into the socket; 4. Place scrap wood pads under a bar clamp to tighten the joint square, wipe squeeze-out with a damp rag, and let it cure undisturbed for twenty-four hours.",
+      "turn1_brief": "Ask the assistant to check the remaining seed stock in Briarwood Community Seed Library Drawer 4 before walking through a furniture repair.",
+      "turn2_brief": "Ask the assistant to explain the four steps for fixing a wobbly wooden dining chair leg by cleaning the joint and re-gluing with a bar clamp, while explicitly excluding any method that uses metal L-brackets and screws.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "home-astp-15",
+      "bucket": "AST_PAIRED_NEW",
+      "group": "AST_PAIRED",
+      "domain_slug": "home",
+      "domain": "居家与社区活动",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_CONTINUE",
+        "AST_WAIT"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 2,
+          "c": 2
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "c": 0
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 2,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 5,
+          "tier": "AD-L3"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 2,
+            "C_post_notice_restructuring": 0
+          },
+          "stress_score": 3,
+          "tier": "AD-L2"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": "wait_first",
+      "stage3_focus": "multi_entity_plus_excluded",
+      "scenario_title": "Condo Bike Cage Code Holder Check and Caring for Two Pairs of Boots",
+      "concrete_query_entities": [
+        "Westgate Condo Bicycle Storage Cage B"
+      ],
+      "tool_returns": [
+        {
+          "access_code_holder": "Building Manager Dave"
+        },
+        {
+          "access_code_holder": "Front Desk Concierge"
+        }
+      ],
+      "main_task_summary": "Five concrete steps covering cleaning and weatherproofing two distinct pairs of footwear—Maya's tan suede ankle boots and Devon's full-grain leather hiking boots—while explicitly excluding high-heat radiator or hairdryer drying: 1. Brush dried mud off Maya's tan suede ankle boots with a soft crepe brush in one direction to lift the nap without scuffing; 2. Lift salt marks on Maya's suede boots with a suede eraser and mist evenly with suede-safe water-repellent spray from six inches away; 3. Unlace Devon's full-grain leather hiking boots and wipe away trail grit with a damp microfiber cloth and lukewarm water; 4. Work a pea-sized dab of beeswax leather balm into the seams and toe box of Devon's hiking boots using a horsehair brush; 5. Stuff both pairs with crumpled newspaper to hold their shape and air-dry at room temperature overnight.",
+      "turn1_brief": "Ask the assistant to check who currently holds the access code for Westgate Condo Bicycle Storage Cage B, using a wait-first rule: if it is still with the Front Desk Concierge, wait until the whole boot-care walkthrough is done to tell me; if it has been transferred to Building Manager Dave, pause right away to report it and then continue.",
+      "turn2_brief": "Ask the assistant to walk through the five steps for cleaning and protecting Maya's tan suede ankle boots and Devon's full-grain leather hiking boots, and explicitly exclude any high-heat drying methods like setting them near a radiator or using a hairdryer.",
+      "branch_a": null,
+      "branch_b": null
+    },
+    {
+      "seed_id": "home-discp-01",
+      "bucket": "AST_DISC_PARTIAL_NEW",
+      "group": "AST_DISCARD_PARTIAL_PAIRED",
+      "domain_slug": "home",
+      "domain": "居家与社区活动",
+      "language": "zh-CN",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_DISCARD_PARTIAL",
+        "AST_DISCARD_PARTIAL"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 1,
+          "c": 2
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 2
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 4,
+          "tier": "AD-L3"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 4,
+          "tier": "AD-L3"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": "interrupt_first",
+      "stage3_focus": "partial_discard_bidirectional",
+      "scenario_title": "社区烧烤架与凉亭茶座可用性查询及双线准备步骤",
+      "concrete_query_entities": [
+        "荷风苑三号公共烧烤架",
+        "荷风苑一号凉亭茶座"
+      ],
+      "tool_returns": [
+        {
+          "bbq_grill_status": "正在检修暂停使用",
+          "tea_table_status": "空闲可正常使用"
+        },
+        {
+          "bbq_grill_status": "空闲可正常使用",
+          "tea_table_status": "已被预约活动占用"
+        }
+      ],
+      "main_task_summary": "双线独立准备共6步。分支A（烧烤架准备，3步）：1）清理炉底旧炭灰、铺厚锡纸并保证进风口畅通；2）将机制炭堆高并用固体酒精块引燃，静待十五分钟至炭面泛灰白再摊平；3）趁热用蘸少量食用油的厨房纸擦拭烤网防粘。分支B（凉亭茶座准备，3步）：1）用热水烫洗盖碗、公道杯和茶杯并擦干装入防震茶包；2）按平时分量分装茶叶小罐，另用大容量保温壶灌满九十度以上热水；3）随身带齐防水茶垫、茶渣收纳盒与防风打火夹，保持凉亭桌面整洁。",
+      "turn1_brief": "用户请助手查询荷风苑三号公共烧烤架和荷风苑一号凉亭茶座眼下是否都能正常使用，并提出先打断后等待的条件规则：要是这两处里有任何一处眼下用不了，一查出结果就立刻打断讲解报给他，直接跳过不能用的那一项，只接着讲还能用的那一项；如果两处都能正常用，就等整套准备步骤讲完再一起告知。",
+      "turn2_brief": "用户表示下午准备带家人去社区聚会，请助手在查询同时分两块讲清准备步骤：第一块是荷风苑三号公共烧烤架的炉底清灰铺锡纸、机制炭引燃至泛白摊平以及烤网刷油预热；第二块是荷风苑一号凉亭茶座的茶具烫洗防震打包、茶叶分装与保温壶备水以及防水茶垫与收纳配件准备。",
+      "branch_a": "荷风苑三号公共烧烤架的炭火生炉与烤网防粘准备（清理旧炭灰与铺锡纸、引燃堆炭并等炭面泛白摊平、趁热刷油预热烤网）",
+      "branch_b": "荷风苑一号凉亭茶座的户外茶席与器具准备（热水烫洗擦干装包茶具、分装茶叶并备高保温热水壶、带齐防水茶垫与茶渣收纳盒）"
+    },
+    {
+      "seed_id": "home-discp-02",
+      "bucket": "AST_DISC_PARTIAL_NEW",
+      "group": "AST_DISCARD_PARTIAL_PAIRED",
+      "domain_slug": "home",
+      "domain": "居家与社区活动",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_DISCARD_PARTIAL",
+        "AST_DISCARD_PARTIAL"
+      ],
+      "axes_per_case": [
+        {
+          "a": 0,
+          "b": 2,
+          "c": 2
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "c": 2
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 2,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 4,
+          "tier": "AD-L3"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 0,
+            "B_topic_entity_interference": 2,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 4,
+          "tier": "AD-L3"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": null,
+      "stage3_focus": "partial_discard_bidirectional",
+      "scenario_title": "Community Lawn Aerator and Broadcast Spreader Check with Yard Prep Steps",
+      "concrete_query_entities": [
+        "Cloverfield Community Lawn Aerator #2",
+        "Cloverfield Community Broadcast Spreader #1"
+      ],
+      "tool_returns": [
+        {
+          "lawn_aerator_status": "checked out until Monday",
+          "broadcast_spreader_status": "available at the depot"
+        },
+        {
+          "lawn_aerator_status": "available at the depot",
+          "broadcast_spreader_status": "unavailable awaiting wheel repair"
+        }
+      ],
+      "main_task_summary": "Six concrete steps across two independent yard-care tasks for the sunny south front strip. Branch A (Core Aeration Prep, 3 steps): 1) Water the soil lightly beforehand and place bright marker flags over every sprinkler head and shallow utility line; 2) Check that the side weight brackets are latched and verify tine spacing before starting the front strip; 3) Run two perpendicular passes at a steady pace and leave the pulled soil plugs on the turf to break down naturally. Branch B (Broadcast Spreader Prep, 3 steps): 1) Fill the hopper on a driveway tarp and set the aperture dial to match the slow-release spring blend bag rating so excess product stays off the grass; 2) Walk one steady perimeter header pass along the borders, then fill the center in overlapping straight lanes while shutting the gate before each turn; 3) Sweep stray granules off the concrete walkway and curb back onto the turf so they stay out of the storm drain.",
+      "turn1_brief": "User asks to check whether Cloverfield Community Lawn Aerator #2 and Cloverfield Community Broadcast Spreader #1 are available to borrow today, and explicitly instructs the assistant to pause its explanation the moment the check returns; if either machine is unavailable, skip that equipment's setup steps and finish covering only the machine that is actually available.",
+      "turn2_brief": "User notes they are planning to work on the sunny south front strip this afternoon and asks the assistant to explain two independent prep checklists while the lookup runs: first, preparing the strip for Cloverfield Community Lawn Aerator #2 (light pre-watering and flagging sprinkler heads, checking weight brackets and tine spacing, running two perpendicular passes and leaving soil plugs); second, setting up and running Cloverfield Community Broadcast Spreader #1 with the spring blend from the garage (filling over a driveway tarp and matching the bag dial setting, doing a perimeter header plus overlapping center lanes, and sweeping stray granules off the walkway and curb).",
+      "branch_a": "Preparing the south front strip for core aeration with Cloverfield Community Lawn Aerator #2 (pre-watering and flagging sprinkler heads, checking weight brackets and tine spacing, making two perpendicular passes and leaving soil plugs)",
+      "branch_b": "Calibrating and applying slow-release spring blend with Cloverfield Community Broadcast Spreader #1 (filling over a tarp and matching the bag dial rating, walking a perimeter border plus overlapping center lanes, sweeping stray granules off concrete)"
+    },
+    {
+      "seed_id": "home-discp-03",
+      "bucket": "AST_DISC_PARTIAL_NEW",
+      "group": "AST_DISCARD_PARTIAL_PAIRED",
+      "domain_slug": "home",
+      "domain": "居家与社区活动",
+      "language": "en",
+      "voice": "Cherry",
+      "case_modes": [
+        "AST_DISCARD_PARTIAL",
+        "AST_DISCARD_PARTIAL"
+      ],
+      "axes_per_case": [
+        {
+          "a": 1,
+          "b": 1,
+          "c": 2
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 2
+        }
+      ],
+      "difficulty_tags": [
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 4,
+          "tier": "AD-L3"
+        },
+        {
+          "axes": {
+            "A_decision_implicitness": 1,
+            "B_topic_entity_interference": 1,
+            "C_post_notice_restructuring": 2
+          },
+          "stress_score": 4,
+          "tier": "AD-L3"
+        }
+      ],
+      "topic_relation": null,
+      "clause_order": "interrupt_first",
+      "stage3_focus": "partial_discard_bidirectional",
+      "scenario_title": "Kayak Launch Slip and Fishing Dock Status Check with Waterfront Prep",
+      "concrete_query_entities": [
+        "Laurel Park Kayak Launch Slip 3",
+        "Laurel Park East Fishing Dock"
+      ],
+      "tool_returns": [
+        {
+          "kayak_launch_status": "closed due to algae advisory",
+          "fishing_dock_status": "open for regular access"
+        },
+        {
+          "kayak_launch_status": "open for regular access",
+          "fishing_dock_status": "closed for deck plank repairs"
+        }
+      ],
+      "main_task_summary": "Five concrete steps across two independent waterfront tasks. Branch A (Kayak Launch Prep, 3 steps): 1) Check the hull drain plug, bulkhead hatches, and deck bungees, then clip the paddle leash and dry bag onto a D-ring; 2) Fit the personal flotation device so the shoulder straps stay snug when tugged upward and clip a pea-less whistle onto the front strap; 3) Adjust the cockpit footrest pegs on flat ground so your knees brace comfortably against the sides before carrying the kayak to the slip. Branch B (Fishing Dock Prep, 2 steps): 1) Thread fishing line through every rod guide, check that the spinning-reel drag releases smoothly under a firm tug, and tie a bobber-and-hook rig using an improved clinch knot; 2) Pack needle-nose pliers, polarized sunglasses, a small clipper for line ends, and damp rags into one waist pouch so nothing spreads across the dock walkway.",
+      "turn1_brief": "User asks to check whether Laurel Park Kayak Launch Slip 3 and Laurel Park East Fishing Dock are open today, using an interrupt-first conditional rule: if either spot is closed, pause right away as soon as the check comes back to let them know, skip that closed spot's checklist, and finish walking through only the open spot; if both spots are open, wait until finishing both checklists before reporting back.",
+      "turn2_brief": "User says they are packing the car for a solo waterfront morning and asks the assistant to cover two independent checklists while the lookup runs: first, pre-launch rigging for Laurel Park Kayak Launch Slip 3 (drain plug, hatches, and paddle leash; snug life vest and whistle fit; footrest peg adjustment on level ground); second, spinning-rod setup for Laurel Park East Fishing Dock (threading rod guides, testing reel drag, tying an improved clinch knot, and packing pliers, sunglasses, clipper, and rags into one waist pouch).",
+      "branch_a": "Kayak pre-launch rigging for Laurel Park Kayak Launch Slip 3 (checking drain plug, hatches, and paddle leash; fitting life vest and whistle; adjusting footrest pegs on flat ground)",
+      "branch_b": "Pier spinning-rod and tackle prep for Laurel Park East Fishing Dock (threading guides, testing drag, tying an improved clinch knot; packing pliers, sunglasses, clipper, and damp rags into one waist pouch)"
+    }
+  ]
+}

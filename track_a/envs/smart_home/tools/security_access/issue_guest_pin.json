@@ -1,0 +1,47 @@
+{
+  "name": "issue_guest_pin",
+  "domain": "security_access",
+  "description": "Create a temporary front-door keypad PIN code for a guest or contractor.",
+  "args": [
+    {
+      "name": "guest_name",
+      "type": "str",
+      "required": true,
+      "doc": "Guest or contractor name",
+      "x_norm": "person"
+    },
+    {
+      "name": "valid_date",
+      "type": "str",
+      "required": true,
+      "doc": "Date PIN is active",
+      "x_norm": "date"
+    },
+    {
+      "name": "start_time",
+      "type": "str",
+      "required": true,
+      "doc": "Start time",
+      "x_norm": "time"
+    },
+    {
+      "name": "end_time",
+      "type": "str",
+      "required": true,
+      "doc": "Expiry time",
+      "x_norm": "time"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "pin_code": "str",
+    "guest_name": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.0,
+  "x_preconditions": [
+    "owner_authorized"
+  ],
+  "x_complexity": "complex"
+}

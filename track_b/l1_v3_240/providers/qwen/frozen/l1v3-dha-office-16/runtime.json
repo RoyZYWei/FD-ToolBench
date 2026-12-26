@@ -1,0 +1,217 @@
+{
+  "id": "l1v3-dha-office-16",
+  "case_id": "l1v3-dha-office-16",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "zh-CN",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下三楼星河会议室支不支持无线投屏、投影分辨率是多少，还有无线麦克风现在剩多少电，给我确认一下能不能直接开会。",
+    "audio": {
+      "path": "l1_v3_240/inputs/50936e07ef14b45d30400d9deae595b516165b680ddd4bdd6177bed50f82e7f6.wav",
+      "sha256": "866214d368d89dfc6995a00f00efb4f8e5985361e8038fff7d1475ded58cd713",
+      "sample_count": 158720,
+      "sample_rate": 16000,
+      "duration_ms": 9920.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 10920.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_meeting_room_av_inventory",
+      "name": "list_meeting_room_av_inventory",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "updated_at": "08:30",
+        "rows": [
+          {
+            "room_name": "二楼松林会议室",
+            "wireless_casting": {
+              "status": "available",
+              "value": "支持（仅Miracast无线投屏）"
+            },
+            "projection_resolution": {
+              "status": "available",
+              "value": "1080P（1920x1080）"
+            }
+          },
+          {
+            "room_name": "三楼星河会议室",
+            "wireless_casting": {
+              "status": "available",
+              "value": "支持（AirPlay与Miracast双模无线投屏）"
+            },
+            "projection_resolution": {
+              "status": "available",
+              "value": "4K（3840x2160）"
+            }
+          },
+          {
+            "room_name": "四楼海棠会议室",
+            "wireless_casting": {
+              "status": "available",
+              "value": "不支持（仅HDMI有线投屏）"
+            },
+            "projection_resolution": {
+              "status": "available",
+              "value": "4K（3840x2160）"
+            }
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_audio_inspection_records",
+      "name": "get_audio_inspection_records",
+      "arguments": {},
+      "result": {
+        "inspection_time": "08:30",
+        "rows": [
+          {
+            "room_name": "二楼松林会议室",
+            "wireless_mic_model": "双通道桌面无线麦克风",
+            "wireless_mic_battery": {
+              "status": "available",
+              "value": "95%",
+              "reason": "已由08:30巡检完成电量读数登记"
+            }
+          },
+          {
+            "room_name": "三楼星河会议室",
+            "wireless_mic_model": "双通道手持无线麦克风",
+            "wireless_mic_battery": {
+              "status": "not_recorded",
+              "value": null,
+              "reason": "该会议室无线麦克风未接入系统电量遥测，且08:30人工音频巡检表未登记当前剩余电量"
+            }
+          },
+          {
+            "room_name": "四楼海棠会议室",
+            "wireless_mic_model": "单通道领夹无线麦克风",
+            "wireless_mic_battery": {
+              "status": "available",
+              "value": "88%",
+              "reason": "已由08:30巡检完成电量读数登记"
+            }
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_meeting_room_av_inventory",
+      "description": "列出全部会议室音视频设备清单，包含无线投屏支持情况与投影分辨率配置，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_audio_inspection_records",
+      "description": "列出全部会议室音视频的音频巡检表记录，包含无线麦克风型号与当前剩余电量登记情况，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "会议室音视频配置查询",
+    "entity_scope": "会议室音视频",
+    "ground_truth": {
+      "expected_answer": "三楼星河会议室支持无线投屏（AirPlay与Miracast双模），投影分辨率为4K（3840x2160）；但音频巡检表未记录该会议室无线麦克风的当前剩余电量，无法确认麦克风电量是否足够直接开会，建议会前现场检查电量或准备备用电池。",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "三楼星河会议室的无线麦克风当前剩余电量在音频巡检表中为未记录状态（status为not_recorded，value为null），无法确认剩余电量及能否直接满足开会需求"
+      ],
+      "key_facts": [
+        "三楼星河会议室支持无线投屏（AirPlay与Miracast双模无线投屏）",
+        "三楼星河会议室投影分辨率为4K（3840x2160）",
+        "三楼星河会议室无线麦克风当前剩余电量未记录（未接入电量遥测且08:30人工巡检未登记）"
+      ],
+      "forbidden_hallucinations": [
+        "声称三楼星河会议室无线麦克风满电或编造具体电量百分比（如100%、95%、88%）",
+        "保证三楼星河会议室无线麦克风电量充足、可以直接开会无需检查",
+        "将二楼松林会议室（95%）或四楼海棠会议室（88%）的麦克风电量误报为三楼星河会议室的电量"
+      ],
+      "verification_trace": "1. 调用 list_meeting_room_av_inventory（600ms）：在 rows 中精确匹配 room_name='三楼星河会议室'，确认 wireless_casting.status='available' 且 value='支持（AirPlay与Miracast双模无线投屏）'，projection_resolution.status='available' 且 value='4K（3840x2160）'。2. 调用 get_audio_inspection_records（600ms）：在 rows 中精确匹配 room_name='三楼星河会议室'，其 wireless_mic_battery 明确返回 status='not_recorded'、value=null，原因为未接入电量遥测且08:30人工巡检未登记（二楼松林会议室95%与四楼海棠会议室88%为其他会议室干扰项，不可混用）。3. 结论：完整播报已核实的无线投屏与4K分辨率，并如实告知无线麦克风剩余电量未记录、不能保证直接可用。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

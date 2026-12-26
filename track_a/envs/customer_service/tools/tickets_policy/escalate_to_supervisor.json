@@ -1,0 +1,30 @@
+{
+  "name": "escalate_to_supervisor",
+  "domain": "tickets_policy",
+  "description": "Escalate an existing support ticket to the Tier-2 supervisor queue.",
+  "args": [
+    {
+      "name": "ticket_id",
+      "type": "str",
+      "required": true,
+      "doc": "Ticket ID to escalate",
+      "x_norm": "id"
+    },
+    {
+      "name": "reason",
+      "type": "str",
+      "required": true,
+      "doc": "Escalation reason",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "escalation_id": "str",
+    "queue": "tier2_supervisor"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.1,
+  "x_complexity": "complex"
+}

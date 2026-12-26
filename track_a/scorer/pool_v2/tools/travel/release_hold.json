@@ -1,0 +1,26 @@
+{
+  "name": "release_hold",
+  "domain": "travel",
+  "description": "Release a flight hold made with hold_flight (nothing is charged).",
+  "args": [
+    {
+      "name": "hold_id",
+      "type": "str",
+      "required": true,
+      "doc": "hold_id returned by hold_flight",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "hold_id": "str",
+    "released": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "hold_flight"
+  ],
+  "x_latency_s": 0.6
+}

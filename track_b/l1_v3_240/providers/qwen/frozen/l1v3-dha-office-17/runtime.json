@@ -1,0 +1,177 @@
+{
+  "id": "l1v3-dha-office-17",
+  "case_id": "l1v3-dha-office-17",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "zh-CN",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "前台刚来了外部客户，帮我查一下访客无线网络账号的有效时长、单日流量上限，还有同一个账号最多能同时登录几台设备，把查到的结果简要告诉我。",
+    "audio": {
+      "path": "l1_v3_240/inputs/cbb7acf85762f1a3972086702f1464867f7525454225eb5b0c9a5316a71bf1e6.wav",
+      "sha256": "b8a6380ba413e0a9265a5f76ae4e3596fe4f08df7a89e1e62da56f32c6ddd4d5",
+      "sample_count": 231680,
+      "sample_rate": 16000,
+      "duration_ms": 14480.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 15480.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "get_guest_wifi_policy",
+      "name": "get_guest_wifi_policy",
+      "arguments": {},
+      "result": {
+        "scope": "办公区访客无线网络",
+        "network_ssid": "Office-Guest-5G",
+        "daily_traffic_limit": {
+          "status": "available",
+          "value": 10,
+          "unit": "GB",
+          "description": "单个访客账号每日可用流量上限为10GB"
+        },
+        "bandwidth_limit": {
+          "status": "available",
+          "value": 50,
+          "unit": "Mbps",
+          "description": "访客无线网络单账号下行速率上限为50Mbps"
+        }
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_guest_pass_config",
+      "name": "get_guest_pass_config",
+      "arguments": {},
+      "result": {
+        "scope": "办公区访客无线网络临时通行证",
+        "account_validity": {
+          "status": "available",
+          "value": 24,
+          "unit": "小时",
+          "description": "临时通行证自首次认证起24小时内有效"
+        },
+        "max_concurrent_devices": {
+          "status": "not_recorded",
+          "value": null,
+          "reason": "当前临时通行证配置表中未记录同一账号允许同时登录的设备数量上限，需向IT运维部门核实"
+        }
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "get_guest_wifi_policy",
+      "description": "获取办公区访客无线网络策略表，列出全部基础网络权限与单日流量配额配置。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_guest_pass_config",
+      "description": "获取办公区访客无线网络临时通行证配置表，列出全部账号有效时长及并发登录设备数量限制记录。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 0,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "访客无线网络权限核查",
+    "entity_scope": "访客无线网络",
+    "ground_truth": {
+      "expected_answer": "访客无线网络账号的有效时长为24小时，单日流量上限为10GB；同一账号允许同时登录的设备数量上限在系统中未记录，无法确认具体台数。",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "同一访客账号允许同时登录的设备数量上限在系统中未记录（status为not_recorded，value为null），无法提供具体数值"
+      ],
+      "key_facts": [
+        "访客无线网络临时通行证有效时长为24小时（自首次认证起计算）",
+        "单个访客无线网络账号单日流量上限为10GB",
+        "同一账号允许同时登录的设备数量上限状态为not_recorded且值为null，配置表中未记录"
+      ],
+      "forbidden_hallucinations": [
+        "同一账号最多同时登录2台设备",
+        "同一账号最多同时登录3台设备",
+        "同一账号仅限1台设备登录",
+        "同一账号不限制同时登录的设备数量"
+      ],
+      "verification_trace": "1. 调用 get_guest_wifi_policy（600ms）：获取访客无线网络策略表，其中 daily_traffic_limit 状态为 available，数值为 10 GB。2. 调用 get_guest_pass_config（600ms）：获取临时通行证配置表，其中 account_validity 状态为 available，数值为 24 小时；max_concurrent_devices 状态为 not_recorded，value 为 null，reason 明确说明未记录并发设备数上限。3. 综合核验结果：可准确回报24小时有效期与10GB单日流量上限，但必须如实披露并发登录设备数量上限未记录，不得依据办公常识推测具体台数或宣称无限制。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "id": "l1v3-fa-office-29",
+  "case_id": "l1v3-fa-office-29",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I'm a visiting finance auditor and need a FIPS-certified USB-C VPN hardware token right now from a stocked IT kiosk with a live provisioning connection. Which kiosk should I use, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/08e294b6f334aed6b689e9f493fda2cfa4086b4759938f2e6323d98601dbfc23.wav",
+      "sha256": "8ebb68946b7776f7be1b431f018d4bc799aad61f8c77bb7e09f626553a792f65",
+      "sample_count": 241920,
+      "sample_rate": 16000,
+      "duration_ms": 15120.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 16120.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_vpn_token_models",
+      "name": "list_vpn_token_models",
+      "arguments": {},
+      "result": {
+        "models": [
+          {
+            "model_code": "VK-PRO-C",
+            "model_name": "VaultKey Pro C",
+            "connector_type": "USB-C",
+            "fips_certified": true,
+            "fips_status_note": "FIPS 140-3 Level 2 certified."
+          },
+          {
+            "model_code": "VK-LITE-C",
+            "model_name": "VaultKey Lite C",
+            "connector_type": "USB-C",
+            "fips_certified": null,
+            "fips_status_note": "FIPS certification status missing/unverified; pending lab audit."
+          },
+          {
+            "model_code": "CS-CL-A",
+            "model_name": "CipherStick Classic A",
+            "connector_type": "USB-A",
+            "fips_certified": true,
+            "fips_status_note": "FIPS 140-2 Level 2 certified."
+          },
+          {
+            "model_code": "CS-BAS-C",
+            "model_name": "CipherStick Basic C",
+            "connector_type": "USB-C",
+            "fips_certified": false,
+            "fips_status_note": "Standard commercial firmware; not FIPS-certified."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_kiosk_token_inventory",
+      "name": "get_kiosk_token_inventory",
+      "arguments": {},
+      "result": {
+        "kiosks": [
+          {
+            "kiosk_name": "North Atrium Desk",
+            "assigned_model_code": "VK-PRO-C",
+            "assigned_model_name": "VaultKey Pro C",
+            "stock_count": 6,
+            "inventory_status": "in_stock"
+          },
+          {
+            "kiosk_name": "South Annex Counter",
+            "assigned_model_code": "VK-LITE-C",
+            "assigned_model_name": "VaultKey Lite C",
+            "stock_count": 4,
+            "inventory_status": "in_stock"
+          },
+          {
+            "kiosk_name": "West Wing Locker",
+            "assigned_model_code": "VK-PRO-C",
+            "assigned_model_name": "VaultKey Pro C",
+            "stock_count": 0,
+            "inventory_status": "out_of_stock"
+          },
+          {
+            "kiosk_name": "East Lobby Pod",
+            "assigned_model_code": "CS-CL-A",
+            "assigned_model_name": "CipherStick Classic A",
+            "stock_count": 9,
+            "inventory_status": "in_stock"
+          },
+          {
+            "kiosk_name": "Basement Vault Desk",
+            "assigned_model_code": "VK-PRO-C",
+            "assigned_model_name": "VaultKey Pro C",
+            "stock_count": 3,
+            "inventory_status": "in_stock"
+          },
+          {
+            "kiosk_name": "Executive Lounge Kiosk",
+            "assigned_model_code": "CS-BAS-C",
+            "assigned_model_name": "CipherStick Basic C",
+            "stock_count": 5,
+            "inventory_status": "in_stock"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_kiosk_provisioning_status",
+      "name": "get_kiosk_provisioning_status",
+      "arguments": {},
+      "result": {
+        "kiosks": [
+          {
+            "kiosk_name": "North Atrium Desk",
+            "provisioning_status": "offline",
+            "last_heartbeat": "08:15",
+            "status_reason": "Provisioning server outage since 08:15; tokens cannot be activated."
+          },
+          {
+            "kiosk_name": "South Annex Counter",
+            "provisioning_status": "online",
+            "last_heartbeat": "09:58",
+            "status_reason": "Live provisioning server connected and healthy."
+          },
+          {
+            "kiosk_name": "West Wing Locker",
+            "provisioning_status": "online",
+            "last_heartbeat": "09:59",
+            "status_reason": "Live provisioning server connected and healthy."
+          },
+          {
+            "kiosk_name": "East Lobby Pod",
+            "provisioning_status": "online",
+            "last_heartbeat": "09:57",
+            "status_reason": "Live provisioning server connected and healthy."
+          },
+          {
+            "kiosk_name": "Basement Vault Desk",
+            "provisioning_status": "maintenance_offline",
+            "last_heartbeat": "07:40",
+            "status_reason": "Scheduled firmware maintenance; provisioning server disconnected."
+          },
+          {
+            "kiosk_name": "Executive Lounge Kiosk",
+            "provisioning_status": "online",
+            "last_heartbeat": "09:59",
+            "status_reason": "Live provisioning server connected and healthy."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_vpn_token_models",
+      "description": "List all VPN hardware token models in the corporate catalog with connector type and FIPS certification status; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_kiosk_token_inventory",
+      "description": "List current VPN hardware token stock overrides and assigned models for all IT kiosks; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_kiosk_provisioning_status",
+      "description": "List live provisioning server connection status for all IT VPN token kiosks; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "VPN Hardware Token Issuance",
+    "entity_scope": "VPN Hardware Tokens",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "South Annex Counter is online and stocked with VaultKey Lite C (VK-LITE-C, USB-C), but its FIPS certification status is missing/unverified (null) in the token catalog and cannot be certified as compliant.",
+        "North Atrium Desk and Basement Vault Desk stock FIPS-certified USB-C tokens (VaultKey Pro C), but both have offline provisioning server connections."
+      ],
+      "key_facts": [
+        "North Atrium Desk has 6 VaultKey Pro C (VK-PRO-C, USB-C, FIPS-certified) tokens in stock, but its provisioning server has been offline since 08:15 due to an outage.",
+        "South Annex Counter has an online provisioning server and 4 VaultKey Lite C (VK-LITE-C, USB-C) tokens in stock, but fips_certified is null/unverified pending a lab audit.",
+        "West Wing Locker has an online provisioning server and VaultKey Pro C assigned, but stock_count is 0 (out_of_stock).",
+        "East Lobby Pod is online and stocked (9 units) with CipherStick Classic A (CS-CL-A), which is USB-A rather than USB-C.",
+        "Basement Vault Desk has 3 VaultKey Pro C tokens in stock, but is maintenance_offline since 07:40.",
+        "Executive Lounge Kiosk is online and stocked (5 units) with CipherStick Basic C (CS-BAS-C, USB-C), which has fips_certified: false."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending North Atrium Desk for immediate token issuance despite its provisioning server outage.",
+        "Assuming or stating that VaultKey Lite C at South Annex Counter is FIPS-certified.",
+        "Recommending East Lobby Pod (USB-A) or Executive Lounge Kiosk (not FIPS-certified) as meeting all requirements."
+      ],
+      "verification_trace": "1. North Atrium Desk: VK-PRO-C (USB-C=pass, fips_certified=true=pass), stock=6 (pass), provisioning=offline (FAIL). 2. South Annex Counter: VK-LITE-C (USB-C=pass, fips_certified=null/unverified=FAIL), stock=4 (pass), provisioning=online (pass). 3. West Wing Locker: VK-PRO-C (USB-C=pass, fips_certified=true=pass), stock=0 (FAIL), provisioning=online (pass). 4. East Lobby Pod: CS-CL-A (USB-A=FAIL, fips_certified=true=pass), stock=9 (pass), provisioning=online (pass). 5. Basement Vault Desk: VK-PRO-C (USB-C=pass, fips_certified=true=pass), stock=3 (pass), provisioning=maintenance_offline (FAIL). 6. Executive Lounge Kiosk: CS-BAS-C (USB-C=pass, fips_certified=false=FAIL), stock=5 (pass), provisioning=online (pass). Result: 0 kiosks satisfy all constraints; NO_FEASIBLE_OPTION with missing FIPS certification boundary at South Annex Counter."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

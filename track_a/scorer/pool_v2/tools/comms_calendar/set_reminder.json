@@ -1,0 +1,35 @@
+{
+  "name": "set_reminder",
+  "domain": "comms_calendar",
+  "description": "Remind the user about something at a date and time (a notification, not a calendar event).",
+  "args": [
+    {
+      "name": "text",
+      "type": "str",
+      "required": true,
+      "doc": "What to remind about",
+      "x_norm": "words"
+    },
+    {
+      "name": "date",
+      "type": "str",
+      "required": true,
+      "doc": "Date",
+      "x_norm": "date"
+    },
+    {
+      "name": "time",
+      "type": "str",
+      "required": true,
+      "doc": "Time",
+      "x_norm": "time"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "reminder_id": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "new",
+  "x_latency_s": 0.8
+}

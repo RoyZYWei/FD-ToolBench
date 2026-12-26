@@ -1,0 +1,18 @@
+{
+  "name": "get_energy_usage",
+  "domain": "media_energy",
+  "description": "Read current home electricity draw (kW), solar generation, battery wall %, and off-peak rate window.",
+  "args": [],
+  "returns": {
+    "status": "success",
+    "draw_kw": "float",
+    "solar_kw": "float",
+    "home_battery_pct": "int",
+    "off_peak_start": "str",
+    "rate_cents_kwh": "float"
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.8,
+  "x_complexity": "basic"
+}

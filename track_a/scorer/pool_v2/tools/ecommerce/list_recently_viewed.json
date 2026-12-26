@@ -1,0 +1,19 @@
+{
+  "name": "list_recently_viewed",
+  "domain": "ecommerce",
+  "description": "List products the user looked at recently.",
+  "args": [],
+  "returns": {
+    "status": "success",
+    "products": [
+      {
+        "product_id": "str",
+        "name": "str",
+        "price": "float"
+      }
+    ]
+  },
+  "x_side_effect": "read",
+  "x_origin": "new",
+  "x_latency_s": 1.5
+}

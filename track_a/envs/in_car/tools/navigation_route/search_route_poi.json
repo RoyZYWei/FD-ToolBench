@@ -1,0 +1,45 @@
+{
+  "name": "search_route_poi",
+  "domain": "navigation_route",
+  "description": "Search points of interest (coffee, rest stop, pharmacy, grocery, gas) near the car or along the current route.",
+  "args": [
+    {
+      "name": "query",
+      "type": "str",
+      "required": true,
+      "doc": "Category or business name, e.g. 'coffee' or 'pharmacy'",
+      "x_norm": "words"
+    },
+    {
+      "name": "near",
+      "type": "str",
+      "required": false,
+      "doc": "Location or 'along_route'",
+      "default": "along_route",
+      "x_norm": "place"
+    },
+    {
+      "name": "max_detour_min",
+      "type": "int",
+      "required": false,
+      "doc": "Maximum detour in minutes",
+      "default": null
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "places": [
+      {
+        "poi_id": "str",
+        "name": "str",
+        "detour_min": "int",
+        "open_now": "bool",
+        "rating": "float"
+      }
+    ]
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.6,
+  "x_complexity": "standard"
+}

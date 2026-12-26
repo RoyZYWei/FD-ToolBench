@@ -1,0 +1,34 @@
+{
+  "name": "place_car_call",
+  "domain": "vehicle_diag_media",
+  "description": "Start a hands-free Bluetooth phone call to a contact (does not send a text message).",
+  "args": [
+    {
+      "name": "recipient",
+      "type": "str",
+      "required": true,
+      "doc": "Contact full name",
+      "x_norm": "person"
+    },
+    {
+      "name": "number_type",
+      "type": "str",
+      "required": false,
+      "doc": "Phone type",
+      "default": "mobile",
+      "x_enum": [
+        "mobile",
+        "work",
+        "home"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "call_id": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.0,
+  "x_complexity": "complex"
+}

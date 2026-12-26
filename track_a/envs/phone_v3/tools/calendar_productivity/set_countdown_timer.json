@@ -1,0 +1,29 @@
+{
+  "name": "set_countdown_timer",
+  "domain": "calendar_productivity",
+  "description": "Start a countdown timer for a number of minutes.",
+  "args": [
+    {
+      "name": "duration_minutes",
+      "type": "int",
+      "required": true,
+      "doc": "Countdown duration in minutes",
+      "x_norm": "exact"
+    },
+    {
+      "name": "label",
+      "type": "str",
+      "required": false,
+      "doc": "Optional timer label",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "timer_id": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.4,
+  "x_complexity": "simple"
+}

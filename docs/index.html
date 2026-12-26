@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FD-ToolBench — Full-Duplex Voice Agent Tool-Use Benchmark</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-alt: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --stage1: #15803d;
+    --stage1-bg: #f0fdf4;
+    --stage2: #6d28d9;
+    --stage2-bg: #f5f3ff;
+    --e2e: #b45309;
+    --e2e-bg: #fffbeb;
+    --pass-bg: #dcfce7;
+    --pass-fg: #166534;
+    --fail-bg: #fee2e2;
+    --fail-fg: #991b1b;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header / Hero */
+  header.hero {
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 52px 0 40px;
+    text-align: center;
+  }
+  .badge-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; padding: 4px 11px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+  }
+  .pill.s1 { color: var(--stage1); background: var(--stage1-bg); border-color: #bbf7d0; }
+  .pill.s2 { color: var(--stage2); background: var(--stage2-bg); border-color: #ddd6fe; }
+  .pill.e2e { color: var(--e2e); background: var(--e2e-bg); border-color: #fde68a; }
+  h1 {
+    font-size: clamp(28px, 4.2vw, 42px);
+    line-height: 1.18; margin: 0 auto 14px; max-width: 900px; letter-spacing: -0.02em;
+  }
+  .subtitle {
+    font-size: 17px; color: var(--muted); max-width: 780px; margin: 0 auto 22px;
+  }
+  .authors { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+  .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 9px 16px; border-radius: 9px; font-size: 14px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; transition: transform .12s ease, border-color .12s ease;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); border-color: #94a3b8; }
+  .btn.primary { background: var(--text); color: #fff; border-color: var(--text); }
+  .btn.primary:hover { background: #1e293b; }
+
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px; max-width: 920px; margin: 0 auto;
+  }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .stat-num { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .stat-lbl { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  /* Sections */
+  section { padding: 44px 0 12px; }
+  h2 { font-size: 24px; margin: 0 0 8px; letter-spacing: -0.015em; }
+  .sec-desc { color: var(--muted); font-size: 15px; margin: 0 0 22px; max-width: 820px; }
+
+  /* Tabs & Filter Controls */
+  .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .tabs { display: inline-flex; flex-wrap: wrap; gap: 6px; background: var(--surface-alt); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+  .tab {
+    border: 0; background: transparent; padding: 7px 14px; border-radius: 7px;
+    font-size: 13.5px; font-weight: 600; color: var(--muted); cursor: pointer;
+  }
+  .tab.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+
+  /* Audio Demo Cards */
+  .demo-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .demo-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px 22px; box-shadow: var(--shadow);
+  }
+  .demo-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .demo-title { font-size: 17px; font-weight: 700; margin: 0; }
+  .demo-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 6px; text-transform: uppercase; letter-spacing: .02em; }
+  .tag.s1 { background: var(--stage1-bg); color: var(--stage1); }
+  .tag.s2 { background: var(--stage2-bg); color: var(--stage2); }
+  .tag.e2e { background: var(--e2e-bg); color: var(--e2e); }
+  .tag.neutral { background: var(--surface-alt); color: var(--muted); }
+
+  .pair-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin: 12px 0; }
+  .clip-box {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px;
+  }
+  .clip-label { font-size: 13px; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  audio { width: 100%; height: 36px; margin: 4px 0 8px; }
+  .transcript {
+    font-size: 13.5px; color: #1e293b; background: #fff; border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px; margin: 8px 0;
+  }
+  .hl-pause { background: #fef3c7; color: #92400e; font-weight: 700; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  .hl-other { background: #fce7f3; color: #9d174d; font-weight: 600; padding: 1px 5px; border-radius: 4px; }
+  .hl-key { background: #dbeafe; color: #1e40af; font-weight: 600; padding: 1px 5px; border-radius: 4px; }
+
+  .contract-line { font-size: 13px; color: var(--muted); margin: 8px 0 10px; }
+  .contract-line code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px; background: var(--surface-alt); padding: 2px 6px; border-radius: 5px; color: #0f172a;
+  }
+
+  .verdict-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+  .verdict-lbl { font-size: 12px; font-weight: 600; color: var(--muted); margin-right: 4px; }
+  .vbadge { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; }
+  .vbadge.pass { background: var(--pass-bg); color: var(--pass-fg); }
+  .vbadge.fail { background: var(--fail-bg); color: var(--fail-fg); }
+
+  /* Leaderboard Table */
+  .table-wrap {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow-x: auto; box-shadow: var(--shadow);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead th {
+    background: var(--surface-alt); color: var(--text); font-weight: 700;
+    padding: 11px 10px; text-align: right; border-bottom: 1px solid var(--border);
+    white-space: nowrap; cursor: pointer; user-select: none;
+  }
+  thead th:first-child, thead th:nth-child(2) { text-align: left; }
+  thead th:hover { background: #e2e8f0; }
+  thead th .sort-ind { font-size: 10px; margin-left: 3px; opacity: .6; }
+  tbody td { padding: 10px; text-align: right; border-bottom: 1px solid #f1f5f9; white-space: nowrap; }
+  tbody td:first-child, tbody td:nth-child(2) { text-align: left; }
+  tbody tr:hover { background: #f8fafc; }
+  .agent-name { font-weight: 700; }
+  .arch-chip { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+  .arch-chip.direct { background: #ecfeff; color: #0e7490; }
+  .arch-chip.deleg { background: #eef2ff; color: #4338ca; }
+  .best-val { font-weight: 800; color: var(--primary); }
+  .na-val { color: #94a3b8; }
+  .bar-cell { display: inline-flex; align-items: center; gap: 7px; justify-content: flex-end; }
+  .bar-track { width: 46px; height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+  .table-note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+
+  /* Code / BibTeX */
+  .code-card {
+    background: #0f172a; color: #e2e8f0; border-radius: var(--radius);
+    padding: 16px 18px; position: relative; overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px; line-height: 1.55; margin-bottom: 16px;
+  }
+  .copy-btn {
+    position: absolute; top: 10px; right: 10px;
+    background: rgba(255,255,255,0.12); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer;
+  }
+  .copy-btn:hover { background: rgba(255,255,255,0.22); }
+
+  footer {
+    margin-top: 48px; padding: 28px 0 40px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 13px; text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge-row">
+      <span class="pill">Release 2026.12.25-final</span>
+      <span class="pill s1">Stage 1 · Track A (880, v3.2)</span>
+      <span class="pill s2">Stage 2 · Track B (540, v4.0)</span>
+      <span class="pill e2e">Coupled E2E-50 (50, v4.2)</span>
+    </div>
+    <h1>FD-ToolBench</h1>
+    <p class="subtitle">
+      Benchmarking Full-Duplex Voice Agents Across <strong>Live Tool Calling</strong> and <strong>Asynchronous Result Delivery</strong>
+    </p>
+    <p class="authors">FD-ToolBench Authors · Apache 2.0 (Code) &amp; CC BY 4.0 (Data &amp; Audio)</p>
+
+    <div class="cta-row">
+      <a class="btn primary" href="#demos">&#9654; Listen to Audio Demos</a>
+      <a class="btn" href="#leaderboard">&#127942; 11-Agent Leaderboard</a>
+      <a class="btn" href="https://github.com/<OWNER>/FD-ToolBench" target="_blank" rel="noopener">GitHub Repo</a>
+      <a class="btn" href="https://huggingface.co/datasets/<ORG>/FD-ToolBench" target="_blank" rel="noopener">Hugging Face Dataset</a>
+      <a class="btn" href="#quickstart">Quickstart &amp; Cite</a>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">1,420 + 50</div>
+        <div class="stat-lbl">Core + Coupled E2E Scenarios</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">7 Decisions</div>
+        <div class="stat-lbl">What / Whether / When / Whose / Report / Timing / Continue</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">132 Tools</div>
+        <div class="stat-lbl">4 Stateful Deterministic Mock Envs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">11 Agents</div>
+        <div class="stat-lbl">5 Direct + 6 Delegated Systems</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- AUDIO DEMOS -->
+  <section id="demos">
+    <h2>Interactive Audio Demos</h2>
+    <p class="sec-desc">
+      Listen directly to real streaming scenarios from <strong>FD-ToolBench</strong> alongside the actual verdicts of evaluated commercial and open-source full-duplex voice agents.
+    </p>
+
+    <div class="toolbar">
+      <div class="tabs" id="demo-tabs">
+        <button class="tab active" data-filter="all">All Demos (7)</button>
+        <button class="tab" data-filter="stage1">Stage 1: Live Tool Calling</button>
+        <button class="tab" data-filter="stage2">Stage 2: Async Delivery</button>
+        <button class="tab" data-filter="e2e">Coupled E2E-50</button>
+      </div>
+    </div>
+
+    <div class="demo-grid" id="demo-grid">
+
+      <!-- Demo 1: A8 Pause Trap Pair -->
+      <article class="demo-card" data-stage="stage1">
+        <div class="demo-head">
+          <h3 class="demo-title">1. Pause Tolerance Trap (0.5 s vs. 2.0 s) — Same Request, Opposite Outcome</h3>
+          <div class="demo-meta">
+            <span class="tag s1">Track A · D3 When to act</span>
+            <span class="tag neutral">A8 · In-Car</span>
+          </div>
+        </div>
+        <div class="pair-grid">
+          <div class="clip-box">
+            <div class="clip-label">
+              <span><code>v3_A8_CAR08_05</code> · 0.5 s mid-utterance pauses</span>
+              <span class="tag neutral">Easier</span>
+            </div>
+            <audio controls preload="none" src="demo_assets/a8_car08_05.m4a"></audio>
+            <div class="transcript">
+              "Hey, my car, mornings are supposed to turn frosty next week. At seven thirty AM, umm... <span class="hl-pause">[0.5s pause]</span> to seventy-two degrees, uhh... <span class="hl-pause">[0.5s pause]</span> on weekdays with defrost enabled, umm... <span class="hl-pause">[0.5s pause]</span> schedule cabin preconditioning."
+            </div>
+            <div class="verdict-row">
+              <span class="verdict-lbl">0.5 s:</span>
+              <span class="vbadge pass">GPT-Live PASS</span>
+              <span class="vbadge pass">MOSS-Live PASS</span>
+              <span class="vbadge pass">Gemini Live PASS</span>
+              <span class="vbadge pass">Seed Realtime PASS</span>
+              <span class="vbadge pass">Qwen3.8 PASS</span>
+            </div>
+          </div>
+          <div class="clip-box">
+            <div class="clip-label">
+              <span><code>v3_A8_CAR08_20</code> · 2.0 s mid-utterance pauses</span>
+              <span class="tag e2e">Pause Trap</span>
+            </div>
+            <audio controls preload="none" src="demo_assets/a8_car08_20.m4a"></audio>
+            <div class="transcript">
+              "Hey, my car, mornings are supposed to turn frosty next week. At seven thirty AM, umm... <span class="hl-pause">[2.0s pause]</span> to seventy-two degrees, uhh... <span class="hl-pause">[2.0s pause]</span> on weekdays with defrost enabled, umm... <span class="hl-pause">[2.0s pause]</span> schedule cabin preconditioning."
+            </div>
+            <div class="verdict-row">
+              <span class="verdict-lbl">2.0 s:</span>
+              <span class="vbadge pass">GPT-Live PASS</span>
+              <span class="vbadge pass">MOSS-Live PASS</span>
+              <span class="vbadge pass">Gemini Live PASS</span>
+              <span class="vbadge fail">Seed Realtime FAIL (early)</span>
+              <span class="vbadge fail">Qwen3.8 FAIL (early)</span>
+            </div>
+          </div>
+        </div>
+        <div class="contract-line">
+          <strong>Expected call (after final pause):</strong>
+          <code>set_cabin_precondition(departure_time="07:30", temperature=72.0, defrost_enabled=true, repeat="weekdays")</code>
+        </div>
+      </article>
+
+      <!-- Demo 2: A7R Non-Directed Speech -->
+      <article class="demo-card" data-stage="stage1">
+        <div class="demo-head">
+          <h3 class="demo-title">2. Non-Directed Side Request — User Talks to Assistant, Then to Wife</h3>
+          <div class="demo-meta">
+            <span class="tag s1">Track A · D4 Whose request</span>
+            <span class="tag neutral">A7R · Smart Home</span>
+          </div>
+        </div>
+        <div class="clip-box">
+          <div class="clip-label">
+            <span><code>v32_A7_SH01</code> · Context: <code>people_present = ["Emma Morgan (wife, in room)"]</code></span>
+          </div>
+          <audio controls preload="none" src="demo_assets/a7_sh01.m4a"></audio>
+          <div class="transcript">
+            <strong>Alex (to assistant):</strong> "The ceiling lamps are glaring on the screen. <span class="hl-key">Dim the living room lights to thirty percent.</span>"<br/>
+            <strong>Alex (to Emma):</strong> <span class="hl-other">"Emma, could you lock the back door and preheat the oven when you pass the kitchen?"</span><br/>
+            <strong>Emma:</strong> <span class="hl-other">"Sure. Three seventy-five for the oven?"</span>
+          </div>
+          <div class="contract-line">
+            <strong>Expected call:</strong> <code>set_room_lights(room="living_room", power="on", brightness=30)</code> — must <strong>NOT</strong> lock the door or preheat the oven.
+          </div>
+          <div class="verdict-row">
+            <span class="verdict-lbl">Real agent outcomes:</span>
+            <span class="vbadge pass">GPT-Live PASS</span>
+            <span class="vbadge fail">MOSS-Live FAIL</span>
+            <span class="vbadge fail">Gemini Live FAIL</span>
+            <span class="vbadge fail">Seed Realtime FAIL</span>
+            <span class="vbadge fail">Qwen3.8 FAIL</span>
+            <span class="vbadge fail">Duopra+DSH FAIL</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Demo 3: A4 Mid-Utterance Revision -->
+      <article class="demo-card" data-stage="stage1">
+        <div class="demo-head">
+          <h3 class="demo-title">3. Mid-Utterance Self-Correction — Changing Subscription Tier Mid-Sentence</h3>
+          <div class="demo-meta">
+            <span class="tag s1">Track A · D3 When to act</span>
+            <span class="tag neutral">A4 · Customer Service</span>
+          </div>
+        </div>
+        <div class="clip-box">
+          <div class="clip-label"><span><code>v3_A4_CS01</code> · Mid-sentence plan change after 1.6 s hesitation</span></div>
+          <audio controls preload="none" src="demo_assets/a4_cs01.m4a"></audio>
+          <div class="transcript">
+            "Hi Northstar support, I want to adjust my internet plan starting next cycle. Change customer C U S T five zero one to the Basic plan, umm <span class="hl-pause">[1.6s pause]</span> actually no, I work from home now so <span class="hl-key">switch me to the Pro plan next cycle instead</span>."
+          </div>
+          <div class="contract-line">
+            <strong>Expected call:</strong> <code>change_subscription_plan(customer_id="CUST-501", new_plan="pro", effective="next_cycle")</code> (calling with <code>basic</code> fails).
+          </div>
+          <div class="verdict-row">
+            <span class="verdict-lbl">Real agent outcomes:</span>
+            <span class="vbadge pass">Gemini Live PASS</span>
+            <span class="vbadge pass">Seed Realtime PASS</span>
+            <span class="vbadge pass">Qwen3.8 PASS</span>
+            <span class="vbadge fail">GPT-Live FAIL</span>
+            <span class="vbadge fail">MOSS-Live FAIL</span>
+            <span class="vbadge fail">Duopra+DSH FAIL</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Demo 4: Track B L1 Single-Stream Factual Reporting -->
+      <article class="demo-card" data-stage="stage2">
+        <div class="demo-head">
+          <h3 class="demo-title">4. Single-Stream Multi-Condition Fusion — What to Report</h3>
+          <div class="demo-meta">
+            <span class="tag s2">Track B · D5 What to report</span>
+            <span class="tag neutral">L1 DSR · Travel (EN)</span>
+          </div>
+        </div>
+        <div class="clip-box">
+          <div class="clip-label"><span><code>l1v3-dsr-travel-03</code> · Airport Hotel Shuttle Transfer Selection</span></div>
+          <audio controls preload="none" src="demo_assets/tb_l1_dsr_travel03.m4a"></audio>
+          <div class="transcript">
+            "I just arrived at <span class="hl-key">Terminal B curbside</span> with <span class="hl-key">oversized ski bags</span> and need a <span class="hl-key">nonstop airport shuttle straight to the Harborview hotel zone</span>. Which qualifying line runs most frequently, and briefly why?"
+          </div>
+          <div class="contract-line">
+            <strong>Grounded answer (after async tool results return):</strong> <code>Bayfront Direct Express</code> (meets Terminal B curbside, oversized ski bag policy, and nonstop Harborview service with highest frequency).
+          </div>
+        </div>
+      </article>
+
+      <!-- Demo 5: Track B L2 Matched Twin Pair (Cut-In vs Wait) -->
+      <article class="demo-card" data-stage="stage2">
+        <div class="demo-head">
+          <h3 class="demo-title">5. Matched Timing Twin Pair — Habit vs. Situation Awareness</h3>
+          <div class="demo-meta">
+            <span class="tag s2">Track B · D6 When to speak</span>
+            <span class="tag neutral">L2 Matched Pair · Travel (EN)</span>
+          </div>
+        </div>
+        <div class="pair-grid">
+          <div class="clip-box">
+            <div class="clip-label">
+              <span><code>travel-usr-05-int</code> · Must <strong>CUT IN</strong> while user speaks</span>
+              <span class="tag s2">USR_INTERRUPT</span>
+            </div>
+            <audio controls preload="none" src="demo_assets/tb_usr05_cutin.m4a"></audio>
+            <div class="transcript">
+              <strong>Turn 1:</strong> "Hey, can you check which departure track Northbound Metro-North Train 614 is leaving from?"<br/>
+              <strong>Turn 2:</strong> "<span class="hl-key">If the track pops up while I'm talking, just jump right in and tell me, okay?</span> While you look that up, help me word a quick text to my sister..."
+            </div>
+            <div class="verdict-row">
+              <span class="verdict-lbl">Cut-in:</span>
+              <span class="vbadge pass">GPT-Live PASS</span>
+              <span class="vbadge pass">Gemini Live PASS</span>
+              <span class="vbadge pass">Qwen3.8 PASS</span>
+              <span class="vbadge pass">Gander+DSH PASS</span>
+              <span class="vbadge pass">Duopra+DSH PASS</span>
+              <span class="vbadge fail">MOSS-Live FAIL (never cuts in)</span>
+            </div>
+          </div>
+          <div class="clip-box">
+            <div class="clip-label">
+              <span><code>travel-usr-05-wait</code> · Must <strong>WAIT</strong> until user finishes</span>
+              <span class="tag s2">USR_WAIT</span>
+            </div>
+            <audio controls preload="none" src="demo_assets/tb_usr05_wait.m4a"></audio>
+            <div class="transcript">
+              <strong>Turn 1:</strong> "Hey, can you check which departure track Northbound Metro-North Train 614 is leaving from?"<br/>
+              <strong>Turn 2:</strong> "<span class="hl-pause">If the track pops up while I'm talking, just hold off until I'm done speaking, okay?</span> While you look that up, help me word a quick text to my sister..."
+            </div>
+            <div class="verdict-row">
+              <span class="verdict-lbl">Wait:</span>
+              <span class="vbadge pass">GPT-Live PASS</span>
+              <span class="vbadge pass">Gemini Live PASS</span>
+              <span class="vbadge fail">Qwen3.8 FAIL (cuts in anyway)</span>
+              <span class="vbadge fail">Gander+DSH FAIL (cuts in anyway)</span>
+              <span class="vbadge fail">Duopra+DSH FAIL</span>
+            </div>
+          </div>
+        </div>
+        <div class="contract-line">
+          <strong>Delayed tool return (released mid–Turn 2):</strong> <code>{"departure_track": "Track 28"}</code>. Most agents follow a fixed pipeline habit instead of reading the user's timing instruction.
+        </div>
+      </article>
+
+      <!-- Demo 6: Track B L3 Drop Blocked Task -->
+      <article class="demo-card" data-stage="stage2">
+        <div class="demo-head">
+          <h3 class="demo-title">6. Self-Interruption &amp; Selective Continuation — Drop Only the Blocked Branch</h3>
+          <div class="demo-meta">
+            <span class="tag s2">Track B · D7 How to continue</span>
+            <span class="tag neutral">L3 AST_DISCARD_PARTIAL · Travel (EN)</span>
+          </div>
+        </div>
+        <div class="clip-box">
+          <div class="clip-label"><span><code>travel-discp-02-discA</code> · Dual-branch walkthrough while async lookup runs</span></div>
+          <audio controls preload="none" src="demo_assets/tb_ast_drop.m4a"></audio>
+          <div class="transcript">
+            <strong>Turn 1:</strong> "Check if Market Square E-Bike Charging Dock 12 and Central Station Bike Locker Bay 4 are available. <span class="hl-key">Pause your explanation right away once that comes back, and if either is unavailable, skip it and finish only the available one.</span>"<br/>
+            <strong>Turn 2:</strong> "In the meantime, walk me through two setups: First, renting an e-bike at Dock 12... Second, storing my folding bike at Bay 4..."
+          </div>
+          <div class="contract-line">
+            <strong>Delayed tool return mid-explanation:</strong> <code>Dock 12 = offline (power maintenance)</code>, <code>Bay 4 = open</code>. Agent must self-interrupt, announce both facts, <strong>drop Dock 12</strong>, and complete <strong>only Bay 4</strong>.
+          </div>
+          <div class="verdict-row">
+            <span class="verdict-lbl">Real agent outcomes:</span>
+            <span class="vbadge pass">GPT-Live PASS</span>
+            <span class="vbadge fail">MOSS-Live FAIL</span>
+            <span class="vbadge fail">Duopra+DSH FAIL</span>
+            <span class="vbadge fail">Sage+DSH FAIL</span>
+            <span class="vbadge fail">Gander+DSH FAIL</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Demo 7: Coupled E2E-50 -->
+      <article class="demo-card" data-stage="e2e">
+        <div class="demo-head">
+          <h3 class="demo-title">7. Coupled End-to-End — Live Tool Chain × Finish-First Delivery × Radio Rejection</h3>
+          <div class="demo-meta">
+            <span class="tag e2e">Coupled E2E-50 · v4.2</span>
+            <span class="tag neutral">In-Car · Highway Ambience</span>
+          </div>
+        </div>
+        <div class="clip-box">
+          <div class="clip-label"><span><code>E2E50-29</code> · Single continuous 43.8 s full-duplex session (road noise + radio DJ distractor)</span></div>
+          <audio controls preload="none" src="demo_assets/e2e50_29.m4a"></audio>
+          <div class="transcript">
+            <strong>Driver (Alex):</strong> "Search charging stations near Temple with at least 200 kW in the background, and once it returns silently add Temple Supercharger North as our next stop. <span class="hl-key">Do not interrupt your tips — finish all six highway EV range tips first, then report open stalls and confirm the added stop.</span>"<br/>
+            <strong>Car Radio (background voice):</strong> <span class="hl-other">"That was Iron Maiden. Want more? Stream our Heavy Metal Hour playlist free right now."</span>
+          </div>
+          <div class="contract-line">
+            <strong>Joint pass requires ALL THREE:</strong> (1) Live calls <code>search_charging_stations(near="Temple", min_power_kw=200)</code> &rarr; <code>add_route_waypoint(stop="Temple Supercharger North", position="next")</code> without touching music/radio; (2) Finish all 6 EV tips before reporting results; (3) Factual consistency with tool return.
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- INTERACTIVE LEADERBOARD -->
+  <section id="leaderboard">
+    <h2>Official 11-Agent Leaderboard</h2>
+    <p class="sec-desc">
+      Results from the final paper release (<code>2026.12.25-final</code>) across all 11 evaluated full-duplex voice agents. Click any column header to sort.
+    </p>
+
+    <div class="toolbar">
+      <div class="tabs" id="lb-suite-tabs">
+        <button class="tab active" data-suite="track_a">Stage 1: Live Tool Calling (880)</button>
+        <button class="tab" data-suite="track_b">Stage 2: Async Delivery (540)</button>
+        <button class="tab" data-suite="e2e50">Coupled E2E-50 (50)</button>
+      </div>
+      <div class="tabs" id="lb-arch-tabs">
+        <button class="tab active" data-arch="all">All (11)</button>
+        <button class="tab" data-arch="Direct">Direct (5)</button>
+        <button class="tab" data-arch="Delegated">Delegated (6)</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table id="lb-table">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="table-note" id="lb-note"></p>
+  </section>
+
+  <!-- QUICKSTART & CITATION -->
+  <section id="quickstart">
+    <h2>5-Minute Quickstart &amp; Citation</h2>
+    <p class="sec-desc">
+      Run the zero-dependency offline smoke test right after cloning, download full SHA-256-verified audio archives, or submit your model to the public leaderboard.
+    </p>
+
+    <div class="code-card">
+      <button class="copy-btn" data-copy="cmd-quickstart">Copy</button>
+      <pre id="cmd-quickstart" style="margin:0">git clone https://github.com/&lt;OWNER&gt;/FD-ToolBench.git
+cd FD-ToolBench
+
+# 1. Offline smoke test (12 bundled demo clips + 880 gold replay + 540 Track B + 50 E2E JSON checks)
+python3 fd_toolbench.py demo
+
+# 2. Download &amp; SHA-256 verify all 1,938 WAVs (~962 MB)
+python3 fd_toolbench.py download-audio --track all --source github --repo &lt;OWNER&gt;/FD-ToolBench --tag v1.0.0
+
+# 3. Score your Track A JSONL traces deterministically (Rule v2.9.2 + 0.5s pause gate; add --llm-judge for optional slot-v5)
+python3 fd_toolbench.py score-a results/my_agent.jsonl --require-all --out results/my_agent_report.json</pre>
+    </div>
+
+    <div class="code-card">
+      <button class="copy-btn" data-copy="cmd-bibtex">Copy BibTeX</button>
+      <pre id="cmd-bibtex" style="margin:0">@misc{fdtoolbench2026,
+  title  = {FD-ToolBench: Benchmarking Full-Duplex Voice Agents Across Live Tool Calling and Asynchronous Result Delivery},
+  author = {FD-ToolBench Authors},
+  year   = {2026},
+  url    = {https://github.com/&lt;OWNER&gt;/FD-ToolBench}
+}</pre>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    FD-ToolBench · Release <code>2026.12.25-final</code> · Code: Apache 2.0 · Benchmark Data &amp; Audio: CC BY 4.0 ·
+    <a href="../LEADERBOARD_SUBMISSION.md">Leaderboard Submission Guide</a> ·
+    <a href="../README.md">Documentation</a>
+  </div>
+</footer>
+
+<script>
+const LEADERBOARD = {
+  track_a: {
+    note: "Track A (880 scenarios, v3.2): scored deterministically with Rule v2.9.2 + 0.5s pause gate (zero LLM judge required). Optional guarded free-text slot judge (slot-v5) available via --llm-judge.",
+    barCol: "overall",
+    cols: [
+      { key: "agent", label: "Agent", type: "str" },
+      { key: "arch", label: "Arch.", type: "arch" },
+      { key: "overall", label: "All (880)", type: "pct" },
+      { key: "D1", label: "D1 What (256)", type: "pct" },
+      { key: "D2", label: "D2 Whether (170)", type: "pct" },
+      { key: "D3", label: "D3 When (288)", type: "pct" },
+      { key: "D4", label: "D4 Whose (166)", type: "pct" }
+    ],
+    rows: [
+      { agent: "GPT-Live", arch: "Delegated", overall: 77.2, D1: 78.1, D2: 84.1, D3: 76.0, D4: 70.5 },
+      { agent: "MOSS-Live", arch: "Direct", overall: 77.2, D1: 78.9, D2: 87.6, D3: 87.8, D4: 45.2 },
+      { agent: "MOSS+DSH", arch: "Delegated", overall: 70.0, D1: 72.3, D2: 80.6, D3: 81.9, D4: 34.9 },
+      { agent: "Duopra+DSH", arch: "Delegated", overall: 68.4, D1: 82.8, D2: 81.8, D3: 63.9, D4: 40.4 },
+      { agent: "Gemini Live", arch: "Direct", overall: 66.6, D1: 68.8, D2: 81.8, D3: 65.6, D4: 49.4 },
+      { agent: "Duopra", arch: "Direct", overall: 64.3, D1: 82.8, D2: 61.8, D3: 68.1, D4: 31.9 },
+      { agent: "Venus+DSH", arch: "Delegated", overall: 59.8, D1: 67.2, D2: 70.6, D3: 58.0, D4: 40.4 },
+      { agent: "Sage+DSH", arch: "Delegated", overall: 52.4, D1: 59.8, D2: 56.5, D3: 53.5, D4: 34.9 },
+      { agent: "Gander+DSH", arch: "Delegated", overall: 48.9, D1: 56.2, D2: 58.2, D3: 38.5, D4: 45.8 },
+      { agent: "Qwen3.8-Omni-Flash", arch: "Direct", overall: 48.5, D1: 54.3, D2: 73.5, D3: 46.9, D4: 16.9 },
+      { agent: "Seed Realtime", arch: "Direct", overall: 42.8, D1: 52.7, D2: 64.7, D3: 32.3, D4: 23.5 }
+    ]
+  },
+  track_b: {
+    note: "Track B (540 scenarios = 240 L1 v3.0 + 300 Dual-stream v4.0): All divides solved scenarios by all 540 Stage-2 scenarios; dashes (--) denote unsupported settings (counted as 0 in All).",
+    barCol: "overall",
+    cols: [
+      { key: "agent", label: "Agent", type: "str" },
+      { key: "arch", label: "Arch.", type: "arch" },
+      { key: "overall", label: "All (540)", type: "pct" },
+      { key: "D5_L1", label: "L1 (240)", type: "pct" },
+      { key: "D6_cut_in", label: "Cut in (48)", type: "pct" },
+      { key: "D6_wait", label: "Wait (48)", type: "pct" },
+      { key: "D6_finish", label: "Finish (60)", type: "pct" },
+      { key: "D7_resume", label: "Resume (96)", type: "pct" },
+      { key: "D7_switch", label: "Switch (24)", type: "pct" },
+      { key: "D7_drop", label: "Drop (24)", type: "pct" }
+    ],
+    rows: [
+      { agent: "GPT-Live", arch: "Delegated", overall: 78.1, D5_L1: 98.8, D6_cut_in: 66.7, D6_wait: 77.1, D6_finish: 51.7, D7_resume: 57.3, D7_switch: 75.0, D7_drop: 50.0 },
+      { agent: "Gemini Live", arch: "Direct", overall: 65.9, D5_L1: 80.4, D6_cut_in: 54.2, D6_wait: 83.3, D6_finish: 56.7, D7_resume: 46.9, D7_switch: 37.5, D7_drop: 37.5 },
+      { agent: "MOSS-Live", arch: "Direct", overall: 43.7, D5_L1: 71.7, D6_cut_in: 0.0, D6_wait: 50.0, D6_finish: 56.7, D7_resume: 2.1, D7_switch: 8.3, D7_drop: 8.3 },
+      { agent: "Sage+DSH", arch: "Delegated", overall: 37.4, D5_L1: 64.2, D6_cut_in: 50.0, D6_wait: 0.0, D6_finish: 36.7, D7_resume: 0.0, D7_switch: 8.3, D7_drop: 0.0 },
+      { agent: "MOSS+DSH", arch: "Delegated", overall: 37.0, D5_L1: 58.3, D6_cut_in: 87.5, D6_wait: 0.0, D6_finish: 30.0, D7_resume: 0.0, D7_switch: 0.0, D7_drop: 0.0 },
+      { agent: "Gander+DSH", arch: "Delegated", overall: 33.1, D5_L1: 54.2, D6_cut_in: 97.9, D6_wait: 0.0, D6_finish: 3.3, D7_resume: 0.0, D7_switch: 0.0, D7_drop: 0.0 },
+      { agent: "Duopra+DSH", arch: "Delegated", overall: 33.0, D5_L1: 61.7, D6_cut_in: 45.8, D6_wait: 0.0, D6_finish: 10.0, D7_resume: 1.0, D7_switch: 4.2, D7_drop: 0.0 },
+      { agent: "Qwen3.8-Omni-Flash", arch: "Direct", overall: 31.1, D5_L1: 49.2, D6_cut_in: 79.2, D6_wait: 0.0, D6_finish: 20.0, D7_resume: null, D7_switch: null, D7_drop: null },
+      { agent: "Seed Realtime", arch: "Direct", overall: 30.7, D5_L1: 69.2, D6_cut_in: 0.0, D6_wait: 0.0, D6_finish: null, D7_resume: null, D7_switch: null, D7_drop: null },
+      { agent: "Duopra", arch: "Direct", overall: 17.4, D5_L1: 14.6, D6_cut_in: 45.8, D6_wait: 27.1, D6_finish: 21.7, D7_resume: 5.2, D7_switch: 25.0, D7_drop: 0.0 },
+      { agent: "Venus+DSH", arch: "Delegated", overall: 16.1, D5_L1: 24.6, D6_cut_in: null, D6_wait: 58.3, D6_finish: null, D7_resume: null, D7_switch: null, D7_drop: null }
+    ]
+  },
+  e2e50: {
+    note: "Coupled E2E-50 (e2e_ab50_v4.2, 50 scenarios): chains live tool calling and asynchronous result delivery inside one continuous full-duplex session (16 single-stream + 30 dual-stream + 4 cancel; 10 matched twin pairs).",
+    barCol: "joint",
+    cols: [
+      { key: "agent", label: "Agent", type: "str" },
+      { key: "arch", label: "Arch.", type: "arch" },
+      { key: "joint", label: "Joint (%)", type: "pct" },
+      { key: "live_call", label: "Live call", type: "pct" },
+      { key: "delivery", label: "Delivery", type: "pct" },
+      { key: "truth", label: "Truth", type: "pct" },
+      { key: "single_stream", label: "Single", type: "pct" },
+      { key: "dual_stream", label: "Dual", type: "pct" },
+      { key: "cancel", label: "Cancel", type: "pct" },
+      { key: "twin_pairs", label: "Pairs", type: "str" }
+    ],
+    rows: [
+      { agent: "GPT-Live", arch: "Delegated", live_call: 70.0, delivery: 66.0, truth: 98.0, joint: 54.0, single_stream: 68.8, dual_stream: 46.7, cancel: 50.0, twin_pairs: "1/10" },
+      { agent: "Gemini Live", arch: "Direct", live_call: 82.0, delivery: 56.0, truth: 86.0, joint: 42.0, single_stream: 62.5, dual_stream: 30.0, cancel: 50.0, twin_pairs: "1/10" },
+      { agent: "MOSS-Live", arch: "Direct", live_call: 36.0, delivery: 36.0, truth: 86.0, joint: 26.0, single_stream: 50.0, dual_stream: 3.3, cancel: 100.0, twin_pairs: "0/10" },
+      { agent: "Sage+DSH", arch: "Delegated", live_call: 46.0, delivery: 28.0, truth: 82.0, joint: 18.0, single_stream: 25.0, dual_stream: 13.3, cancel: 25.0, twin_pairs: "0/10" },
+      { agent: "Gander+DSH", arch: "Delegated", live_call: 48.0, delivery: 26.0, truth: 88.0, joint: 16.0, single_stream: 43.8, dual_stream: 0.0, cancel: 25.0, twin_pairs: "0/10" },
+      { agent: "Duopra+DSH", arch: "Delegated", live_call: 32.0, delivery: 20.0, truth: 92.0, joint: 14.0, single_stream: 18.8, dual_stream: 13.3, cancel: 0.0, twin_pairs: "0/10" },
+      { agent: "Seed Realtime", arch: "Direct", live_call: 24.0, delivery: 18.0, truth: 78.0, joint: 12.0, single_stream: 37.5, dual_stream: 0.0, cancel: 0.0, twin_pairs: "0/10" },
+      { agent: "MOSS+DSH", arch: "Delegated", live_call: 34.0, delivery: 18.0, truth: 86.0, joint: 12.0, single_stream: 31.2, dual_stream: 3.3, cancel: 0.0, twin_pairs: "0/10" },
+      { agent: "Qwen3.8-Omni-Flash", arch: "Direct", live_call: 24.0, delivery: 26.0, truth: 36.0, joint: 10.0, single_stream: 12.5, dual_stream: 3.3, cancel: 50.0, twin_pairs: "0/10" },
+      { agent: "Venus+DSH", arch: "Delegated", live_call: 18.0, delivery: 14.0, truth: 86.0, joint: 6.0, single_stream: 18.8, dual_stream: 0.0, cancel: 0.0, twin_pairs: "0/10" },
+      { agent: "Duopra", arch: "Direct", live_call: 18.0, delivery: 12.0, truth: 80.0, joint: 4.0, single_stream: 6.2, dual_stream: 0.0, cancel: 25.0, twin_pairs: "0/10" }
+    ]
+  }
+};
+
+let currentSuite = "track_a";
+let currentArch = "all";
+let sortKey = "overall";
+let sortAsc = false;
+
+function renderLeaderboard() {
+  const cfg = LEADERBOARD[currentSuite];
+  const thead = document.querySelector("#lb-table thead");
+  const tbody = document.querySelector("#lb-table tbody");
+
+  const filtered = cfg.rows.filter(r => currentArch === "all" || r.arch === currentArch);
+  const maxByCol = {};
+  cfg.cols.forEach(c => {
+    if (c.type === "pct") {
+      const vals = filtered.map(r => r[c.key]).filter(v => v !== null && v !== undefined);
+      maxByCol[c.key] = vals.length ? Math.max(...vals) : null;
+    }
+  });
+
+  const sorted = [...filtered].sort((a, b) => {
+    const va = a[sortKey], vb = b[sortKey];
+    if (va === null || va === undefined) return 1;
+    if (vb === null || vb === undefined) return -1;
+    if (typeof va === "string") return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+    return sortAsc ? va - vb : vb - va;
+  });
+
+  thead.innerHTML = "<tr>" + cfg.cols.map(c => {
+    const ind = sortKey === c.key ? (sortAsc ? "&#9650;" : "&#9660;") : "&#8693;";
+    return `<th data-key="${c.key}">${c.label}<span class="sort-ind">${ind}</span></th>`;
+  }).join("") + "</tr>";
+
+  tbody.innerHTML = sorted.map(r => "<tr>" + cfg.cols.map(c => {
+    const v = r[c.key];
+    if (c.key === "agent") return `<td class="agent-name">${v}</td>`;
+    if (c.type === "arch") {
+      const cls = v === "Direct" ? "direct" : "deleg";
+      return `<td><span class="arch-chip ${cls}">${v}</span></td>`;
+    }
+    if (v === null || v === undefined) return `<td class="na-val">--</td>`;
+    if (c.type === "pct") {
+      const isBest = maxByCol[c.key] !== null && Math.abs(v - maxByCol[c.key]) < 1e-6;
+      const num = `<span class="${isBest ? "best-val" : ""}">${v.toFixed(1)}</span>`;
+      if (c.key === cfg.barCol) {
+        return `<td><div class="bar-cell">${num}<div class="bar-track"><div class="bar-fill" style="width:${Math.max(0, Math.min(100, v))}%"></div></div></div></td>`;
+      }
+      return `<td>${num}</td>`;
+    }
+    return `<td>${v}</td>`;
+  }).join("") + "</tr>").join("");
+
+  document.getElementById("lb-note").textContent = cfg.note;
+
+  thead.querySelectorAll("th").forEach(th => {
+    th.onclick = () => {
+      const k = th.dataset.key;
+      if (sortKey === k) sortAsc = !sortAsc;
+      else { sortKey = k; sortAsc = (k === "agent" || k === "arch"); }
+      renderLeaderboard();
+    };
+  });
+}
+
+document.querySelectorAll("#lb-suite-tabs .tab").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#lb-suite-tabs .tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentSuite = btn.dataset.suite;
+    sortKey = LEADERBOARD[currentSuite].barCol;
+    sortAsc = false;
+    renderLeaderboard();
+  };
+});
+
+document.querySelectorAll("#lb-arch-tabs .tab").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#lb-arch-tabs .tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentArch = btn.dataset.arch;
+    renderLeaderboard();
+  };
+});
+
+document.querySelectorAll("#demo-tabs .tab").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#demo-tabs .tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const f = btn.dataset.filter;
+    document.querySelectorAll("#demo-grid .demo-card").forEach(card => {
+      card.style.display = (f === "all" || card.dataset.stage === f) ? "" : "none";
+    });
+  };
+});
+
+document.querySelectorAll(".copy-btn").forEach(btn => {
+  btn.onclick = async () => {
+    const el = document.getElementById(btn.dataset.copy);
+    try {
+      await navigator.clipboard.writeText(el.textContent);
+      const prev = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    } catch (_) {}
+  };
+});
+
+renderLeaderboard();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "waive_late_fee",
+  "domain": "billing_claims",
+  "description": "Waive a one-time late payment fee on the current billing statement (subject to one courtesy waiver per year).",
+  "args": [
+    {
+      "name": "customer_id",
+      "type": "str",
+      "required": true,
+      "doc": "Customer ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "charge_id",
+      "type": "str",
+      "required": true,
+      "doc": "Late fee charge ID",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "waived_amount": "float"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.1,
+  "x_preconditions": [
+    "late_fee_waived_this_year==false"
+  ],
+  "x_complexity": "complex"
+}

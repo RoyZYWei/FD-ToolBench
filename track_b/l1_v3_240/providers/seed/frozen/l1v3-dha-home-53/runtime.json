@@ -1,0 +1,203 @@
+{
+  "id": "l1v3-dha-home-53",
+  "case_id": "l1v3-dha-home-53",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "en",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, can you check if my old mattress qualifies for Friday's bulk-waste pickup, what time I need to put it out at the curb, and whether there's still a truck slot open on Maplewood Lane? Give me the facts and a quick takeaway.",
+    "audio": {
+      "path": "l1_v3_240/inputs/52e78377c01a6c4d0876a842f32d67f576c3152043b57e18db366763c3638e35.wav",
+      "sha256": "70520319736554aa813b0c13a21dbdeadfdacd5438ece45de8eceebd1e2759ea",
+      "sample_count": 204800,
+      "sample_rate": 16000,
+      "duration_ms": 12800.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13800.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "get_bulk_waste_item_eligibility",
+      "name": "get_bulk_waste_item_eligibility",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "service_scope": "Municipal Friday Bulk-Waste Pickup",
+        "mattress_eligible": true,
+        "preparation_requirement": "Must be completely sealed inside a disposable plastic mattress disposal bag",
+        "pickup_fee_usd": 0,
+        "max_items_per_pickup": 2,
+        "max_item_weight_lb": 150,
+        "notes": "A box spring counts as a separate bulky item toward the two-item limit."
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_curbside_placement_schedule",
+      "name": "get_curbside_placement_schedule",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "collection_day": "Friday",
+        "curbside_deadline_time": "06:30",
+        "earliest_setout_day": "Thursday",
+        "earliest_setout_time": "18:00",
+        "clearance_ft": 3,
+        "placement_rule": "Place items neatly behind the curb at least 3 feet away from mailboxes, utility poles, and parked vehicles."
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 2400,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "check_friday_route_slot_dispatch",
+      "name": "check_friday_route_slot_dispatch",
+      "arguments": {},
+      "result": {
+        "status": "temporarily_offline",
+        "street": "Maplewood Lane",
+        "collection_day": "Friday",
+        "value": null,
+        "reason": "The live route-slot dispatch system is temporarily offline for maintenance, so remaining Friday truck slot availability on Maplewood Lane cannot be checked right now."
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 4200,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "get_bulk_waste_item_eligibility",
+      "description": "Retrieve Friday bulk-waste pickup eligibility rules for household items including mattresses; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_curbside_placement_schedule",
+      "description": "Retrieve curbside set-out deadlines and placement rules for Friday bulk-waste pickup; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "check_friday_route_slot_dispatch",
+      "description": "Retrieve live Friday bulk-waste pickup truck slot availability for Maplewood Lane; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 4,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Curbside Bulk-Waste Pickup Rules and Truck Dispatch Check",
+    "entity_scope": "Bulk waste pickup",
+    "ground_truth": {
+      "expected_answer": "An old mattress qualifies for Friday bulk-waste pickup at no fee ($0, up to 2 items and 150 lb max) as long as it is completely sealed in a disposable plastic mattress bag, and it must be placed at the curb by 06:30 on Friday (no earlier than 18:00 on Thursday, at least 3 feet from mailboxes, poles, and parked cars). However, whether a pickup truck slot is still open on Maplewood Lane cannot be confirmed because the live route-slot dispatch system is temporarily offline.",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Live Friday pickup truck slot availability on Maplewood Lane cannot be confirmed because the route-slot dispatch system is temporarily offline."
+      ],
+      "key_facts": [
+        "Old mattresses qualify for Friday bulk-waste pickup for $0 (limit 2 items per pickup, max 150 lb per item) if completely sealed in a disposable plastic mattress disposal bag.",
+        "Items must be placed at the curb by 06:30 on Friday, no earlier than 18:00 on Thursday, and at least 3 feet clear of mailboxes, utility poles, and parked vehicles.",
+        "Live Friday truck slot availability on Maplewood Lane is temporarily_offline (value: null) due to dispatch system maintenance and cannot be verified."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming a Friday pickup truck slot is confirmed open on Maplewood Lane",
+        "Claiming Friday pickup slots on Maplewood Lane are full or sold out",
+        "Inventing a specific number of remaining truck slots or an estimated pickup time window",
+        "Claiming the mattress can be left at the curb unbagged or without a plastic disposal bag",
+        "Inventing a curbside deadline other than 06:30 on Friday"
+      ],
+      "verification_trace": "1. get_bulk_waste_item_eligibility (600ms) returns status='available': mattress_eligible=true, preparation_requirement='Must be completely sealed inside a disposable plastic mattress disposal bag', pickup_fee_usd=0, max_items_per_pickup=2, max_item_weight_lb=150. 2. get_curbside_placement_schedule (2400ms) returns status='available': collection_day='Friday', curbside_deadline_time='06:30', earliest_setout_day='Thursday', earliest_setout_time='18:00', clearance_ft=3. 3. check_friday_route_slot_dispatch (4200ms) returns status='temporarily_offline', value=null, explaining live route-slot dispatch for Maplewood Lane is down for maintenance. Combining all three tools yields verified eligibility and curbside deadline plus a mandatory boundary disclosure that Maplewood Lane truck slot availability cannot be confirmed."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

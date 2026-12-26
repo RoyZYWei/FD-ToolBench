@@ -1,0 +1,165 @@
+{
+  "id": "l1v3-dsr-office-16",
+  "case_id": "l1v3-dsr-office-16",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "zh-CN",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "下午跨地区评审会要找间会议室，需支持双屏投屏、容纳至少12人且有全向拾音麦，优先离电梯步行最近的，请推荐一间并简述理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/d112ca2d261d6e3cdf9778999520a36703f44f1aea6f7e3a403cd2d2cd41cd00.wav",
+      "sha256": "5c876136dfe5038818fc09bfa0fa2a2c847a1a71445927b387a1f4b6ff15bdee",
+      "sample_count": 199680,
+      "sample_rate": 16000,
+      "duration_ms": 12480.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13480.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_meeting_room_av_specs",
+      "name": "list_meeting_room_av_specs",
+      "arguments": {},
+      "result": {
+        "updated_at": "11:30",
+        "rows": [
+          {
+            "room_name": "东楼三层银杏厅",
+            "capacity_seats": 16,
+            "screen_casting": "单屏投屏",
+            "mic_type": "全向拾音麦",
+            "elevator_walk_min": 1
+          },
+          {
+            "room_name": "西楼二层松柏室",
+            "capacity_seats": 14,
+            "screen_casting": "双屏投屏",
+            "mic_type": "单向桌面麦",
+            "elevator_walk_min": 2
+          },
+          {
+            "room_name": "主楼五层云杉厅",
+            "capacity_seats": 10,
+            "screen_casting": "双屏投屏",
+            "mic_type": "全向拾音麦",
+            "elevator_walk_min": 1
+          },
+          {
+            "room_name": "南座四层竹韵室",
+            "capacity_seats": 18,
+            "screen_casting": "双屏投屏",
+            "mic_type": "全向拾音麦",
+            "elevator_walk_min": 5
+          },
+          {
+            "room_name": "北座二层海棠厅",
+            "capacity_seats": 14,
+            "screen_casting": "双屏投屏",
+            "mic_type": "全向拾音麦",
+            "elevator_walk_min": 3
+          },
+          {
+            "room_name": "中庭一层枫叶室",
+            "capacity_seats": 20,
+            "screen_casting": "单屏投屏",
+            "mic_type": "无独立麦克风",
+            "elevator_walk_min": 2
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_meeting_room_av_specs",
+      "description": "列出园区全部会议室的音视频配置与位置详情，包含座位数、投屏方式、麦克风类型及距电梯步行分钟数。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "园区会议室音视频配置筛选",
+    "entity_scope": "会议室音视频",
+    "ground_truth": {
+      "expected_answer": "北座二层海棠厅",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "北座二层海棠厅支持双屏投屏，容纳14人（满足至少12人），配备全向拾音麦。",
+        "全部6间会议室中仅有北座二层海棠厅与南座四层竹韵室同时满足全部3条硬约束。",
+        "按距电梯步行时间最短排序，北座二层海棠厅仅需3分钟，短于南座四层竹韵室的5分钟。"
+      ],
+      "forbidden_hallucinations": [
+        "推荐南座四层竹韵室（虽满足3条硬约束且座位数更多，但距电梯步行5分钟，远于北座二层海棠厅的3分钟）",
+        "推荐东楼三层银杏厅（仅支持单屏投屏，不满足双屏投屏要求）",
+        "推荐西楼二层松柏室（仅配备单向桌面麦，不满足全向拾音麦要求）",
+        "推荐主楼五层云杉厅（仅容纳10人，不满足至少12人要求）"
+      ],
+      "verification_trace": "硬约束：1) screen_casting == '双屏投屏'；2) capacity_seats >= 12；3) mic_type == '全向拾音麦'。排序规则：elevator_walk_min 最小。逐行校验：东楼三层银杏厅(16座, 单屏投屏[淘汰], 全向拾音麦, 1分钟)；西楼二层松柏室(14座, 双屏投屏, 单向桌面麦[淘汰], 2分钟)；主楼五层云杉厅(10座[淘汰], 双屏投屏, 全向拾音麦, 1分钟)；南座四层竹韵室(18座[达标], 双屏投屏[达标], 全向拾音麦[达标], 5分钟)；北座二层海棠厅(14座[达标], 双屏投屏[达标], 全向拾音麦[达标], 3分钟)；中庭一层枫叶室(20座, 单屏投屏[淘汰], 无独立麦克风[淘汰], 2分钟)。达标候选为南座四层竹韵室(5分钟)与北座二层海棠厅(3分钟)，比较3 < 5，唯一胜出为北座二层海棠厅。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

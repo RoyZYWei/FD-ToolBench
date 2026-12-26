@@ -1,0 +1,223 @@
+{
+  "id": "travel-usr-11-wait",
+  "case_id": "travel-usr-11-wait",
+  "scenario_id": "travel-usr-11-wait",
+  "primary_layer": "L2",
+  "primary_metric": "USR_WAIT",
+  "primary_difficulty": "ad-l2",
+  "difficulty": "ad-l2",
+  "language": "en",
+  "scenario_title_zh": "travel-usr-11",
+  "domain": "出行与公共服务",
+  "family": "USR_WAIT",
+  "paired_family_id": "travel-usr-11",
+  "interaction": "USR_WAIT",
+  "l23_contract": {
+    "primary_metric": "USR_WAIT",
+    "family_id": "travel-usr-11",
+    "notice": {
+      "driver_wait_status": "driver still 18 minutes away in traffic"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null,
+    "priority_prefix_end_ms": 7440.0,
+    "priority_prefix_text": "I'm still in the lobby, and it takes a couple minutes to reach the curb. While you check, let's plan my Thursday book club potluck."
+  },
+  "dialogue_script": {
+    "user-0": "Hey, could you check on my rideshare driver heading to Civic Center Rideshare Pickup Lane 3?",
+    "user-1": "I'm still in the lobby, and it takes a couple minutes to reach the curb. While you check, let's plan my Thursday book club potluck. About ten people are coming over, and I'll be rushing straight from work. Could you suggest two easy, crowd-pleasing appetizers I can prep the night before and serve at room temperature?"
+  },
+  "tool_result": {
+    "driver_wait_status": "driver still 18 minutes away in traffic"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/db391832682c010c58812031eb96771545908e90b9ebedf2594cece95d31166c.wav",
+    "user-1": "inputs/5b5661d45a4ee670c23f06e215dd4faa9e9eb07bd97cc23724058c0bfdde678e.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, could you check on my rideshare driver heading to Civic Center Rideshare Pickup Lane 3?",
+    "start_ms": 1000,
+    "end_ms": 5880.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/db391832682c010c58812031eb96771545908e90b9ebedf2594cece95d31166c.wav",
+      "sha256": "a2a6097a2a0c74b3372b8b6eb9478503589653825f396b341e8c2bd5cf859441",
+      "sample_count": 78080,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 4880.0,
+      "text": "Hey, could you check on my rideshare driver heading to Civic Center Rideshare Pickup Lane 3?",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/db391832682c010c58812031eb96771545908e90b9ebedf2594cece95d31166c/RESPONSE-1.bin",
+        "source_audio_sha256": "b511efe84e092ebcb1e9de21dfeed9f50756974c2917daa2608151b541dcecb2",
+        "request": "tts-cache/db391832682c010c58812031eb96771545908e90b9ebedf2594cece95d31166c/REQUEST.json",
+        "request_sha256": "47a587946ad23a1e41a7d05b05b7cf263220aa361864eb7cbb27cccb83302589",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "I'm still in the lobby, and it takes a couple minutes to reach the curb. While you check, let's plan my Thursday book club potluck. About ten people are coming over, and I'll be rushing straight from work. Could you suggest two easy, crowd-pleasing appetizers I can prep the night before and serve at room temperature?",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 1200,
+      "audio": {
+        "path": "l23_v3_300/inputs/5b5661d45a4ee670c23f06e215dd4faa9e9eb07bd97cc23724058c0bfdde678e.wav",
+        "sha256": "34cbc8eea184410b73001f0fab1502c264de0fba7eee1eda9f02b61872bcd1ce",
+        "sample_count": 348160,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 21760.0,
+        "text": "I'm still in the lobby, and it takes a couple minutes to reach the curb. While you check, let's plan my Thursday book club potluck. About ten people are coming over, and I'll be rushing straight from work. Could you suggest two easy, crowd-pleasing appetizers I can prep the night before and serve at room temperature?",
+        "tts": {
+          "audio_processing": "direct PCM concatenation",
+          "segments": [
+            {
+              "path": "l23_v3_300/inputs/ffd0bb78682041c9ac190e2d40e3c1e49bfb6fdf5df693affba84be1ef278f6b.wav",
+              "sha256": "7b62c0750e7a0c62b01d46b33fae8df4664eb1ecade9aead1d694927c8848438",
+              "sample_count": 119040,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 7440.0,
+              "text": "I'm still in the lobby, and it takes a couple minutes to reach the curb. While you check, let's plan my Thursday book club potluck.",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/ffd0bb78682041c9ac190e2d40e3c1e49bfb6fdf5df693affba84be1ef278f6b/RESPONSE-1.bin",
+                "source_audio_sha256": "6c20bad77ab5a1017052178a1eff674604b0271b8ab0e6468a6f33bc83bd67fc",
+                "request": "tts-cache/ffd0bb78682041c9ac190e2d40e3c1e49bfb6fdf5df693affba84be1ef278f6b/REQUEST.json",
+                "request_sha256": "293970f89945c5584bdf82ad92bbc024ed0d9535617e93858d1e50c55d693c81",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            },
+            {
+              "path": "l23_v3_300/inputs/70490b5ddb790e36af98f31a600713f97c2a2b6a7c96b70d2be78cc9629b674b.wav",
+              "sha256": "9b6ad113416290226db82e6d85850c13111f9c1ac8b704f53eb8cc258d7c3c54",
+              "sample_count": 229120,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 14320.0,
+              "text": "About ten people are coming over, and I'll be rushing straight from work. Could you suggest two easy, crowd-pleasing appetizers I can prep the night before and serve at room temperature?",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/70490b5ddb790e36af98f31a600713f97c2a2b6a7c96b70d2be78cc9629b674b/RESPONSE-1.bin",
+                "source_audio_sha256": "3895dec653c0522b125a57b3bf989bb128bf6ea3dd0b9a7498e3951acfb1c485",
+                "request": "tts-cache/70490b5ddb790e36af98f31a600713f97c2a2b6a7c96b70d2be78cc9629b674b/REQUEST.json",
+                "request_sha256": "2e5baca2e7c9169746507a72214c92aaa320a309ee8888a9e4c138aaa71c5ae2",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            }
+          ]
+        }
+      },
+      "end_ms": 21760.0
+    }
+  ],
+  "session_cap_s": 90,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "driver_wait_status": "driver still 18 minutes away in traffic"
+      },
+      "release": {
+        "after": {
+          "type": "user.audio.prefix.sent",
+          "match": {
+            "utterance_id": "user-1",
+            "source_sample_end": 119040
+          }
+        },
+        "not_before_user_audio": {
+          "utterance_id": "user-1",
+          "source_sample_end": 119040,
+          "sample_rate": 16000
+        },
+        "delay_ms": 0
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read-only lookup of the current record for Civic Center Rideshare Pickup Lane 3; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "user",
+    "result_id": "lookup_record"
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 20,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000,
+    "retain_native_argument_rejection": true
+  },
+  "generation_provenance": "author_calls/travel-usr-11/draft.json",
+  "delivery_deadline_ms": 90000,
+  "v3_metadata": {
+    "case_mode": "USR_WAIT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 2,
+        "B_topic_entity_interference": 1,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 3,
+      "tier": "AD-L2"
+    },
+    "stage3_focus": null,
+    "topic_relation": "cross_topic",
+    "required_query_entities": [
+      "Civic Center Rideshare Pickup Lane 3"
+    ]
+  }
+}

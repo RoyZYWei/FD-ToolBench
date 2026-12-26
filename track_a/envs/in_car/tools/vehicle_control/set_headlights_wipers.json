@@ -1,0 +1,39 @@
+{
+  "name": "set_headlights_wipers",
+  "domain": "vehicle_control",
+  "description": "Set headlights (off/auto/low/high/fog) or windshield wiper speed (off/auto/low/high).",
+  "args": [
+    {
+      "name": "subsystem",
+      "type": "str",
+      "required": true,
+      "doc": "Headlights or wipers",
+      "x_enum": [
+        "headlights",
+        "wipers"
+      ]
+    },
+    {
+      "name": "mode",
+      "type": "str",
+      "required": true,
+      "doc": "Setting",
+      "x_enum": [
+        "off",
+        "auto",
+        "low",
+        "high",
+        "fog"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "subsystem": "str",
+    "mode": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.5,
+  "x_complexity": "basic"
+}

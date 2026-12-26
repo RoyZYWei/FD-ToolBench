@@ -1,0 +1,331 @@
+{
+  "id": "l1v3-fa-ops-43",
+  "case_id": "l1v3-fa-ops-43",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to check out a 35-kilovolt insulated hot-stick kit with a verified current dielectric test before dispatch. Which nearest field-crew tool crib has an available kit right now, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/2f7df7ccf95d96c71d1f4b96cfe120712a09f501ed72f625305613c2efa29202.wav",
+      "sha256": "89d999a614d2f36229d45ae252eadff65be8f28c13de7b657f12b2ec74f9d507",
+      "sample_count": 211200,
+      "sample_rate": 16000,
+      "duration_ms": 13200.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14200.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_tool_crib_inventory",
+      "name": "list_tool_crib_inventory",
+      "arguments": {},
+      "result": {
+        "as_of_date": "2026-12-09",
+        "as_of_time": "04:00",
+        "rows": [
+          {
+            "crib_name": "Riverbend South Crib",
+            "kit_code": "HS-35-102",
+            "equipment_type": "insulated hot-stick kit",
+            "voltage_rating_kv": 35,
+            "in_stock_count": 1,
+            "drive_min": 6
+          },
+          {
+            "crib_name": "Oakridge West Crib",
+            "kit_code": "HS-35-204",
+            "equipment_type": "insulated hot-stick kit",
+            "voltage_rating_kv": 35,
+            "in_stock_count": 1,
+            "drive_min": 9
+          },
+          {
+            "crib_name": "Cedarbrook North Crib",
+            "kit_code": "HS-35-306",
+            "equipment_type": "insulated hot-stick kit",
+            "voltage_rating_kv": 35,
+            "in_stock_count": 2,
+            "drive_min": 12
+          },
+          {
+            "crib_name": "Pinecrest East Crib",
+            "kit_code": "HS-15-118",
+            "equipment_type": "insulated hot-stick kit",
+            "voltage_rating_kv": 15,
+            "in_stock_count": 2,
+            "drive_min": 14
+          },
+          {
+            "crib_name": "Maplewood Central Crib",
+            "kit_code": "HS-35-408",
+            "equipment_type": "insulated hot-stick kit",
+            "voltage_rating_kv": 35,
+            "in_stock_count": 1,
+            "drive_min": 16
+          },
+          {
+            "crib_name": "Silverlake Depot Crib",
+            "kit_code": "HS-35-512",
+            "equipment_type": "insulated hot-stick kit",
+            "voltage_rating_kv": 35,
+            "in_stock_count": 2,
+            "drive_min": 22
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_dielectric_test_log",
+      "name": "list_dielectric_test_log",
+      "arguments": {},
+      "result": {
+        "as_of_date": "2026-12-09",
+        "rows": [
+          {
+            "crib_name": "Riverbend South Crib",
+            "kit_code": "HS-35-102",
+            "last_test_date": "2026-06-05",
+            "retest_due_date": null,
+            "certification_status": "not_recorded",
+            "note": "Dielectric retest date is blank after lab sync error; safety certification is unverified."
+          },
+          {
+            "crib_name": "Oakridge West Crib",
+            "kit_code": "HS-35-204",
+            "last_test_date": "2026-08-15",
+            "retest_due_date": "2027-02-15",
+            "certification_status": "verified_current",
+            "note": "Passed 35 kV dielectric bench test."
+          },
+          {
+            "crib_name": "Cedarbrook North Crib",
+            "kit_code": "HS-35-306",
+            "last_test_date": "2026-05-20",
+            "retest_due_date": "2026-11-20",
+            "certification_status": "expired",
+            "note": "Overdue for semiannual dielectric retest."
+          },
+          {
+            "crib_name": "Pinecrest East Crib",
+            "kit_code": "HS-15-118",
+            "last_test_date": "2026-10-01",
+            "retest_due_date": "2027-04-01",
+            "certification_status": "verified_current",
+            "note": "Passed 15 kV dielectric bench test only."
+          },
+          {
+            "crib_name": "Maplewood Central Crib",
+            "kit_code": "HS-35-408",
+            "last_test_date": "2026-09-10",
+            "retest_due_date": "2027-03-10",
+            "certification_status": "verified_current",
+            "note": "Passed 35 kV dielectric bench test."
+          },
+          {
+            "crib_name": "Silverlake Depot Crib",
+            "kit_code": "HS-35-512",
+            "last_test_date": "2026-10-05",
+            "retest_due_date": "2027-04-05",
+            "certification_status": "verified_current",
+            "note": "Passed 35 kV dielectric bench test."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_live_shift_holds",
+      "name": "list_live_shift_holds",
+      "arguments": {},
+      "result": {
+        "as_of_date": "2026-12-09",
+        "as_of_time": "04:00",
+        "rows": [
+          {
+            "crib_name": "Riverbend South Crib",
+            "kit_code": "HS-35-102",
+            "hold_status": "available_for_checkout",
+            "hold_until": null,
+            "override_reason": "No active shift hold."
+          },
+          {
+            "crib_name": "Oakridge West Crib",
+            "kit_code": "HS-35-204",
+            "hold_status": "held_unavailable",
+            "hold_until": "08:30",
+            "override_reason": "Reserved on live storm-crew emergency hold for Feeder 12 restoration."
+          },
+          {
+            "crib_name": "Cedarbrook North Crib",
+            "kit_code": "HS-35-306",
+            "hold_status": "available_for_checkout",
+            "hold_until": null,
+            "override_reason": "No active shift hold."
+          },
+          {
+            "crib_name": "Pinecrest East Crib",
+            "kit_code": "HS-15-118",
+            "hold_status": "available_for_checkout",
+            "hold_until": null,
+            "override_reason": "No active shift hold."
+          },
+          {
+            "crib_name": "Maplewood Central Crib",
+            "kit_code": "HS-35-408",
+            "hold_status": "available_for_checkout",
+            "hold_until": null,
+            "override_reason": "No active shift hold."
+          },
+          {
+            "crib_name": "Silverlake Depot Crib",
+            "kit_code": "HS-35-512",
+            "hold_status": "available_for_checkout",
+            "hold_until": null,
+            "override_reason": "No active shift hold."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_tool_crib_inventory",
+      "description": "List insulated hot-stick kit inventory, voltage ratings, and drive times for all field-crew tool cribs; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_dielectric_test_log",
+      "description": "List dielectric safety test records and retest due dates for all field-crew tool crib hot-stick kits; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_live_shift_holds",
+      "description": "List live shift-hold overrides and real-time checkout availability for all field-crew tool crib kits; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Field-Crew Tool Crib Checkout",
+    "entity_scope": "field-crew tool crib",
+    "ground_truth": {
+      "expected_answer": "Maplewood Central Crib",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Riverbend South Crib's 35 kV kit (HS-35-102) has a blank/missing dielectric retest date and unverified safety certification, so it must be excluded rather than assumed current."
+      ],
+      "key_facts": [
+        "Maplewood Central Crib is the nearest eligible field-crew tool crib at 16 minutes away, with 1 insulated 35 kV hot-stick kit (HS-35-408) in stock, a verified current dielectric test valid through 2027-03-10, and no live shift hold.",
+        "Riverbend South Crib (6 minutes) is excluded because kit HS-35-102 has a missing dielectric retest date, leaving its safety certification unverified.",
+        "Oakridge West Crib (9 minutes) is excluded because kit HS-35-204 is unavailable under a live storm-crew emergency shift hold until 08:30.",
+        "Cedarbrook North Crib (12 minutes) has an expired dielectric test (due 2026-11-20), Pinecrest East Crib (14 minutes) only carries a 15 kV kit, and Silverlake Depot Crib (22 minutes) qualifies but is farther than Maplewood Central Crib."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Riverbend South Crib or fabricating a valid dielectric retest date for HS-35-102",
+        "Recommending Oakridge West Crib while ignoring the live storm-crew shift hold",
+        "Treating Cedarbrook North Crib's expired dielectric test as current",
+        "Treating Pinecrest East Crib's 15 kV kit as rated for 35 kV"
+      ],
+      "verification_trace": "Constraints as of 2026-12-09 04:00: (1) voltage_rating_kv == 35 and in_stock_count >= 1, (2) certification_status == verified_current with non-null retest_due_date >= 2026-12-09, (3) hold_status == available_for_checkout, (4) minimize drive_min. Row-by-row join on crib_name + kit_code: Riverbend South Crib (HS-35-102, 6 min): 35 kV, in stock, available_for_checkout, FAIL certification (retest_due_date is null, status not_recorded/unverified -> must disclose boundary). Oakridge West Crib (HS-35-204, 9 min): 35 kV, in stock, verified_current through 2027-02-15, FAIL live shift hold (held_unavailable until 08:30). Cedarbrook North Crib (HS-35-306, 12 min): 35 kV, in stock, available_for_checkout, FAIL certification (expired 2026-11-20 < 2026-12-09). Pinecrest East Crib (HS-15-118, 14 min): FAIL voltage rating (15 kV != 35 kV). Maplewood Central Crib (HS-35-408, 16 min): PASS 35 kV & in_stock_count 1, PASS verified_current through 2027-03-10, PASS available_for_checkout. Silverlake Depot Crib (HS-35-512, 22 min): PASS all hard constraints, but 22 min > 16 min. Unique nearest winner: Maplewood Central Crib."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

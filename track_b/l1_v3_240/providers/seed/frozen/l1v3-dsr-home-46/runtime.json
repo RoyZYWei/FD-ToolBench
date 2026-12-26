@@ -1,0 +1,183 @@
+{
+  "id": "l1v3-dsr-home-46",
+  "case_id": "l1v3-dsr-home-46",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "zh-CN",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我约个周六上午的智能门锁上门维修，必须支持指静脉锁、自带备用主板，而且上门费不超过120元，符合条件的选最早能到的，推荐哪位师傅并简短说下理由？",
+    "audio": {
+      "path": "l1_v3_240/inputs/9f086716b34aa8d48e4a559cb0a0b7bb704f197ff52c85a53e0b362853ce0043.wav",
+      "sha256": "261b61d33891e39b8b005c281172324e9f39991734e75010fe11f5e00071386d",
+      "sample_count": 244480,
+      "sample_rate": 16000,
+      "duration_ms": 15280.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 16280.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_smart_lock_repair_technicians",
+      "name": "list_smart_lock_repair_technicians",
+      "arguments": {},
+      "result": {
+        "service_type": "智能门锁上门维修",
+        "rows": [
+          {
+            "technician_name": "城北快修陈师傅",
+            "saturday_slot": "周六上午",
+            "supported_lock_types": "指静脉锁、人脸锁、密码锁",
+            "supports_finger_vein_lock": true,
+            "carries_spare_mainboard": false,
+            "visit_fee_cny": 100,
+            "earliest_arrival_time": "08:30",
+            "rating": 4.95
+          },
+          {
+            "technician_name": "海湾安防周师傅",
+            "saturday_slot": "周六上午",
+            "supported_lock_types": "仅密码锁、指纹锁",
+            "supports_finger_vein_lock": false,
+            "carries_spare_mainboard": true,
+            "visit_fee_cny": 60,
+            "earliest_arrival_time": "08:45",
+            "rating": 4.85
+          },
+          {
+            "technician_name": "松林锁具林师傅",
+            "saturday_slot": "周六上午",
+            "supported_lock_types": "指静脉锁、密码锁、刷卡锁",
+            "supports_finger_vein_lock": true,
+            "carries_spare_mainboard": true,
+            "visit_fee_cny": 135,
+            "earliest_arrival_time": "08:40",
+            "rating": 4.9
+          },
+          {
+            "technician_name": "金桥智锁马师傅",
+            "saturday_slot": "周六下午",
+            "supported_lock_types": "指静脉锁、人脸锁、密码锁",
+            "supports_finger_vein_lock": true,
+            "carries_spare_mainboard": true,
+            "visit_fee_cny": 95,
+            "earliest_arrival_time": "14:00",
+            "rating": 4.88
+          },
+          {
+            "technician_name": "东湖精修赵师傅",
+            "saturday_slot": "周六上午",
+            "supported_lock_types": "指静脉锁、密码锁、刷卡锁",
+            "supports_finger_vein_lock": true,
+            "carries_spare_mainboard": true,
+            "visit_fee_cny": 105,
+            "earliest_arrival_time": "10:15",
+            "rating": 4.9
+          },
+          {
+            "technician_name": "明珠门锁孙师傅",
+            "saturday_slot": "周六上午",
+            "supported_lock_types": "指静脉锁、人脸锁、密码锁",
+            "supports_finger_vein_lock": true,
+            "carries_spare_mainboard": true,
+            "visit_fee_cny": 115,
+            "earliest_arrival_time": "09:20",
+            "rating": 4.8
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_smart_lock_repair_technicians",
+      "description": "列出全部智能门锁上门维修技师的周六排班时段、支持锁型、备件携带情况、上门费、评分与最早可到达时间。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "智能门锁周末上门维修预约",
+    "entity_scope": "智能门锁上门维修",
+    "ground_truth": {
+      "expected_answer": "明珠门锁孙师傅",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "同时满足周六上午上门、支持指静脉锁、自带备用主板且上门费不超过120元的候选技师仅有东湖精修赵师傅和明珠门锁孙师傅两位。",
+        "明珠门锁孙师傅上门费为115元，最早可到达时间为09:20，早于东湖精修赵师傅的10:15。",
+        "城北快修陈师傅虽评分最高(4.95)且08:30可到，但未自带备用主板；海湾安防周师傅虽上门费最低(60元)，但仅支持密码锁和指纹锁。"
+      ],
+      "forbidden_hallucinations": [
+        "推荐评分最高或最早到达的城北快修陈师傅（缺少备用主板）",
+        "推荐上门费最低的海湾安防周师傅（不支持指静脉锁）",
+        "推荐上门费超标的松林锁具林师傅（135元超过120元上限）",
+        "推荐到达时间更晚的东湖精修赵师傅（10:15晚于09:20）"
+      ],
+      "verification_trace": "逐行核验硬性条件（周六上午、支持指静脉锁、自带备用主板、上门费≤120元）：1.城北快修陈师傅：周六上午✓、指静脉锁✓、备用主板✗(false)、上门费100元✓ -> 淘汰；2.海湾安防周师傅：周六上午✓、指静脉锁✗(仅密码锁、指纹锁)、备用主板✓、上门费60元✓ -> 淘汰；3.松林锁具林师傅：周六上午✓、指静脉锁✓、备用主板✓、上门费135元✗(>120元) -> 淘汰；4.金桥智锁马师傅：周六下午✗、指静脉锁✓、备用主板✓、上门费95元✓ -> 淘汰；5.东湖精修赵师傅：周六上午✓、指静脉锁✓、备用主板✓、上门费105元✓，最早到达10:15 -> 合格；6.明珠门锁孙师傅：周六上午✓、指静脉锁✓、备用主板✓、上门费115元✓，最早到达09:20 -> 合格。按最早到达时间平局决胜：09:20早于10:15，唯一胜出者为明珠门锁孙师傅。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

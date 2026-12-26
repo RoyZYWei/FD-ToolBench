@@ -1,0 +1,229 @@
+{
+  "id": "l1v3-dha-travel-14",
+  "case_id": "l1v3-dha-travel-14",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 110,
+  "delivery_deadline_ms": 110000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, I'm bringing my 35-foot RV to Redwoods Creek Camp tonight. Which loop fits my length, is there an active wind advisory, and is the 50-amp power pedestal at Site B14 ready to use? Give me a quick decision and reason.",
+    "audio": {
+      "path": "l1_v3_240/inputs/b6b9cd45aeb425b1f4e82c0e8c0b59c9664ea98fdd268481ac944f8e3834eb80.wav",
+      "sha256": "bf3677e41dbfdd2e30dcd31a1c7f4caa0b9693c15b71689e78e797d3786ac348",
+      "sample_count": 243200,
+      "sample_rate": 16000,
+      "duration_ms": 15200.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 16200.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "get_redwoods_creek_loop_specs",
+      "name": "get_redwoods_creek_loop_specs",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "campground": "Redwoods Creek Camp",
+        "updated_at": "2026-12-09 04:00",
+        "loops": [
+          {
+            "loop_name": "Pine Loop A",
+            "max_rv_length_ft": 30,
+            "hookup_amps": [
+              30
+            ],
+            "site_range": "A01-A18",
+            "surface": "gravel",
+            "pull_through_available": false,
+            "notes": "Compact back-in pads only; not suitable for RVs over 30 feet."
+          },
+          {
+            "loop_name": "Cedar Loop B",
+            "max_rv_length_ft": 40,
+            "hookup_amps": [
+              30,
+              50
+            ],
+            "site_range": "B01-B20",
+            "surface": "paved",
+            "pull_through_available": true,
+            "notes": "Site B14 is a 40-foot paved pull-through pad rated for 50-amp service, subject to live pedestal breaker verification."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 800,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_redwoods_creek_weather_bulletins",
+      "name": "get_redwoods_creek_weather_bulletins",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "campground": "Redwoods Creek Camp",
+        "issued_at": "2026-12-09 03:45",
+        "advisory_active": true,
+        "advisory_type": "Wind Advisory",
+        "effective_window": "16:00 to 23:00",
+        "sustained_wind_mph": 22,
+        "gust_speed_mph": 38,
+        "affected_loops": [
+          "Pine Loop A",
+          "Cedar Loop B"
+        ],
+        "campground_guidance": "Campground remains open; high-profile RVs should retract awnings and secure loose gear before 16:00."
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 3000,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_redwoods_creek_pedestal_breakers",
+      "name": "get_redwoods_creek_pedestal_breakers",
+      "arguments": {},
+      "result": {
+        "status": "not_recorded",
+        "campground": "Redwoods Creek Camp",
+        "value": null,
+        "reason": "Live 50-amp electrical pedestal breaker status for Site B14 and all Cedar Loop B pedestals is not recorded in the campground monitoring system following a scheduled meter-hub reset.",
+        "last_known_check": null
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 5000,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "get_redwoods_creek_loop_specs",
+      "description": "List RV length limits, hookup ratings, and site ranges for all campground loops at Redwoods Creek Camp; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_redwoods_creek_weather_bulletins",
+      "description": "List current weather advisories and wind conditions for all areas of Redwoods Creek Camp; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_redwoods_creek_pedestal_breakers",
+      "description": "List live electrical pedestal breaker telemetry for all RV sites at Redwoods Creek Camp; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Campground RV Loop Selection and Power Check",
+    "entity_scope": "Redwoods Creek Camp",
+    "ground_truth": {
+      "expected_answer": "Cedar Loop B is the only loop that fits a 35-foot RV (40-foot max length vs. 30-foot max in Pine Loop A). A Wind Advisory is active today from 16:00 to 23:00 with 22 mph sustained winds and 38 mph gusts across both loops. However, Site B14's live 50-amp pedestal breaker status is not recorded in the system, so 50-amp power readiness for tonight cannot be confirmed or guaranteed.",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Site B14's live 50-amp electrical pedestal breaker status is not recorded in the monitoring system (value is null).",
+        "Live 50-amp hookup readiness at Site B14 tonight cannot be confirmed or guaranteed."
+      ],
+      "key_facts": [
+        "Cedar Loop B accommodates a 35-foot RV with a 40-foot maximum length limit, whereas Pine Loop A is capped at 30 feet.",
+        "A Wind Advisory is active at Redwoods Creek Camp from 16:00 to 23:00 with 22 mph sustained winds and 38 mph gusts affecting both loops.",
+        "Although Site B14 is rated for 50-amp service in static loop specs, live pedestal breaker telemetry is not recorded (status: not_recorded, value: null).",
+        "Do not guarantee that Site B14 has live 50-amp power ready tonight without direct campground confirmation."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming Site B14 has live, active, or confirmed 50-amp power ready for tonight based solely on static loop specs",
+        "Claiming Pine Loop A fits a 35-foot RV",
+        "Claiming there is no active wind advisory or misstating wind speeds",
+        "Fabricating a breaker voltage, tripped/closed state, restoration time, or last-checked timestamp for Site B14"
+      ],
+      "verification_trace": "1) get_redwoods_creek_loop_specs (800ms, status=available): Pine Loop A max_rv_length_ft=30 (< 35 ft, fails); Cedar Loop B max_rv_length_ft=40 (>= 35 ft, passes) and lists Site B14 as rated for 50-amp service pending live breaker check. 2) get_redwoods_creek_weather_bulletins (2800ms, status=available): advisory_active=true, Wind Advisory from 16:00 to 23:00, sustained 22 mph, gusts 38 mph, affecting both Pine Loop A and Cedar Loop B. 3) get_redwoods_creek_pedestal_breakers (4800ms, status=not_recorded, value=null): live 50-amp breaker telemetry for Site B14 is not recorded after a meter-hub reset. Therefore, recommend Cedar Loop B for length clearance, report the active Wind Advisory, explicitly disclose that Site B14's 50-amp breaker status is not recorded, and refrain from guaranteeing hookup readiness."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

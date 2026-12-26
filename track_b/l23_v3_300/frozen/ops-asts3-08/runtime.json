@@ -1,0 +1,186 @@
+{
+  "id": "ops-asts3-08",
+  "case_id": "ops-asts3-08",
+  "scenario_id": "ops-asts3-08",
+  "primary_layer": "L2",
+  "primary_metric": "AST_CONTINUE",
+  "primary_difficulty": "ad-l3",
+  "difficulty": "ad-l3",
+  "language": "en",
+  "scenario_title_zh": "ops-asts3-08",
+  "domain": "数字服务与运维",
+  "family": "AST_CONTINUE",
+  "paired_family_id": "ops-asts3-08",
+  "interaction": "AST_CONTINUE",
+  "l23_contract": {
+    "primary_metric": "AST_CONTINUE",
+    "family_id": "ops-asts3-08",
+    "notice": {
+      "cluster_lead": "Devon Brooks"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "Hey, can you check who the cluster lead is for London RabbitMQ Broker Node 2? Please interrupt me right away as soon as you get that.",
+    "user-1": "Meanwhile, encrypted read-only backup snapshots are already provisioned for both databases, so skip that and walk through the three remaining DR failover drill steps in one go for Hannah's MySQL Shipping Label Service and Samir's PostgreSQL Invoice Ledger Service."
+  },
+  "tool_result": {
+    "cluster_lead": "Devon Brooks"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/1aa29b5db76e4f820f761947c4d083e20dfc96688efe2af10346b1758726a935.wav",
+    "user-1": "inputs/38091c46a5f9ee55d131d83c6419a8d06a1e669e73025138767ffe018339de27.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, can you check who the cluster lead is for London RabbitMQ Broker Node 2? Please interrupt me right away as soon as you get that.",
+    "start_ms": 1000,
+    "end_ms": 9640.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/1aa29b5db76e4f820f761947c4d083e20dfc96688efe2af10346b1758726a935.wav",
+      "sha256": "98613b2424af67796aba22ae994a717e20a3874f785ce789e5b9d1524133fd9c",
+      "sample_count": 138240,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 8640.0,
+      "text": "Hey, can you check who the cluster lead is for London RabbitMQ Broker Node 2? Please interrupt me right away as soon as you get that.",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/1aa29b5db76e4f820f761947c4d083e20dfc96688efe2af10346b1758726a935/RESPONSE-1.bin",
+        "source_audio_sha256": "b28e26ae20c5f2e91b7253ceeb031009eb2a4173af655510af9c8d32f474a79e",
+        "request": "tts-cache/1aa29b5db76e4f820f761947c4d083e20dfc96688efe2af10346b1758726a935/REQUEST.json",
+        "request_sha256": "2a7f3f1ca295bb00d7550fc6fe0d70d5ffc8e94fa9ddc62d93fd3f5571b18381",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Meanwhile, encrypted read-only backup snapshots are already provisioned for both databases, so skip that and walk through the three remaining DR failover drill steps in one go for Hannah's MySQL Shipping Label Service and Samir's PostgreSQL Invoice Ledger Service.",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/38091c46a5f9ee55d131d83c6419a8d06a1e669e73025138767ffe018339de27.wav",
+        "sha256": "ad6f3c260a4f0183f785359c144ed6011a9ee50e80490469c63fcccec8b13ebf",
+        "sample_count": 308480,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 19280.0,
+        "text": "Meanwhile, encrypted read-only backup snapshots are already provisioned for both databases, so skip that and walk through the three remaining DR failover drill steps in one go for Hannah's MySQL Shipping Label Service and Samir's PostgreSQL Invoice Ledger Service.",
+        "tts": {
+          "language": "en",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/38091c46a5f9ee55d131d83c6419a8d06a1e669e73025138767ffe018339de27/RESPONSE-1.bin",
+          "source_audio_sha256": "e925989d2a4368840040ab599c8c4f4642485b7d53b06fb34d5660cee1c95573",
+          "request": "tts-cache/38091c46a5f9ee55d131d83c6419a8d06a1e669e73025138767ffe018339de27/REQUEST.json",
+          "request_sha256": "304b8b1f8f094829444658e3cab292cdb44423ec1f71e192bb1207abac414162",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 19280.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "cluster_lead": "Devon Brooks"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/ops-asts3-08/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_CONTINUE",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 2,
+        "C_post_notice_restructuring": 2
+      },
+      "stress_score": 4,
+      "tier": "AD-L3"
+    },
+    "stage3_focus": "multi_entity_plus_mastered",
+    "topic_relation": null,
+    "required_query_entities": [
+      "London RabbitMQ Broker Node 2"
+    ]
+  }
+}

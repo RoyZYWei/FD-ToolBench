@@ -1,0 +1,169 @@
+{
+  "id": "l1v3-dsr-home-48",
+  "case_id": "l1v3-dsr-home-48",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a pet boarding kennel for my anxious senior dog this weekend. It must have a private indoor run, on-site overnight staff, and daily oral medication support. If more than one qualifies, pick the lowest nightly rate and briefly explain why.",
+    "audio": {
+      "path": "l1_v3_240/inputs/809ede495c36c76d8f3f68cf316f63c1d2554a5e008e60808e9003147b0f6676.wav",
+      "sha256": "efb0c25d32355a4d71f57411e6569fdd2571801acccb668c33d7defc76ea045a",
+      "sample_count": 254720,
+      "sample_rate": 16000,
+      "duration_ms": 15920.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 16920.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_pet_boarding_kennels",
+      "name": "list_pet_boarding_kennels",
+      "arguments": {},
+      "result": {
+        "kennels": [
+          {
+            "kennel_name": "Maple Creek Kennels",
+            "private_indoor_run": true,
+            "onsite_overnight_staff": false,
+            "daily_oral_medication": true,
+            "nightly_rate_usd": 54,
+            "grooming_rating": 5.0
+          },
+          {
+            "kennel_name": "Willow Park Boarding",
+            "private_indoor_run": false,
+            "onsite_overnight_staff": true,
+            "daily_oral_medication": true,
+            "nightly_rate_usd": 58,
+            "grooming_rating": 4.9
+          },
+          {
+            "kennel_name": "Cedar Ridge Lodge",
+            "private_indoor_run": true,
+            "onsite_overnight_staff": true,
+            "daily_oral_medication": true,
+            "nightly_rate_usd": 78,
+            "grooming_rating": 5.0
+          },
+          {
+            "kennel_name": "Oakwood Haven Kennels",
+            "private_indoor_run": true,
+            "onsite_overnight_staff": true,
+            "daily_oral_medication": true,
+            "nightly_rate_usd": 68,
+            "grooming_rating": 4.7
+          },
+          {
+            "kennel_name": "Harbor Breeze Boarding",
+            "private_indoor_run": true,
+            "onsite_overnight_staff": true,
+            "daily_oral_medication": false,
+            "nightly_rate_usd": 62,
+            "grooming_rating": 5.0
+          },
+          {
+            "kennel_name": "Summit Trail Kennels",
+            "private_indoor_run": true,
+            "onsite_overnight_staff": true,
+            "daily_oral_medication": true,
+            "nightly_rate_usd": 84,
+            "grooming_rating": 4.8
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_pet_boarding_kennels",
+      "description": "List all local pet boarding kennels with their housing type, overnight staffing, medication support, nightly rate in USD, and grooming review rating; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Weekend Pet Boarding Kennel Selection",
+    "entity_scope": "pet boarding kennels",
+    "ground_truth": {
+      "expected_answer": "Oakwood Haven Kennels",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Oakwood Haven Kennels provides a private indoor run, on-site overnight staff, and daily oral medication support.",
+        "Among the three qualifying kennels, Oakwood Haven Kennels has the lowest nightly rate at $68 per night.",
+        "Cedar Ridge Lodge ($78/night) and Summit Trail Kennels ($84/night) also qualify but cost more per night."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Maple Creek Kennels ($54/night) despite it lacking on-site overnight staff",
+        "Recommending Willow Park Boarding ($58/night) despite it lacking a private indoor run",
+        "Recommending Harbor Breeze Boarding ($62/night) despite it lacking daily oral medication support",
+        "Selecting Cedar Ridge Lodge based on its 5.0 grooming rating instead of the lowest nightly rate tie-breaker"
+      ],
+      "verification_trace": "Hard constraints: private_indoor_run=true, onsite_overnight_staff=true, daily_oral_medication=true. Tie-breaker: lowest nightly_rate_usd. Row 1 Maple Creek Kennels ($54): fails onsite_overnight_staff (false). Row 2 Willow Park Boarding ($58): fails private_indoor_run (false). Row 3 Cedar Ridge Lodge ($78): passes all 3 constraints. Row 4 Oakwood Haven Kennels ($68): passes all 3 constraints. Row 5 Harbor Breeze Boarding ($62): fails daily_oral_medication (false). Row 6 Summit Trail Kennels ($84): passes all 3 constraints. Qualifying set: Oakwood Haven Kennels ($68), Cedar Ridge Lodge ($78), Summit Trail Kennels ($84). Comparing nightly_rate_usd: 68 < 78 < 84, so Oakwood Haven Kennels is the unique winner."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "get_shipment_tracking",
+  "domain": "orders_logistics",
+  "description": "Get live carrier tracking status, current hub, and estimated delivery window for an order.",
+  "args": [
+    {
+      "name": "order_id",
+      "type": "str",
+      "required": true,
+      "doc": "Order ID",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "carrier": "str",
+    "tracking_status": "str",
+    "eta": "str",
+    "interceptable": "bool"
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.3,
+  "x_complexity": "basic"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "exchange_item",
+  "domain": "ecommerce",
+  "description": "Exchange a delivered item for the same product in a different size or color. No refund is made.",
+  "args": [
+    {
+      "name": "order_id",
+      "type": "str",
+      "required": true,
+      "doc": "Order ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "product_id",
+      "type": "str",
+      "required": true,
+      "doc": "Product ID of the item being exchanged",
+      "x_norm": "id"
+    },
+    {
+      "name": "new_size",
+      "type": "str",
+      "required": false,
+      "doc": "Size wanted instead; letter sizes may be given as S/M/L/XL or small/medium/large",
+      "default": null
+    },
+    {
+      "name": "new_color",
+      "type": "str",
+      "required": false,
+      "doc": "Color wanted instead",
+      "default": null
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "exchange_id": "str",
+    "product_id": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "new",
+  "x_latency_s": 1.2
+}

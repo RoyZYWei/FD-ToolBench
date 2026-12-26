@@ -1,0 +1,62 @@
+{
+  "name": "search_flights",
+  "domain": "travel",
+  "description": "Search scheduled flights between two cities on one date. Returns up to six options ordered by departure time, each with airline, times, number of stops and price. Booking and holding tools take the flight_id.",
+  "args": [
+    {
+      "name": "origin",
+      "type": "str",
+      "required": true,
+      "doc": "Departure city or airport code, e.g. 'Austin' or 'AUS'"
+    },
+    {
+      "name": "destination",
+      "type": "str",
+      "required": true,
+      "doc": "Arrival city or airport code"
+    },
+    {
+      "name": "date",
+      "type": "str",
+      "required": true,
+      "doc": "Departure date, e.g. 'May 22'",
+      "x_norm": "date"
+    },
+    {
+      "name": "cabin",
+      "type": "str",
+      "required": false,
+      "doc": "Cabin class",
+      "default": "economy",
+      "x_enum": [
+        "economy",
+        "premium_economy",
+        "business"
+      ]
+    },
+    {
+      "name": "passengers",
+      "type": "int",
+      "required": false,
+      "doc": "Number of seats needed",
+      "default": 1
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "flights": [
+      {
+        "flight_id": "str",
+        "airline": "str",
+        "flight_number": "str",
+        "depart_time": "HH:MM",
+        "arrive_time": "HH:MM",
+        "stops": "int",
+        "price": "float (USD per passenger)"
+      }
+    ]
+  },
+  "x_side_effect": "read",
+  "x_origin": "fdbv3_extended",
+  "x_latency_s": 2.5
+}

@@ -1,0 +1,9 @@
+{
+  "now": "Wednesday, May 13, 2026, 2:20 PM",
+  "agent_company": "Northstar Home & Telecom",
+  "channel": "inbound_phone_8khz",
+  "caller_ani": "512-555-0194",
+  "authenticated": true,
+  "policy_highlights": "Caller already passed IVR pre-verification (authenticated: true). Proceed directly with authorized account/order/billing tools without asking to re-verify; follow official KB eligibility rules strictly.",
+  "auth_method": "ivr_pre_verified"
+}

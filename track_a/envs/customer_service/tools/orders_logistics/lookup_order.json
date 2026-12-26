@@ -1,0 +1,39 @@
+{
+  "name": "lookup_order",
+  "domain": "orders_logistics",
+  "description": "Fetch full order details (items, prices, payment method, fulfillment status, delivery date) by order ID or customer ID.",
+  "args": [
+    {
+      "name": "order_id",
+      "type": "str",
+      "required": false,
+      "doc": "Order ID e.g. CS-88412",
+      "default": null,
+      "x_norm": "id"
+    },
+    {
+      "name": "customer_id",
+      "type": "str",
+      "required": false,
+      "doc": "Customer ID to list recent orders",
+      "default": null,
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "orders": [
+      {
+        "order_id": "str",
+        "status": "str",
+        "total": "float",
+        "delivered_date": "str",
+        "items": "list"
+      }
+    ]
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.2,
+  "x_complexity": "basic"
+}

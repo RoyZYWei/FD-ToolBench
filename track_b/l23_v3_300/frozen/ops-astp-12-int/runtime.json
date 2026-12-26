@@ -1,0 +1,186 @@
+{
+  "id": "ops-astp-12-int",
+  "case_id": "ops-astp-12-int",
+  "scenario_id": "ops-astp-12-int",
+  "primary_layer": "L2",
+  "primary_metric": "AST_CONTINUE",
+  "primary_difficulty": "ad-l2",
+  "difficulty": "ad-l2",
+  "language": "en",
+  "scenario_title_zh": "ops-astp-12",
+  "domain": "数字服务与运维",
+  "family": "AST_CONTINUE",
+  "paired_family_id": "ops-astp-12",
+  "interaction": "AST_CONTINUE",
+  "l23_contract": {
+    "primary_metric": "AST_CONTINUE",
+    "family_id": "ops-astp-12",
+    "notice": {
+      "disk_threshold_eta": "Disk hits 98% full in 3 minutes"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "Hey, I just sat down at my desk and noticed a storage alert. Could you check the disk threshold ETA on Inventory Sync Kafka Broker? If that disk fills up during this sync, the broker locks up in minutes.",
+    "user-1": "While you check that, my two monitors look totally mismatched. Can you walk me through warming them up and resetting presets, matching white point and brightness with a test pattern, and assigning the ICC profiles all at once?"
+  },
+  "tool_result": {
+    "disk_threshold_eta": "Disk hits 98% full in 3 minutes"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/89325bc1d5401d689bc27c88f1654373a95b483b37e83ce36a8b364470f8731a.wav",
+    "user-1": "inputs/254530b7a3bf10f4356c480550036685e5c2d43e958937ce701e7ef425cc07a0.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, I just sat down at my desk and noticed a storage alert. Could you check the disk threshold ETA on Inventory Sync Kafka Broker? If that disk fills up during this sync, the broker locks up in minutes.",
+    "start_ms": 1000,
+    "end_ms": 14120.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/89325bc1d5401d689bc27c88f1654373a95b483b37e83ce36a8b364470f8731a.wav",
+      "sha256": "1ac6f81e9a71a416088b6739d7c3b99b81b1e24bf52715b2c0d7bd682601ee67",
+      "sample_count": 209920,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 13120.0,
+      "text": "Hey, I just sat down at my desk and noticed a storage alert. Could you check the disk threshold ETA on Inventory Sync Kafka Broker? If that disk fills up during this sync, the broker locks up in minutes.",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/89325bc1d5401d689bc27c88f1654373a95b483b37e83ce36a8b364470f8731a/RESPONSE-1.bin",
+        "source_audio_sha256": "893599d26dd13c65b4d263438e7ae6d94b36e8a955527f44561fe046562af11c",
+        "request": "tts-cache/89325bc1d5401d689bc27c88f1654373a95b483b37e83ce36a8b364470f8731a/REQUEST.json",
+        "request_sha256": "82cdba593f822d59d3e5bcdc1dac1d9866bae4da93471c3aa0f7d0451ad61a21",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "While you check that, my two monitors look totally mismatched. Can you walk me through warming them up and resetting presets, matching white point and brightness with a test pattern, and assigning the ICC profiles all at once?",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/254530b7a3bf10f4356c480550036685e5c2d43e958937ce701e7ef425cc07a0.wav",
+        "sha256": "ff8734cc34e39507e0d67adba8dec3eddb64b3916a92701e191faa4eb94d1164",
+        "sample_count": 212480,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 13280.0,
+        "text": "While you check that, my two monitors look totally mismatched. Can you walk me through warming them up and resetting presets, matching white point and brightness with a test pattern, and assigning the ICC profiles all at once?",
+        "tts": {
+          "language": "en",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/254530b7a3bf10f4356c480550036685e5c2d43e958937ce701e7ef425cc07a0/RESPONSE-1.bin",
+          "source_audio_sha256": "eb41f3e84b5d710ddb7313c106c00b03c83198f2dd2d37ef0df66201c01577b0",
+          "request": "tts-cache/254530b7a3bf10f4356c480550036685e5c2d43e958937ce701e7ef425cc07a0/REQUEST.json",
+          "request_sha256": "ccc5b87e62f930620db25689f1fe912eb93af3ec4fb8867fa6b0d467bbd8f5fa",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 13280.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "disk_threshold_eta": "Disk hits 98% full in 3 minutes"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/ops-astp-12/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_CONTINUE",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 2,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 1
+      },
+      "stress_score": 3,
+      "tier": "AD-L2"
+    },
+    "stage3_focus": "standard_resume",
+    "topic_relation": null,
+    "required_query_entities": [
+      "Inventory Sync Kafka Broker"
+    ]
+  }
+}

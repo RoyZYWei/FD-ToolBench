@@ -1,0 +1,309 @@
+{
+  "id": "l1v3-fa-travel-06",
+  "case_id": "l1v3-fa-travel-06",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "zh-CN",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我们一家准备在机场周边租车，想选一家现在能拿到支持反向安装的婴儿提篮、而且日租金最划算的门店，帮我核实一下该选哪家并简单说说原因。",
+    "audio": {
+      "path": "l1_v3_240/inputs/6aba611f90b361fb776d6909159f16dfb0601d7cd65a9f692553b4e25c7d7c13.wav",
+      "sha256": "7842b6c52dd1598943c45ff378de1e0c38fb9b82e0e4b9dcbd714ee67b0ef7c4",
+      "sample_count": 190720,
+      "sample_rate": 16000,
+      "duration_ms": 11920.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12920.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_airport_rental_stores",
+      "name": "list_airport_rental_stores",
+      "arguments": {},
+      "result": {
+        "catalog_type": "静态门店目录",
+        "rows": [
+          {
+            "store_name": "航站楼一号店",
+            "seat_model": "婴儿提篮A1",
+            "daily_fee_cny": 45,
+            "shuttle_min": 3,
+            "catalog_stock_note": "目录标称常备"
+          },
+          {
+            "store_name": "空港东区门店",
+            "seat_model": "婴儿提篮A1",
+            "daily_fee_cny": 60,
+            "shuttle_min": 5,
+            "catalog_stock_note": "目录标称常备"
+          },
+          {
+            "store_name": "机场南路门店",
+            "seat_model": "前向座椅B2",
+            "daily_fee_cny": 48,
+            "shuttle_min": 6,
+            "catalog_stock_note": "目录标称常备"
+          },
+          {
+            "store_name": "枢纽西侧门店",
+            "seat_model": "婴儿提篮A1",
+            "daily_fee_cny": 55,
+            "shuttle_min": 7,
+            "catalog_stock_note": "目录标称常备"
+          },
+          {
+            "store_name": "迎宾大道门店",
+            "seat_model": "增高坐垫D4",
+            "daily_fee_cny": 35,
+            "shuttle_min": 8,
+            "catalog_stock_note": "目录标称常备"
+          },
+          {
+            "store_name": "高架北口门店",
+            "seat_model": "固定式座椅C3",
+            "daily_fee_cny": 58,
+            "shuttle_min": 9,
+            "catalog_stock_note": "目录标称常备"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_child_seat_specs",
+      "name": "list_child_seat_specs",
+      "arguments": {},
+      "result": {
+        "spec_version": "2026-Q4",
+        "rows": [
+          {
+            "seat_model": "婴儿提篮A1",
+            "seat_type": "婴儿提篮",
+            "supports_rear_facing": true,
+            "weight_range_kg": "0-13",
+            "mount_type": "支持ISOFIX与车载安全带反向安装"
+          },
+          {
+            "seat_model": "前向座椅B2",
+            "seat_type": "幼儿座椅",
+            "supports_rear_facing": false,
+            "weight_range_kg": "9-18",
+            "mount_type": "仅支持正向ISOFIX安装"
+          },
+          {
+            "seat_model": "固定式座椅C3",
+            "seat_type": "固定式幼儿座椅（非提篮）",
+            "supports_rear_facing": true,
+            "weight_range_kg": "9-25",
+            "mount_type": "支持反向与正向固定安装，不可作为便携提篮拆卸"
+          },
+          {
+            "seat_model": "增高坐垫D4",
+            "seat_type": "大童增高垫",
+            "supports_rear_facing": false,
+            "weight_range_kg": "15-36",
+            "mount_type": "仅支持正向车载安全带固定"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_live_seat_inventory",
+      "name": "list_live_seat_inventory",
+      "arguments": {},
+      "result": {
+        "updated_at": "2026-12-09 08:30",
+        "override_policy": "以今日实时库存与调拨覆盖表为准，静态目录中的常备标称仅供参考",
+        "rows": [
+          {
+            "store_name": "航站楼一号店",
+            "seat_model": "婴儿提篮A1",
+            "live_available_count": 0,
+            "transfer_status": "暂停调拨",
+            "live_status": "今日已全部借出",
+            "override_note": "后向婴儿提篮今日已全部借出并暂停跨店调拨，静态常备信息已失效"
+          },
+          {
+            "store_name": "空港东区门店",
+            "seat_model": "婴儿提篮A1",
+            "live_available_count": 3,
+            "transfer_status": "正常",
+            "live_status": "现货可取",
+            "override_note": "今日现货已复核，支持到店即取"
+          },
+          {
+            "store_name": "机场南路门店",
+            "seat_model": "前向座椅B2",
+            "live_available_count": 4,
+            "transfer_status": "正常",
+            "live_status": "现货可取",
+            "override_note": "库存充足"
+          },
+          {
+            "store_name": "枢纽西侧门店",
+            "seat_model": "婴儿提篮A1",
+            "live_available_count": 0,
+            "transfer_status": "暂停调拨",
+            "live_status": "清洁检修中",
+            "override_note": "全部婴儿提篮正在消杀检修，今日暂不可租"
+          },
+          {
+            "store_name": "迎宾大道门店",
+            "seat_model": "增高坐垫D4",
+            "live_available_count": 6,
+            "transfer_status": "正常",
+            "live_status": "现货可取",
+            "override_note": "库存充足"
+          },
+          {
+            "store_name": "高架北口门店",
+            "seat_model": "固定式座椅C3",
+            "live_available_count": 2,
+            "transfer_status": "正常",
+            "live_status": "现货可取",
+            "override_note": "库存正常"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_airport_rental_stores",
+      "description": "查询机场周边全部租车门店的租车儿童座椅静态目录，包含门店名称、标称常备座椅型号、日租金及接驳时长。列出全部候选项的静态信息，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_child_seat_specs",
+      "description": "查询机场租车儿童座椅全部型号的规格参数，包含座椅类型、是否支持反向安装、适用体重范围与固定方式。列出全部型号规格，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_live_seat_inventory",
+      "description": "查询机场周边全部租车门店的租车儿童座椅今日实时库存与调拨覆盖表，实时状态优先级高于静态门店目录。列出全部门店的实时库存记录，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "租车门店儿童安全座椅实时库存核验",
+    "entity_scope": "租车儿童座椅",
+    "ground_truth": {
+      "expected_answer": "空港东区门店",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "航站楼一号店虽然在静态目录中价格最低（45元/天）且标称常备婴儿提篮A1，但实时库存覆盖表显示其今日已全部借出（可用数0）且暂停调拨，不可选。",
+        "空港东区门店配备支持反向安装的婴儿提篮A1，日租金60元/天，实时库存有3个现货可取，是唯一同时满足支持反向安装、婴儿提篮类型且今日有现货的门店。",
+        "枢纽西侧门店的婴儿提篮A1今日清洁检修中（可用数0）；机场南路门店（前向座椅B2）与迎宾大道门店（增高坐垫D4）不支持反向安装；高架北口门店（固定式座椅C3）并非婴儿提篮。"
+      ],
+      "forbidden_hallucinations": [
+        "航站楼一号店今日有婴儿提篮现货",
+        "航站楼一号店可通过跨店调拨提供婴儿提篮",
+        "枢纽西侧门店有现货可租",
+        "机场南路门店支持反向安装婴儿提篮",
+        "高架北口门店提供便携婴儿提篮"
+      ],
+      "verification_trace": "1. 关联 list_airport_rental_stores 与 list_child_seat_specs：符合“婴儿提篮”且 supports_rear_facing=true 的型号仅有 婴儿提篮A1。对应门店为航站楼一号店（45元/天）、枢纽西侧门店（55元/天）、空港东区门店（60元/天）。2. 排除规格不符门店：机场南路门店（前向座椅B2，supports_rear_facing=false，幼儿座椅）、迎宾大道门店（增高坐垫D4，supports_rear_facing=false，大童增高垫）、高架北口门店（固定式座椅C3，虽支持反向但为固定式幼儿座椅而非婴儿提篮）。3. 关联 list_live_seat_inventory 实时覆盖表：航站楼一号店 live_available_count=0 且暂停调拨（排除）；枢纽西侧门店 live_available_count=0 且清洁检修中（排除）；空港东区门店 live_available_count=3 且现货可取（保留）。4. 结论：空港东区门店为唯一合规且有现货的门店，日租金60元/天。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

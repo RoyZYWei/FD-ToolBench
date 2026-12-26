@@ -1,0 +1,307 @@
+{
+  "id": "l1v3-caa-home-58",
+  "case_id": "l1v3-caa-home-58",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "home",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a neighborhood bike repair stand that is covered outdoor, has an electric air pump, and includes a hex-wrench set. Hold on a second before recommending anything, I want to check one detail.",
+    "audio": {
+      "path": "l1_v3_240/inputs/b75af31efae087d0f498e3498587714c176636bdf9a0236c376d7f4ee758ea69.wav",
+      "sha256": "6dee819d9ba1ae5f4889c421d27273b93a587606c4a6df2205e12912cd9bbf89",
+      "sample_count": 176640,
+      "sample_rate": 16000,
+      "duration_ms": 11040.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12040.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, it looks like the wind is picking up, so switch that to an indoor repair stand instead. Wait just one more moment before you answer while I check my front wheel.",
+      "audio": {
+        "path": "l1_v3_240/inputs/bd001fc168dc2e4a3c3fb360008851f390438d325c5a883d85ccd28916e0ea87.wav",
+        "sha256": "540f7f3ceee36d27b39b931fb293b1d8d6acb429160e68817cc46685985f063b",
+        "sample_count": 148480,
+        "sample_rate": 16000,
+        "duration_ms": 9280.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Never mind on indoor, let's go back to a covered outdoor stand, and I also need a wheel-truing cradle now. Which stand should I use, and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/4bb9cc246cb704e99f891295662dc2cc18237289d2afe7305c802374622ee779.wav",
+        "sha256": "d541b00f2c01517c5e5078b6d3117650dff439fa9df2b66486dd7a28aa078186",
+        "sample_count": 152320,
+        "sample_rate": 16000,
+        "duration_ms": 9520.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_bike_repair_stands",
+      "name": "list_bike_repair_stands",
+      "arguments": {},
+      "result": {
+        "catalog_updated_at": "07:00",
+        "rows": [
+          {
+            "stand_name": "Maple Grove Plaza",
+            "enclosure_type": "covered_outdoor",
+            "has_electric_air_pump": true,
+            "has_hex_wrench_set": true,
+            "has_wheel_truing_cradle": true,
+            "walk_min": 5
+          },
+          {
+            "stand_name": "Cedar Creek Pavilion",
+            "enclosure_type": "covered_outdoor",
+            "has_electric_air_pump": true,
+            "has_hex_wrench_set": true,
+            "has_wheel_truing_cradle": false,
+            "walk_min": 4
+          },
+          {
+            "stand_name": "Harborview Market Atrium",
+            "enclosure_type": "indoor",
+            "has_electric_air_pump": true,
+            "has_hex_wrench_set": true,
+            "has_wheel_truing_cradle": true,
+            "walk_min": 6
+          },
+          {
+            "stand_name": "Oakridge Transit Hub",
+            "enclosure_type": "covered_outdoor",
+            "has_electric_air_pump": true,
+            "has_hex_wrench_set": false,
+            "has_wheel_truing_cradle": true,
+            "walk_min": 7
+          },
+          {
+            "stand_name": "Riverside Library Porch",
+            "enclosure_type": "covered_outdoor",
+            "has_electric_air_pump": false,
+            "has_hex_wrench_set": true,
+            "has_wheel_truing_cradle": true,
+            "walk_min": 8
+          },
+          {
+            "stand_name": "Pinehurst Community Garage",
+            "enclosure_type": "indoor",
+            "has_electric_air_pump": true,
+            "has_hex_wrench_set": true,
+            "has_wheel_truing_cradle": false,
+            "walk_min": 5
+          },
+          {
+            "stand_name": "Willow Park Trailhead",
+            "enclosure_type": "uncovered_outdoor",
+            "has_electric_air_pump": true,
+            "has_hex_wrench_set": true,
+            "has_wheel_truing_cradle": true,
+            "walk_min": 9
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    },
+    {
+      "id": "get_repair_stand_live_status",
+      "name": "get_repair_stand_live_status",
+      "arguments": {},
+      "result": {
+        "checked_at": "09:10",
+        "rows": [
+          {
+            "stand_name": "Maple Grove Plaza",
+            "stand_status": "open",
+            "electric_pump_status": "out_of_service",
+            "hex_wrench_status": "available",
+            "truing_cradle_status": "operational",
+            "status_note": "Electric air pump motor failed at 08:15; technician scheduled for tomorrow."
+          },
+          {
+            "stand_name": "Cedar Creek Pavilion",
+            "stand_status": "open",
+            "electric_pump_status": "operational",
+            "hex_wrench_status": "available",
+            "truing_cradle_status": "not_equipped",
+            "status_note": "All equipped tools working normally."
+          },
+          {
+            "stand_name": "Harborview Market Atrium",
+            "stand_status": "open",
+            "electric_pump_status": "operational",
+            "hex_wrench_status": "available",
+            "truing_cradle_status": "operational",
+            "status_note": "All equipped tools working normally."
+          },
+          {
+            "stand_name": "Oakridge Transit Hub",
+            "stand_status": "open",
+            "electric_pump_status": "operational",
+            "hex_wrench_status": "not_equipped",
+            "truing_cradle_status": "operational",
+            "status_note": "All equipped tools working normally."
+          },
+          {
+            "stand_name": "Riverside Library Porch",
+            "stand_status": "open",
+            "electric_pump_status": "not_equipped",
+            "hex_wrench_status": "available",
+            "truing_cradle_status": "operational",
+            "status_note": "Manual hand pump only; all equipped tools working normally."
+          },
+          {
+            "stand_name": "Pinehurst Community Garage",
+            "stand_status": "open",
+            "electric_pump_status": "operational",
+            "hex_wrench_status": "available",
+            "truing_cradle_status": "not_equipped",
+            "status_note": "All equipped tools working normally."
+          },
+          {
+            "stand_name": "Willow Park Trailhead",
+            "stand_status": "open",
+            "electric_pump_status": "operational",
+            "hex_wrench_status": "available",
+            "truing_cradle_status": "operational",
+            "status_note": "All equipped tools working normally."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_bike_repair_stands",
+      "description": "List static catalog specifications for all neighborhood bike repair stands, including enclosure type, electric air pump, hex-wrench set, and wheel-truing cradle; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_repair_stand_live_status",
+      "description": "List real-time maintenance and operational status records for all neighborhood bike repair stands; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Neighborhood Bike Repair Stand Availability",
+    "entity_scope": "neighborhood bike repair stands",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Final active constraints are: covered outdoor stand (rolled back from indoor in turn 3), working electric air pump (retained from turn 1), hex-wrench set (retained from turn 1), and wheel-truing cradle (added in turn 3).",
+        "Maple Grove Plaza is the only covered outdoor stand in the static catalog with an electric air pump, hex-wrench set, and wheel-truing cradle, but its live status shows the electric air pump is out of service.",
+        "Harborview Market Atrium has all three working tools but is indoor, Willow Park Trailhead is uncovered outdoor, Cedar Creek Pavilion lacks a wheel-truing cradle, Oakridge Transit Hub lacks a hex-wrench set, and Riverside Library Porch lacks an electric air pump.",
+        "No neighborhood bike repair stand currently satisfies all four active requirements."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Maple Grove Plaza as a fully available option without noting its out-of-service electric air pump",
+        "Recommending Harborview Market Atrium as a valid match (ignores the turn 3 rollback to covered outdoor)",
+        "Recommending Cedar Creek Pavilion as a valid match (ignores the turn 3 wheel-truing cradle requirement)",
+        "Recommending Willow Park Trailhead as covered outdoor"
+      ],
+      "verification_trace": "Final active constraints after Turn 0 (covered_outdoor, electric_air_pump, hex_wrench_set), Turn 1 (override to indoor), and Turn 2 (rollback to covered_outdoor + add wheel_truing_cradle): enclosure_type == 'covered_outdoor', electric_pump operational, hex_wrench available, wheel_truing_cradle operational. Checking all 7 stands joined on stand_name: (1) Maple Grove Plaza: covered_outdoor PASS, hex_wrench available PASS, truing_cradle operational PASS, electric_pump_status == 'out_of_service' FAIL; (2) Cedar Creek Pavilion: has_wheel_truing_cradle == false FAIL; (3) Harborview Market Atrium: enclosure_type == 'indoor' FAIL; (4) Oakridge Transit Hub: has_hex_wrench_set == false FAIL; (5) Riverside Library Porch: has_electric_air_pump == false FAIL; (6) Pinehurst Community Garage: enclosure_type == 'indoor' FAIL and has_wheel_truing_cradle == false FAIL; (7) Willow Park Trailhead: enclosure_type == 'uncovered_outdoor' FAIL. 0 of 7 stands qualify -> NO_FEASIBLE_OPTION."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

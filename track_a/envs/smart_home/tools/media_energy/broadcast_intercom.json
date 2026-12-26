@@ -1,0 +1,36 @@
+{
+  "name": "broadcast_intercom",
+  "domain": "media_energy",
+  "description": "Announce a spoken intercom message to smart speakers in one room or the whole house (does not play music).",
+  "args": [
+    {
+      "name": "target_room",
+      "type": "str",
+      "required": true,
+      "doc": "Target room or whole house",
+      "x_enum": [
+        "living_room",
+        "bedroom",
+        "office",
+        "nursery",
+        "kitchen",
+        "all_rooms"
+      ]
+    },
+    {
+      "name": "announcement",
+      "type": "str",
+      "required": true,
+      "doc": "Announcement text",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "broadcast_id": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.7,
+  "x_complexity": "complex"
+}

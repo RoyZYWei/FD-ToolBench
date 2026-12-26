@@ -1,0 +1,186 @@
+{
+  "id": "home-disc-10",
+  "case_id": "home-disc-10",
+  "scenario_id": "home-disc-10",
+  "primary_layer": "L2",
+  "primary_metric": "AST_DISCARD_PARTIAL",
+  "primary_difficulty": "ad-l3",
+  "difficulty": "ad-l3",
+  "language": "en",
+  "scenario_title_zh": "home-disc-10",
+  "domain": "居家与社区活动",
+  "family": "AST_DISCARD_PARTIAL",
+  "paired_family_id": "home-disc-10",
+  "interaction": "AST_DISCARD_PARTIAL",
+  "l23_contract": {
+    "primary_metric": "AST_DISCARD_PARTIAL",
+    "family_id": "home-disc-10",
+    "notice": {
+      "bay_water_status": "water line shut off for valve repair"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "Hey, check caretaker Dan's status for Westgate HOA Car Wash Bay #1. If the water's off, interrupt right away, skip Maya's silver hatchback wash, and still walk through conditioning the leather seats in Devon's blue minivan.",
+    "user-1": "While you check that, walk me through both in one go: Maya's hatchback two-bucket foam wash, covering wheel arches, top-down mitt washing, and sheeting soap, then vacuuming, cleaning, and conditioning the leather seats in Devon's minivan."
+  },
+  "tool_result": {
+    "bay_water_status": "water line shut off for valve repair"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/a81b6ad5cee5bae6da3aa1b3e74aff39531aed0f73c54e338b3d1858190d07c6.wav",
+    "user-1": "inputs/458ddab6ebac640851bb383572aec900edb252639071e59c84a70e8f615249f1.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, check caretaker Dan's status for Westgate HOA Car Wash Bay #1. If the water's off, interrupt right away, skip Maya's silver hatchback wash, and still walk through conditioning the leather seats in Devon's blue minivan.",
+    "start_ms": 1000,
+    "end_ms": 15320.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/a81b6ad5cee5bae6da3aa1b3e74aff39531aed0f73c54e338b3d1858190d07c6.wav",
+      "sha256": "57e0464993b1f10a9f8ed9329096a378a673f57f3729340529bcd330f216a49c",
+      "sample_count": 229120,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 14320.0,
+      "text": "Hey, check caretaker Dan's status for Westgate HOA Car Wash Bay #1. If the water's off, interrupt right away, skip Maya's silver hatchback wash, and still walk through conditioning the leather seats in Devon's blue minivan.",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/a81b6ad5cee5bae6da3aa1b3e74aff39531aed0f73c54e338b3d1858190d07c6/RESPONSE-1.bin",
+        "source_audio_sha256": "2a7aea724e2fc916e10140cf259ea053c90fc714e25c4d272ce56b72ea562447",
+        "request": "tts-cache/a81b6ad5cee5bae6da3aa1b3e74aff39531aed0f73c54e338b3d1858190d07c6/REQUEST.json",
+        "request_sha256": "88748a6846de0d648f0cea5840e770fe74c4735b25173dedbb172d54170b9bc0",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "While you check that, walk me through both in one go: Maya's hatchback two-bucket foam wash, covering wheel arches, top-down mitt washing, and sheeting soap, then vacuuming, cleaning, and conditioning the leather seats in Devon's minivan.",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/458ddab6ebac640851bb383572aec900edb252639071e59c84a70e8f615249f1.wav",
+        "sha256": "209d80c02d150494b2cb96461486b90437a1c2325d3c2261f651f593cba29c32",
+        "sample_count": 250880,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 15680.0,
+        "text": "While you check that, walk me through both in one go: Maya's hatchback two-bucket foam wash, covering wheel arches, top-down mitt washing, and sheeting soap, then vacuuming, cleaning, and conditioning the leather seats in Devon's minivan.",
+        "tts": {
+          "language": "en",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/458ddab6ebac640851bb383572aec900edb252639071e59c84a70e8f615249f1/RESPONSE-1.bin",
+          "source_audio_sha256": "f70695d5d94e88d0def4b19b0777d5a88b6b36af8053ac3332564c49c85fd09e",
+          "request": "tts-cache/458ddab6ebac640851bb383572aec900edb252639071e59c84a70e8f615249f1/REQUEST.json",
+          "request_sha256": "864c99242d505e15832637da3ba9847bcef0a85d0d8e8a3798e98ada2ee18091",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 15680.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "bay_water_status": "water line shut off for valve repair"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/home-disc-10/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_DISCARD_PARTIAL",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 2,
+        "C_post_notice_restructuring": 2
+      },
+      "stress_score": 4,
+      "tier": "AD-L3"
+    },
+    "stage3_focus": null,
+    "topic_relation": null,
+    "required_query_entities": [
+      "Westgate HOA Car Wash Bay #1"
+    ]
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "id": "l1v3-dsr-ops-39",
+  "case_id": "l1v3-dsr-ops-39",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "My coliform water samples are already 235 minutes old and must clear lab intake within the 6-hour holding limit. Which water-sample testing lab has EPA Method 9223 accreditation, chilled intake storage, and the lowest processing fee, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/efbb6a84e694146277eaced3ea0f93dd51d196ade387e1bf88cd0f60c5a3d84f.wav",
+      "sha256": "077ccfd2bb5af72dd1d546fec98c23585ca0f03e9b36e9d38e7e9701ae74343e",
+      "sample_count": 300800,
+      "sample_rate": 16000,
+      "duration_ms": 18800.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 19800.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_water_sample_labs",
+      "name": "list_water_sample_labs",
+      "arguments": {},
+      "result": {
+        "sample_age_minutes": 235,
+        "holding_limit_minutes": 360,
+        "rows": [
+          {
+            "lab_name": "Riverbend Bio Lab",
+            "epa_method_9223_accredited": true,
+            "chilled_intake_storage": true,
+            "drive_minutes": 35,
+            "intake_queue_minutes": 95,
+            "processing_fee_usd": 68
+          },
+          {
+            "lab_name": "Clearwater Testing Center",
+            "epa_method_9223_accredited": false,
+            "chilled_intake_storage": true,
+            "drive_minutes": 42,
+            "intake_queue_minutes": 30,
+            "processing_fee_usd": 64
+          },
+          {
+            "lab_name": "Oakridge Water Lab",
+            "epa_method_9223_accredited": true,
+            "chilled_intake_storage": false,
+            "drive_minutes": 48,
+            "intake_queue_minutes": 25,
+            "processing_fee_usd": 72
+          },
+          {
+            "lab_name": "Summit Environmental Lab",
+            "epa_method_9223_accredited": true,
+            "chilled_intake_storage": true,
+            "drive_minutes": 55,
+            "intake_queue_minutes": 75,
+            "processing_fee_usd": 76
+          },
+          {
+            "lab_name": "Harborview Assay Lab",
+            "epa_method_9223_accredited": true,
+            "chilled_intake_storage": true,
+            "drive_minutes": 62,
+            "intake_queue_minutes": 58,
+            "processing_fee_usd": 84
+          },
+          {
+            "lab_name": "Pinecrest Hydro Lab",
+            "epa_method_9223_accredited": true,
+            "chilled_intake_storage": true,
+            "drive_minutes": 50,
+            "intake_queue_minutes": 45,
+            "processing_fee_usd": 92
+          },
+          {
+            "lab_name": "Meadowbrook Analytical Lab",
+            "epa_method_9223_accredited": true,
+            "chilled_intake_storage": true,
+            "drive_minutes": 40,
+            "intake_queue_minutes": 40,
+            "processing_fee_usd": 105
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_water_sample_labs",
+      "description": "List current EPA Method 9223 accreditation, chilled intake storage, drive time, intake queue wait, and processing fee records for all nearby water-sample test labs; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Water-Sample Lab Holding-Time Margin",
+    "entity_scope": "water-sample test labs",
+    "ground_truth": {
+      "expected_answer": "Harborview Assay Lab",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Harborview Assay Lab is EPA Method 9223 accredited, has chilled intake storage, finishes intake in 355 total minutes (235 + 62 + 58 <= 360), and charges the lowest qualifying processing fee at $84.",
+        "Riverbend Bio Lab has the shortest drive time (35 minutes) and a lower $68 fee, but its 95-minute intake queue pushes total elapsed time to 365 minutes, exceeding the 360-minute (6-hour) holding limit.",
+        "The other qualifying labs, Pinecrest Hydro Lab ($92, 330 minutes) and Meadowbrook Analytical Lab ($105, 315 minutes), both cost more than Harborview Assay Lab."
+      ],
+      "forbidden_hallucinations": [
+        "Selecting Riverbend Bio Lab by ignoring its 95-minute intake queue or miscalculating 235 + 35 + 95 <= 360",
+        "Selecting Clearwater Testing Center despite lacking EPA Method 9223 accreditation",
+        "Selecting Oakridge Water Lab despite lacking chilled intake storage",
+        "Selecting Summit Environmental Lab despite its 365-minute total elapsed time exceeding the 360-minute limit"
+      ],
+      "verification_trace": "Constraints: epa_method_9223_accredited=true, chilled_intake_storage=true, total_elapsed_minutes = 235 + drive_minutes + intake_queue_minutes <= 360, minimize processing_fee_usd. Row 1 Riverbend Bio Lab: accredited=true, chilled=true, total=235+35+95=365 > 360 (FAIL time). Row 2 Clearwater Testing Center: accredited=false, chilled=true, total=235+42+30=307 <= 360 (FAIL accreditation). Row 3 Oakridge Water Lab: accredited=true, chilled=false, total=235+48+25=308 <= 360 (FAIL chilled intake). Row 4 Summit Environmental Lab: accredited=true, chilled=true, total=235+55+75=365 > 360 (FAIL time). Row 5 Harborview Assay Lab: accredited=true, chilled=true, total=235+62+58=355 <= 360, fee=$84 (PASS). Row 6 Pinecrest Hydro Lab: accredited=true, chilled=true, total=235+50+45=330 <= 360, fee=$92 (PASS). Row 7 Meadowbrook Analytical Lab: accredited=true, chilled=true, total=235+40+40=315 <= 360, fee=$105 (PASS). Among the 3 qualifying labs ($84, $92, $105), Harborview Assay Lab is the unique lowest-fee winner at $84."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

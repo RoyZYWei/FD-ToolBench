@@ -1,0 +1,26 @@
+{
+  "name": "reactivate_card",
+  "domain": "finance",
+  "description": "Take back a lost-card report made in this session (the card was found): the card works again and the replacement is cancelled.",
+  "args": [
+    {
+      "name": "card",
+      "type": "str",
+      "required": true,
+      "doc": "Card that was reported lost",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "card": "str",
+    "status_now": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "report_card_lost"
+  ],
+  "x_latency_s": 0.6
+}

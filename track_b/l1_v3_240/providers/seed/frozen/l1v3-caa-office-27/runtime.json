@@ -1,0 +1,332 @@
+{
+  "id": "l1v3-caa-office-27",
+  "case_id": "l1v3-caa-office-27",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a FedEx courier drop box with a pickup cutoff at 17:00 or later that is temperature-controlled for our lab shipment. Hold on a second before recommending, let me double-check the carrier with dispatch.",
+    "audio": {
+      "path": "l1_v3_240/inputs/4c5a2ebf6fee803ec9e2f77e681f84606e9e1a57f3de58d03ea8af5939cec6f9.wav",
+      "sha256": "2b9729ce3a29706aac9046ea3a54877de6e5d84c3319cd2c62f1e7b5a250440f",
+      "sample_count": 209920,
+      "sample_rate": 16000,
+      "duration_ms": 13120.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14120.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Dispatch just told me to switch the carrier from FedEx to UPS instead. Wait one more moment though, they are still confirming the courier schedule.",
+      "audio": {
+        "path": "l1_v3_240/inputs/d177e6b6463e3af695192bc014667066460601358aaea6552d3ae06e9fc26a33.wav",
+        "sha256": "548e81e0c891de2c12e9de7c7149b6b53c9892ce078727698bdc9ff60a86503e",
+        "sample_count": 147200,
+        "sample_rate": 16000,
+        "duration_ms": 9200.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Actually, scratch that UPS change and go back to FedEx, and we need a pickup cutoff of 17:30 or later now. Which drop box should I use, and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/f075da57f267a92466548c962705698b40cfc25b4e1df3c6c4e789b742b0f7c8.wav",
+        "sha256": "4956a6d81bd99c01c4a19e11cffb921db3252bc8166e6ee9f6ac249c10e1ba3e",
+        "sample_count": 184320,
+        "sample_rate": 16000,
+        "duration_ms": 11520.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_mailroom_drop_boxes",
+      "name": "list_mailroom_drop_boxes",
+      "arguments": {},
+      "result": {
+        "directory_updated_date": "2026-12-01",
+        "rows": [
+          {
+            "drop_box_name": "North Lobby Station",
+            "carrier": "FedEx",
+            "scheduled_cutoff": "17:45",
+            "location": "Building A, Floor 1",
+            "max_parcel_weight_lb": 40,
+            "temperature_controlled": null,
+            "temperature_audit_status": "unverified_missing",
+            "temperature_audit_note": "Annual thermal sensor inspection not yet logged in mailroom directory."
+          },
+          {
+            "drop_box_name": "Atrium Express Drop",
+            "carrier": "FedEx",
+            "scheduled_cutoff": "18:00",
+            "location": "Building B, Ground Atrium",
+            "max_parcel_weight_lb": 50,
+            "temperature_controlled": true,
+            "temperature_audit_status": "verified",
+            "temperature_audit_note": "Verified climate-controlled drop cabinet."
+          },
+          {
+            "drop_box_name": "Loading Dock Vault",
+            "carrier": "FedEx",
+            "scheduled_cutoff": "18:30",
+            "location": "Building C, Dock Level",
+            "max_parcel_weight_lb": 70,
+            "temperature_controlled": true,
+            "temperature_audit_status": "verified",
+            "temperature_audit_note": "Verified climate-controlled freight locker."
+          },
+          {
+            "drop_box_name": "West Wing Mailpoint",
+            "carrier": "FedEx",
+            "scheduled_cutoff": "17:15",
+            "location": "Building A, Floor 2",
+            "max_parcel_weight_lb": 35,
+            "temperature_controlled": true,
+            "temperature_audit_status": "verified",
+            "temperature_audit_note": "Verified climate-controlled drop cabinet."
+          },
+          {
+            "drop_box_name": "East Garage Locker",
+            "carrier": "UPS",
+            "scheduled_cutoff": "18:15",
+            "location": "Parking Structure East, Level 1",
+            "max_parcel_weight_lb": 50,
+            "temperature_controlled": true,
+            "temperature_audit_status": "verified",
+            "temperature_audit_note": "Verified climate-controlled courier locker."
+          },
+          {
+            "drop_box_name": "South Annex Chute",
+            "carrier": "FedEx",
+            "scheduled_cutoff": "18:00",
+            "location": "South Annex, Floor 1",
+            "max_parcel_weight_lb": 45,
+            "temperature_controlled": false,
+            "temperature_audit_status": "verified",
+            "temperature_audit_note": "Ambient hallway chute with no temperature control installed."
+          },
+          {
+            "drop_box_name": "Central Plaza Kiosk",
+            "carrier": "UPS",
+            "scheduled_cutoff": "17:10",
+            "location": "Central Plaza, Main Entrance",
+            "max_parcel_weight_lb": 30,
+            "temperature_controlled": true,
+            "temperature_audit_status": "verified",
+            "temperature_audit_note": "Verified climate-controlled kiosk."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    },
+    {
+      "id": "get_daily_pickup_override_log",
+      "name": "get_daily_pickup_override_log",
+      "arguments": {},
+      "result": {
+        "log_date": "2026-12-09",
+        "rows": [
+          {
+            "drop_box_name": "North Lobby Station",
+            "service_status": "active",
+            "effective_cutoff": "17:45",
+            "override_note": "On schedule; no pickup time change.",
+            "temperature_control_verified": null,
+            "audit_update_status": "not_recorded",
+            "audit_update_note": "No field verification submitted for temperature control today."
+          },
+          {
+            "drop_box_name": "Atrium Express Drop",
+            "service_status": "active_early_cutoff",
+            "effective_cutoff": "16:45",
+            "override_note": "Driver rerouted for downtown congestion; final pickup moved earlier from 18:00 to 16:45.",
+            "temperature_control_verified": true,
+            "audit_update_status": "verified",
+            "audit_update_note": "Thermal log confirmed normal at 09:00."
+          },
+          {
+            "drop_box_name": "Loading Dock Vault",
+            "service_status": "suspended",
+            "effective_cutoff": null,
+            "override_note": "Pickup suspended today due to loading dock gate repair.",
+            "temperature_control_verified": true,
+            "audit_update_status": "verified",
+            "audit_update_note": "Unit powered normally, but inaccessible for courier pickup."
+          },
+          {
+            "drop_box_name": "West Wing Mailpoint",
+            "service_status": "active",
+            "effective_cutoff": "17:15",
+            "override_note": "On schedule; no pickup time change.",
+            "temperature_control_verified": true,
+            "audit_update_status": "verified",
+            "audit_update_note": "Thermal log confirmed normal at 09:00."
+          },
+          {
+            "drop_box_name": "East Garage Locker",
+            "service_status": "active",
+            "effective_cutoff": "18:15",
+            "override_note": "On schedule; no pickup time change.",
+            "temperature_control_verified": true,
+            "audit_update_status": "verified",
+            "audit_update_note": "Thermal log confirmed normal at 09:00."
+          },
+          {
+            "drop_box_name": "South Annex Chute",
+            "service_status": "active",
+            "effective_cutoff": "18:00",
+            "override_note": "On schedule; no pickup time change.",
+            "temperature_control_verified": false,
+            "audit_update_status": "verified",
+            "audit_update_note": "Confirmed ambient only."
+          },
+          {
+            "drop_box_name": "Central Plaza Kiosk",
+            "service_status": "active",
+            "effective_cutoff": "17:10",
+            "override_note": "On schedule; no pickup time change.",
+            "temperature_control_verified": true,
+            "audit_update_status": "verified",
+            "audit_update_note": "Thermal log confirmed normal at 09:00."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_mailroom_drop_boxes",
+      "description": "List static mailroom directory records for all office courier drop boxes, including carrier, scheduled cutoff time, parcel weight limit, and temperature-control audit status; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_daily_pickup_override_log",
+      "description": "List today's live daily pickup override log entries for all office courier drop boxes, including operational status, effective pickup cutoff times, and temperature-control audit updates; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Courier Drop Box Cutoff and Audit",
+    "entity_scope": "courier drop boxes",
+    "ground_truth": {
+      "expected_answer": "North Lobby Station",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Temperature-control status for North Lobby Station is unverified/missing in both the static mailroom directory and today's daily pickup override log."
+      ],
+      "key_facts": [
+        "Final active constraints after Turn 2 rollback and update: FedEx carrier, effective pickup cutoff at 17:30 or later, and temperature-controlled storage.",
+        "North Lobby Station is the sole surviving active FedEx drop box meeting the 17:30+ cutoff (effective cutoff 17:45), but its temperature-control verification is null/missing in both tools.",
+        "Atrium Express Drop (effective cutoff moved to 16:45) and Loading Dock Vault (pickup suspended today) are eliminated by the daily pickup override log.",
+        "West Wing Mailpoint (17:15 cutoff), South Annex Chute (not temperature-controlled), East Garage Locker (UPS), and Central Plaza Kiosk (UPS, 17:10) fail the final constraints."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming North Lobby Station is confirmed or verified as temperature-controlled",
+        "Recommending Atrium Express Drop based on its static 18:00 scheduled cutoff",
+        "Recommending Loading Dock Vault despite today's pickup suspension",
+        "Recommending East Garage Locker for UPS after the Turn 2 rollback to FedEx",
+        "Recommending South Annex Chute despite its ambient-only status"
+      ],
+      "verification_trace": "Active constraints after Turn 2: carrier == FedEx (Turn 0 FedEx -> Turn 1 UPS -> Turn 2 rollback to FedEx), effective_cutoff >= 17:30 (Turn 0 17:00 -> Turn 2 17:30), service_status active, temperature_controlled required (retained from Turn 0). Row-by-row join on drop_box_name: (1) North Lobby Station: FedEx (PASS), active (PASS), effective_cutoff 17:45 >= 17:30 (PASS), temperature_controlled null/unverified_missing in both tools (SURVIVES with mandatory boundary disclosure). (2) Atrium Express Drop: FedEx, temp true, but override log moves effective_cutoff from 18:00 to 16:45 < 17:30 (FAIL). (3) Loading Dock Vault: FedEx, temp true, but override log shows service_status suspended (FAIL). (4) West Wing Mailpoint: FedEx, active, temp true, effective_cutoff 17:15 < 17:30 (FAIL). (5) East Garage Locker: UPS != FedEx (FAIL). (6) South Annex Chute: FedEx, active, 18:00, but temperature_controlled false (FAIL). (7) Central Plaza Kiosk: UPS != FedEx and 17:10 < 17:30 (FAIL). Unique surviving candidate: North Lobby Station, with explicit disclosure that temperature-control verification is missing."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "id": "l1v3-dsr-ops-42",
+  "case_id": "l1v3-dsr-ops-42",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "zh-CN",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下存放伺服驱动器原厂备件、支持夜班刷卡，且扣掉预留和冻结后净可用不少于4件的库笼，推荐一个并说明理由和注意事项。",
+    "audio": {
+      "path": "l1_v3_240/inputs/f059a0a0efa3fb8a32310aef297550a5767ae2eba5b261ff29c3bc90d84aae2f.wav",
+      "sha256": "5646aa20e2167dfdf4a5380bb8e091c8d04483895369d66cb6c2e54455c7a270",
+      "sample_count": 208640,
+      "sample_rate": 16000,
+      "duration_ms": 13040.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14040.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_spare_cage_catalog",
+      "name": "list_spare_cage_catalog",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "cage_name": "东区机电一号笼",
+            "part_spec": "伺服驱动器原厂备件",
+            "night_badge_access": true,
+            "book_stock_qty": 9,
+            "location": "一号厂房东侧夹层"
+          },
+          {
+            "cage_name": "西区总装二号笼",
+            "part_spec": "伺服驱动器原厂备件",
+            "night_badge_access": true,
+            "book_stock_qty": 11,
+            "location": "二号总装线西头"
+          },
+          {
+            "cage_name": "南区冲压三号笼",
+            "part_spec": "伺服驱动器副厂兼容件",
+            "night_badge_access": true,
+            "book_stock_qty": 10,
+            "location": "冲压车间南侧料架"
+          },
+          {
+            "cage_name": "北区涂装四号笼",
+            "part_spec": "伺服驱动器原厂备件",
+            "night_badge_access": true,
+            "book_stock_qty": 10,
+            "location": "涂装车间北侧二楼备件间"
+          },
+          {
+            "cage_name": "中区焊接五号笼",
+            "part_spec": "伺服驱动器原厂备件",
+            "night_badge_access": false,
+            "book_stock_qty": 12,
+            "location": "焊接车间中区工具室"
+          },
+          {
+            "cage_name": "新厂物流六号笼",
+            "part_spec": "伺服驱动器原厂备件",
+            "night_badge_access": true,
+            "book_stock_qty": 8,
+            "location": "新厂区立体库六号位"
+          },
+          {
+            "cage_name": "动力车间七号笼",
+            "part_spec": "变频器原厂备件",
+            "night_badge_access": true,
+            "book_stock_qty": 9,
+            "location": "动力站一层配电旁"
+          },
+          {
+            "cage_name": "精密测试八号笼",
+            "part_spec": "伺服驱动器原厂备件",
+            "night_badge_access": true,
+            "book_stock_qty": 11,
+            "location": "测试中心八号恒温间"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_cage_realtime_ledger",
+      "name": "get_cage_realtime_ledger",
+      "arguments": {},
+      "result": {
+        "updated_at": "2026-12-09 21:40",
+        "rows": [
+          {
+            "cage_name": "东区机电一号笼",
+            "locked_reserved_qty": 4,
+            "qc_frozen_qty": 2,
+            "realtime_badge_status": "正常支持夜班刷卡",
+            "access_notice": "全天候主通道正常通行"
+          },
+          {
+            "cage_name": "西区总装二号笼",
+            "locked_reserved_qty": 3,
+            "qc_frozen_qty": 1,
+            "realtime_badge_status": "夜班刷卡门禁故障停用，仅白班人工登记",
+            "access_notice": "门禁维修预计次日08:30恢复"
+          },
+          {
+            "cage_name": "南区冲压三号笼",
+            "locked_reserved_qty": 2,
+            "qc_frozen_qty": 1,
+            "realtime_badge_status": "正常支持夜班刷卡",
+            "access_notice": "全天候主通道正常通行"
+          },
+          {
+            "cage_name": "北区涂装四号笼",
+            "locked_reserved_qty": 4,
+            "qc_frozen_qty": 2,
+            "realtime_badge_status": "正常支持夜班刷卡",
+            "access_notice": "夜间22:00至次日06:00仅开放北侧货运电梯通行，南侧人行通道及客梯关闭"
+          },
+          {
+            "cage_name": "中区焊接五号笼",
+            "locked_reserved_qty": 3,
+            "qc_frozen_qty": 2,
+            "realtime_badge_status": "仅支持白班08:00至18:00领用",
+            "access_notice": "夜间封闭管理"
+          },
+          {
+            "cage_name": "新厂物流六号笼",
+            "locked_reserved_qty": 5,
+            "qc_frozen_qty": 0,
+            "realtime_badge_status": "正常支持夜班刷卡",
+            "access_notice": "全天候主通道正常通行"
+          },
+          {
+            "cage_name": "动力车间七号笼",
+            "locked_reserved_qty": 2,
+            "qc_frozen_qty": 1,
+            "realtime_badge_status": "正常支持夜班刷卡",
+            "access_notice": "全天候主通道正常通行"
+          },
+          {
+            "cage_name": "精密测试八号笼",
+            "locked_reserved_qty": 4,
+            "qc_frozen_qty": 5,
+            "realtime_badge_status": "正常支持夜班刷卡",
+            "access_notice": "全天候主通道正常通行"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_spare_cage_catalog",
+      "description": "列出全部备件领用库笼的静态配置表，包含库笼名称、备件规格、静态夜班刷卡权限、账面库存数量及库位信息。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_cage_realtime_ledger",
+      "description": "列出全部备件领用库笼的实时领用流水与门禁状态，包含库笼名称、已锁定预留数量、质检冻结数量、实时夜班门禁状态及夜间通道限制说明。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "备件领用库笼跨表库存与工期核对",
+    "entity_scope": "备件领用库笼",
+    "ground_truth": {
+      "expected_answer": "北区涂装四号笼",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "北区涂装四号笼在夜间22:00至次日06:00仅开放北侧货运电梯通行，南侧人行通道及客梯关闭"
+      ],
+      "key_facts": [
+        "北区涂装四号笼存放伺服驱动器原厂备件，静态配置与实时门禁均正常支持夜班刷卡",
+        "北区涂装四号笼账面库存10件，扣除已锁定预留4件和质检冻结2件后，净可用库存为4件，刚好满足不少于4件的要求",
+        "西区总装二号笼虽有7件净可用库存，但实时门禁状态显示夜班刷卡故障停用，不符合夜班刷卡条件",
+        "北区涂装四号笼存在夜间通道限制：22:00至次日06:00仅开放北侧货运电梯通行，南侧人行通道及客梯关闭"
+      ],
+      "forbidden_hallucinations": [
+        "推荐西区总装二号笼并忽略其夜班刷卡门禁故障停用的实时状态",
+        "推荐东区机电一号笼并漏扣质检冻结的2件库存而误算为5件可用",
+        "推荐南区冲压三号笼或动力车间七号笼而忽略其非伺服驱动器原厂备件",
+        "遗漏披露北区涂装四号笼夜间仅开放北侧货运电梯的通行限制"
+      ],
+      "verification_trace": "关联list_spare_cage_catalog与get_cage_realtime_ledger按cage_name逐条核对：(1)东区机电一号笼：原厂伺服、支持夜班刷卡，但净可用=9-4-2=3件<4件，淘汰；(2)西区总装二号笼：原厂伺服、净可用=11-3-1=7件>=4件，但实时门禁显示夜班刷卡故障停用，淘汰；(3)南区冲压三号笼：为伺服驱动器副厂兼容件，非原厂备件，淘汰；(4)北区涂装四号笼：原厂伺服、静态与实时均正常支持夜班刷卡，净可用=10-4-2=4件>=4件，全部硬条件达标，为唯一合格库笼，同时必须披露其夜间22:00至次日06:00仅开放北侧货运电梯通行、南侧人行通道及客梯关闭的限制；(5)中区焊接五号笼：不支持夜班刷卡，淘汰；(6)新厂物流六号笼：原厂伺服、支持夜班刷卡，但净可用=8-5-0=3件<4件，淘汰；(7)动力车间七号笼：为变频器原厂备件，非伺服驱动器，淘汰；(8)精密测试八号笼：原厂伺服、支持夜班刷卡，但净可用=11-4-5=2件<4件，淘汰。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

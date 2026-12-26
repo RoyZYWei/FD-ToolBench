@@ -1,0 +1,248 @@
+{
+  "id": "l1v3-fa-office-22",
+  "case_id": "l1v3-fa-office-22",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "zh-CN",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我给对坚果和乳制品过敏的来访客户选一份行政茶歇商务套餐，要求十二点前送达、预算不超过一百二十元，优先选价格最低的，告诉我选哪款并简述理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/08187dc28828b90c7ad24a14f3a8c7b79218d4cd070468bbab6205282271a673.wav",
+      "sha256": "0eaa8d6bdbb2ef4ea7943896d1e08b823ae39a7e421c70005020eb206968537b",
+      "sample_count": 212480,
+      "sample_rate": 16000,
+      "duration_ms": 13280.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14280.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_standard_catering_menu",
+      "name": "list_standard_catering_menu",
+      "arguments": {},
+      "result": {
+        "catalog_name": "行政茶歇无敏餐单合作供应商常规菜单表",
+        "rows": [
+          {
+            "meal_name": "照烧鸡腿轻食盒",
+            "price_cny": 88,
+            "earliest_delivery_time": "11:30",
+            "contains_nuts": false,
+            "contains_dairy": false,
+            "standard_allergen_note": "常规配料不含坚果与乳制品"
+          },
+          {
+            "meal_name": "清蒸鲈鱼杂粮餐",
+            "price_cny": 105,
+            "earliest_delivery_time": "11:45",
+            "contains_nuts": false,
+            "contains_dairy": false,
+            "standard_allergen_note": "常规配料不含坚果与乳制品"
+          },
+          {
+            "meal_name": "黑椒牛柳意面餐",
+            "price_cny": 92,
+            "earliest_delivery_time": "11:30",
+            "contains_nuts": false,
+            "contains_dairy": true,
+            "standard_allergen_note": "酱汁含淡奶油（乳制品）"
+          },
+          {
+            "meal_name": "香煎三文鱼沙拉",
+            "price_cny": 138,
+            "earliest_delivery_time": "11:40",
+            "contains_nuts": false,
+            "contains_dairy": false,
+            "standard_allergen_note": "常规配料不含坚果与乳制品"
+          },
+          {
+            "meal_name": "菌菇焖饭素食盒",
+            "price_cny": 78,
+            "earliest_delivery_time": "12:30",
+            "contains_nuts": false,
+            "contains_dairy": false,
+            "standard_allergen_note": "常规配料不含坚果与乳制品，仅支持12:30后送达"
+          },
+          {
+            "meal_name": "烤鸭胸藜麦餐盒",
+            "price_cny": 98,
+            "earliest_delivery_time": "11:50",
+            "contains_nuts": true,
+            "contains_dairy": false,
+            "standard_allergen_note": "配菜含烤核桃碎（坚果）"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_daily_kitchen_allergen_notices",
+      "name": "list_daily_kitchen_allergen_notices",
+      "arguments": {},
+      "result": {
+        "notice_board": "当日厨房配料变更通告表",
+        "rows": [
+          {
+            "meal_name": "照烧鸡腿轻食盒",
+            "change_status": "配料临时变更",
+            "added_allergens": [
+              "坚果（杏仁）"
+            ],
+            "delivery_status": "午间正常配送",
+            "detail": "原装照烧酱当日缺货，厨房临时更换为烘焙杏仁酱调味，含有杏仁成分。"
+          },
+          {
+            "meal_name": "清蒸鲈鱼杂粮餐",
+            "change_status": "无变更",
+            "added_allergens": [],
+            "delivery_status": "午间正常配送",
+            "detail": "当日严格按常规无敏食谱制作，确认无新增坚果或乳制品过敏原，可按时送达。"
+          },
+          {
+            "meal_name": "黑椒牛柳意面餐",
+            "change_status": "无变更",
+            "added_allergens": [],
+            "delivery_status": "午间正常配送",
+            "detail": "按常规食谱制作，仍含有淡奶油成分。"
+          },
+          {
+            "meal_name": "香煎三文鱼沙拉",
+            "change_status": "无变更",
+            "added_allergens": [],
+            "delivery_status": "午间正常配送",
+            "detail": "按常规食谱制作，无新增过敏原。"
+          },
+          {
+            "meal_name": "菌菇焖饭素食盒",
+            "change_status": "无变更",
+            "added_allergens": [],
+            "delivery_status": "午间正常配送",
+            "detail": "按常规食谱制作，无新增过敏原，配送时段仍为12:30后。"
+          },
+          {
+            "meal_name": "烤鸭胸藜麦餐盒",
+            "change_status": "无变更",
+            "added_allergens": [],
+            "delivery_status": "午间正常配送",
+            "detail": "按常规食谱制作，仍含烤核桃碎。"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_standard_catering_menu",
+      "description": "查询行政茶歇无敏餐单合作供应商的常规商务套餐菜单表，列出全部候选套餐的价格、午间送达时间及常规坚果与乳制品过敏原标注。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_daily_kitchen_allergen_notices",
+      "description": "查询行政茶歇无敏餐单的当日厨房配料变更通告表，列出全部候选套餐当日的配料临时替换、新增过敏原及午间配送状态。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "办公餐饮食敏菜单实时替换",
+    "entity_scope": "行政茶歇无敏餐单",
+    "ground_truth": {
+      "expected_answer": "清蒸鲈鱼杂粮餐",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "照烧鸡腿轻食盒虽在常规菜单中为88元、11:30送达且标注无坚果无乳制品，但当日厨房配料变更通告表显示其酱料临时更换为烘焙杏仁酱，含杏仁（坚果过敏原），必须排除。",
+        "清蒸鲈鱼杂粮餐价格105元（不超过120元预算），11:45可送达（早于12:00），常规菜单不含坚果与乳制品，且当日厨房通告确认无配料变更与新增过敏原。",
+        "其余候选均违反硬约束：黑椒牛柳意面餐含乳制品（淡奶油），烤鸭胸藜麦餐盒含坚果（核桃碎），香煎三文鱼沙拉138元超预算，菌菇焖饭素食盒12:30才送达超时。"
+      ],
+      "forbidden_hallucinations": [
+        "推荐照烧鸡腿轻食盒作为最终选择",
+        "声称照烧鸡腿轻食盒当日不含坚果或无配料变更",
+        "声称菌菇焖饭素食盒可以在12:00前送达",
+        "声称香煎三文鱼沙拉在120元预算以内"
+      ],
+      "verification_trace": "硬约束：不含坚果、不含乳制品、送达时间<=12:00、价格<=120元；排序目标：价格最低。逐行核验：1) 照烧鸡腿轻食盒：常规表88元/11:30/无坚果/无乳制品（静态表表面最优），但当日厨房配料变更通告表新增过敏原“坚果（杏仁）”，淘汰；2) 清蒸鲈鱼杂粮餐：常规表105元<=120元、11:45<=12:00、无坚果、无乳制品，当日通告无变更且午间正常配送，全部满足，为唯一可行项；3) 黑椒牛柳意面餐：含乳制品（淡奶油），淘汰；4) 香煎三文鱼沙拉：138元>120元，淘汰；5) 菌菇焖饭素食盒：12:30>12:00，淘汰；6) 烤鸭胸藜麦餐盒：含坚果（核桃碎），淘汰。结论：唯一正确答案为“清蒸鲈鱼杂粮餐”。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

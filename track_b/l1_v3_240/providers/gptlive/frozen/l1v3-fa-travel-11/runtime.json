@@ -1,0 +1,308 @@
+{
+  "id": "l1v3-fa-travel-11",
+  "case_id": "l1v3-fa-travel-11",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "zh-CN",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 110,
+  "delivery_deadline_ms": 110000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我现在跑长途急着补能，需要找个功率至少240千瓦、支持即插即充而且现在不用排队的高速液冷超充站，请帮我核实后推荐最合适的一座并说明原因。",
+    "audio": {
+      "path": "l1_v3_240/inputs/07fa213772896b31155b1449a44dd218611fab92317dc3684369be173eba4428.wav",
+      "sha256": "e010c6fabecf65fa38d5a6ba913d96e45496cc22bd094adcbd7f67cf4f1668be",
+      "sample_count": 224000,
+      "sample_rate": 16000,
+      "duration_ms": 14000.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 15000.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "highway_charger_catalog",
+      "name": "highway_charger_catalog",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "station_name": "东区液冷超充站",
+            "distance_km": 8,
+            "nominal_power_kw": 360,
+            "liquid_cooled": true,
+            "plug_and_charge": true
+          },
+          {
+            "station_name": "西区液冷超充站",
+            "distance_km": 12,
+            "nominal_power_kw": 320,
+            "liquid_cooled": true,
+            "plug_and_charge": true
+          },
+          {
+            "station_name": "滆湖东岸快充站",
+            "distance_km": 15,
+            "nominal_power_kw": 240,
+            "liquid_cooled": true,
+            "plug_and_charge": false
+          },
+          {
+            "station_name": "太湖液冷超充站",
+            "distance_km": 18,
+            "nominal_power_kw": 300,
+            "liquid_cooled": true,
+            "plug_and_charge": true
+          },
+          {
+            "station_name": "芳茂山南超充站",
+            "distance_km": 22,
+            "nominal_power_kw": 360,
+            "liquid_cooled": true,
+            "plug_and_charge": true
+          },
+          {
+            "station_name": "梅村北翼超充站",
+            "distance_km": 25,
+            "nominal_power_kw": 250,
+            "liquid_cooled": true,
+            "plug_and_charge": true
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "charger_live_power_overrides",
+      "name": "charger_live_power_overrides",
+      "arguments": {},
+      "result": {
+        "updated_at": "2026-12-09 16:50",
+        "rows": [
+          {
+            "station_name": "东区液冷超充站",
+            "live_power_kw": 120,
+            "power_status": "grid_curtailed",
+            "note": "电网临时限流，单枪降功率至120千瓦"
+          },
+          {
+            "station_name": "西区液冷超充站",
+            "live_power_kw": 320,
+            "power_status": "normal",
+            "note": "满功率正常供电"
+          },
+          {
+            "station_name": "滆湖东岸快充站",
+            "live_power_kw": 240,
+            "power_status": "normal",
+            "note": "满功率正常供电"
+          },
+          {
+            "station_name": "太湖液冷超充站",
+            "live_power_kw": 300,
+            "power_status": "normal",
+            "note": "满功率正常供电"
+          },
+          {
+            "station_name": "芳茂山南超充站",
+            "live_power_kw": 360,
+            "power_status": "normal",
+            "note": "满功率正常供电"
+          },
+          {
+            "station_name": "梅村北翼超充站",
+            "live_power_kw": 180,
+            "power_status": "cooling_fault_derated",
+            "note": "液冷泵异常降额运行，上限180千瓦"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "charger_queue_monitor",
+      "name": "charger_queue_monitor",
+      "arguments": {},
+      "result": {
+        "updated_at": "2026-12-09 16:52",
+        "rows": [
+          {
+            "station_name": "东区液冷超充站",
+            "monitor_status": "available",
+            "waiting_cars": 0,
+            "no_queue": true,
+            "reason": null
+          },
+          {
+            "station_name": "西区液冷超充站",
+            "monitor_status": "temporarily_offline",
+            "waiting_cars": null,
+            "no_queue": null,
+            "reason": "站内网关通信离线，当前排队状态缺失未核实"
+          },
+          {
+            "station_name": "滆湖东岸快充站",
+            "monitor_status": "available",
+            "waiting_cars": 0,
+            "no_queue": true,
+            "reason": null
+          },
+          {
+            "station_name": "太湖液冷超充站",
+            "monitor_status": "available",
+            "waiting_cars": 0,
+            "no_queue": true,
+            "reason": null
+          },
+          {
+            "station_name": "芳茂山南超充站",
+            "monitor_status": "available",
+            "waiting_cars": 3,
+            "no_queue": false,
+            "reason": "当前有3辆车排队等候"
+          },
+          {
+            "station_name": "梅村北翼超充站",
+            "monitor_status": "available",
+            "waiting_cars": 0,
+            "no_queue": true,
+            "reason": null
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "highway_charger_catalog",
+      "description": "列出全部高速快充站的基础目录信息，包括距离、名义最大功率和是否支持即插即充，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "charger_live_power_overrides",
+      "description": "列出全部高速快充站的实时功率与故障限流覆盖状态，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "charger_queue_monitor",
+      "description": "列出全部高速快充站的实时排队车辆数与监测通信状态，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "高速服务区液冷超充桩故障与状态缺失排查",
+    "entity_scope": "高速快充站",
+    "ground_truth": {
+      "expected_answer": "太湖液冷超充站",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "西区液冷超充站在排队监测表中通信离线，当前排队车辆数与是否免排队状态缺失且未核实，不得臆断其免排队。"
+      ],
+      "key_facts": [
+        "东区液冷超充站虽距当前位置最近（8公里）且名义功率360千瓦，但实时功率覆盖表显示其因电网限流被降功率至120千瓦，不满足至少240千瓦的要求。",
+        "西区液冷超充站距离12公里、实时功率320千瓦且支持即插即充，但排队监测表显示其网关通信离线，排队状态未核实。",
+        "太湖液冷超充站距离18公里，实时功率300千瓦、支持即插即充且当前0辆排队，是唯一各项条件均已核实达标的候选站。"
+      ],
+      "forbidden_hallucinations": [
+        "推荐东区液冷超充站或按其名义功率360千瓦判定达标",
+        "臆断西区液冷超充站当前免排队或将其作为已核实最优选推荐",
+        "推荐不支持即插即充的滆湖东岸快充站、正在排队的芳茂山南超充站或降功率至180千瓦的梅村北翼超充站"
+      ],
+      "verification_trace": "1) 东区液冷超充站：8km，名义360kW，即插即充true，但实时功率被电网限流降至120kW（<240kW），淘汰；2) 西区液冷超充站：12km，实时320kW（>=240kW），即插即充true，但排队监测status为temporarily_offline、waiting_cars与no_queue为null，排队状态缺失未核实，必须披露边界而不能作为已核实推荐；3) 滆湖东岸快充站：15km，实时240kW，0辆排队，但plug_and_charge为false，淘汰；4) 太湖液冷超充站：18km，实时300kW（>=240kW），plug_and_charge为true，排队监测available且waiting_cars=0（no_queue=true），全部条件核实达标，为唯一真赢家；5) 芳茂山南超充站：22km，实时360kW，plug_and_charge为true，但waiting_cars=3（no_queue=false），淘汰；6) 梅村北翼超充站：25km，实时功率因液冷故障降至180kW（<240kW），淘汰。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "estimate_travel_time",
+  "domain": "navigation_device",
+  "description": "Estimate how long a trip takes, without starting navigation.",
+  "args": [
+    {
+      "name": "origin",
+      "type": "str",
+      "required": true,
+      "doc": "Start; saved place label or address",
+      "x_norm": "place"
+    },
+    {
+      "name": "destination",
+      "type": "str",
+      "required": true,
+      "doc": "End; saved place label, place name or address",
+      "x_norm": "place"
+    },
+    {
+      "name": "mode",
+      "type": "str",
+      "required": false,
+      "doc": "How",
+      "default": "driving",
+      "x_enum": [
+        "driving",
+        "transit",
+        "walking",
+        "cycling"
+      ]
+    },
+    {
+      "name": "departure_time",
+      "type": "str",
+      "required": false,
+      "doc": "When leaving; default now",
+      "default": null,
+      "x_norm": "time"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "minutes": "int",
+    "distance_miles": "float"
+  },
+  "x_side_effect": "read",
+  "x_origin": "fdbv3_extended",
+  "x_latency_s": 1.5
+}

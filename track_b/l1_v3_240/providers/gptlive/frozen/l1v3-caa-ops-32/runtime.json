@@ -1,0 +1,184 @@
+{
+  "id": "l1v3-caa-ops-32",
+  "case_id": "l1v3-caa-ops-32",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "zh-CN",
+  "domain": "ops",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我找一个在东区冷链库、支持80伏电压、而且快充功率不少于20千瓦的叉车充电工位。先别急着推荐，我再核对一下调拨库区。",
+    "audio": {
+      "path": "l1_v3_240/inputs/8ff2c2393b618f1843318a745fdb8c917eaaca6271721653fc182595ea0a18cc.wav",
+      "sha256": "c7b13e14577124bf950df7ec9a99fe8ab5f902adfe26a051a586b95d650b9c6a",
+      "sample_count": 179200,
+      "sample_rate": 16000,
+      "duration_ms": 11200.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12200.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "刚才看错了，这台叉车改去西区常温库作业了，电压和快充功率要求不变，请直接推荐最合适的充电工位并简述理由。",
+      "audio": {
+        "path": "l1_v3_240/inputs/a93e862d2aad0d36a0a9e0e8359502e3fc242a8eadddbc1914516f7cfea9d331.wav",
+        "sha256": "dc41670371ee60a2f9e7459c56a8ed9fa8b46dce3f8e895894ff23babb08dc6c",
+        "sample_count": 167680,
+        "sample_rate": 16000,
+        "duration_ms": 10480.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_forklift_charging_bays",
+      "name": "list_forklift_charging_bays",
+      "arguments": {},
+      "result": {
+        "updated_at": "09:15",
+        "rows": [
+          {
+            "bay_name": "冷链东门充电位",
+            "warehouse_zone": "东区冷链库",
+            "voltage_v": 80,
+            "fast_charge_kw": 25,
+            "status": "空闲可用"
+          },
+          {
+            "bay_name": "常温月台充电位",
+            "warehouse_zone": "西区常温库",
+            "voltage_v": 48,
+            "fast_charge_kw": 24,
+            "status": "空闲可用"
+          },
+          {
+            "bay_name": "西区装卸充电位",
+            "warehouse_zone": "西区常温库",
+            "voltage_v": 80,
+            "fast_charge_kw": 22,
+            "status": "空闲可用"
+          },
+          {
+            "bay_name": "西区理货充电位",
+            "warehouse_zone": "西区常温库",
+            "voltage_v": 80,
+            "fast_charge_kw": 15,
+            "status": "空闲可用"
+          },
+          {
+            "bay_name": "冷链分拣充电位",
+            "warehouse_zone": "东区冷链库",
+            "voltage_v": 48,
+            "fast_charge_kw": 18,
+            "status": "空闲可用"
+          },
+          {
+            "bay_name": "北区重货充电位",
+            "warehouse_zone": "北区重货库",
+            "voltage_v": 80,
+            "fast_charge_kw": 28,
+            "status": "空闲可用"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-1"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_forklift_charging_bays",
+      "description": "列出仓库内全部叉车充电工位的所在库区、电压规格、快充功率及当前可用状态。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "仓库叉车充电工位动态切换",
+    "entity_scope": "叉车充电工位",
+    "ground_truth": {
+      "expected_answer": "西区装卸充电位",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "次轮将目标库区由东区冷链库更改为西区常温库，同时保留80伏电压和快充功率不少于20千瓦的要求。",
+        "西区装卸充电位位于西区常温库，支持80伏电压，快充功率为22千瓦，且当前空闲可用，唯一满足全部最终约束。",
+        "冷链东门充电位位于旧库区东区冷链库，常温月台充电位电压仅为48伏，西区理货充电位功率仅为15千瓦，均不符合要求。"
+      ],
+      "forbidden_hallucinations": [
+        "冷链东门充电位",
+        "常温月台充电位",
+        "西区理货充电位",
+        "北区重货充电位"
+      ],
+      "verification_trace": "最终有效约束：所在库区=西区常温库（次轮覆盖东区冷链库），电压规格=80伏（保留首轮），快充功率>=20千瓦（保留首轮）。逐条核验6条工位数据：1) 冷链东门充电位：东区冷链库（不符库区），80伏，25千瓦 -> 淘汰（旧约束干扰项）；2) 常温月台充电位：西区常温库，48伏（不符电压），24千瓦 -> 淘汰；3) 西区装卸充电位：西区常温库（符合），80伏（符合），22千瓦>=20千瓦（符合），空闲可用 -> 唯一胜出；4) 西区理货充电位：西区常温库，80伏，15千瓦<20千瓦（不符功率） -> 淘汰；5) 冷链分拣充电位：东区冷链库（不符库区），48伏（不符电压），18千瓦<20千瓦（不符功率） -> 淘汰；6) 北区重货充电位：北区重货库（不符库区），80伏，28千瓦 -> 淘汰。结论唯一：西区装卸充电位。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

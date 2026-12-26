@@ -1,0 +1,195 @@
+{
+  "id": "l1v3-caa-office-17",
+  "case_id": "l1v3-caa-office-17",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "zh-CN",
+  "domain": "office",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我想查今晚的下班通勤班车，要从园区西门出发、最晚19:00发车，而且要直达望京地铁站。先别急着推荐，我再核对一下加班时间。",
+    "audio": {
+      "path": "l1_v3_240/inputs/da200f1070381f2f6a583a898a320ba7e91e97b380c52ed4d821eed3fc46f194.wav",
+      "sha256": "a8f7c04913ff8c3d57047490125e73118ca10babd6640ae30a361c183224910e",
+      "sample_count": 186880,
+      "sample_rate": 16000,
+      "duration_ms": 11680.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12680.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "刚确认完，今晚会议会拖一会儿，最晚发车时间往后延30分钟到19:30，目的地也改去直达立水桥地铁站。帮我挑一趟合适的班车并简述理由。",
+      "audio": {
+        "path": "l1_v3_240/inputs/4b437f14c4c09aff8967f723a9376ab03735094b008ca8edcc86517fde0ff70c.wav",
+        "sha256": "2ed1123f20526c0d2e97c46f39ca3f87755ba292f50aa19868294dffa28fb99b",
+        "sample_count": 236800,
+        "sample_rate": 16000,
+        "duration_ms": 14800.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_campus_shuttle_schedule",
+      "name": "list_campus_shuttle_schedule",
+      "arguments": {},
+      "result": {
+        "entity_scope": "园区通勤班车时刻表",
+        "rows": [
+          {
+            "shuttle_name": "青枫晚班一号车",
+            "departure_gate": "园区西门",
+            "departure_time": "18:50",
+            "direct_subway_station": "望京地铁站",
+            "route_type": "直达",
+            "ride_min": 24,
+            "seats_left": 12
+          },
+          {
+            "shuttle_name": "金桂快线二号车",
+            "departure_gate": "园区南门",
+            "departure_time": "19:15",
+            "direct_subway_station": "立水桥地铁站",
+            "route_type": "直达",
+            "ride_min": 26,
+            "seats_left": 15
+          },
+          {
+            "shuttle_name": "银杏直达三号车",
+            "departure_gate": "园区西门",
+            "departure_time": "19:20",
+            "direct_subway_station": "立水桥地铁站",
+            "route_type": "直达",
+            "ride_min": 28,
+            "seats_left": 9
+          },
+          {
+            "shuttle_name": "海棠加班四号车",
+            "departure_gate": "园区西门",
+            "departure_time": "19:40",
+            "direct_subway_station": "立水桥地铁站",
+            "route_type": "直达",
+            "ride_min": 27,
+            "seats_left": 18
+          },
+          {
+            "shuttle_name": "梧桐专线五号车",
+            "departure_gate": "园区西门",
+            "departure_time": "19:10",
+            "direct_subway_station": "望京地铁站",
+            "route_type": "直达",
+            "ride_min": 25,
+            "seats_left": 7
+          },
+          {
+            "shuttle_name": "翠竹末班六号车",
+            "departure_gate": "园区东门",
+            "departure_time": "18:55",
+            "direct_subway_station": "立水桥地铁站",
+            "route_type": "直达",
+            "ride_min": 30,
+            "seats_left": 11
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-1"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_campus_shuttle_schedule",
+      "description": "列出园区通勤班车时刻表中全部晚班班次的出发门岗、发车时间、直达地铁站、预计车程与余座信息。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "企业通勤班车晚班路线查询",
+    "entity_scope": "园区通勤班车时刻表",
+    "ground_truth": {
+      "expected_answer": "银杏直达三号车",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "最终有效条件为：出发门岗保留园区西门、最晚发车时间更新为19:30（含）、直达目的地更新为立水桥地铁站。",
+        "银杏直达三号车从园区西门发车，发车时间19:20早于19:30上限，且直达立水桥地铁站（车程28分钟，余座9个），是唯一全部满足条件的班次。",
+        "青枫晚班一号车与梧桐专线五号车仍去往已作废的望京地铁站，金桂快线二号车与翠竹末班六号车未从园区西门发车，海棠加班四号车19:40发车超出19:30限制。"
+      ],
+      "forbidden_hallucinations": [
+        "推荐仅满足第1轮旧目的地望京地铁站的青枫晚班一号车或梧桐专线五号车",
+        "忽略第1轮保留的园区西门出发限制而推荐金桂快线二号车或翠竹末班六号车",
+        "忽略19:30最晚发车时间上限而推荐19:40发车的海棠加班四号车"
+      ],
+      "verification_trace": "最终有效约束：出发门岗=园区西门（第1轮保留），发车时间<=19:30（第2轮由19:00延后30分钟），直达地铁站=立水桥地铁站（第2轮更新）。逐行核验6条班次：1) 青枫晚班一号车：园区西门(通过)、18:50<=19:30(通过)、望京地铁站(淘汰，为旧目的地)；2) 金桂快线二号车：园区南门(淘汰，不符保留的园区西门)、19:15<=19:30(通过)、立水桥地铁站(通过)；3) 银杏直达三号车：园区西门(通过)、19:20<=19:30(通过)、立水桥地铁站(通过)，全部满足；4) 海棠加班四号车：园区西门(通过)、19:40>19:30(淘汰，超出发车时间上限)、立水桥地铁站(通过)；5) 梧桐专线五号车：园区西门(通过)、19:10<=19:30(通过)、望京地铁站(淘汰，为旧目的地)；6) 翠竹末班六号车：园区东门(淘汰，不符保留的园区西门)、18:55<=19:30(通过)、立水桥地铁站(通过)。结论：唯一可行解为银杏直达三号车。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

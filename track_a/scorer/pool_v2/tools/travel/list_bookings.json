@@ -1,0 +1,22 @@
+{
+  "name": "list_bookings",
+  "domain": "travel",
+  "description": "List the user's upcoming flight bookings and holds.",
+  "args": [],
+  "returns": {
+    "status": "success",
+    "bookings": [
+      {
+        "booking_ref": "str",
+        "flight_number": "str",
+        "route": "str",
+        "date": "str",
+        "depart_time": "HH:MM",
+        "seat": "str|null"
+      }
+    ]
+  },
+  "x_side_effect": "read",
+  "x_origin": "new",
+  "x_latency_s": 1.5
+}

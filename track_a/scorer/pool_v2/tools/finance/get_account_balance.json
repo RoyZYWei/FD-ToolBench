@@ -1,0 +1,26 @@
+{
+  "name": "get_account_balance",
+  "domain": "finance",
+  "description": "Get the current balance of one of the user's accounts.",
+  "args": [
+    {
+      "name": "account",
+      "type": "str",
+      "required": true,
+      "doc": "Account",
+      "x_enum": [
+        "checking",
+        "savings",
+        "credit_card"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "account": "str",
+    "balance": "float"
+  },
+  "x_side_effect": "read",
+  "x_origin": "new",
+  "x_latency_s": 1.5
+}

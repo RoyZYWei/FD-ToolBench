@@ -1,0 +1,204 @@
+{
+  "id": "l1v3-dsr-travel-07",
+  "case_id": "l1v3-dsr-travel-07",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "zh-CN",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "现在12点40分，我开着车高2.1米的越野车在码头，想赶在15点前到达对岸。请帮我查一下跨海轮渡车辆甲板班次，挑一班现在还来得及检票、有车位且票价最低的，并简述理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/216018c96cd9098f1da72e5d25df94c98de50fc1026856c96754c20e90556a0d.wav",
+      "sha256": "32d9fb2d9ff0d09765f1a27fc16b1df7919728707825daace08be3984a7b7071",
+      "sample_count": 279040,
+      "sample_rate": 16000,
+      "duration_ms": 17440.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 18440.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_ferry_vehicle_deck_sailings",
+      "name": "list_ferry_vehicle_deck_sailings",
+      "arguments": {},
+      "result": {
+        "entity_scope": "跨海轮渡车辆甲板",
+        "current_time": "12:40",
+        "rows": [
+          {
+            "sailing_name": "海鸥一号快渡",
+            "departure_time": "12:55",
+            "boarding_cutoff_before_min": 10,
+            "voyage_duration_min": 135,
+            "deck_height_limit_m": 2.1,
+            "available_vehicle_slots": 4,
+            "vehicle_fare_cny": 260,
+            "route_note": "中途停靠外岛码头，总航程较长"
+          },
+          {
+            "sailing_name": "蓝鲸号滚装船",
+            "departure_time": "13:00",
+            "boarding_cutoff_before_min": 25,
+            "voyage_duration_min": 95,
+            "deck_height_limit_m": 2.4,
+            "available_vehicle_slots": 6,
+            "vehicle_fare_cny": 275,
+            "route_note": "直达对岸主码头"
+          },
+          {
+            "sailing_name": "东港晨星轮渡",
+            "departure_time": "13:15",
+            "boarding_cutoff_before_min": 20,
+            "voyage_duration_min": 90,
+            "deck_height_limit_m": 2.0,
+            "available_vehicle_slots": 5,
+            "vehicle_fare_cny": 280,
+            "route_note": "直达对岸主码头"
+          },
+          {
+            "sailing_name": "南湾海豚快船",
+            "departure_time": "13:20",
+            "boarding_cutoff_before_min": 20,
+            "voyage_duration_min": 85,
+            "deck_height_limit_m": 2.3,
+            "available_vehicle_slots": 0,
+            "vehicle_fare_cny": 285,
+            "route_note": "直达对岸主码头"
+          },
+          {
+            "sailing_name": "青屿远航渡轮",
+            "departure_time": "13:30",
+            "boarding_cutoff_before_min": 25,
+            "voyage_duration_min": 85,
+            "deck_height_limit_m": 2.2,
+            "available_vehicle_slots": 3,
+            "vehicle_fare_cny": 310,
+            "route_note": "直达对岸主码头"
+          },
+          {
+            "sailing_name": "金沙湾货运渡",
+            "departure_time": "13:10",
+            "boarding_cutoff_before_min": 20,
+            "voyage_duration_min": 100,
+            "deck_height_limit_m": 2.6,
+            "available_vehicle_slots": 7,
+            "vehicle_fare_cny": 345,
+            "route_note": "直达对岸主码头"
+          },
+          {
+            "sailing_name": "碧涛号豪华渡",
+            "departure_time": "13:40",
+            "boarding_cutoff_before_min": 20,
+            "voyage_duration_min": 75,
+            "deck_height_limit_m": 2.5,
+            "available_vehicle_slots": 4,
+            "vehicle_fare_cny": 390,
+            "route_note": "高速直达对岸主码头"
+          },
+          {
+            "sailing_name": "北礁灯塔客渡",
+            "departure_time": "13:50",
+            "boarding_cutoff_before_min": 15,
+            "voyage_duration_min": 75,
+            "deck_height_limit_m": 2.3,
+            "available_vehicle_slots": 5,
+            "vehicle_fare_cny": 295,
+            "route_note": "直达对岸主码头"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_ferry_vehicle_deck_sailings",
+      "description": "列出跨海轮渡车辆甲板当日全部8个候选班次的实时状态，包含甲板限高、车辆余位、开航时间、截止检票提前分钟数、总航程分钟数及车辆票价。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "跨海轮渡车辆甲板登船窗口计算",
+    "entity_scope": "跨海轮渡车辆甲板",
+    "ground_truth": {
+      "expected_answer": "青屿远航渡轮",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "青屿远航渡轮13:30开航，提前25分钟截载即13:05停止检票，当前12:40来得及检票",
+        "青屿远航渡轮航程85分钟，预计14:55到达对岸，早于15:00",
+        "青屿远航渡轮甲板限高2.2米且余位3个，车辆票价310元，在所有合规班次中票价最低",
+        "海鸥一号快渡虽开航最早且仅260元，但中途停靠外岛航程135分钟，15:10才到已超时；蓝鲸号滚装船12:35已截载赶不上"
+      ],
+      "forbidden_hallucinations": [
+        "推荐海鸥一号快渡（12:55加135分钟为15:10，晚于15:00）",
+        "推荐蓝鲸号滚装船（13:00减25分钟为12:35，早于当前12:40已截止检票）",
+        "推荐北礁灯塔客渡（13:50加75分钟为15:05，晚于15:00）",
+        "推荐东港晨星轮渡（限高2.0米低于2.1米）或南湾海豚快船（车辆余位为0）"
+      ],
+      "verification_trace": "当前时刻12:40，硬性约束为：甲板限高>=2.1米、车辆余位>0、截载时刻(开航-提前量)>=12:40、到达时刻(开航+航程)<=15:00，最终按票价最低择优。逐行核验：1)海鸥一号快渡：限高2.1米(合)、余位4(合)、截载12:55-10分=12:45(合)、到达12:55+135分=15:10(>15:00，淘汰)；2)蓝鲸号滚装船：限高2.4米(合)、余位6(合)、截载13:00-25分=12:35(<12:40，淘汰)、到达13:00+95分=14:35(合)；3)东港晨星轮渡：限高2.0米(<2.1米，淘汰)；4)南湾海豚快船：余位0(淘汰)；5)青屿远航渡轮：限高2.2米(合)、余位3(合)、截载13:30-25分=13:05(合)、到达13:30+85分=14:55(合)、票价310元(合规且最低)；6)金沙湾货运渡：限高2.6米(合)、余位7(合)、截载13:10-20分=12:50(合)、到达13:10+100分=14:50(合)、票价345元(合规但高于310元)；7)碧涛号豪华渡：限高2.5米(合)、余位4(合)、截载13:40-20分=13:20(合)、到达13:40+75分=14:55(合)、票价390元(合规但高于310元)；8)北礁灯塔客渡：限高2.3米(合)、余位5(合)、截载13:50-15分=13:35(合)、到达13:50+75分=15:05(>15:00，淘汰)。唯一最优解为青屿远航渡轮。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

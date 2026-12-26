@@ -1,0 +1,29 @@
+{
+  "name": "search_car_contacts",
+  "domain": "vehicle_diag_media",
+  "description": "Search paired phone contacts by name or relationship for hands-free calls or voice replies.",
+  "args": [
+    {
+      "name": "query",
+      "type": "str",
+      "required": true,
+      "doc": "Name or relation",
+      "x_norm": "person"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "contacts": [
+      {
+        "contact_id": "str",
+        "name": "str",
+        "relation": "str",
+        "phone": "str"
+      }
+    ]
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.8,
+  "x_complexity": "basic"
+}

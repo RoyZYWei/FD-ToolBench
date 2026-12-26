@@ -1,0 +1,49 @@
+{
+  "name": "set_cabin_precondition",
+  "domain": "cabin_comfort",
+  "description": "Schedule cabin pre-heating or pre-cooling before a future departure time (does not change current driving climate immediately).",
+  "args": [
+    {
+      "name": "departure_time",
+      "type": "str",
+      "required": true,
+      "doc": "Scheduled departure clock time e.g. '07:30'",
+      "x_norm": "time"
+    },
+    {
+      "name": "temperature",
+      "type": "float",
+      "required": true,
+      "doc": "Target cabin temperature in Fahrenheit (60-82)"
+    },
+    {
+      "name": "defrost_enabled",
+      "type": "bool",
+      "required": false,
+      "doc": "Also pre-defrost windows",
+      "default": false
+    },
+    {
+      "name": "repeat",
+      "type": "str",
+      "required": false,
+      "doc": "Schedule repeat rule",
+      "default": "once",
+      "x_enum": [
+        "once",
+        "weekdays",
+        "daily"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "schedule_id": "str",
+    "departure_time": "str",
+    "temperature": "float"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.7,
+  "x_complexity": "complex"
+}

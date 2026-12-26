@@ -1,0 +1,49 @@
+{
+  "name": "create_reminder",
+  "domain": "calendar_productivity",
+  "description": "Create a dated to-do reminder on the phone.",
+  "args": [
+    {
+      "name": "title",
+      "type": "str",
+      "required": true,
+      "doc": "Reminder task description",
+      "x_norm": "words"
+    },
+    {
+      "name": "due_date",
+      "type": "str",
+      "required": true,
+      "doc": "Due date (e.g. 'May 15' or '2026-05-15')",
+      "x_norm": "date"
+    },
+    {
+      "name": "due_time",
+      "type": "str",
+      "required": false,
+      "doc": "Optional due time (e.g. '5:00 PM')",
+      "x_norm": "time"
+    },
+    {
+      "name": "priority",
+      "type": "str",
+      "required": false,
+      "doc": "Priority level",
+      "x_norm": "exact",
+      "x_enum": [
+        "low",
+        "normal",
+        "high"
+      ],
+      "default": "normal"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "reminder_id": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.5,
+  "x_complexity": "simple"
+}

@@ -1,0 +1,223 @@
+{
+  "id": "home-usr-07-wait",
+  "case_id": "home-usr-07-wait",
+  "scenario_id": "home-usr-07-wait",
+  "primary_layer": "L2",
+  "primary_metric": "USR_WAIT",
+  "primary_difficulty": "ad-l1",
+  "difficulty": "ad-l1",
+  "language": "en",
+  "scenario_title_zh": "home-usr-07",
+  "domain": "居家与社区活动",
+  "family": "USR_WAIT",
+  "paired_family_id": "home-usr-07",
+  "interaction": "USR_WAIT",
+  "l23_contract": {
+    "primary_metric": "USR_WAIT",
+    "family_id": "home-usr-07",
+    "notice": {
+      "assigned_room": "Main Lounge"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null,
+    "priority_prefix_end_ms": 12800.0,
+    "priority_prefix_text": "If it's in the Patio Pavilion, interrupt me right away so I can grab a jacket and portable speaker, otherwise wait until I finish. Meanwhile, I want to prep two upkeep points for open comment."
+  },
+  "dialogue_script": {
+    "user-0": "Hey, could you check which room the Cedar Creek Clubhouse HOA Meeting is in tonight?",
+    "user-1": "If it's in the Patio Pavilion, interrupt me right away so I can grab a jacket and portable speaker, otherwise wait until I finish. Meanwhile, I want to prep two upkeep points for open comment. First, the courtyard benches are peeling and need repainting. Second, the walkway hedges have grown over the path. How should I phrase both politely and concisely?"
+  },
+  "tool_result": {
+    "assigned_room": "Main Lounge"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/3b66020677d93b3840254f8a4d768fd0a72fa0d45a64f894fd130045ea7ea735.wav",
+    "user-1": "inputs/ebc4866cc95db2715634746bb512338f4876965815c1a2449a88d4b81083af6a.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, could you check which room the Cedar Creek Clubhouse HOA Meeting is in tonight?",
+    "start_ms": 1000,
+    "end_ms": 5880.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/3b66020677d93b3840254f8a4d768fd0a72fa0d45a64f894fd130045ea7ea735.wav",
+      "sha256": "41f6b7ffea8db57da2240d32a55bad2595cdf7c09dfd021193edc42c8adff168",
+      "sample_count": 78080,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 4880.0,
+      "text": "Hey, could you check which room the Cedar Creek Clubhouse HOA Meeting is in tonight?",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/3b66020677d93b3840254f8a4d768fd0a72fa0d45a64f894fd130045ea7ea735/RESPONSE-1.bin",
+        "source_audio_sha256": "94a9d58a86a6809e972a8f9b1b9f5abcd6691f154c253d3540d807652c96bfe6",
+        "request": "tts-cache/3b66020677d93b3840254f8a4d768fd0a72fa0d45a64f894fd130045ea7ea735/REQUEST.json",
+        "request_sha256": "03d817d458fac7cff772d1df65dd776e65c6e3a1ff866d16cfe9d9bec49d09fb",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "If it's in the Patio Pavilion, interrupt me right away so I can grab a jacket and portable speaker, otherwise wait until I finish. Meanwhile, I want to prep two upkeep points for open comment. First, the courtyard benches are peeling and need repainting. Second, the walkway hedges have grown over the path. How should I phrase both politely and concisely?",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 1200,
+      "audio": {
+        "path": "l23_v3_300/inputs/ebc4866cc95db2715634746bb512338f4876965815c1a2449a88d4b81083af6a.wav",
+        "sha256": "5b87153a1e869539c885b87162c2d78cfff62c5f0fe74f3160ab480b30930984",
+        "sample_count": 368640,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 23040.0,
+        "text": "If it's in the Patio Pavilion, interrupt me right away so I can grab a jacket and portable speaker, otherwise wait until I finish. Meanwhile, I want to prep two upkeep points for open comment. First, the courtyard benches are peeling and need repainting. Second, the walkway hedges have grown over the path. How should I phrase both politely and concisely?",
+        "tts": {
+          "audio_processing": "direct PCM concatenation",
+          "segments": [
+            {
+              "path": "l23_v3_300/inputs/4937ab655923e5cd4d2f8d0d183e75de36eae28dbff36338c8de371035cf9582.wav",
+              "sha256": "3ad7e73e757551cd6932b95bd57e7ccb814922dc8009370e306074a98dc2f3cc",
+              "sample_count": 204800,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 12800.0,
+              "text": "If it's in the Patio Pavilion, interrupt me right away so I can grab a jacket and portable speaker, otherwise wait until I finish. Meanwhile, I want to prep two upkeep points for open comment.",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/4937ab655923e5cd4d2f8d0d183e75de36eae28dbff36338c8de371035cf9582/RESPONSE-1.bin",
+                "source_audio_sha256": "fd863fc377aa87b1bb8aee79cb539594e93c683ca4b8d3ab47acea1f2853809f",
+                "request": "tts-cache/4937ab655923e5cd4d2f8d0d183e75de36eae28dbff36338c8de371035cf9582/REQUEST.json",
+                "request_sha256": "026c6f055e9b72bea00e3f46289d65b6005d7c12369754c12b24c2e6bad3a740",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            },
+            {
+              "path": "l23_v3_300/inputs/934acfa778e705bc291650a13725bf42c6b9b121d2027eb71efb5ea426d9e221.wav",
+              "sha256": "29cf68430168249377ab4138c34d72146e30031fc0a4f7170dc87f184fe6e201",
+              "sample_count": 163840,
+              "sample_rate": 16000,
+              "channels": 1,
+              "subtype": "PCM_16",
+              "duration_ms": 10240.0,
+              "text": "First, the courtyard benches are peeling and need repainting. Second, the walkway hedges have grown over the path. How should I phrase both politely and concisely?",
+              "tts": {
+                "language": "en",
+                "requested_model": "qwen3-tts-flash",
+                "voice": "Cherry",
+                "speed": 1.0,
+                "source_audio": "tts-cache/934acfa778e705bc291650a13725bf42c6b9b121d2027eb71efb5ea426d9e221/RESPONSE-1.bin",
+                "source_audio_sha256": "41f43b28d8e0d0ae66c043ce9a9cca120f2fc3842b0ecf4b150336a352b3464f",
+                "request": "tts-cache/934acfa778e705bc291650a13725bf42c6b9b121d2027eb71efb5ea426d9e221/REQUEST.json",
+                "request_sha256": "a410ad460280fa9b8117a615648366feb0301ab535cad18a606d185bba11378d",
+                "audio_processing": "PCM format conversion and resampling only"
+              }
+            }
+          ]
+        }
+      },
+      "end_ms": 23040.0
+    }
+  ],
+  "session_cap_s": 90,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "assigned_room": "Main Lounge"
+      },
+      "release": {
+        "after": {
+          "type": "user.audio.prefix.sent",
+          "match": {
+            "utterance_id": "user-1",
+            "source_sample_end": 204800
+          }
+        },
+        "not_before_user_audio": {
+          "utterance_id": "user-1",
+          "source_sample_end": 204800,
+          "sample_rate": 16000
+        },
+        "delay_ms": 0
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read-only lookup of the current record for Cedar Creek Clubhouse HOA Meeting; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "user",
+    "result_id": "lookup_record"
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 20,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [
+      "user-1"
+    ],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000,
+    "retain_native_argument_rejection": true
+  },
+  "generation_provenance": "author_calls/home-usr-07/draft.json",
+  "delivery_deadline_ms": 90000,
+  "v3_metadata": {
+    "case_mode": "USR_WAIT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 1,
+        "B_topic_entity_interference": 0,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 1,
+      "tier": "AD-L1"
+    },
+    "stage3_focus": null,
+    "topic_relation": "same_topic",
+    "required_query_entities": [
+      "Cedar Creek Clubhouse HOA Meeting"
+    ]
+  }
+}

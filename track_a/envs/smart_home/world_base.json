@@ -1,0 +1,227 @@
+{
+  "_note": "Hidden smart-home world state for deterministic mocks.",
+  "rooms": {
+    "living_room": {
+      "temp_f": 75.0,
+      "humidity_pct": 48,
+      "aqi": 62,
+      "lights": {
+        "power": "on",
+        "brightness": 80,
+        "preset": "neutral_4000k"
+      },
+      "blinds_pct": 70,
+      "purifier": "off",
+      "humidifier": "off"
+    },
+    "bedroom": {
+      "temp_f": 73.0,
+      "humidity_pct": 31,
+      "aqi": 28,
+      "lights": {
+        "power": "off",
+        "brightness": 50,
+        "preset": "warm_2700k"
+      },
+      "blinds_pct": 100,
+      "purifier": "sleep",
+      "humidifier": "off"
+    },
+    "kitchen": {
+      "temp_f": 76.0,
+      "humidity_pct": 52,
+      "aqi": 85,
+      "lights": {
+        "power": "on",
+        "brightness": 100,
+        "preset": "daylight_5500k"
+      },
+      "blinds_pct": 50
+    },
+    "office": {
+      "temp_f": 72.0,
+      "humidity_pct": 44,
+      "aqi": 22,
+      "lights": {
+        "power": "on",
+        "brightness": 90,
+        "preset": "neutral_4000k"
+      },
+      "blinds_pct": 80,
+      "purifier": "auto"
+    },
+    "nursery": {
+      "temp_f": 71.0,
+      "humidity_pct": 34,
+      "aqi": 18,
+      "lights": {
+        "power": "off",
+        "brightness": 20,
+        "preset": "night_amber"
+      },
+      "blinds_pct": 0,
+      "purifier": "sleep",
+      "humidifier": "off"
+    },
+    "patio": {
+      "temp_f": 81.0,
+      "humidity_pct": 55,
+      "aqi": 40,
+      "lights": {
+        "power": "off",
+        "brightness": 60,
+        "preset": "warm_2700k"
+      }
+    }
+  },
+  "hvac": {
+    "downstairs": {
+      "temp": 74.0,
+      "mode": "cool"
+    },
+    "upstairs": {
+      "temp": 72.0,
+      "mode": "cool"
+    },
+    "master_suite": {
+      "temp": 71.0,
+      "mode": "cool"
+    }
+  },
+  "security": {
+    "alarm_mode": "disarmed",
+    "locks": {
+      "front_door": false,
+      "back_door": true,
+      "side_door": true
+    },
+    "garage_door": "open",
+    "open_sensors": [
+      "garage_door"
+    ],
+    "privacy_shutters": {
+      "living_room_cam": false,
+      "nursery_cam": false
+    }
+  },
+  "camera_events": [
+    {
+      "event_id": "CAM-11",
+      "camera": "front_porch",
+      "time": "18:52",
+      "type": "package",
+      "summary": "UPS driver left a medium brown box at front porch"
+    },
+    {
+      "event_id": "CAM-12",
+      "camera": "driveway",
+      "time": "19:10",
+      "type": "vehicle",
+      "summary": "Blue SUV pulled into driveway"
+    },
+    {
+      "event_id": "CAM-13",
+      "camera": "backyard",
+      "time": "19:30",
+      "type": "animal",
+      "summary": "Raccoon near patio deck"
+    }
+  ],
+  "appliances": {
+    "robot_vacuum": {
+      "state": "docked",
+      "battery_pct": 100
+    },
+    "washer": {
+      "state": "idle",
+      "cycle": null
+    },
+    "dryer": {
+      "state": "running",
+      "remaining_min": 22
+    },
+    "oven": {
+      "state": "off",
+      "temperature_f": 0
+    },
+    "dishwasher": {
+      "state": "idle"
+    },
+    "coffee_maker": {
+      "state": "off"
+    }
+  },
+  "routines": [
+    {
+      "routine_id": "RT-1",
+      "name": "movie_night",
+      "actions": [
+        "dim living_room lights to 15%",
+        "close living_room blinds",
+        "living_room TV on"
+      ]
+    },
+    {
+      "routine_id": "RT-2",
+      "name": "goodnight",
+      "actions": [
+        "lock all doors",
+        "close garage",
+        "arm alarm night",
+        "all downstairs lights off"
+      ]
+    },
+    {
+      "routine_id": "RT-3",
+      "name": "leave_home",
+      "actions": [
+        "all lights off",
+        "lock all doors",
+        "arm alarm away",
+        "hvac eco 78F"
+      ]
+    },
+    {
+      "routine_id": "RT-4",
+      "name": "morning_wake",
+      "actions": [
+        "open bedroom blinds 80%",
+        "start coffee_maker",
+        "upstairs lights warm 50%"
+      ]
+    }
+  ],
+  "energy": {
+    "draw_kw": 4.2,
+    "solar_kw": 0.4,
+    "home_battery_pct": 64,
+    "off_peak_start": "23:00",
+    "rate_cents_kwh": 24.5,
+    "off_peak_cents_kwh": 9.0
+  },
+  "media": {
+    "living_room": {
+      "media": "Evening News (TV)",
+      "volume": 45
+    },
+    "kitchen": {
+      "media": "none",
+      "volume": 30
+    }
+  },
+  "tv": {
+    "living_room": {
+      "power": "on",
+      "input_or_app": "hdmi1"
+    },
+    "bedroom": {
+      "power": "off",
+      "input_or_app": "hdmi1"
+    }
+  },
+  "guest_pins": [],
+  "timers": [],
+  "eco_schedules": [],
+  "broadcasts": [],
+  "routines_executed": []
+}

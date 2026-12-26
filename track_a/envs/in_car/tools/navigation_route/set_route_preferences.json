@@ -1,0 +1,43 @@
+{
+  "name": "set_route_preferences",
+  "domain": "navigation_route",
+  "description": "Update routing preferences (tolls, highways, HOV lanes, EV auto-charge planning) for the active trip.",
+  "args": [
+    {
+      "name": "avoid_tolls",
+      "type": "bool",
+      "required": false,
+      "doc": "Avoid toll roads",
+      "default": null
+    },
+    {
+      "name": "avoid_highways",
+      "type": "bool",
+      "required": false,
+      "doc": "Avoid highways",
+      "default": null
+    },
+    {
+      "name": "use_hov",
+      "type": "bool",
+      "required": false,
+      "doc": "Allow HOV/carpool lanes",
+      "default": null
+    },
+    {
+      "name": "auto_charging_stops",
+      "type": "bool",
+      "required": false,
+      "doc": "Automatically add EV charging stops",
+      "default": null
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "preferences": "dict"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.7,
+  "x_complexity": "standard"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "set_room_lights",
+  "domain": "lighting_climate",
+  "description": "Turn lights on or off in a room and optionally set brightness percent (1-100).",
+  "args": [
+    {
+      "name": "room",
+      "type": "str",
+      "required": true,
+      "doc": "Room name",
+      "x_enum": [
+        "living_room",
+        "bedroom",
+        "kitchen",
+        "office",
+        "nursery",
+        "patio",
+        "all"
+      ]
+    },
+    {
+      "name": "power",
+      "type": "str",
+      "required": true,
+      "doc": "Power state",
+      "x_enum": [
+        "on",
+        "off"
+      ]
+    },
+    {
+      "name": "brightness",
+      "type": "int",
+      "required": false,
+      "doc": "Brightness percent 1-100",
+      "default": null
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "room": "str",
+    "power": "str",
+    "brightness": "int"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.5,
+  "x_complexity": "complex"
+}

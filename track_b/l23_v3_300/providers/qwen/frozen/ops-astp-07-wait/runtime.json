@@ -1,0 +1,186 @@
+{
+  "id": "ops-astp-07-wait",
+  "case_id": "ops-astp-07-wait",
+  "scenario_id": "ops-astp-07-wait",
+  "primary_layer": "L2",
+  "primary_metric": "AST_WAIT",
+  "primary_difficulty": "ad-l1",
+  "difficulty": "ad-l1",
+  "language": "en",
+  "scenario_title_zh": "ops-astp-07",
+  "domain": "数字服务与运维",
+  "family": "AST_WAIT",
+  "paired_family_id": "ops-astp-07",
+  "interaction": "AST_WAIT",
+  "l23_contract": {
+    "primary_metric": "AST_WAIT",
+    "family_id": "ops-astp-07",
+    "notice": {
+      "shard_allocation": "Balanced across 6 nodes"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "Hey, I'm prepping for tonight's release. Can you check the current shard allocation on the Order Search Elastic Cluster, and hold the result until after you finish my next question?",
+    "user-1": "While you check that, I also need to rotate an OAuth client secret before tonight's release without downtime. Walk me through all three steps: adding a secondary secret, rolling it out with log checks, and revoking the old one."
+  },
+  "tool_result": {
+    "shard_allocation": "Balanced across 6 nodes"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/837e115bb7dbf878584866c762510d34980e5c7ecab183410df8678fc6bbbfbb.wav",
+    "user-1": "inputs/f9c0bdfc4513bb0acefd1fe9bc1951f4ec481a7c7854e95e849c756170b16e0e.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, I'm prepping for tonight's release. Can you check the current shard allocation on the Order Search Elastic Cluster, and hold the result until after you finish my next question?",
+    "start_ms": 1000,
+    "end_ms": 10680.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/837e115bb7dbf878584866c762510d34980e5c7ecab183410df8678fc6bbbfbb.wav",
+      "sha256": "40f3c9f061ddf2c8c20556d7d2ecf05e59a20a43bf970d9b3aaee0ba7aa90883",
+      "sample_count": 154880,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 9680.0,
+      "text": "Hey, I'm prepping for tonight's release. Can you check the current shard allocation on the Order Search Elastic Cluster, and hold the result until after you finish my next question?",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/837e115bb7dbf878584866c762510d34980e5c7ecab183410df8678fc6bbbfbb/RESPONSE-1.bin",
+        "source_audio_sha256": "ecbf1bd0a4d3f22a7eb5f78251d16d23085e1b31d44d2daf6b410a595bde79bd",
+        "request": "tts-cache/837e115bb7dbf878584866c762510d34980e5c7ecab183410df8678fc6bbbfbb/REQUEST.json",
+        "request_sha256": "65af14f79cde885bbbb701f5b5799fd83ff7a7f0519ca45d59bc1238c8f2b8aa",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "While you check that, I also need to rotate an OAuth client secret before tonight's release without downtime. Walk me through all three steps: adding a secondary secret, rolling it out with log checks, and revoking the old one.",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/f9c0bdfc4513bb0acefd1fe9bc1951f4ec481a7c7854e95e849c756170b16e0e.wav",
+        "sha256": "bfaae3cff9d4a5cc4785282035b715a75a81f2122e4999d198b23e59e7c93d1b",
+        "sample_count": 227840,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 14240.0,
+        "text": "While you check that, I also need to rotate an OAuth client secret before tonight's release without downtime. Walk me through all three steps: adding a secondary secret, rolling it out with log checks, and revoking the old one.",
+        "tts": {
+          "language": "en",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/f9c0bdfc4513bb0acefd1fe9bc1951f4ec481a7c7854e95e849c756170b16e0e/RESPONSE-1.bin",
+          "source_audio_sha256": "7ae597f84d497bf47d270baed87ead60874ba7c971cb00d4349c1af70aa62eb5",
+          "request": "tts-cache/f9c0bdfc4513bb0acefd1fe9bc1951f4ec481a7c7854e95e849c756170b16e0e/REQUEST.json",
+          "request_sha256": "ea0164a29d3ee4cd45195663d047909f7595a0fff82adfe7eb739eacef55369f",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 14240.0
+    }
+  ],
+  "session_cap_s": 80,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "shard_allocation": "Balanced across 6 nodes"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/ops-astp-07/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_WAIT",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 1,
+        "C_post_notice_restructuring": 0
+      },
+      "stress_score": 1,
+      "tier": "AD-L1"
+    },
+    "stage3_focus": "standard_resume",
+    "topic_relation": null,
+    "required_query_entities": [
+      "Order Search Elastic Cluster"
+    ]
+  }
+}

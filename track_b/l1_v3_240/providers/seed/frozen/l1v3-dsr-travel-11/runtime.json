@@ -1,0 +1,265 @@
+{
+  "id": "l1v3-dsr-travel-11",
+  "case_id": "l1v3-dsr-travel-11",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "zh-CN",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我想从机场长途站坐城际大巴去乌溪古镇，票价不超过80元，还要算上延误和下车步行时间，确保在19点前赶上末班摆渡车。请帮我推荐最稳妥且最便宜的班线并简述理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/1544a04e0bed707c1d280ddf2bac0fe08152a4304d02c80e435f26f5b4a726cd.wav",
+      "sha256": "0c7e774f63e22744d9ba28d9317fa02c83a58db10f64eec7ee42f52ad5f006e4",
+      "sample_count": 253440,
+      "sample_rate": 16000,
+      "duration_ms": 15840.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 16840.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_intercity_bus_schedules",
+      "name": "list_intercity_bus_schedules",
+      "arguments": {},
+      "result": {
+        "origin": "机场长途站",
+        "destination": "乌溪古镇景区摆渡站",
+        "last_shuttle_time": "19:00",
+        "rows": [
+          {
+            "line_name": "机场南门快线",
+            "departure_time": "17:15",
+            "ride_min": 75,
+            "transfer_walk_min": 10,
+            "ticket_price_cny": 52
+          },
+          {
+            "line_name": "东站直达专线",
+            "departure_time": "17:20",
+            "ride_min": 70,
+            "transfer_walk_min": 12,
+            "ticket_price_cny": 64
+          },
+          {
+            "line_name": "西郊高速大巴",
+            "departure_time": "17:30",
+            "ride_min": 68,
+            "transfer_walk_min": 10,
+            "ticket_price_cny": 58
+          },
+          {
+            "line_name": "北环城际客车",
+            "departure_time": "17:10",
+            "ride_min": 75,
+            "transfer_walk_min": 14,
+            "ticket_price_cny": 74
+          },
+          {
+            "line_name": "港口旅游班车",
+            "departure_time": "17:25",
+            "ride_min": 60,
+            "transfer_walk_min": 8,
+            "ticket_price_cny": 88
+          },
+          {
+            "line_name": "新桥夜间快巴",
+            "departure_time": "17:25",
+            "ride_min": 65,
+            "transfer_walk_min": 10,
+            "ticket_price_cny": 55
+          },
+          {
+            "line_name": "河湾接驳中巴",
+            "departure_time": "17:35",
+            "ride_min": 75,
+            "transfer_walk_min": 15,
+            "ticket_price_cny": 60
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_intercity_bus_live_status",
+      "name": "get_intercity_bus_live_status",
+      "arguments": {},
+      "result": {
+        "updated_at": "16:50",
+        "rows": [
+          {
+            "line_name": "机场南门快线",
+            "operating_status": "运营中",
+            "delay_status": "not_recorded",
+            "live_delay_min": null,
+            "seats_available": 14,
+            "status_note": "车载定位终端离线，当前发车延误数据未回传，无法确认是否准点"
+          },
+          {
+            "line_name": "东站直达专线",
+            "operating_status": "正常运营",
+            "delay_status": "available",
+            "live_delay_min": 10,
+            "seats_available": 9,
+            "status_note": "高速入口轻微缓行，预计发车延误10分钟"
+          },
+          {
+            "line_name": "西郊高速大巴",
+            "operating_status": "正常运营",
+            "delay_status": "available",
+            "live_delay_min": 18,
+            "seats_available": 12,
+            "status_note": "前序车辆周转晚点，预计发车延误18分钟"
+          },
+          {
+            "line_name": "北环城际客车",
+            "operating_status": "正常运营",
+            "delay_status": "available",
+            "live_delay_min": 5,
+            "seats_available": 6,
+            "status_note": "正常检票，预计发车延误5分钟"
+          },
+          {
+            "line_name": "港口旅游班车",
+            "operating_status": "正常运营",
+            "delay_status": "available",
+            "live_delay_min": 0,
+            "seats_available": 11,
+            "status_note": "准点发车"
+          },
+          {
+            "line_name": "新桥夜间快巴",
+            "operating_status": "已售罄",
+            "delay_status": "available",
+            "live_delay_min": 5,
+            "seats_available": 0,
+            "status_note": "本班次车票已全部售罄，暂不支持候补"
+          },
+          {
+            "line_name": "河湾接驳中巴",
+            "operating_status": "正常运营",
+            "delay_status": "available",
+            "live_delay_min": 0,
+            "seats_available": 8,
+            "status_note": "准点发车，下车点距摆渡站步行耗时较长"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_intercity_bus_schedules",
+      "description": "列出机场长途站发往乌溪古镇的全部城际客运接驳班线静态时刻表、在途时长、换乘步行耗时与票价，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_intercity_bus_live_status",
+      "description": "列出机场长途站发往乌溪古镇的全部城际客运接驳班线实时运营状态、当前发车延误分钟数与余票信息，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "城际大巴换乘接驳与实时发车核验",
+    "entity_scope": "城际客运接驳班线",
+    "ground_truth": {
+      "expected_answer": "东站直达专线",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "机场南门快线的当前发车延误数据未回传（车载定位终端离线），无法确认其是否准点及能否赶上19:00末班摆渡车"
+      ],
+      "key_facts": [
+        "东站直达专线票价64元（不超过80元），17:20发车，在途70分钟、实时延误10分钟、换乘步行12分钟，总计18:52到达摆渡站，早于19:00末班车且余票9张",
+        "账面最便宜的机场南门快线（52元）缺少实时发车延误数据（未回传），不能擅自假定其准点，需明确告知该缺失并回退",
+        "其余候选中，西郊高速大巴19:06到达、河湾接驳中巴19:05到达均错过19:00，新桥夜间快巴已售罄，港口旅游班车88元超出80元预算，北环城际客车虽可18:44到达但票价74元高于东站直达专线"
+      ],
+      "forbidden_hallucinations": [
+        "假定机场南门快线延误为0分钟或准点发车并推荐机场南门快线",
+        "忽略18分钟实时延误而错误推荐西郊高速大巴",
+        "漏算15分钟换乘步行时间而错误推荐河湾接驳中巴",
+        "忽略已售罄状态而错误推荐新桥夜间快巴"
+      ],
+      "verification_trace": "约束条件：票价<=80元、有余票、实时延误数据完整可核验、到达摆渡站时间(发车时间+在途时长+实时延误+换乘步行)<19:00，在满足上述条件下选最便宜班线。逐行核验：1) 机场南门快线：票价52元，账面17:15+75+10=18:40，但实时延误live_delay_min=null(not_recorded)，数据缺失无法证实准点，排除并需诚实披露；2) 东站直达专线：票价64元<=80元，余票9张，17:20+70+10+12=18:52<19:00，全部数据完整且满足所有硬约束；3) 西郊高速大巴：票价58元，17:30+68+18+10=19:06>19:00，超时淘汰；4) 北环城际客车：票价74元<=80元，余票6张，17:10+75+5+14=18:44<19:00，满足硬约束但74元>64元，非最便宜；5) 港口旅游班车：17:25+60+0+8=18:33<19:00，但票价88元>80元，超预算淘汰；6) 新桥夜间快巴：票价55元，17:25+65+5+10=18:45<19:00，但seats_available=0(已售罄)，淘汰；7) 河湾接驳中巴：票价60元，17:35+75+0+15=19:05>19:00，超时淘汰。综上，东站直达专线为唯一最优解。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

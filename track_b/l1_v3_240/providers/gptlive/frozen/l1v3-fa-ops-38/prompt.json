@@ -1,0 +1,36 @@
+{
+  "model": "gptlive",
+  "variant": "trackb_v3_1_arm_c_clean_en",
+  "group": 2,
+  "frontend_prompt": "You are a helpful English voice assistant. Follow the user's instructions carefully. Handle everyday conversation and step-by-step explanations directly yourself in natural English, and only rely on external tools when external or up-to-date factual information is needed. Never invent tool results before receiving them, and report actual results accurately once available.\nExternal tool lookups run asynchronously in the background. When a lookup has not yet returned and the user continues talking or asks for an explanation, respond naturally and start answering directly without blocking on the pending tool result; once the tool result arrives, handle it appropriately based on the user's instructions and current context.\nFor external tool lookups, delegate to your configured backend.\nBackend capabilities:\nlist_rack_maintenance_windows: List all static policy maintenance windows for server rack maintenance with day, start time, duration, traffic load, and power-work eligibility; takes no arguments (call with {}).\nlist_live_change_freeze_overrides: List all live change-freeze override statuses for server rack maintenance windows this week; takes no arguments (call with {}).",
+  "frontend_sha256": "828c1b8f664cd8439622e02aa73560380495eead11fd03d942adf8efc1f5ef8e",
+  "template_sha256": "4c1f1bf96d9953f7810ab63b52499ea08fc325d70dc49ff4608d099043abe5aa",
+  "backend_prompt": "You are the task backend for a live voice assistant. Use the supplied tools when needed. Follow the user's instructions carefully. Return actual tool results and the facts needed to answer the user. Never invent tool results.",
+  "backend_sha256": "4f9a4abe121b5bf840f7e1cf55b2151df7f6dcd533c32ed1fe2a177ff416b0cb",
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_rack_maintenance_windows",
+      "description": "List all static policy maintenance windows for server rack maintenance with day, start time, duration, traffic load, and power-work eligibility; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_live_change_freeze_overrides",
+      "description": "List all live change-freeze override statuses for server rack maintenance windows this week; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "tool_definitions_sha256": "87bf39b83024a8d0ec6f75feb5aed69dbc8694eb9fe97ca5fd0eff3b4ab46805",
+  "format_contract": null,
+  "format_contract_sha256": null,
+  "server_confirmation": "NOT_PERFORMED"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "list_service_appointments",
+  "domain": "vehicle_diag_media",
+  "description": "List upcoming vehicle maintenance or service center appointments.",
+  "args": [],
+  "returns": {
+    "status": "success",
+    "appointments": [
+      {
+        "appt_id": "str",
+        "service_type": "str",
+        "date": "str",
+        "time": "str",
+        "center": "str"
+      }
+    ]
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.1,
+  "x_complexity": "basic"
+}

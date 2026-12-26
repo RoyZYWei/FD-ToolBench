@@ -1,0 +1,41 @@
+{
+  "name": "pay_utility_bill",
+  "domain": "personal_finance",
+  "description": "Pay an upcoming bill by bill ID or exact biller name.",
+  "args": [
+    {
+      "name": "bill_id",
+      "type": "str",
+      "required": true,
+      "doc": "Bill ID (e.g. BILL-301) or biller name (e.g. Seattle City Light)",
+      "x_norm": "id"
+    },
+    {
+      "name": "amount",
+      "type": "float",
+      "required": true,
+      "doc": "Payment amount in USD",
+      "x_norm": "currency"
+    },
+    {
+      "name": "source_account",
+      "type": "str",
+      "required": false,
+      "doc": "Paying account",
+      "x_norm": "exact",
+      "x_enum": [
+        "checking",
+        "savings"
+      ],
+      "default": "checking"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "bill_payment_id": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.2,
+  "x_complexity": "medium"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "start_navigation",
+  "domain": "navigation_device",
+  "description": "Start turn-by-turn navigation to a destination now, replacing any current route.",
+  "args": [
+    {
+      "name": "destination",
+      "type": "str",
+      "required": true,
+      "doc": "Saved place label, place name or address",
+      "x_norm": "place"
+    },
+    {
+      "name": "mode",
+      "type": "str",
+      "required": false,
+      "doc": "How",
+      "default": "driving",
+      "x_enum": [
+        "driving",
+        "transit",
+        "walking",
+        "cycling"
+      ]
+    },
+    {
+      "name": "avoid",
+      "type": "str",
+      "required": false,
+      "doc": "Road type to avoid",
+      "default": null,
+      "x_enum": [
+        "tolls",
+        "highways",
+        "ferries"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "route_id": "str",
+    "eta_minutes": "int"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "new",
+  "x_latency_s": 0.8
+}

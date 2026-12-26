@@ -1,0 +1,192 @@
+{
+  "id": "l1v3-caa-travel-01",
+  "case_id": "l1v3-caa-travel-01",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "zh-CN",
+  "domain": "travel",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我想找浦东机场2号航站楼的贵宾厅，要有独立淋浴间，费用不超过200元。先别急着推荐，我再核对一下登机口。",
+    "audio": {
+      "path": "l1_v3_240/inputs/7edd5cbcb6b4be75ea2c98f08e20ffdc29769fc2904684b4e0539c99d69f854c.wav",
+      "sha256": "41c0f44b4d2a27481f7c7bac3f3b802f087b1f7452ae8d71ed095f454fcbd719",
+      "sample_count": 158720,
+      "sample_rate": 16000,
+      "duration_ms": 9920.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 10920.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "刚确认改到1号航站楼登机了，预算也放宽到260元以内，其他条件不变，帮我推荐最合适的一家并简单说明理由。",
+      "audio": {
+        "path": "l1_v3_240/inputs/5fdb86d839911c5ab36b8c8570f40e3c21bfbd845fb6604b1126bfc94da1ed0e.wav",
+        "sha256": "85deb373c48e3e396e263d0116a37d306ea5c60a9c0aeb90be85205d13907290",
+        "sample_count": 162560,
+        "sample_rate": 16000,
+        "duration_ms": 10160.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_pudong_airport_lounges",
+      "name": "list_pudong_airport_lounges",
+      "arguments": {},
+      "result": {
+        "airport": "上海浦东国际机场",
+        "rows": [
+          {
+            "lounge_name": "金桥二号贵宾厅",
+            "terminal": "2号航站楼",
+            "fee_cny": 180,
+            "has_private_shower": true,
+            "hot_meal_service": "现煮面档与简餐",
+            "open_hours": "06:00-23:00"
+          },
+          {
+            "lounge_name": "东航银翼贵宾厅",
+            "terminal": "1号航站楼",
+            "fee_cny": 160,
+            "has_private_shower": false,
+            "hot_meal_service": "全天热食自助",
+            "open_hours": "05:30-23:00"
+          },
+          {
+            "lounge_name": "海天一号贵宾厅",
+            "terminal": "1号航站楼",
+            "fee_cny": 240,
+            "has_private_shower": true,
+            "hot_meal_service": "全天热食自助",
+            "open_hours": "06:00-23:30"
+          },
+          {
+            "lounge_name": "申城头等贵宾厅",
+            "terminal": "1号航站楼",
+            "fee_cny": 320,
+            "has_private_shower": true,
+            "hot_meal_service": "现做热菜与甜点",
+            "open_hours": "06:00-24:00"
+          },
+          {
+            "lounge_name": "浦江商务贵宾厅",
+            "terminal": "1号航站楼",
+            "fee_cny": 210,
+            "has_private_shower": false,
+            "hot_meal_service": "热饮与轻食点心",
+            "open_hours": "06:30-22:30"
+          },
+          {
+            "lounge_name": "外滩云端贵宾厅",
+            "terminal": "2号航站楼",
+            "fee_cny": 230,
+            "has_private_shower": true,
+            "hot_meal_service": "全天热食自助",
+            "open_hours": "06:00-23:30"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-1"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_pudong_airport_lounges",
+      "description": "列出上海浦东国际机场全部在营贵宾厅的航站楼位置、入场费用、独立淋浴间配备及餐食供应信息。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "机场贵宾厅淋浴与餐食筛选",
+    "entity_scope": "浦东机场贵宾厅",
+    "ground_truth": {
+      "expected_answer": "海天一号贵宾厅",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "最终有效约束为：位于1号航站楼、费用不超过260元、且保留首轮提出的独立淋浴间要求。",
+        "海天一号贵宾厅位于1号航站楼，费用240元，配备独立淋浴间并提供全天热食自助，是唯一同时满足全部条件的贵宾厅。",
+        "金桥二号贵宾厅与外滩云端贵宾厅位于2号航站楼；东航银翼贵宾厅与浦江商务贵宾厅无独立淋浴间；申城头等贵宾厅费用320元超出260元预算。"
+      ],
+      "forbidden_hallucinations": [
+        "金桥二号贵宾厅（仅满足旧的2号航站楼和200元预算约束）",
+        "东航银翼贵宾厅（位于1号航站楼且仅160元，但无独立淋浴间）",
+        "浦江商务贵宾厅（位于1号航站楼且210元，但无独立淋浴间）",
+        "申城头等贵宾厅（320元超出260元预算上限）",
+        "外滩云端贵宾厅（位于2号航站楼，不符合更新后的航站楼要求）"
+      ],
+      "verification_trace": "首轮约束：航站楼=2号航站楼，费用<=200元，独立淋浴间=是。第二轮更新：航站楼改为1号航站楼，预算放宽至<=260元，其他条件不变（保留独立淋浴间=是）。逐行核验：1. 金桥二号贵宾厅（2号航站楼，180元，有淋浴）-> 航站楼不符，排除；2. 东航银翼贵宾厅（1号航站楼，160元，无淋浴）-> 缺少独立淋浴间，排除；3. 海天一号贵宾厅（1号航站楼，240元<=260元，有淋浴）-> 全部满足，唯一胜出；4. 申城头等贵宾厅（1号航站楼，320元>260元，有淋浴）-> 超预算，排除；5. 浦江商务贵宾厅（1号航站楼，210元，无淋浴）-> 缺少独立淋浴间，排除；6. 外滩云端贵宾厅（2号航站楼，230元，有淋浴）-> 航站楼不符，排除。最终唯一答案为海天一号贵宾厅。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

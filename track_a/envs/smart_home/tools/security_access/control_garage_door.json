@@ -1,0 +1,25 @@
+{
+  "name": "control_garage_door",
+  "domain": "security_access",
+  "description": "Open or close the smart garage door.",
+  "args": [
+    {
+      "name": "action",
+      "type": "str",
+      "required": true,
+      "doc": "Garage action",
+      "x_enum": [
+        "open",
+        "close"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "garage_door": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.9,
+  "x_complexity": "standard"
+}

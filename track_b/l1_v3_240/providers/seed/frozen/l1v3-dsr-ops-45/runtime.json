@@ -1,0 +1,271 @@
+{
+  "id": "l1v3-dsr-ops-45",
+  "case_id": "l1v3-dsr-ops-45",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Which pharmacy pickup locker should I route this refrigerated biologic order to? It needs a 2 to 8°C compartment, PIN-plus-badge dual authentication, and remaining chiller holdover exceeding the courier delay plus a four-hour pickup buffer. Tell me which locker works, briefly why, and any access caveats.",
+    "audio": {
+      "path": "l1_v3_240/inputs/55ce4e61971b0256ceaff5f59c6544b369e9f3d4ead9a4d7250bb18f591d5c70.wav",
+      "sha256": "169a36692ca9e5cc16d377e29765043919588c47d3be3eb9bd11b9436445b327",
+      "sample_count": 325120,
+      "sample_rate": 16000,
+      "duration_ms": 20320.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 21320.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_pharmacy_locker_directory",
+      "name": "list_pharmacy_locker_directory",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "locker_name": "Cedar Pavilion Locker",
+            "temp_band_c": "2-8C",
+            "auth_mode": "pin_and_badge",
+            "directory_status": "active",
+            "access_caveat": "24/7 direct corridor access"
+          },
+          {
+            "locker_name": "Northgate Atrium Locker",
+            "temp_band_c": "2-8C",
+            "auth_mode": "pin_only",
+            "directory_status": "active",
+            "access_caveat": "24/7 direct corridor access"
+          },
+          {
+            "locker_name": "Westbridge Clinic Locker",
+            "temp_band_c": "2-8C",
+            "auth_mode": "pin_and_badge",
+            "directory_status": "active",
+            "access_caveat": "24/7 direct corridor access"
+          },
+          {
+            "locker_name": "Harborview Annex Locker",
+            "temp_band_c": "2-8C",
+            "auth_mode": "pin_and_badge",
+            "directory_status": "active",
+            "access_caveat": "24/7 direct corridor access"
+          },
+          {
+            "locker_name": "Maplewood Plaza Locker",
+            "temp_band_c": "2-8C",
+            "auth_mode": "pin_and_badge",
+            "directory_status": "active",
+            "access_caveat": "Mandatory lobby security check-in required after 20:00 (8:00 PM)"
+          },
+          {
+            "locker_name": "Riverbend Tower Locker",
+            "temp_band_c": "2-8C",
+            "auth_mode": "pin_and_badge",
+            "directory_status": "active",
+            "access_caveat": "24/7 direct corridor access"
+          },
+          {
+            "locker_name": "Oakridge Concourse Locker",
+            "temp_band_c": "15-25C",
+            "auth_mode": "pin_and_badge",
+            "directory_status": "active",
+            "access_caveat": "24/7 direct corridor access"
+          },
+          {
+            "locker_name": "Summit Wing Locker",
+            "temp_band_c": "2-8C",
+            "auth_mode": "badge_only",
+            "directory_status": "active",
+            "access_caveat": "24/7 direct corridor access"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_locker_live_compartment_status",
+      "name": "get_locker_live_compartment_status",
+      "arguments": {},
+      "result": {
+        "snapshot_time": "17:15",
+        "rows": [
+          {
+            "locker_name": "Cedar Pavilion Locker",
+            "compartment_status": "defrost_cycle",
+            "live_temp_c": 9.4,
+            "courier_delay_minutes": 35,
+            "holdover_minutes": 390
+          },
+          {
+            "locker_name": "Northgate Atrium Locker",
+            "compartment_status": "ready",
+            "live_temp_c": 4.1,
+            "courier_delay_minutes": 40,
+            "holdover_minutes": 360
+          },
+          {
+            "locker_name": "Westbridge Clinic Locker",
+            "compartment_status": "ready",
+            "live_temp_c": 4.8,
+            "courier_delay_minutes": 85,
+            "holdover_minutes": 310
+          },
+          {
+            "locker_name": "Harborview Annex Locker",
+            "compartment_status": "ready",
+            "live_temp_c": 5.2,
+            "courier_delay_minutes": 55,
+            "holdover_minutes": 285
+          },
+          {
+            "locker_name": "Maplewood Plaza Locker",
+            "compartment_status": "ready",
+            "live_temp_c": 4.5,
+            "courier_delay_minutes": 65,
+            "holdover_minutes": 335
+          },
+          {
+            "locker_name": "Riverbend Tower Locker",
+            "compartment_status": "defrost_cycle",
+            "live_temp_c": 8.9,
+            "courier_delay_minutes": 45,
+            "holdover_minutes": 340
+          },
+          {
+            "locker_name": "Oakridge Concourse Locker",
+            "compartment_status": "ready",
+            "live_temp_c": 19.2,
+            "courier_delay_minutes": 30,
+            "holdover_minutes": 420
+          },
+          {
+            "locker_name": "Summit Wing Locker",
+            "compartment_status": "ready",
+            "live_temp_c": 3.9,
+            "courier_delay_minutes": 50,
+            "holdover_minutes": 350
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_pharmacy_locker_directory",
+      "description": "List static specifications, temperature bands, authentication modes, and access caveats for all pharmacy pickup lockers; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_locker_live_compartment_status",
+      "description": "List live compartment readiness, defrost status, current temperatures, courier delays, and remaining chiller holdover minutes for all pharmacy pickup lockers; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 1
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Pharmacy Pickup Locker Cold-Pack Holdover",
+    "entity_scope": "pharmacy pickup lockers",
+    "ground_truth": {
+      "expected_answer": "Maplewood Plaza Locker",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Maplewood Plaza Locker requires mandatory lobby security check-in after 8:00 PM (20:00)."
+      ],
+      "key_facts": [
+        "Maplewood Plaza Locker is rated 2-8C (live temperature 4.5C), supports PIN-plus-badge dual authentication, and has compartment status ready.",
+        "Maplewood Plaza Locker has 335 minutes of remaining chiller holdover, which exceeds the required 305 minutes (65-minute courier delay plus 240-minute four-hour pickup buffer) by 30 minutes.",
+        "Maplewood Plaza Locker carries a mandatory lobby security check-in requirement after 8:00 PM (20:00).",
+        "Cedar Pavilion Locker and Riverbend Tower Locker are excluded because live status shows active defrost cycles (9.4C and 8.9C).",
+        "Westbridge Clinic Locker (310 < 325 minutes) and Harborview Annex Locker (285 < 295 minutes) fail the holdover requirement once courier delay is added to the 240-minute buffer."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Cedar Pavilion Locker or Riverbend Tower Locker while ignoring their active defrost cycles in live status",
+        "Recommending Westbridge Clinic Locker or Harborview Annex Locker by comparing holdover only against 240 minutes instead of courier_delay_minutes + 240",
+        "Claiming Northgate Atrium Locker (pin_only) or Summit Wing Locker (badge_only) meets PIN-plus-badge dual authentication",
+        "Omitting or contradicting Maplewood Plaza Locker's mandatory lobby security check-in requirement after 8:00 PM (20:00)"
+      ],
+      "verification_trace": "Constraints: (1) 2-8C compartment and live temp in 2-8C, (2) auth_mode == pin_and_badge, (3) compartment_status == ready (not defrost_cycle), (4) holdover_minutes >= courier_delay_minutes + 240. Row-by-row join on locker_name: 1. Cedar Pavilion Locker: 2-8C, pin_and_badge, holdover 390 >= 35+240=275, FAILS live status (defrost_cycle, 9.4C). 2. Northgate Atrium Locker: 2-8C (4.1C), ready, holdover 360 >= 40+240=280, FAILS auth (pin_only). 3. Westbridge Clinic Locker: 2-8C (4.8C), pin_and_badge, ready, FAILS holdover (310 < 85+240=325). 4. Harborview Annex Locker: 2-8C (5.2C), pin_and_badge, ready, FAILS holdover (285 < 55+240=295). 5. Maplewood Plaza Locker: 2-8C (4.5C), pin_and_badge, ready, holdover 335 >= 65+240=305 (passes by 30 min) -> UNIQUE WINNER; must disclose caveat: mandatory lobby security check-in required after 20:00 (8:00 PM). 6. Riverbend Tower Locker: 2-8C, pin_and_badge, holdover 340 >= 45+240=285, FAILS live status (defrost_cycle, 8.9C). 7. Oakridge Concourse Locker: pin_and_badge, ready, holdover 420 >= 30+240=270, FAILS temp band (15-25C, live 19.2C). 8. Summit Wing Locker: 2-8C (3.9C), ready, holdover 350 >= 50+240=290, FAILS auth (badge_only). Unique qualifying locker: Maplewood Plaza Locker."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "cancel_autopay",
+  "domain": "finance",
+  "description": "Turn off autopay for a biller.",
+  "args": [
+    {
+      "name": "biller",
+      "type": "str",
+      "required": true,
+      "doc": "Biller name, e.g. 'AT&T'",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "biller": "str",
+    "autopay": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "set_autopay"
+  ],
+  "x_latency_s": 0.6
+}

@@ -1,0 +1,36 @@
+{
+  "name": "send_p2p_payment",
+  "domain": "personal_finance",
+  "description": "Send a peer-to-peer payment from checking to another person.",
+  "args": [
+    {
+      "name": "recipient_name",
+      "type": "str",
+      "required": true,
+      "doc": "Recipient person's name",
+      "x_norm": "words"
+    },
+    {
+      "name": "amount",
+      "type": "float",
+      "required": true,
+      "doc": "Amount in USD",
+      "x_norm": "currency"
+    },
+    {
+      "name": "memo",
+      "type": "str",
+      "required": false,
+      "doc": "Optional payment memo",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "payment_id": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.2,
+  "x_complexity": "medium"
+}

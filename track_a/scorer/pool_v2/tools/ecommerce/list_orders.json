@@ -1,0 +1,38 @@
+{
+  "name": "list_orders",
+  "domain": "ecommerce",
+  "description": "List the user's recent orders with their items and status.",
+  "args": [
+    {
+      "name": "status",
+      "type": "str",
+      "required": false,
+      "doc": "Only orders in this state",
+      "default": null,
+      "x_enum": [
+        "processing",
+        "shipped",
+        "delivered"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "orders": [
+      {
+        "order_id": "str",
+        "placed": "str",
+        "status": "str",
+        "items": [
+          {
+            "product_id": "str",
+            "name": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "x_side_effect": "read",
+  "x_origin": "new",
+  "x_latency_s": 1.5
+}

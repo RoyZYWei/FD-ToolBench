@@ -1,0 +1,34 @@
+{
+  "name": "set_vehicle_locks",
+  "domain": "vehicle_control",
+  "description": "Lock or unlock vehicle doors or toggle rear child safety locks.",
+  "args": [
+    {
+      "name": "target",
+      "type": "str",
+      "required": true,
+      "doc": "Lock target",
+      "x_enum": [
+        "all_doors",
+        "child_lock_left",
+        "child_lock_right",
+        "child_lock_both"
+      ]
+    },
+    {
+      "name": "locked",
+      "type": "bool",
+      "required": true,
+      "doc": "True to lock/enable, False to unlock/disable"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "target": "str",
+    "locked": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.5,
+  "x_complexity": "basic"
+}

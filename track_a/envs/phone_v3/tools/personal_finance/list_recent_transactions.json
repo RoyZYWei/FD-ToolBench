@@ -1,0 +1,34 @@
+{
+  "name": "list_recent_transactions",
+  "domain": "personal_finance",
+  "description": "List recent financial transactions, optionally filtered by merchant or account.",
+  "args": [
+    {
+      "name": "merchant",
+      "type": "str",
+      "required": false,
+      "doc": "Optional merchant keyword filter",
+      "x_norm": "words"
+    },
+    {
+      "name": "account",
+      "type": "str",
+      "required": false,
+      "doc": "Optional account filter",
+      "x_norm": "exact",
+      "x_enum": [
+        "checking",
+        "savings",
+        "credit_card"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "transactions": "list"
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.5,
+  "x_complexity": "simple"
+}

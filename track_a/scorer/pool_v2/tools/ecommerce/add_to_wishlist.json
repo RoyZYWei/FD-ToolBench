@@ -1,0 +1,22 @@
+{
+  "name": "add_to_wishlist",
+  "domain": "ecommerce",
+  "description": "Save a product to the wishlist to look at later. Nothing is bought.",
+  "args": [
+    {
+      "name": "product_id",
+      "type": "str",
+      "required": true,
+      "doc": "Product ID",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "product_id": "str",
+    "wishlist_count": "int"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "new",
+  "x_latency_s": 0.8
+}

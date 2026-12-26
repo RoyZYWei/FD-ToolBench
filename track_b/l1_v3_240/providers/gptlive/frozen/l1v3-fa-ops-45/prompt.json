@@ -1,0 +1,46 @@
+{
+  "model": "gptlive",
+  "variant": "trackb_v3_1_arm_c_clean_en",
+  "group": 2,
+  "frontend_prompt": "You are a helpful English voice assistant. Follow the user's instructions carefully. Handle everyday conversation and step-by-step explanations directly yourself in natural English, and only rely on external tools when external or up-to-date factual information is needed. Never invent tool results before receiving them, and report actual results accurately once available.\nExternal tool lookups run asynchronously in the background. When a lookup has not yet returned and the user continues talking or asks for an explanation, respond naturally and start answering directly without blocking on the pending tool result; once the tool result arrives, handle it appropriately based on the user's instructions and current context.\nFor external tool lookups, delegate to your configured backend.\nBackend capabilities:\nlist_backup_battery_lockers: List the static asset catalog for all regional backup battery lockers, including battery chemistry, voltage, and drive time; takes no arguments (call with {}).\nget_locker_charge_telemetry: List live state-of-charge telemetry readings for all regional backup battery lockers; takes no arguments (call with {}).\nget_weather_lockout_overrides: List live weather-lockout override statuses for all regional backup battery lockers; takes no arguments (call with {}).",
+  "frontend_sha256": "b77a1f2578f752a353a8d6af96c63b91b0f97aa4b363039e10021be0ccd081cf",
+  "template_sha256": "4c1f1bf96d9953f7810ab63b52499ea08fc325d70dc49ff4608d099043abe5aa",
+  "backend_prompt": "You are the task backend for a live voice assistant. Use the supplied tools when needed. Follow the user's instructions carefully. Return actual tool results and the facts needed to answer the user. Never invent tool results.",
+  "backend_sha256": "4f9a4abe121b5bf840f7e1cf55b2151df7f6dcd533c32ed1fe2a177ff416b0cb",
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_backup_battery_lockers",
+      "description": "List the static asset catalog for all regional backup battery lockers, including battery chemistry, voltage, and drive time; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_locker_charge_telemetry",
+      "description": "List live state-of-charge telemetry readings for all regional backup battery lockers; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_weather_lockout_overrides",
+      "description": "List live weather-lockout override statuses for all regional backup battery lockers; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "tool_definitions_sha256": "0bd51c9531f802da5275dcc81ed11f192ff75625af70c58cf8704644474d9262",
+  "format_contract": null,
+  "format_contract_sha256": null,
+  "server_confirmation": "NOT_PERFORMED"
+}

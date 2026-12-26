@@ -1,0 +1,211 @@
+{
+  "id": "l1v3-dsr-home-54",
+  "case_id": "l1v3-dsr-home-54",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to schedule a bulk-waste pickup before Friday noon for a sectional sofa and two mattresses totaling 4.5 cubic yards. It has to include mattress-recycling certification and driveway-level loading. Which is the earliest qualifying slot, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/9b729f230408df257fa4442343b3625bbf73146a0e897e391841c1092ae65e80.wav",
+      "sha256": "d59c76d7e8c9a3150d8f81ad3df496af2b57ec0996ee7ebf25354c67cbffe6d8",
+      "sample_count": 244480,
+      "sample_rate": 16000,
+      "duration_ms": 15280.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 16280.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_bulk_waste_pickup_slots",
+      "name": "list_bulk_waste_pickup_slots",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "slot_name": "Cedar Ridge Morning",
+            "pickup_day": "Thursday",
+            "window_start": "08:00",
+            "window_end": "10:00",
+            "max_cubic_yards": 12.0,
+            "booked_cubic_yards": 8.2,
+            "mattress_recycling_certified": true,
+            "driveway_pickup": true,
+            "base_fee_usd": 45
+          },
+          {
+            "slot_name": "Oakwood Express Run",
+            "pickup_day": "Thursday",
+            "window_start": "09:30",
+            "window_end": "11:30",
+            "max_cubic_yards": 14.0,
+            "booked_cubic_yards": 8.5,
+            "mattress_recycling_certified": false,
+            "driveway_pickup": true,
+            "base_fee_usd": 55
+          },
+          {
+            "slot_name": "Maple Grove Crew",
+            "pickup_day": "Thursday",
+            "window_start": "11:00",
+            "window_end": "13:00",
+            "max_cubic_yards": 15.0,
+            "booked_cubic_yards": 9.5,
+            "mattress_recycling_certified": true,
+            "driveway_pickup": false,
+            "base_fee_usd": 50
+          },
+          {
+            "slot_name": "Riverbend Midday Haul",
+            "pickup_day": "Thursday",
+            "window_start": "13:30",
+            "window_end": "15:30",
+            "max_cubic_yards": 12.5,
+            "booked_cubic_yards": 8.2,
+            "mattress_recycling_certified": true,
+            "driveway_pickup": true,
+            "base_fee_usd": 60
+          },
+          {
+            "slot_name": "Silver Creek Route",
+            "pickup_day": "Thursday",
+            "window_start": "15:00",
+            "window_end": "17:00",
+            "max_cubic_yards": 14.5,
+            "booked_cubic_yards": 9.7,
+            "mattress_recycling_certified": true,
+            "driveway_pickup": true,
+            "base_fee_usd": 65
+          },
+          {
+            "slot_name": "Pinehurst Early Van",
+            "pickup_day": "Friday",
+            "window_start": "08:30",
+            "window_end": "10:30",
+            "max_cubic_yards": 16.0,
+            "booked_cubic_yards": 10.0,
+            "mattress_recycling_certified": true,
+            "driveway_pickup": true,
+            "base_fee_usd": 58
+          },
+          {
+            "slot_name": "Willowbrook Late Morning",
+            "pickup_day": "Friday",
+            "window_start": "10:00",
+            "window_end": "12:00",
+            "max_cubic_yards": 13.0,
+            "booked_cubic_yards": 8.6,
+            "mattress_recycling_certified": true,
+            "driveway_pickup": true,
+            "base_fee_usd": 52
+          },
+          {
+            "slot_name": "Bayside Afternoon Truck",
+            "pickup_day": "Friday",
+            "window_start": "13:00",
+            "window_end": "15:00",
+            "max_cubic_yards": 18.0,
+            "booked_cubic_yards": 11.0,
+            "mattress_recycling_certified": true,
+            "driveway_pickup": true,
+            "base_fee_usd": 48
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_bulk_waste_pickup_slots",
+      "description": "List all municipal bulk-waste pickup slots with schedule windows, truck capacities, booked volumes, base fees, and service certifications; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Municipal Bulk-Waste Pickup Slot Scheduling",
+    "entity_scope": "bulk-waste pickup slots",
+    "ground_truth": {
+      "expected_answer": "Silver Creek Route",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Silver Creek Route runs Thursday 15:00-17:00, which is before Friday noon.",
+        "Silver Creek Route has 4.8 cubic yards of remaining truck capacity (14.5 - 9.7 = 4.8 >= 4.5), mattress-recycling certification, and driveway-level loading.",
+        "Cedar Ridge Morning has a lower $45 base fee and an earlier Thursday 08:00-10:00 window, but only 3.8 cubic yards remaining (12.0 - 8.2 = 3.8 < 4.5).",
+        "Pinehurst Early Van also qualifies with 6.0 cubic yards remaining, but its Friday 08:30-10:30 window is later than Silver Creek Route."
+      ],
+      "forbidden_hallucinations": [
+        "Cedar Ridge Morning",
+        "Riverbend Midday Haul",
+        "Pinehurst Early Van",
+        "Oakwood Express Run",
+        "Maple Grove Crew"
+      ],
+      "verification_trace": "Constraints: before Friday 12:00, remaining capacity (max_cubic_yards - booked_cubic_yards) >= 4.5, mattress_recycling_certified == true, driveway_pickup == true; objective: earliest qualifying window. 1) Cedar Ridge Morning (Thu 08:00-10:00): 12.0 - 8.2 = 3.8 cu yd (< 4.5, FAIL). 2) Oakwood Express Run (Thu 09:30-11:30): 14.0 - 8.5 = 5.5 cu yd, mattress_recycling_certified = false (FAIL). 3) Maple Grove Crew (Thu 11:00-13:00): 15.0 - 9.5 = 5.5 cu yd, driveway_pickup = false (FAIL). 4) Riverbend Midday Haul (Thu 13:30-15:30): 12.5 - 8.2 = 4.3 cu yd (< 4.5, FAIL). 5) Silver Creek Route (Thu 15:00-17:00): 14.5 - 9.7 = 4.8 cu yd (>= 4.5), certified = true, driveway = true, before Fri 12:00 (PASS, earliest). 6) Pinehurst Early Van (Fri 08:30-10:30): 16.0 - 10.0 = 6.0 cu yd (>= 4.5), certified = true, driveway = true, before Fri 12:00 (PASS, later than Thu 15:00). 7) Willowbrook Late Morning (Fri 10:00-12:00): 13.0 - 8.6 = 4.4 cu yd (< 4.5, FAIL). 8) Bayside Afternoon Truck (Fri 13:00-15:00): after Friday 12:00 (FAIL). Unique earliest winner: Silver Creek Route."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "set_car_climate",
+  "domain": "navigation_device",
+  "description": "Set the car's cabin temperature.",
+  "args": [
+    {
+      "name": "temperature",
+      "type": "float",
+      "required": true,
+      "doc": "Target temperature in °F"
+    },
+    {
+      "name": "zone",
+      "type": "str",
+      "required": false,
+      "doc": "Which seats",
+      "default": "all",
+      "x_enum": [
+        "driver",
+        "passenger",
+        "all"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "temperature": "float",
+    "zone": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "new",
+  "x_latency_s": 0.8
+}

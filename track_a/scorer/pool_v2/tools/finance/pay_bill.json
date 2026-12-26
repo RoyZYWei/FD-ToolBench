@@ -1,0 +1,48 @@
+{
+  "name": "pay_bill",
+  "domain": "finance",
+  "description": "Pay a bill to a company (utility, phone, credit card, rent) once, now or on a chosen date.",
+  "args": [
+    {
+      "name": "biller",
+      "type": "str",
+      "required": true,
+      "doc": "Who the bill is from, e.g. 'Austin Energy'",
+      "x_norm": "words"
+    },
+    {
+      "name": "amount",
+      "type": "float",
+      "required": true,
+      "doc": "Amount in USD"
+    },
+    {
+      "name": "source_account",
+      "type": "str",
+      "required": false,
+      "doc": "Account to pay from",
+      "default": "checking",
+      "x_enum": [
+        "checking",
+        "savings"
+      ]
+    },
+    {
+      "name": "pay_date",
+      "type": "str",
+      "required": false,
+      "doc": "Date to send the payment; default today",
+      "default": null,
+      "x_norm": "date"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "payment_id": "str",
+    "biller": "str",
+    "amount": "float"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "fdbv3_extended",
+  "x_latency_s": 1.2
+}

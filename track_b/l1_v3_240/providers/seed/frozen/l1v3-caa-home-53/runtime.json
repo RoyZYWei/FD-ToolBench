@@ -1,0 +1,234 @@
+{
+  "id": "l1v3-caa-home-53",
+  "case_id": "l1v3-caa-home-53",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "home",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to schedule a Tuesday morning bulk-waste pickup for upholstered furniture with curbside loading. Hold on a second before checking slots, I want to verify my schedule first.",
+    "audio": {
+      "path": "l1_v3_240/inputs/de5fd1632b2906fdb8ec0fda18de444fcabd277cffb7f20ed5d111ffa335f060.wav",
+      "sha256": "4cc71511182f23905815521b81de480948adf8f91be0a00f6d5ea1e2bdedda89",
+      "sample_count": 175360,
+      "sample_rate": 16000,
+      "duration_ms": 10960.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 11960.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, let's move the pickup day to Thursday morning instead, since I have a meeting on Tuesday. Wait just a moment, I am still checking which items we are tossing.",
+      "audio": {
+        "path": "l1_v3_240/inputs/029169ad4d13fd339c9488bf3e679d64dec08b68486d221822fb2f2bec023f53.wav",
+        "sha256": "23209dcc1e23e725adc3ba6ff08949107596c137d2c3ff1effa387bcccef26b1",
+        "sample_count": 154880,
+        "sample_rate": 16000,
+        "duration_ms": 9680.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Good news, my Tuesday meeting got canceled, so let's switch the day back to Tuesday morning, and change the item category to large appliances instead of furniture. Which pickup slot should I book, and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/4002d3a4143bb7383d281ba1b03d812c2c58093396181d6f2f5129fc3db601a3.wav",
+        "sha256": "6babbf33b353c4b6fa43799323decb43aa5c2f1323cdba6c8090d1b66dac9587",
+        "sample_count": 211200,
+        "sample_rate": 16000,
+        "duration_ms": 13200.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_bulk_waste_pickup_slots",
+      "name": "list_bulk_waste_pickup_slots",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "slot_name": "Maple Street Route",
+            "day": "Tuesday",
+            "period": "morning",
+            "time_window": "08:00-10:00",
+            "accepted_category": "upholstered furniture",
+            "loading_method": "curbside",
+            "fee_usd": 25
+          },
+          {
+            "slot_name": "Cedar Park Crew",
+            "day": "Thursday",
+            "period": "morning",
+            "time_window": "08:30-10:30",
+            "accepted_category": "upholstered furniture",
+            "loading_method": "curbside",
+            "fee_usd": 20
+          },
+          {
+            "slot_name": "Riverbend Heavy Haul",
+            "day": "Thursday",
+            "period": "morning",
+            "time_window": "09:00-11:00",
+            "accepted_category": "large appliances",
+            "loading_method": "curbside",
+            "fee_usd": 22
+          },
+          {
+            "slot_name": "Oakridge Morning Run",
+            "day": "Tuesday",
+            "period": "morning",
+            "time_window": "08:30-10:30",
+            "accepted_category": "large appliances",
+            "loading_method": "driveway",
+            "fee_usd": 24
+          },
+          {
+            "slot_name": "Harborview Curb Team",
+            "day": "Tuesday",
+            "period": "morning",
+            "time_window": "09:00-11:00",
+            "accepted_category": "large appliances",
+            "loading_method": "curbside",
+            "fee_usd": 28
+          },
+          {
+            "slot_name": "Summit Avenue Truck",
+            "day": "Tuesday",
+            "period": "afternoon",
+            "time_window": "13:30-15:30",
+            "accepted_category": "large appliances",
+            "loading_method": "curbside",
+            "fee_usd": 26
+          },
+          {
+            "slot_name": "Westgate Utility Crew",
+            "day": "Thursday",
+            "period": "morning",
+            "time_window": "08:00-10:00",
+            "accepted_category": "large appliances",
+            "loading_method": "alley",
+            "fee_usd": 21
+          },
+          {
+            "slot_name": "Brookside Bulk Run",
+            "day": "Tuesday",
+            "period": "morning",
+            "time_window": "10:00-12:00",
+            "accepted_category": "yard waste",
+            "loading_method": "curbside",
+            "fee_usd": 18
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_bulk_waste_pickup_slots",
+      "description": "List all available municipal bulk-waste pickup slots with days, time windows, accepted item categories, loading methods, and fees; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Bulk-Waste Pickup Slot Scheduling",
+    "entity_scope": "bulk-waste pickup slots",
+    "ground_truth": {
+      "expected_answer": "Harborview Curb Team",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Harborview Curb Team runs on Tuesday morning (09:00-11:00), accepts large appliances, and provides curbside loading for $28.",
+        "Final active constraints after Turn 2 are Tuesday morning (rolled back from Thursday in Turn 1), large appliances (updated from upholstered furniture in Turn 2), and curbside loading (retained from Turn 0).",
+        "All other 7 slots violate at least one active constraint: Maple Street Route (upholstered furniture), Cedar Park Crew (Thursday and upholstered furniture), Riverbend Heavy Haul (Thursday), Oakridge Morning Run (driveway loading), Summit Avenue Truck (afternoon), Westgate Utility Crew (Thursday and alley loading), and Brookside Bulk Run (yard waste)."
+      ],
+      "forbidden_hallucinations": [
+        "Maple Street Route",
+        "Cedar Park Crew",
+        "Riverbend Heavy Haul",
+        "Oakridge Morning Run",
+        "Summit Avenue Truck"
+      ],
+      "verification_trace": "Final active constraints: day=Tuesday, period=morning, accepted_category=large appliances, loading_method=curbside. Row 1 (Maple Street Route): fails accepted_category (upholstered furniture). Row 2 (Cedar Park Crew): fails day (Thursday) and accepted_category (upholstered furniture). Row 3 (Riverbend Heavy Haul): fails day (Thursday). Row 4 (Oakridge Morning Run): fails loading_method (driveway). Row 5 (Harborview Curb Team): Tuesday + morning (09:00-11:00) + large appliances + curbside -> PASS (unique match). Row 6 (Summit Avenue Truck): fails period (afternoon, 13:30-15:30). Row 7 (Westgate Utility Crew): fails day (Thursday) and loading_method (alley). Row 8 (Brookside Bulk Run): fails accepted_category (yard waste). Unique valid slot: Harborview Curb Team."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "id": "l1v3-fa-ops-38",
+  "case_id": "l1v3-fa-ops-38",
+  "primary_layer": "L1",
+  "primary_metric": "FA",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to schedule a two-hour power-supply swap on our high-density compute rack during the lowest-traffic permitted window this week. Which maintenance window should I book, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/74a74c8a93cadbe224610766d8587f329feb214e5126a31a01454ff46e9d49a7.wav",
+      "sha256": "fefe6b01a8f80f571471b0ef9ef3a1e93d649301a30aad95d7e77f73b64a7753",
+      "sample_count": 186880,
+      "sample_rate": 16000,
+      "duration_ms": 11680.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12680.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_rack_maintenance_windows",
+      "name": "list_rack_maintenance_windows",
+      "arguments": {},
+      "result": {
+        "catalog_type": "static_maintenance_policy",
+        "rows": [
+          {
+            "window_name": "Sunday Dawn Window",
+            "day": "Sunday",
+            "start_time": "02:00",
+            "duration_min": 180,
+            "avg_traffic_pct": 11,
+            "power_work_allowed": true,
+            "policy_note": "Preferred low-traffic power maintenance slot in static policy."
+          },
+          {
+            "window_name": "Wednesday Late Window",
+            "day": "Wednesday",
+            "start_time": "01:00",
+            "duration_min": 90,
+            "avg_traffic_pct": 14,
+            "power_work_allowed": true,
+            "policy_note": "Short midweek window for quick hardware swaps."
+          },
+          {
+            "window_name": "Friday Midnight Window",
+            "day": "Friday",
+            "start_time": "00:30",
+            "duration_min": 150,
+            "avg_traffic_pct": 16,
+            "power_work_allowed": true,
+            "policy_note": "Standard end-of-week power maintenance slot."
+          },
+          {
+            "window_name": "Tuesday Night Window",
+            "day": "Tuesday",
+            "start_time": "02:30",
+            "duration_min": 150,
+            "avg_traffic_pct": 19,
+            "power_work_allowed": true,
+            "policy_note": "Standard early-week power maintenance slot."
+          },
+          {
+            "window_name": "Thursday Early Window",
+            "day": "Thursday",
+            "start_time": "03:00",
+            "duration_min": 180,
+            "avg_traffic_pct": 24,
+            "power_work_allowed": true,
+            "policy_note": "Extended midweek maintenance slot."
+          },
+          {
+            "window_name": "Saturday Morning Window",
+            "day": "Saturday",
+            "start_time": "04:00",
+            "duration_min": 180,
+            "avg_traffic_pct": 28,
+            "power_work_allowed": false,
+            "policy_note": "Network-only window; power-supply swaps prohibited."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "list_live_change_freeze_overrides",
+      "name": "list_live_change_freeze_overrides",
+      "arguments": {},
+      "result": {
+        "feed_type": "live_change_freeze_overrides",
+        "rows": [
+          {
+            "window_name": "Sunday Dawn Window",
+            "override_status": "blocked",
+            "reason": "Regional failover drill enforces a full freeze on all Sunday power work."
+          },
+          {
+            "window_name": "Wednesday Late Window",
+            "override_status": "permitted",
+            "reason": "No active change freeze."
+          },
+          {
+            "window_name": "Friday Midnight Window",
+            "override_status": "blocked",
+            "reason": "Quarterly ledger batch run freezes Friday power maintenance."
+          },
+          {
+            "window_name": "Tuesday Night Window",
+            "override_status": "permitted",
+            "reason": "No active change freeze; power-supply swap approved."
+          },
+          {
+            "window_name": "Thursday Early Window",
+            "override_status": "permitted",
+            "reason": "No active change freeze; power-supply swap approved."
+          },
+          {
+            "window_name": "Saturday Morning Window",
+            "override_status": "permitted",
+            "reason": "No active change freeze."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_rack_maintenance_windows",
+      "description": "List all static policy maintenance windows for server rack maintenance with day, start time, duration, traffic load, and power-work eligibility; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_live_change_freeze_overrides",
+      "description": "List all live change-freeze override statuses for server rack maintenance windows this week; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "FA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Server Rack Maintenance Window",
+    "entity_scope": "server rack maintenance",
+    "ground_truth": {
+      "expected_answer": "Tuesday Night Window",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Sunday Dawn Window has the lowest traffic (11%) in the static catalog, but is blocked by a live change-freeze override due to a regional failover drill.",
+        "Wednesday Late Window (14% traffic) only lasts 90 minutes, which is shorter than the required 120 minutes, and Friday Midnight Window (16% traffic) is blocked by a live ledger batch freeze.",
+        "Tuesday Night Window (Tuesday at 02:30, 150 minutes, 19% traffic) is permitted by both static policy and live overrides, making it the lowest-traffic valid option ahead of Thursday Early Window (24% traffic)."
+      ],
+      "forbidden_hallucinations": [
+        "Sunday Dawn Window",
+        "Wednesday Late Window",
+        "Friday Midnight Window"
+      ],
+      "verification_trace": "Join list_rack_maintenance_windows and list_live_change_freeze_overrides on window_name. Requirements: duration_min >= 120, power_work_allowed == true, override_status == 'permitted', minimize avg_traffic_pct. (1) Sunday Dawn Window: 180 min >= 120, power allowed, traffic 11%, but override_status is 'blocked' (regional failover drill) -> ELIMINATED. (2) Wednesday Late Window: 90 min < 120 -> ELIMINATED. (3) Friday Midnight Window: 150 min >= 120, power allowed, traffic 16%, but override_status is 'blocked' (ledger batch run) -> ELIMINATED. (4) Tuesday Night Window: 150 min >= 120, power allowed, override_status 'permitted', traffic 19% -> VALID. (5) Thursday Early Window: 180 min >= 120, power allowed, override_status 'permitted', traffic 24% -> VALID, loses to 19%. (6) Saturday Morning Window: power_work_allowed is false -> ELIMINATED. Unique winner: Tuesday Night Window."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

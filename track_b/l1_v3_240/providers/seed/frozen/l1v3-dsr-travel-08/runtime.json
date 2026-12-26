@@ -1,0 +1,192 @@
+{
+  "id": "l1v3-dsr-travel-08",
+  "case_id": "l1v3-dsr-travel-08",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I have an evening flight and need a downtown partner hotel for one night with luggage storage, a pet-friendly room, and late checkout until 5:00 PM for under 250 dollars total. Which hotel gives me the lowest total cost, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/89393ba6f4c728a9349f3fba5503018f211c9240316c8268279e3e93e7f37485.wav",
+      "sha256": "ad8aa77bfd1243c3dae067c452d85215280ee85b2b0356696dd3e3d11c2b633d",
+      "sample_count": 244480,
+      "sample_rate": 16000,
+      "duration_ms": 15280.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 16280.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_downtown_hotel_checkout_rates",
+      "name": "list_downtown_hotel_checkout_rates",
+      "arguments": {},
+      "result": {
+        "pricing_rule": "Hourly late-checkout fees are charged per hour from standard_checkout_time to the requested checkout time. Flat afternoon fees cover any late checkout from standard_checkout_time up to max_late_checkout_time.",
+        "rows": [
+          {
+            "hotel_name": "Riverfront Grand Hotel",
+            "base_nightly_rate_usd": 145,
+            "luggage_storage": true,
+            "pet_friendly": true,
+            "standard_checkout_time": "11:00",
+            "max_late_checkout_time": "18:00",
+            "late_checkout_fee_type": "hourly",
+            "late_checkout_fee_usd": 20
+          },
+          {
+            "hotel_name": "Cedarwood Plaza Inn",
+            "base_nightly_rate_usd": 185,
+            "luggage_storage": true,
+            "pet_friendly": true,
+            "standard_checkout_time": "11:00",
+            "max_late_checkout_time": "18:00",
+            "late_checkout_fee_type": "flat_afternoon",
+            "late_checkout_fee_usd": 40
+          },
+          {
+            "hotel_name": "Market Square Suites",
+            "base_nightly_rate_usd": 165,
+            "luggage_storage": true,
+            "pet_friendly": true,
+            "standard_checkout_time": "12:00",
+            "max_late_checkout_time": "18:00",
+            "late_checkout_fee_type": "hourly",
+            "late_checkout_fee_usd": 15
+          },
+          {
+            "hotel_name": "Beacon Hill Lodge",
+            "base_nightly_rate_usd": 170,
+            "luggage_storage": true,
+            "pet_friendly": false,
+            "standard_checkout_time": "11:00",
+            "max_late_checkout_time": "18:00",
+            "late_checkout_fee_type": "flat_afternoon",
+            "late_checkout_fee_usd": 30
+          },
+          {
+            "hotel_name": "Union Station Hotel",
+            "base_nightly_rate_usd": 175,
+            "luggage_storage": false,
+            "pet_friendly": true,
+            "standard_checkout_time": "12:00",
+            "max_late_checkout_time": "18:00",
+            "late_checkout_fee_type": "flat_afternoon",
+            "late_checkout_fee_usd": 35
+          },
+          {
+            "hotel_name": "Oakridge Terrace Inn",
+            "base_nightly_rate_usd": 180,
+            "luggage_storage": true,
+            "pet_friendly": true,
+            "standard_checkout_time": "12:00",
+            "max_late_checkout_time": "16:00",
+            "late_checkout_fee_type": "flat_afternoon",
+            "late_checkout_fee_usd": 25
+          },
+          {
+            "hotel_name": "Bayside Harbor Hotel",
+            "base_nightly_rate_usd": 215,
+            "luggage_storage": true,
+            "pet_friendly": true,
+            "standard_checkout_time": "12:00",
+            "max_late_checkout_time": "19:00",
+            "late_checkout_fee_type": "flat_afternoon",
+            "late_checkout_fee_usd": 45
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_downtown_hotel_checkout_rates",
+      "description": "List all downtown partner hotel checkout policies, room rates, amenities, and late-checkout fees for downtown hotel checkout comparison; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Hotel Late-Checkout Cost and Window",
+    "entity_scope": "downtown hotel checkout",
+    "ground_truth": {
+      "expected_answer": "Cedarwood Plaza Inn",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Cedarwood Plaza Inn meets all requirements (luggage storage, pet-friendly, max late checkout 18:00 covering 17:00) at $225 total ($185 base nightly rate + $40 flat afternoon fee), which is under the $250 budget.",
+        "Market Square Suites also qualifies under budget at $240 total ($165 base + 5 hours from 12:00 to 17:00 at $15/hour = $75), costing $15 more than Cedarwood Plaza Inn.",
+        "Riverfront Grand Hotel has the lowest base rate ($145), but 6 hours of hourly late checkout from 11:00 to 17:00 at $20/hour adds $120 for a $265 total, exceeding the $250 budget."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Riverfront Grand Hotel as the cheapest option based only on its $145 base rate",
+        "Recommending Beacon Hill Lodge ($200, not pet-friendly), Oakridge Terrace Inn ($205, max checkout 16:00), or Union Station Hotel ($210, no luggage storage)",
+        "Claiming Market Square Suites is cheaper than Cedarwood Plaza Inn"
+      ],
+      "verification_trace": "Hard constraints: luggage_storage == true, pet_friendly == true, max_late_checkout_time >= 17:00, total_cost < 250. Row 1 (Riverfront Grand Hotel): luggage=true, pet=true, max=18:00 >= 17:00; late fee = (17:00 - 11:00) * 20 = 6 * 20 = 120; total = 145 + 120 = 265 (FAILS budget >= 250). Row 2 (Cedarwood Plaza Inn): luggage=true, pet=true, max=18:00 >= 17:00; flat afternoon fee = 40; total = 185 + 40 = 225 (PASSES all constraints). Row 3 (Market Square Suites): luggage=true, pet=true, max=18:00 >= 17:00; late fee = (17:00 - 12:00) * 15 = 5 * 15 = 75; total = 165 + 75 = 240 (PASSES all constraints, loses to Cedarwood Plaza Inn by $15). Row 4 (Beacon Hill Lodge): FAILS pet_friendly == false (total would be 200). Row 5 (Union Station Hotel): FAILS luggage_storage == false (total would be 210). Row 6 (Oakridge Terrace Inn): FAILS max_late_checkout_time == 16:00 < 17:00 (total would be 205). Row 7 (Bayside Harbor Hotel): luggage=true, pet=true, max=19:00 >= 17:00; flat fee = 45; total = 215 + 45 = 260 (FAILS budget >= 250). Qualifying hotels: Cedarwood Plaza Inn ($225) and Market Square Suites ($240). Unique lowest-cost winner: Cedarwood Plaza Inn ($225)."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

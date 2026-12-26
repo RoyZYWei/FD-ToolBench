@@ -1,0 +1,238 @@
+{
+  "id": "l1v3-caa-home-52",
+  "case_id": "l1v3-caa-home-52",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "home",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a dry-cleaning drop-off kiosk that offers same-day turnaround, handles silk care, and has drive-up parking. Hold on a second before recommending, let me check one detail.",
+    "audio": {
+      "path": "l1_v3_240/inputs/ce85b8d67fc7bfd86bd7bc7655722214c6d91b3d4ee4897ab046831fadd36135.wav",
+      "sha256": "daeadf29b5dd737654d25c2903ce1a9a035ce4bc425e19c61690199c48ae3634",
+      "sample_count": 195840,
+      "sample_rate": 16000,
+      "duration_ms": 12240.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13240.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, I do not need same-day service anymore, so switch the turnaround requirement to next-day instead. Wait just one more moment while I check the fabric tag.",
+      "audio": {
+        "path": "l1_v3_240/inputs/43307c349c0d11911b0846a7fedd0539f768faffd24a9a644c07a8ea82a2d3e7.wav",
+        "sha256": "fa3e941bf5862f5d6694ad046bed887ef6038b33331422d57a2e587fb71d6723",
+        "sample_count": 175360,
+        "sample_rate": 16000,
+        "duration_ms": 10960.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Turns out this jacket needs suede cleaning rather than silk care, while keeping next-day turnaround. Which dry-cleaning drop-off kiosk should I use, and briefly why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/fad687bcda6ce67406323e40a3214aac8971c01d58070ac48361c4bc904fe62a.wav",
+        "sha256": "e05db5ae3162ea152135c363e1165616481f9b8667e72336d468b5cde45b9c62",
+        "sample_count": 171520,
+        "sample_rate": 16000,
+        "duration_ms": 10720.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_dry_cleaning_kiosks",
+      "name": "list_dry_cleaning_kiosks",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "kiosk_name": "Maple Ridge Kiosk",
+            "turnaround_service": "same-day",
+            "specialty_care": [
+              "silk",
+              "linen"
+            ],
+            "drive_up_parking": true,
+            "base_fee_usd": 18,
+            "open_hours": "07:00-21:00"
+          },
+          {
+            "kiosk_name": "Harborview Locker Hub",
+            "turnaround_service": "next-day",
+            "specialty_care": [
+              "silk",
+              "cashmere"
+            ],
+            "drive_up_parking": true,
+            "base_fee_usd": 16,
+            "open_hours": "06:30-22:00"
+          },
+          {
+            "kiosk_name": "Oakwood Plaza Drop",
+            "turnaround_service": "next-day",
+            "specialty_care": [
+              "suede",
+              "leather"
+            ],
+            "drive_up_parking": false,
+            "base_fee_usd": 15,
+            "open_hours": "07:00-20:00"
+          },
+          {
+            "kiosk_name": "Cedar Park Cleaners",
+            "turnaround_service": "next-day",
+            "specialty_care": [
+              "suede",
+              "wool"
+            ],
+            "drive_up_parking": true,
+            "base_fee_usd": 21,
+            "open_hours": "07:30-21:30"
+          },
+          {
+            "kiosk_name": "Westgate Express Box",
+            "turnaround_service": "48-hour",
+            "specialty_care": [
+              "suede",
+              "silk"
+            ],
+            "drive_up_parking": true,
+            "base_fee_usd": 19,
+            "open_hours": "08:00-20:00"
+          },
+          {
+            "kiosk_name": "Riverfront Press Station",
+            "turnaround_service": "same-day",
+            "specialty_care": [
+              "silk",
+              "suede"
+            ],
+            "drive_up_parking": false,
+            "base_fee_usd": 24,
+            "open_hours": "06:00-21:00"
+          },
+          {
+            "kiosk_name": "Brookside Garment Vault",
+            "turnaround_service": "next-day",
+            "specialty_care": [
+              "silk",
+              "wool"
+            ],
+            "drive_up_parking": false,
+            "base_fee_usd": 14,
+            "open_hours": "07:00-19:30"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_dry_cleaning_kiosks",
+      "description": "List all local dry-cleaning drop-off kiosks with their turnaround service, specialty fabric care, drive-up parking availability, base fees, and operating hours; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Dry-Cleaning Drop-Off Kiosk Filtering",
+    "entity_scope": "dry-cleaning drop-off kiosks",
+    "ground_truth": {
+      "expected_answer": "Cedar Park Cleaners",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Final active constraints are next-day turnaround, suede cleaning, and drive-up parking.",
+        "Cedar Park Cleaners offers next-day turnaround, suede care, and drive-up parking ($21 base fee, open 07:30-21:30).",
+        "Oakwood Plaza Drop offers next-day suede cleaning but lacks drive-up parking, while Harborview Locker Hub offers next-day drive-up parking for silk rather than suede."
+      ],
+      "forbidden_hallucinations": [
+        "Maple Ridge Kiosk (stale initial same-day silk decoy)",
+        "Harborview Locker Hub (stale Turn 1 next-day silk decoy without suede)",
+        "Oakwood Plaza Drop (missing retained drive-up parking requirement)",
+        "Westgate Express Box (48-hour turnaround rather than next-day)"
+      ],
+      "verification_trace": "Active constraints after Turn 0 (same-day, silk, drive-up parking), Turn 1 (turnaround updated to next-day), and Turn 2 (fabric updated to suede, keeping next-day and untouched drive-up parking): turnaround_service == 'next-day', 'suede' in specialty_care, drive_up_parking == true. Row 1 Maple Ridge Kiosk: fails turnaround (same-day) and fabric (silk, linen). Row 2 Harborview Locker Hub: fails fabric (silk, cashmere). Row 3 Oakwood Plaza Drop: fails drive_up_parking (false). Row 4 Cedar Park Cleaners: next-day (PASS), suede in ['suede', 'wool'] (PASS), drive_up_parking true (PASS). Row 5 Westgate Express Box: fails turnaround (48-hour). Row 6 Riverfront Press Station: fails turnaround (same-day) and drive_up_parking (false). Row 7 Brookside Garment Vault: fails fabric (silk, wool) and drive_up_parking (false). Unique winner: Cedar Park Cleaners."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

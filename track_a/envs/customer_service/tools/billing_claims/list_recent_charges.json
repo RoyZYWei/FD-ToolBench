@@ -1,0 +1,36 @@
+{
+  "name": "list_recent_charges",
+  "domain": "billing_claims",
+  "description": "List recent billed transactions and fees on the customer's account.",
+  "args": [
+    {
+      "name": "customer_id",
+      "type": "str",
+      "required": true,
+      "doc": "Customer ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "days",
+      "type": "int",
+      "required": false,
+      "doc": "Lookback window in days",
+      "default": 60
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "charges": [
+      {
+        "charge_id": "str",
+        "date": "str",
+        "description": "str",
+        "amount": "float"
+      }
+    ]
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.1,
+  "x_complexity": "basic"
+}

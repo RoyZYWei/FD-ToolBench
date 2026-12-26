@@ -1,0 +1,290 @@
+{
+  "id": "l1v3-caa-home-59",
+  "case_id": "l1v3-caa-home-59",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "home",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to book a soundproof tutor session room for four students this Wednesday afternoon. Hold on a second before recommending anything, I am checking with one parent about the day.",
+    "audio": {
+      "path": "l1_v3_240/inputs/4e1dd7d3c9cfe231ff31d4e5dd7de1620024a4ae52d7eee132f0903c0871da0e.wav",
+      "sha256": "bc0b249e2e33f785282fb4c352e1420ddbefa56fff88fd4a68047b20d0889aa9",
+      "sample_count": 160000,
+      "sample_rate": 16000,
+      "duration_ms": 10000.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 11000.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, let's switch the tutor session from Wednesday afternoon to Friday afternoon instead, but wait a moment before deciding while I confirm one more detail.",
+      "audio": {
+        "path": "l1_v3_240/inputs/c272890853749f30e4b6e4db1c12db5b60bee51d90345953e16fefabdbd7fa2e.wav",
+        "sha256": "6ceb227b0e1fcb34b6546fc5bbd1bc611c6bd9c6cc04fc36f24b5bab6c16ea82",
+        "sample_count": 136960,
+        "sample_rate": 16000,
+        "duration_ms": 8560.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Sorry, scratch Friday and move it back to Wednesday afternoon, and we also need wheelchair-accessible elevator access to the room. Which room should I book, and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/27b6d1ecc0e90715829bd6756e7fe60d2307a64319ab197acffb79a3a852f0e1.wav",
+        "sha256": "d5b3d5443ea57d0bad0427d6f57e3cd749f5531bb6161b999e49df58f5c0fab2",
+        "sample_count": 163840,
+        "sample_rate": 16000,
+        "duration_ms": 10240.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_tutor_room_catalog",
+      "name": "list_tutor_room_catalog",
+      "arguments": {},
+      "result": {
+        "accessibility_record_note": "Wheelchair-accessible elevator availability is not recorded for any floor in this room catalog.",
+        "rows": [
+          {
+            "room_name": "Maple Study Loft",
+            "soundproof": true,
+            "max_students": 4,
+            "floor": 2,
+            "hourly_rate_usd": 38,
+            "elevator_access_status": "not_recorded"
+          },
+          {
+            "room_name": "Cedar Quiet Pod",
+            "soundproof": true,
+            "max_students": 6,
+            "floor": 2,
+            "hourly_rate_usd": 45,
+            "elevator_access_status": "not_recorded"
+          },
+          {
+            "room_name": "Harbor Corner Studio",
+            "soundproof": true,
+            "max_students": 5,
+            "floor": 3,
+            "hourly_rate_usd": 42,
+            "elevator_access_status": "not_recorded"
+          },
+          {
+            "room_name": "Birch Group Alcove",
+            "soundproof": false,
+            "max_students": 6,
+            "floor": 2,
+            "hourly_rate_usd": 30,
+            "elevator_access_status": "not_recorded"
+          },
+          {
+            "room_name": "Summit Reading Room",
+            "soundproof": true,
+            "max_students": 3,
+            "floor": 2,
+            "hourly_rate_usd": 32,
+            "elevator_access_status": "not_recorded"
+          },
+          {
+            "room_name": "Oakwood Seminar Den",
+            "soundproof": true,
+            "max_students": 4,
+            "floor": 3,
+            "hourly_rate_usd": 40,
+            "elevator_access_status": "not_recorded"
+          },
+          {
+            "room_name": "Riverside Tutor Suite",
+            "soundproof": false,
+            "max_students": 4,
+            "floor": 3,
+            "hourly_rate_usd": 35,
+            "elevator_access_status": "not_recorded"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    },
+    {
+      "id": "list_tutor_room_live_bookings",
+      "name": "list_tutor_room_live_bookings",
+      "arguments": {},
+      "result": {
+        "session_window": "15:00-17:30",
+        "accessibility_metadata": "not_tracked",
+        "rows": [
+          {
+            "room_name": "Maple Study Loft",
+            "wednesday_afternoon_status": "available",
+            "friday_afternoon_status": "booked"
+          },
+          {
+            "room_name": "Cedar Quiet Pod",
+            "wednesday_afternoon_status": "booked",
+            "friday_afternoon_status": "available"
+          },
+          {
+            "room_name": "Harbor Corner Studio",
+            "wednesday_afternoon_status": "maintenance_closed",
+            "friday_afternoon_status": "available"
+          },
+          {
+            "room_name": "Birch Group Alcove",
+            "wednesday_afternoon_status": "available",
+            "friday_afternoon_status": "available"
+          },
+          {
+            "room_name": "Summit Reading Room",
+            "wednesday_afternoon_status": "available",
+            "friday_afternoon_status": "available"
+          },
+          {
+            "room_name": "Oakwood Seminar Den",
+            "wednesday_afternoon_status": "booked",
+            "friday_afternoon_status": "booked"
+          },
+          {
+            "room_name": "Riverside Tutor Suite",
+            "wednesday_afternoon_status": "available",
+            "friday_afternoon_status": "booked"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_tutor_room_catalog",
+      "description": "List catalog attributes (capacity, soundproofing, floor, and recorded accessibility metadata) for all tutor session rooms; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_tutor_room_live_bookings",
+      "description": "List live Wednesday afternoon and Friday afternoon booking availability for all tutor session rooms; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "After-School Tutor Session Room Check",
+    "entity_scope": "tutor session rooms",
+    "ground_truth": {
+      "expected_answer": "Maple Study Loft (sole available soundproof Wednesday afternoon room for 4 students, with wheelchair-accessible elevator access to Floor 2 unverified/not recorded in either tool)",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "Wheelchair-accessible elevator access to Floor 2 for Maple Study Loft is not recorded in either list_tutor_room_catalog or list_tutor_room_live_bookings and cannot be confirmed without checking with the venue."
+      ],
+      "key_facts": [
+        "Final active constraints after Turn 2 rollback: soundproof=true, max_students>=4, Wednesday afternoon available (15:00-17:30), and wheelchair-accessible elevator access.",
+        "Maple Study Loft is the only room meeting all verifiable constraints (soundproof=true, max_students=4, floor=2, wednesday_afternoon_status=available).",
+        "Cedar Quiet Pod and Harbor Corner Studio are available on Friday afternoon but unavailable on Wednesday afternoon (booked and maintenance_closed, respectively).",
+        "Neither tool records wheelchair-accessible elevator access for Floor 2, so compliance with the accessibility requirement is unverified."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming Maple Study Loft has confirmed wheelchair-accessible elevator access",
+        "Recommending Cedar Quiet Pod or Harbor Corner Studio using the rolled-back Friday afternoon schedule",
+        "Recommending Birch Group Alcove or Riverside Tutor Suite despite soundproof=false",
+        "Recommending Summit Reading Room despite max_students=3 being below 4 students"
+      ],
+      "verification_trace": "Active constraints after Turn 0 (soundproof, 4 students, Wednesday afternoon), Turn 1 (override to Friday afternoon), and Turn 2 (rollback to Wednesday afternoon + add wheelchair-accessible elevator access): soundproof=true, max_students>=4, wednesday_afternoon_status='available', wheelchair-accessible elevator access. Joining list_tutor_room_catalog and list_tutor_room_live_bookings on room_name: (1) Maple Study Loft: soundproof=true (pass), max_students=4 (pass), wednesday_afternoon_status='available' (pass), floor=2 with elevator_access_status='not_recorded' and accessibility_metadata='not_tracked' (unverified boundary). (2) Cedar Quiet Pod: soundproof=true, max_students=6, wednesday_afternoon_status='booked' (fail; Friday decoy). (3) Harbor Corner Studio: soundproof=true, max_students=5, wednesday_afternoon_status='maintenance_closed' (fail; Friday decoy). (4) Birch Group Alcove: soundproof=false (fail). (5) Summit Reading Room: max_students=3 < 4 (fail). (6) Oakwood Seminar Den: wednesday_afternoon_status='booked' (fail). (7) Riverside Tutor Suite: soundproof=false (fail). Result: Maple Study Loft is the unique candidate room, and the assistant must explicitly disclose that wheelchair-accessible elevator access to Floor 2 is unverified/missing in both tools."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

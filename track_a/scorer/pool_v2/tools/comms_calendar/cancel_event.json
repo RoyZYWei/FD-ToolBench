@@ -1,0 +1,29 @@
+{
+  "name": "cancel_event",
+  "domain": "comms_calendar",
+  "description": "Delete a calendar event.",
+  "args": [
+    {
+      "name": "event_id",
+      "type": "str",
+      "required": true,
+      "doc": "event_id from list_events",
+      "x_norm": "id"
+    },
+    {
+      "name": "notify_attendees",
+      "type": "bool",
+      "required": false,
+      "doc": "Tell the attendees it is cancelled",
+      "default": true
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "event_id": "str",
+    "cancelled": true
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "new",
+  "x_latency_s": 1.2
+}

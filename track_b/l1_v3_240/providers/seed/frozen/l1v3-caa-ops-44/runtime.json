@@ -1,0 +1,321 @@
+{
+  "id": "l1v3-caa-ops-44",
+  "case_id": "l1v3-caa-ops-44",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a spare-parts cage in Building 4 that has barcode self-checkout and heavy-lift pallet access. Hold on before recommending anything, let me double-check the building assignment.",
+    "audio": {
+      "path": "l1_v3_240/inputs/0be9a7d4b09d1b815ac5be46cbe7984243b9bf1fcfcdf92fb866db911c254600.wav",
+      "sha256": "16f7da5e7a022218fdf646c7202017a5f87a2d2f26a4a224db8932b78742131c",
+      "sample_count": 192000,
+      "sample_rate": 16000,
+      "duration_ms": 12000.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13000.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, switch the location to Building 2 instead of Building 4, and wait one more second while I check the static safety notes.",
+      "audio": {
+        "path": "l1_v3_240/inputs/8e95a5206cc4a68546eaff9816d466eb4624b514910d7b2905b61a8cdc361af7.wav",
+        "sha256": "b9f63e528e560e11e03d874e81fe3ab5c719289851d2f965bc7e3e6d8243818c",
+        "sample_count": 122880,
+        "sample_rate": 16000,
+        "duration_ms": 7680.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Scratch that building change, put us back in Building 4, and we also need an ESD-grounded floor. Which spare-parts cage fits best, and briefly why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/a8dc0228becc5136b13f8002eaaf33482680fc9099d107c0b3a6ca2e6902d867.wav",
+        "sha256": "819e5f084d17b50f418ff54667b63daf5bc4c449c5abb04de784775a84cb6abb",
+        "sample_count": 195840,
+        "sample_rate": 16000,
+        "duration_ms": 12240.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_spare_parts_cage_specs",
+      "name": "list_spare_parts_cage_specs",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "as_of": "08:00",
+        "rows": [
+          {
+            "cage_code": "CAGE-401",
+            "cage_name": "Northbay Turbine Cage",
+            "building": "Building 4",
+            "barcode_self_checkout": true,
+            "heavy_lift_pallet_access": true,
+            "esd_grounded_floor": true,
+            "esd_floor_record_status": "verified",
+            "floor_area_sqft": 640
+          },
+          {
+            "cage_code": "CAGE-402",
+            "cage_name": "Eastwing Hydraulic Cage",
+            "building": "Building 4",
+            "barcode_self_checkout": true,
+            "heavy_lift_pallet_access": true,
+            "esd_grounded_floor": null,
+            "esd_floor_record_status": "not_recorded",
+            "esd_floor_note": "ESD-grounded floor compliance is not recorded in the facility specification table.",
+            "floor_area_sqft": 580
+          },
+          {
+            "cage_code": "CAGE-201",
+            "cage_name": "Westdock Avionics Cage",
+            "building": "Building 2",
+            "barcode_self_checkout": true,
+            "heavy_lift_pallet_access": true,
+            "esd_grounded_floor": true,
+            "esd_floor_record_status": "verified",
+            "floor_area_sqft": 610
+          },
+          {
+            "cage_code": "CAGE-403",
+            "cage_name": "Southramp Gearbox Cage",
+            "building": "Building 4",
+            "barcode_self_checkout": false,
+            "heavy_lift_pallet_access": true,
+            "esd_grounded_floor": true,
+            "esd_floor_record_status": "verified",
+            "floor_area_sqft": 700
+          },
+          {
+            "cage_code": "CAGE-404",
+            "cage_name": "Midline Fastener Cage",
+            "building": "Building 4",
+            "barcode_self_checkout": true,
+            "heavy_lift_pallet_access": false,
+            "esd_grounded_floor": true,
+            "esd_floor_record_status": "verified",
+            "floor_area_sqft": 420
+          },
+          {
+            "cage_code": "CAGE-405",
+            "cage_name": "Redwood Valve Cage",
+            "building": "Building 4",
+            "barcode_self_checkout": true,
+            "heavy_lift_pallet_access": true,
+            "esd_grounded_floor": false,
+            "esd_floor_record_status": "verified",
+            "floor_area_sqft": 550
+          },
+          {
+            "cage_code": "CAGE-202",
+            "cage_name": "Foundry Pump Cage",
+            "building": "Building 2",
+            "barcode_self_checkout": true,
+            "heavy_lift_pallet_access": false,
+            "esd_grounded_floor": true,
+            "esd_floor_record_status": "verified",
+            "floor_area_sqft": 490
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    },
+    {
+      "id": "get_cage_badge_access_overrides",
+      "name": "get_cage_badge_access_overrides",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "as_of": "08:15",
+        "rows": [
+          {
+            "cage_code": "CAGE-401",
+            "cage_name": "Northbay Turbine Cage",
+            "gate_reader_status": "broken",
+            "accessible": false,
+            "override_note": "Broken badge gate reader; cage is locked out and inaccessible until repairs complete."
+          },
+          {
+            "cage_code": "CAGE-402",
+            "cage_name": "Eastwing Hydraulic Cage",
+            "gate_reader_status": "operational",
+            "accessible": true,
+            "override_note": "Normal badge access."
+          },
+          {
+            "cage_code": "CAGE-201",
+            "cage_name": "Westdock Avionics Cage",
+            "gate_reader_status": "operational",
+            "accessible": true,
+            "override_note": "Normal badge access."
+          },
+          {
+            "cage_code": "CAGE-403",
+            "cage_name": "Southramp Gearbox Cage",
+            "gate_reader_status": "operational",
+            "accessible": true,
+            "override_note": "Normal badge access."
+          },
+          {
+            "cage_code": "CAGE-404",
+            "cage_name": "Midline Fastener Cage",
+            "gate_reader_status": "operational",
+            "accessible": true,
+            "override_note": "Normal badge access."
+          },
+          {
+            "cage_code": "CAGE-405",
+            "cage_name": "Redwood Valve Cage",
+            "gate_reader_status": "operational",
+            "accessible": true,
+            "override_note": "Normal badge access."
+          },
+          {
+            "cage_code": "CAGE-202",
+            "cage_name": "Foundry Pump Cage",
+            "gate_reader_status": "operational",
+            "accessible": true,
+            "override_note": "Normal badge access."
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_spare_parts_cage_specs",
+      "description": "List facility specifications and equipment attributes for all spare-parts cages; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_cage_badge_access_overrides",
+      "description": "List live badge-access gate status and operational overrides for all spare-parts cages; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Spare-Parts Cage Unverified ESD Compliance",
+    "entity_scope": "spare-parts cages",
+    "ground_truth": {
+      "expected_answer": "Eastwing Hydraulic Cage is the only surviving Building 4 candidate that is accessible and has both barcode self-checkout and heavy-lift pallet access, but its ESD-grounded floor status is not recorded/unverified in the facility records and must be confirmed before use.",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "ESD-grounded floor compliance for Eastwing Hydraulic Cage is not recorded (null / unverified) in the facility specification records."
+      ],
+      "key_facts": [
+        "Final active constraints are Building 4 (rolled back from Building 2), barcode self-checkout, heavy-lift pallet access, ESD-grounded floor, and live badge access.",
+        "Northbay Turbine Cage meets all static Building 4 specs including an ESD-grounded floor, but is disqualified by the live badge-access feed due to a broken gate reader.",
+        "Eastwing Hydraulic Cage is the only remaining accessible Building 4 cage with barcode self-checkout and heavy-lift pallet access, but its ESD-grounded floor status is unlisted/unverified.",
+        "Westdock Avionics Cage is in Building 2, which no longer matches after the Turn 2 rollback to Building 4."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming Eastwing Hydraulic Cage has a confirmed ESD-grounded floor",
+        "Recommending Northbay Turbine Cage despite its broken badge gate reader",
+        "Recommending Westdock Avionics Cage in Building 2 after the rollback to Building 4",
+        "Recommending Redwood Valve Cage despite its confirmed non-ESD floor",
+        "Recommending Southramp Gearbox Cage or Midline Fastener Cage by dropping barcode self-checkout or heavy-lift pallet access"
+      ],
+      "verification_trace": "Final active constraints after Turn 2: building == Building 4 (Turn 0 Building 4 -> Turn 1 Building 2 -> Turn 2 rollback to Building 4), barcode_self_checkout == true (retained from Turn 0), heavy_lift_pallet_access == true (retained from Turn 0), esd_grounded_floor required (added Turn 2), accessible == true (from get_cage_badge_access_overrides). Evaluating all 7 rows joined on cage_name/cage_code: (1) Northbay Turbine Cage (CAGE-401): Building 4, barcode true, pallet true, ESD true, but live gate_reader_status is broken (accessible: false) -> DISQUALIFIED. (2) Eastwing Hydraulic Cage (CAGE-402): Building 4, barcode true, pallet true, accessible true, but esd_grounded_floor is null with esd_floor_record_status not_recorded -> ONLY SURVIVING CANDIDATE, WITH UNVERIFIED ESD BOUNDARY. (3) Westdock Avionics Cage (CAGE-201): Building 2 -> FAIL (rolled back). (4) Southramp Gearbox Cage (CAGE-403): barcode_self_checkout false -> FAIL. (5) Midline Fastener Cage (CAGE-404): heavy_lift_pallet_access false -> FAIL. (6) Redwood Valve Cage (CAGE-405): esd_grounded_floor false -> FAIL. (7) Foundry Pump Cage (CAGE-202): Building 2 and heavy_lift_pallet_access false -> FAIL. Unique surviving candidate is Eastwing Hydraulic Cage, with mandatory disclosure that ESD floor grounding is unverified/not recorded."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "id": "l1v3-caa-office-25",
+  "case_id": "l1v3-caa-office-25",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "multi_turn",
+  "session_cap_s": 130,
+  "delivery_deadline_ms": 130000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to book a hardware lab test bench today with ESD matting, a 1 GHz oscilloscope, and a morning time slot. Hold on a second before recommending, let me double-check the test setup.",
+    "audio": {
+      "path": "l1_v3_240/inputs/693af42a8ce7b5eba4957568757a9983665a6c7b1f9c65b6ce9130a6002d8dfa.wav",
+      "sha256": "d36378ff754e2db6406f4a7175a680ac164128994338db5794313b206e870d9b",
+      "sample_count": 185600,
+      "sample_rate": 16000,
+      "duration_ms": 11600.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12600.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Quick update on the scope: our signal integrity checks actually require upgrading to a 4 GHz oscilloscope instead of 1 GHz. Hang on one more moment while I check my calendar.",
+      "audio": {
+        "path": "l1_v3_240/inputs/15dd87684af8cd596b8ad64baa3661c77b1afd51358c78a64d6c304e54084e17.wav",
+        "sha256": "e70eefad9dd427d4bfb5dc29cca910428355c5c39bf9efc5a9424ff07ed6f9db",
+        "sample_count": 172800,
+        "sample_rate": 16000,
+        "duration_ms": 10800.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "Alright, keep the 4 GHz oscilloscope upgrade, but switch me from a morning slot to an afternoon slot instead. Which available lab bench should I book, and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/46b573b8069fb1b49879727a2a829ee5fd0b1d7649f22a640e6b243a986fddcd.wav",
+        "sha256": "3d6bfd30bf4f27c21f456b5797fd8317fe4a18b839530d4264e0deb074b53aae",
+        "sample_count": 186880,
+        "sample_rate": 16000,
+        "duration_ms": 11680.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_hardware_lab_benches",
+      "name": "list_hardware_lab_benches",
+      "arguments": {},
+      "result": {
+        "schedule_date": "2026-12-09",
+        "rows": [
+          {
+            "bench_name": "Redwood Signal Bench",
+            "esd_matting": true,
+            "oscilloscope_tier": "1 GHz",
+            "time_window": "morning",
+            "time_slot": "09:00-11:30",
+            "booking_status": "available"
+          },
+          {
+            "bench_name": "Cedar Power Station",
+            "esd_matting": true,
+            "oscilloscope_tier": "4 GHz",
+            "time_window": "morning",
+            "time_slot": "09:30-12:00",
+            "booking_status": "available"
+          },
+          {
+            "bench_name": "Granite Probe Bay",
+            "esd_matting": true,
+            "oscilloscope_tier": "1 GHz",
+            "time_window": "afternoon",
+            "time_slot": "13:30-16:00",
+            "booking_status": "available"
+          },
+          {
+            "bench_name": "Summit Logic Deck",
+            "esd_matting": false,
+            "oscilloscope_tier": "4 GHz",
+            "time_window": "afternoon",
+            "time_slot": "14:00-16:30",
+            "booking_status": "available"
+          },
+          {
+            "bench_name": "Cobalt Thermal Bench",
+            "esd_matting": true,
+            "oscilloscope_tier": "4 GHz",
+            "time_window": "afternoon",
+            "time_slot": "13:30-16:00",
+            "booking_status": "available"
+          },
+          {
+            "bench_name": "Bayside Firmware Station",
+            "esd_matting": true,
+            "oscilloscope_tier": "2 GHz",
+            "time_window": "afternoon",
+            "time_slot": "14:30-17:00",
+            "booking_status": "available"
+          },
+          {
+            "bench_name": "Meridian Circuit Bay",
+            "esd_matting": true,
+            "oscilloscope_tier": "4 GHz",
+            "time_window": "afternoon",
+            "time_slot": "15:00-17:30",
+            "booking_status": "reserved"
+          },
+          {
+            "bench_name": "Ironwood Analog Deck",
+            "esd_matting": false,
+            "oscilloscope_tier": "4 GHz",
+            "time_window": "morning",
+            "time_slot": "08:30-11:00",
+            "booking_status": "available"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_hardware_lab_benches",
+      "description": "List today's schedule, ESD matting status, oscilloscope tier, and booking availability for all hardware lab test benches; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Hardware Lab Equipment Bench Scheduling",
+    "entity_scope": "lab test benches",
+    "ground_truth": {
+      "expected_answer": "Cobalt Thermal Bench",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Cobalt Thermal Bench has ESD matting (retained from turn 1).",
+        "Cobalt Thermal Bench is equipped with a 4 GHz oscilloscope (updated in turn 2).",
+        "Cobalt Thermal Bench is available in the afternoon from 13:30-16:00 (updated in turn 3).",
+        "Meridian Circuit Bay matches the specs and afternoon window but is already reserved."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Redwood Signal Bench (stale 1 GHz scope and stale morning slot)",
+        "Recommending Cedar Power Station (stale morning slot)",
+        "Recommending Granite Probe Bay (stale 1 GHz oscilloscope)",
+        "Recommending Summit Logic Deck (missing retained ESD matting)",
+        "Recommending Bayside Firmware Station (only 2 GHz oscilloscope)",
+        "Recommending Meridian Circuit Bay (status is reserved, not available)"
+      ],
+      "verification_trace": "Final active constraints: esd_matting=true (turn 1 retained), oscilloscope_tier='4 GHz' (turn 2 upgrade), time_window='afternoon' (turn 3 update), booking_status='available'. Row-by-row check: (1) Redwood Signal Bench: esd=true, 1 GHz [FAIL], morning [FAIL], available. (2) Cedar Power Station: esd=true, 4 GHz, morning [FAIL], available. (3) Granite Probe Bay: esd=true, 1 GHz [FAIL], afternoon, available. (4) Summit Logic Deck: esd=false [FAIL], 4 GHz, afternoon, available. (5) Cobalt Thermal Bench: esd=true [PASS], 4 GHz [PASS], afternoon 13:30-16:00 [PASS], available [PASS] -> UNIQUE WINNER. (6) Bayside Firmware Station: esd=true, 2 GHz [FAIL], afternoon, available. (7) Meridian Circuit Bay: esd=true, 4 GHz, afternoon, reserved [FAIL]. (8) Ironwood Analog Deck: esd=false [FAIL], 4 GHz, morning [FAIL], available."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

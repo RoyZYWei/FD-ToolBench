@@ -1,0 +1,49 @@
+{
+  "name": "schedule_viewing",
+  "domain": "housing",
+  "description": "Book a time slot to view an apartment.",
+  "args": [
+    {
+      "name": "apartment_id",
+      "type": "str",
+      "required": true,
+      "doc": "Apartment ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "date",
+      "type": "str",
+      "required": true,
+      "doc": "Viewing date",
+      "x_norm": "date"
+    },
+    {
+      "name": "time",
+      "type": "str",
+      "required": true,
+      "doc": "Viewing time",
+      "x_norm": "time"
+    },
+    {
+      "name": "viewing_type",
+      "type": "str",
+      "required": false,
+      "doc": "In person or video tour",
+      "default": "in_person",
+      "x_enum": [
+        "in_person",
+        "video"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "viewing_id": "str",
+    "apartment_id": "str",
+    "date": "str",
+    "time": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "new",
+  "x_latency_s": 0.8
+}

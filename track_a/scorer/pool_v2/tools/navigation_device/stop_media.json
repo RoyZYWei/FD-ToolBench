@@ -1,0 +1,17 @@
+{
+  "name": "stop_media",
+  "domain": "navigation_device",
+  "description": "Stop whatever is playing.",
+  "args": [],
+  "returns": {
+    "status": "success",
+    "playing": "bool"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "play_media"
+  ],
+  "x_latency_s": 0.6
+}

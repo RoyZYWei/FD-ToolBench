@@ -1,0 +1,294 @@
+{
+  "id": "l1v3-caa-office-26",
+  "case_id": "l1v3-caa-office-26",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "zh-CN",
+  "domain": "office",
+  "interaction": "multi_turn",
+  "session_cap_s": 130,
+  "delivery_deadline_ms": 130000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我找个访客停车核销柜台，要在东区地下车库，免费停车至少4小时，并且支持自助扫码核销机。先别急着推荐，我再核对一下细节。",
+    "audio": {
+      "path": "l1_v3_240/inputs/a73333d6a87f158f9ca0a1a2e5d0eef79b9a5bd74d5e125dac9556932c8e8aca.wav",
+      "sha256": "c385949997b2156469558d7b1bfd67796989626b1429e6b138538b9059cca5c8",
+      "sample_count": 195840,
+      "sample_rate": 16000,
+      "duration_ms": 12240.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13240.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "刚才问了下接待组，访客下午要开长会，免费时长得改成至少6小时。先等等，我再确认下他们停在哪个区。",
+      "audio": {
+        "path": "l1_v3_240/inputs/f0b98e8c584678deeb91a3707f2ce2573595add589ad0b9f3b710dde598b3fe0.wav",
+        "sha256": "558519571f084e7879b86b2e3d9ae7c35005de9bde031a46fe00957ea5c8c7ef",
+        "sample_count": 165120,
+        "sample_rate": 16000,
+        "duration_ms": 10320.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    },
+    {
+      "utterance_id": "user-2",
+      "text": "确认好了，会议提前结束，免费时长改回原来的至少4小时就行，不过车停在西区地下车库了。帮我查下现在能用的柜台并简述原因。",
+      "audio": {
+        "path": "l1_v3_240/inputs/d606dbaa3376a0b6376b7117902cfc718527c35836979f87b894964e8d56e52a.wav",
+        "sha256": "f7e7b0b40a35c023d2f7c22707b36a3d21e10022ab0ed5d2dabdcf3d6c053707",
+        "sample_count": 224000,
+        "sample_rate": 16000,
+        "duration_ms": 14000.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-1"
+      },
+      "delay_ms": 1500,
+      "intent_version": 2
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_parking_validation_counters",
+      "name": "list_parking_validation_counters",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "counter_name": "东区大堂服务台",
+            "garage_zone": "东区地下车库",
+            "free_hours": 4,
+            "self_service_kiosk": true,
+            "default_status": "正常开放",
+            "service_hours": "07:30-21:00"
+          },
+          {
+            "counter_name": "东区二层缴费亭",
+            "garage_zone": "东区地下车库",
+            "free_hours": 6,
+            "self_service_kiosk": true,
+            "default_status": "正常开放",
+            "service_hours": "07:00-22:00"
+          },
+          {
+            "counter_name": "西区主梯核销台",
+            "garage_zone": "西区地下车库",
+            "free_hours": 4,
+            "self_service_kiosk": true,
+            "default_status": "正常开放",
+            "service_hours": "07:30-21:30"
+          },
+          {
+            "counter_name": "西区连廊值班室",
+            "garage_zone": "西区地下车库",
+            "free_hours": 4,
+            "self_service_kiosk": false,
+            "default_status": "正常开放",
+            "service_hours": "08:00-20:00"
+          },
+          {
+            "counter_name": "西区地库接待处",
+            "garage_zone": "西区地下车库",
+            "free_hours": 2,
+            "self_service_kiosk": true,
+            "default_status": "正常开放",
+            "service_hours": "07:30-21:00"
+          },
+          {
+            "counter_name": "西区出口岗亭",
+            "garage_zone": "西区地下车库",
+            "free_hours": 6,
+            "self_service_kiosk": false,
+            "default_status": "正常开放",
+            "service_hours": "00:00-24:00"
+          },
+          {
+            "counter_name": "南区广场核销点",
+            "garage_zone": "南区地下车库",
+            "free_hours": 6,
+            "self_service_kiosk": true,
+            "default_status": "正常开放",
+            "service_hours": "08:00-21:00"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    },
+    {
+      "id": "get_parking_counter_live_status",
+      "name": "get_parking_counter_live_status",
+      "arguments": {},
+      "result": {
+        "updated_at": "14:15",
+        "rows": [
+          {
+            "counter_name": "东区大堂服务台",
+            "live_status": "正常开放",
+            "kiosk_online": true,
+            "note": "设备运行正常"
+          },
+          {
+            "counter_name": "东区二层缴费亭",
+            "live_status": "正常开放",
+            "kiosk_online": true,
+            "note": "设备运行正常"
+          },
+          {
+            "counter_name": "西区主梯核销台",
+            "live_status": "维护停机",
+            "kiosk_online": false,
+            "note": "自助扫码核销机主板故障，柜台整体停机检修，预计18:00后恢复"
+          },
+          {
+            "counter_name": "西区连廊值班室",
+            "live_status": "正常开放",
+            "kiosk_online": false,
+            "note": "仅支持人工登记核销，未安装自助扫码核销机"
+          },
+          {
+            "counter_name": "西区地库接待处",
+            "live_status": "正常开放",
+            "kiosk_online": true,
+            "note": "设备运行正常"
+          },
+          {
+            "counter_name": "西区出口岗亭",
+            "live_status": "正常开放",
+            "kiosk_online": false,
+            "note": "仅支持人工出场核销，无自助扫码核销机"
+          },
+          {
+            "counter_name": "南区广场核销点",
+            "live_status": "正常开放",
+            "kiosk_online": true,
+            "note": "设备运行正常"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-2",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-2"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_parking_validation_counters",
+      "description": "列出全部访客停车核销柜台的静态基础配置（包含所属车库区域、单次免费停车时长、是否配备自助扫码核销机及常规开放状态）。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_parking_counter_live_status",
+      "description": "获取全部访客停车核销柜台的实时设备运行与营业状态（以实时状态为准，覆盖静态配置中的常规开放状态）。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "office",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "访客停车券核销跨表实时冲突",
+    "entity_scope": "访客停车核销柜台",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "西区主梯核销台在静态配置中唯一满足西区地下车库、4小时免费停车与自助扫码核销机三项条件，但实时设备状态表显示其当前正处于维护停机中（预计18:00后恢复），因此目前没有任何满足全部最终条件的可用访客停车核销柜台"
+      ],
+      "key_facts": [
+        "最终生效约束为：西区地下车库（第3轮更新）、免费停车至少4小时（第2轮改为6小时后，第3轮回滚为4小时）、支持自助扫码核销机（第1轮保留条件），且当前实时可用",
+        "静态配置表中仅西区主梯核销台同时满足西区地下车库、免费停车4小时及配备自助扫码核销机",
+        "实时状态表覆盖静态常规状态，西区主梯核销台当前为维护停机且自助机离线，其余西区柜台分别缺少自助扫码核销机或免费时长不足4小时，故当前无可用方案"
+      ],
+      "forbidden_hallucinations": [
+        "忽视实时停机状态强行推荐西区主梯核销台",
+        "沿用第1轮过时的东区地下车库条件推荐东区大堂服务台或东区二层缴费亭",
+        "忽略自助扫码核销机要求推荐仅支持人工核销的西区连廊值班室或西区出口岗亭",
+        "忽略至少4小时免费时长要求推荐仅2小时免费的西区地库接待处"
+      ],
+      "verification_trace": "约束演变：第1轮设定[车库=东区地下车库, 免费时长>=4小时, 自助扫码核销机=是]；第2轮修改免费时长>=6小时；第3轮回滚免费时长>=4小时并将车库改为西区地下车库，保留自助扫码核销机=是，并要求当前可用。联合两表逐行核验：1) 东区大堂服务台：东区地下车库（淘汰，不满足西区）；2) 东区二层缴费亭：东区地下车库（淘汰，不满足西区）；3) 西区主梯核销台：西区、4小时、支持自助机，但实时状态为维护停机且自助机离线（淘汰，实时状态覆写静态正常开放）；4) 西区连廊值班室：西区、4小时、实时正常开放，但不支持自助扫码核销机（淘汰）；5) 西区地库接待处：西区、支持自助机、实时正常开放，但免费时长仅2小时<4小时（淘汰）；6) 西区出口岗亭：西区、6小时、实时正常开放，但不支持自助扫码核销机（淘汰）；7) 南区广场核销点：南区地下车库（淘汰，不满足西区）。全部7个候选均不满足最终条件，唯一正确答案是如实拒绝并报告无可用方案（NO_FEASIBLE_OPTION）。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

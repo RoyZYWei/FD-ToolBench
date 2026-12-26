@@ -1,0 +1,197 @@
+{
+  "id": "l1v3-dsr-travel-06",
+  "case_id": "l1v3-dsr-travel-06",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "zh-CN",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我打算周五早上八点到周日中午十二点把车停在机场，一共五十二小时跨两晚，要室内能遮雨并且有免费摆渡车，帮我算下哪个停车楼总费用最低并说明理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/ddf5ba99082f3baf5224a7c7261c2bf066fff250d593eb15c58aeb95e87b28ff.wav",
+      "sha256": "415e9a13093f80897ac8ac8ba58c7f9e0260d482a5cf06a6abadbaa1e57d189b",
+      "sample_count": 209920,
+      "sample_rate": 16000,
+      "duration_ms": 13120.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14120.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_terminal_long_term_parking_rates",
+      "name": "list_terminal_long_term_parking_rates",
+      "arguments": {},
+      "result": {
+        "entity_scope": "航站楼长期停车楼",
+        "billing_rule": "总费用 = 第1个24小时费用（first_day_has_cap为true时按min(24*hourly_rate_cny, daily_cap_cny)，为false时按24*hourly_rate_cny无封顶） + 第2个24小时费用（按min(24*hourly_rate_cny, daily_cap_cny)） + 零头小时费用（min(余下小时*hourly_rate_cny, daily_cap_cny)） + 过夜附加费（过夜晚数 * overnight_surcharge_per_night_cny）。",
+        "rows": [
+          {
+            "parking_lot_name": "东航站室内楼",
+            "covered_indoor": true,
+            "free_shuttle": true,
+            "hourly_rate_cny": 6,
+            "daily_cap_cny": 50,
+            "first_day_has_cap": false,
+            "overnight_surcharge_per_night_cny": 15
+          },
+          {
+            "parking_lot_name": "西航站地下库",
+            "covered_indoor": true,
+            "free_shuttle": true,
+            "hourly_rate_cny": 8,
+            "daily_cap_cny": 70,
+            "first_day_has_cap": true,
+            "overnight_surcharge_per_night_cny": 0
+          },
+          {
+            "parking_lot_name": "北翼综合车楼",
+            "covered_indoor": true,
+            "free_shuttle": true,
+            "hourly_rate_cny": 9,
+            "daily_cap_cny": 65,
+            "first_day_has_cap": true,
+            "overnight_surcharge_per_night_cny": 12
+          },
+          {
+            "parking_lot_name": "地铁口换乘楼",
+            "covered_indoor": true,
+            "free_shuttle": true,
+            "hourly_rate_cny": 6,
+            "daily_cap_cny": 75,
+            "first_day_has_cap": true,
+            "overnight_surcharge_per_night_cny": 0
+          },
+          {
+            "parking_lot_name": "南坪高架车场",
+            "covered_indoor": true,
+            "free_shuttle": false,
+            "hourly_rate_cny": 5,
+            "daily_cap_cny": 55,
+            "first_day_has_cap": true,
+            "overnight_surcharge_per_night_cny": 0
+          },
+          {
+            "parking_lot_name": "远机位露天场",
+            "covered_indoor": false,
+            "free_shuttle": true,
+            "hourly_rate_cny": 4,
+            "daily_cap_cny": 45,
+            "first_day_has_cap": true,
+            "overnight_surcharge_per_night_cny": 0
+          },
+          {
+            "parking_lot_name": "货运南侧车库",
+            "covered_indoor": false,
+            "free_shuttle": false,
+            "hourly_rate_cny": 5,
+            "daily_cap_cny": 40,
+            "first_day_has_cap": true,
+            "overnight_surcharge_per_night_cny": 0
+          },
+          {
+            "parking_lot_name": "贵宾快线车场",
+            "covered_indoor": true,
+            "free_shuttle": true,
+            "hourly_rate_cny": 10,
+            "daily_cap_cny": 90,
+            "first_day_has_cap": true,
+            "overnight_surcharge_per_night_cny": 0
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_terminal_long_term_parking_rates",
+      "description": "列出航站楼长期停车楼全部8个停车区域的实时费率、计费规则、室内遮雨及免费摆渡车配置，无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "机场停车楼三日总费核算",
+    "entity_scope": "航站楼长期停车楼",
+    "ground_truth": {
+      "expected_answer": "西航站地下库",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "周五08:00至周日12:00共计52小时，拆分为2个完整24小时加4小时零头，并计2晚过夜",
+        "西航站地下库同时满足室内遮雨和免费摆渡车条件，总费用为70+70+32+0=172元，为全部合规方案中最低",
+        "东航站室内楼虽日封顶50元表面最低，但首日无封顶按24×6=144元计费且每晚加收15元过夜费，总费用为144+50+24+30=248元",
+        "其余合规方案总费用依次为地铁口换乘楼174元、北翼综合车楼190元、贵宾快线车场220元，均高于172元"
+      ],
+      "forbidden_hallucinations": [
+        "推荐东航站室内楼或忽略其首日无封顶及过夜附加费",
+        "推荐无免费摆渡车的南坪高架车场",
+        "推荐非室内车位的远机位露天场或货运南侧车库",
+        "推荐总费用为174元的地铁口换乘楼或190元的北翼综合车楼为最低价"
+      ],
+      "verification_trace": "硬条件：covered_indoor=true 且 free_shuttle=true；停放时长：52小时（2个24小时+4小时零头，2晚过夜）。逐行核验：1.东航站室内楼：合规，首日无封顶24*6=144元，次日封顶50元，余下4小时4*6=24元，2晚过夜费2*15=30元，总计144+50+24+30=248元；2.西航站地下库：合规，首日封顶70元，次日封顶70元，余下4小时4*8=32元，过夜费0元，总计70+70+32+0=172元；3.北翼综合车楼：合规，首日封顶65元，次日封顶65元，余下4小时4*9=36元，2晚过夜费2*12=24元，总计65+65+36+24=190元；4.地铁口换乘楼：合规，首日封顶75元，次日封顶75元，余下4小时4*6=24元，过夜费0元，总计75+75+24+0=174元；5.南坪高架车场：free_shuttle=false，淘汰；6.远机位露天场：covered_indoor=false，淘汰；7.货运南侧车库：covered_indoor=false且free_shuttle=false，淘汰；8.贵宾快线车场：合规，首日封顶90元，次日封顶90元，余下4小时4*10=40元，过夜费0元，总计90+90+40+0=220元。合规方案总费用比较：172元（西航站地下库）< 174元（地铁口换乘楼）< 190元（北翼综合车楼）< 220元（贵宾快线车场）< 248元（东航站室内楼），唯一最优解为西航站地下库。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

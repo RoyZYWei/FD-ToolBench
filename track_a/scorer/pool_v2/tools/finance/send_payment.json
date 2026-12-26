@@ -1,0 +1,48 @@
+{
+  "name": "send_payment",
+  "domain": "finance",
+  "description": "Send money to another PERSON (a contact), like a peer-to-peer payment.",
+  "args": [
+    {
+      "name": "recipient",
+      "type": "str",
+      "required": true,
+      "doc": "Full contact name as returned by search_contacts",
+      "x_norm": "person"
+    },
+    {
+      "name": "amount",
+      "type": "float",
+      "required": true,
+      "doc": "Amount in USD"
+    },
+    {
+      "name": "note",
+      "type": "str",
+      "required": false,
+      "doc": "What it is for",
+      "default": null,
+      "x_norm": "words"
+    },
+    {
+      "name": "source_account",
+      "type": "str",
+      "required": false,
+      "doc": "Account to pay from",
+      "default": "checking",
+      "x_enum": [
+        "checking",
+        "savings"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "payment_id": "str",
+    "recipient": "str",
+    "amount": "float"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "new",
+  "x_latency_s": 1.2
+}

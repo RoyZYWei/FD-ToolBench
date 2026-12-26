@@ -1,0 +1,188 @@
+{
+  "id": "l1v3-dsr-travel-03",
+  "case_id": "l1v3-dsr-travel-03",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "travel",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I just arrived at Terminal B curbside with oversized ski bags and need a nonstop airport shuttle straight to the Harborview hotel zone. Which qualifying line runs most frequently, and briefly why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/c4626be4275132c53e0d1669f8d58078a66ee5fb7b6d72fb2a09ee9d3ad1c72d.wav",
+      "sha256": "ab59d64c30e15296a56be8b13cacb0db05934435c794f0babfc91c0eb7ab3d5f",
+      "sample_count": 186880,
+      "sample_rate": 16000,
+      "duration_ms": 11680.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 12680.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_airport_shuttle_lines",
+      "name": "list_airport_shuttle_lines",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "line_name": "Pierview Rapid Shuttle",
+            "pickup_location": "Terminal B curbside",
+            "destination_zone": "Harborview hotel zone",
+            "nonstop": false,
+            "intermediate_stops": 2,
+            "accepts_oversized_ski_bags": true,
+            "headway_min": 8,
+            "next_departure": "04:05",
+            "fare_usd": 14
+          },
+          {
+            "line_name": "Marina Gate Connector",
+            "pickup_location": "Terminal A curbside",
+            "destination_zone": "Harborview hotel zone",
+            "nonstop": true,
+            "intermediate_stops": 0,
+            "accepts_oversized_ski_bags": true,
+            "headway_min": 9,
+            "next_departure": "04:06",
+            "fare_usd": 15
+          },
+          {
+            "line_name": "Seawall Commuter Link",
+            "pickup_location": "Terminal B curbside",
+            "destination_zone": "Harborview hotel zone",
+            "nonstop": true,
+            "intermediate_stops": 0,
+            "accepts_oversized_ski_bags": false,
+            "headway_min": 10,
+            "next_departure": "04:08",
+            "fare_usd": 12
+          },
+          {
+            "line_name": "Crestline Downtown Loop",
+            "pickup_location": "Terminal B curbside",
+            "destination_zone": "Midtown hotel zone",
+            "nonstop": true,
+            "intermediate_stops": 0,
+            "accepts_oversized_ski_bags": true,
+            "headway_min": 11,
+            "next_departure": "04:09",
+            "fare_usd": 16
+          },
+          {
+            "line_name": "Bayfront Direct Express",
+            "pickup_location": "Terminal B curbside",
+            "destination_zone": "Harborview hotel zone",
+            "nonstop": true,
+            "intermediate_stops": 0,
+            "accepts_oversized_ski_bags": true,
+            "headway_min": 12,
+            "next_departure": "04:10",
+            "fare_usd": 18
+          },
+          {
+            "line_name": "Harborline Coastal Coach",
+            "pickup_location": "Terminal B curbside",
+            "destination_zone": "Harborview hotel zone",
+            "nonstop": true,
+            "intermediate_stops": 0,
+            "accepts_oversized_ski_bags": true,
+            "headway_min": 18,
+            "next_departure": "04:15",
+            "fare_usd": 17
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_airport_shuttle_lines",
+      "description": "List real-time schedule, pickup, luggage policy, and routing records for all airport shuttle lines; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "travel",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Airport Hotel Shuttle Transfer Selection",
+    "entity_scope": "airport shuttle lines",
+    "ground_truth": {
+      "expected_answer": "Bayfront Direct Express",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Bayfront Direct Express departs from Terminal B curbside, accepts oversized ski bags, and runs nonstop to the Harborview hotel zone.",
+        "Among the two qualifying lines, Bayfront Direct Express has a 12-minute headway compared to 18 minutes for Harborline Coastal Coach.",
+        "Faster-headway alternatives fail hard constraints: Pierview Rapid Shuttle makes 2 intermediate stops, Marina Gate Connector departs from Terminal A curbside, Seawall Commuter Link does not accept oversized ski bags, and Crestline Downtown Loop goes to the Midtown hotel zone."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Pierview Rapid Shuttle despite its 2 intermediate stops",
+        "Recommending Marina Gate Connector despite its Terminal A curbside pickup",
+        "Recommending Seawall Commuter Link despite it not accepting oversized ski bags",
+        "Recommending Crestline Downtown Loop despite its Midtown hotel zone destination",
+        "Recommending Harborline Coastal Coach over Bayfront Direct Express despite its longer 18-minute headway"
+      ],
+      "verification_trace": "Hard constraints: (1) pickup_location == 'Terminal B curbside', (2) accepts_oversized_ski_bags == true, (3) destination_zone == 'Harborview hotel zone' and nonstop == true (intermediate_stops == 0). Row 1 Pierview Rapid Shuttle: fails nonstop (false, 2 intermediate stops). Row 2 Marina Gate Connector: fails pickup_location ('Terminal A curbside'). Row 3 Seawall Commuter Link: fails accepts_oversized_ski_bags (false). Row 4 Crestline Downtown Loop: fails destination_zone ('Midtown hotel zone'). Row 5 Bayfront Direct Express: passes all 3 hard constraints, headway_min = 12. Row 6 Harborline Coastal Coach: passes all 3 hard constraints, headway_min = 18. Tie-breaker (lowest headway_min): 12 < 18, so Bayfront Direct Express is the unique winner."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

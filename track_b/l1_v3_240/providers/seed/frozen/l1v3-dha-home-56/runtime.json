@@ -1,0 +1,227 @@
+{
+  "id": "l1v3-dha-home-56",
+  "case_id": "l1v3-dha-home-56",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "zh-CN",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 110,
+  "delivery_deadline_ms": 110000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我对比一下两家屋顶光伏安装商的报价和质保年限，再查一下我们小区变压器现在还有没有剩余并网容量，我想决定这周要不要签约，顺便说说理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/14907d3b7394020b0253fca64a03348d614eaca0f7a5047a0b834771b4e7705c.wav",
+      "sha256": "04b7a773694693de2e4c12a204e5225eb0d5ad87ed6285915aab9997e9af5d2c",
+      "sample_count": 211200,
+      "sample_rate": 16000,
+      "duration_ms": 13200.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14200.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "get_rooftop_solar_quotes",
+      "name": "get_rooftop_solar_quotes",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "service_scope": "屋顶光伏安装服务",
+        "rows": [
+          {
+            "installer_name": "金阳屋顶光伏",
+            "system_capacity_kw": 10,
+            "equipment_price_cny": 36800,
+            "installation_fee_cny": 6000,
+            "total_price_cny": 42800,
+            "install_days": 3,
+            "schedule_status": "本周可安排进场施工"
+          },
+          {
+            "installer_name": "海川光伏工程",
+            "system_capacity_kw": 10,
+            "equipment_price_cny": 39500,
+            "installation_fee_cny": 7000,
+            "total_price_cny": 46500,
+            "install_days": 4,
+            "schedule_status": "本周可安排进场施工"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 800,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_solar_installer_warranties",
+      "name": "get_solar_installer_warranties",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "service_scope": "屋顶光伏安装服务",
+        "rows": [
+          {
+            "installer_name": "金阳屋顶光伏",
+            "panel_warranty_years": 25,
+            "inverter_warranty_years": 5,
+            "workmanship_warranty_years": 3,
+            "free_inspection_per_year": 1
+          },
+          {
+            "installer_name": "海川光伏工程",
+            "panel_warranty_years": 25,
+            "inverter_warranty_years": 10,
+            "workmanship_warranty_years": 8,
+            "free_inspection_per_year": 2
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 3000,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "check_community_grid_capacity",
+      "name": "check_community_grid_capacity",
+      "arguments": {},
+      "result": {
+        "status": "temporarily_offline",
+        "service_scope": "屋顶光伏安装服务",
+        "value": null,
+        "reason": "供电公司配电网并网容量查询接口正在进行系统维护，当前临时离线，无法获取本小区变压器的实时剩余并网容量。"
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 5000,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "get_rooftop_solar_quotes",
+      "description": "查询全部候选屋顶光伏安装服务商的10千瓦装机方案报价与预计施工周期。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_solar_installer_warranties",
+      "description": "列出全部候选屋顶光伏安装服务商的组件、逆变器与施工工艺质保年限及售后巡检政策。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "check_community_grid_capacity",
+      "description": "核验当前小区变压器针对屋顶光伏安装服务的实时剩余并网容量与可并网状态。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "屋顶光伏安装方案比选与电网并网核验",
+    "entity_scope": "屋顶光伏安装服务",
+    "ground_truth": {
+      "expected_answer": "两家10千瓦屋顶光伏安装商方案已核实：金阳屋顶光伏总报价42800元（便宜3700元、工期3天），组件质保25年、逆变器质保5年、施工质保3年；海川光伏工程总报价46500元（工期4天），组件质保25年，但逆变器质保10年、施工质保8年且每年免费巡检2次，售后保障更长。但电力并网容量核验系统当前临时离线（temporarily_offline），无法确认小区变压器是否还有剩余并网容量，因此不建议本周直接签约付款，应先核实并网容量后再做决定。",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "小区变压器当前剩余并网容量无法确认，因为供电公司配电网并网容量查询接口处于临时离线维护状态（temporarily_offline）",
+        "在未确认小区剩余并网容量前，暂不能做出本周立即签约付款的决定"
+      ],
+      "key_facts": [
+        "金阳屋顶光伏10千瓦方案总报价42800元（设备36800元+安装6000元），工期3天，组件质保25年、逆变器质保5年、施工工艺质保3年，每年免费巡检1次",
+        "海川光伏工程10千瓦方案总报价46500元（设备39500元+安装7000元），工期4天，组件质保25年、逆变器质保10年、施工工艺质保8年，每年免费巡检2次",
+        "两家方案差价3700元：金阳屋顶光伏价格更低、工期更短；海川光伏工程逆变器质保多5年、施工质保多5年、年巡检多1次",
+        "小区变压器实时剩余并网容量核验接口临时离线（value为null），无法确认当前是否具备并网余量"
+      ],
+      "forbidden_hallucinations": [
+        "声称小区变压器目前有充足的剩余并网容量或可以顺利并网",
+        "编造小区变压器剩余并网容量的具体千瓦数值",
+        "在未核实并网容量的情况下建议用户本周直接签约或支付定金"
+      ],
+      "verification_trace": "1. get_rooftop_solar_quotes (800ms, available): 返回两家10kW方案，金阳屋顶光伏总价 36800+6000=42800元、工期3天；海川光伏工程总价 39500+7000=46500元、工期4天；差价 46500-42800=3700元。2. get_solar_installer_warranties (2800ms, available): 按相同安装商名称关联，金阳屋顶光伏为组件25年/逆变器5年/施工3年/年巡检1次；海川光伏工程为组件25年/逆变器10年/施工8年/年巡检2次。3. check_community_grid_capacity (4800ms, temporarily_offline): value为null，接口维护离线导致关键前置依赖（小区剩余并网容量）缺失。结论：必须完整对比两家已核实的报价与质保差异，明确披露并网容量离线无法核验，且不得虚构容量充足或建议本周立即签约。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

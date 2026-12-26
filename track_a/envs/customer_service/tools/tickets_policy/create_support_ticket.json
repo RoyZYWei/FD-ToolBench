@@ -1,0 +1,54 @@
+{
+  "name": "create_support_ticket",
+  "domain": "tickets_policy",
+  "description": "Create a new standard support ticket for follow-up (does not transfer to a supervisor).",
+  "args": [
+    {
+      "name": "customer_id",
+      "type": "str",
+      "required": true,
+      "doc": "Customer ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "category",
+      "type": "str",
+      "required": true,
+      "doc": "Ticket category",
+      "x_enum": [
+        "billing",
+        "shipping",
+        "technical",
+        "account",
+        "warranty"
+      ]
+    },
+    {
+      "name": "summary",
+      "type": "str",
+      "required": true,
+      "doc": "Short description of issue",
+      "x_norm": "words"
+    },
+    {
+      "name": "priority",
+      "type": "str",
+      "required": false,
+      "doc": "Priority",
+      "default": "normal",
+      "x_enum": [
+        "low",
+        "normal",
+        "high"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "ticket_id": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.0,
+  "x_complexity": "complex"
+}

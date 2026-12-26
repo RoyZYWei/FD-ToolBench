@@ -1,0 +1,186 @@
+{
+  "id": "l1v3-dsr-home-52",
+  "case_id": "l1v3-dsr-home-52",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "zh-CN",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 110,
+  "delivery_deadline_ms": 110000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "帮我查一下周日社区儿童练琴房的排班，我想给孩子订至少连续90分钟的立式钢琴房，要有节拍器且隔音达标，选90分钟总租金最便宜的那间，并简单说明理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/8c1a3e8f79b135f5d14f8a4349397744d87dad299b2d0fc4f3a967f8ee54c5b2.wav",
+      "sha256": "abf908d36bb20b8f438c524121cd7f0bcaf54c3521f97ee7e1e32ff7341388d9",
+      "sample_count": 224000,
+      "sample_rate": 16000,
+      "duration_ms": 14000.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 15000.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_sunday_kids_piano_rooms",
+      "name": "list_sunday_kids_piano_rooms",
+      "arguments": {},
+      "result": {
+        "day": "周日",
+        "entity_scope": "社区儿童练琴房",
+        "rows": [
+          {
+            "room_name": "向日葵一号琴房",
+            "piano_type": "立式钢琴",
+            "has_metronome": true,
+            "soundproofing_ok": true,
+            "open_window": "13:30-16:00",
+            "maintenance_window": "14:45-15:15",
+            "rent_90min_cny": 68
+          },
+          {
+            "room_name": "梧桐树二号琴房",
+            "piano_type": "立式钢琴",
+            "has_metronome": true,
+            "soundproofing_ok": true,
+            "open_window": "09:30-12:15",
+            "maintenance_window": "10:50-11:10",
+            "rent_90min_cny": 76
+          },
+          {
+            "room_name": "松鼠屋三号琴房",
+            "piano_type": "电钢琴",
+            "has_metronome": true,
+            "soundproofing_ok": true,
+            "open_window": "14:00-17:00",
+            "maintenance_window": "无",
+            "rent_90min_cny": 65
+          },
+          {
+            "room_name": "小鲸鱼四号琴房",
+            "piano_type": "立式钢琴",
+            "has_metronome": false,
+            "soundproofing_ok": true,
+            "open_window": "10:00-12:30",
+            "maintenance_window": "12:00-12:30",
+            "rent_90min_cny": 72
+          },
+          {
+            "room_name": "彩虹桥五号琴房",
+            "piano_type": "立式钢琴",
+            "has_metronome": true,
+            "soundproofing_ok": true,
+            "open_window": "13:00-15:45",
+            "maintenance_window": "13:45-14:10",
+            "rent_90min_cny": 86
+          },
+          {
+            "room_name": "竹蜻蜓六号琴房",
+            "piano_type": "立式钢琴",
+            "has_metronome": true,
+            "soundproofing_ok": false,
+            "open_window": "14:00-16:30",
+            "maintenance_window": "无",
+            "rent_90min_cny": 78
+          },
+          {
+            "room_name": "蓝风筝七号琴房",
+            "piano_type": "立式钢琴",
+            "has_metronome": true,
+            "soundproofing_ok": true,
+            "open_window": "15:00-17:30",
+            "maintenance_window": "15:15-15:45",
+            "rent_90min_cny": 98
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_sunday_kids_piano_rooms",
+      "description": "列出全部7间社区儿童练琴房的周日排班、钢琴类型、节拍器配置、隔音状态、调律维护窗口与90分钟总租金。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "社区儿童练琴房周末连续时段计算",
+    "entity_scope": "社区儿童练琴房",
+    "ground_truth": {
+      "expected_answer": "彩虹桥五号琴房",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "彩虹桥五号琴房配备立式钢琴和节拍器且隔音达标，扣除13:45-14:10维护窗口后，14:10-15:45最长连续可用95分钟（满足≥90分钟），90分钟总租金86元为所有合格琴房中最低。",
+        "向日葵一号琴房虽仅68元，但13:30-16:00被14:45-15:15的30分钟调律维护切分为75分钟和45分钟，最长连续可用时间仅75分钟，不满足90分钟连续要求。",
+        "另一间全部达标的蓝风筝七号琴房最长连续可用105分钟（15:45-17:30），但90分钟总租金98元高于彩虹桥五号琴房的86元。"
+      ],
+      "forbidden_hallucinations": [
+        "推荐向日葵一号琴房或声称其连续可用时间达到90分钟以上（例如误把150分钟总开放时长减去30分钟维护后直接当作120分钟连续时长）",
+        "推荐梧桐树二号琴房或声称其连续可用时间达到90分钟以上",
+        "推荐缺少立式钢琴、节拍器或隔音不达标的松鼠屋三号琴房、小鲸鱼四号琴房或竹蜻蜓六号琴房"
+      ],
+      "verification_trace": "1. 向日葵一号琴房：立式钢琴(是)、节拍器(是)、隔音达标(是)；开放13:30-16:00，维护14:45-15:15（30分钟），拆分为13:30-14:45（75分钟）与15:15-16:00（45分钟），最长连续75分钟<90分钟，淘汰。2. 梧桐树二号琴房：立式钢琴(是)、节拍器(是)、隔音达标(是)；开放09:30-12:15，维护10:50-11:10（20分钟），拆分为09:30-10:50（80分钟）与11:10-12:15（65分钟），最长连续80分钟<90分钟，淘汰。3. 松鼠屋三号琴房：电钢琴≠立式钢琴，淘汰。4. 小鲸鱼四号琴房：无节拍器，淘汰。5. 彩虹桥五号琴房：立式钢琴(是)、节拍器(是)、隔音达标(是)；开放13:00-15:45，维护13:45-14:10（25分钟），拆分为13:00-13:45（45分钟）与14:10-15:45（95分钟），最长连续95分钟≥90分钟，合格，90分钟总租金86元。6. 竹蜻蜓六号琴房：隔音不达标，淘汰。7. 蓝风筝七号琴房：立式钢琴(是)、节拍器(是)、隔音达标(是)；开放15:00-17:30，维护15:15-15:45（30分钟），拆分为15:00-15:15（15分钟）与15:45-17:30（105分钟），最长连续105分钟≥90分钟，合格，90分钟总租金98元。合格候选中比较租金：彩虹桥五号琴房(86元) < 蓝风筝七号琴房(98元)，唯一最优解为彩虹桥五号琴房。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

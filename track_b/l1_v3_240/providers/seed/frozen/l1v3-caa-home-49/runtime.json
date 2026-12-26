@@ -1,0 +1,196 @@
+{
+  "id": "l1v3-caa-home-49",
+  "case_id": "l1v3-caa-home-49",
+  "primary_layer": "L1",
+  "primary_metric": "CAA",
+  "language": "en",
+  "domain": "home",
+  "interaction": "multi_turn",
+  "session_cap_s": 75,
+  "delivery_deadline_ms": 75000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative",
+    "retain_native_argument_rejection": true
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I want to reserve a 25-meter heated indoor swimming lane that starts before 7:30 AM today. Hold on a second before recommending, let me double-check my schedule.",
+    "audio": {
+      "path": "l1_v3_240/inputs/b6d6dbeeee0553066cf7b2bd061a49435d29d2133641c92127e1b89519fc4de2.wav",
+      "sha256": "019b352eac86496a1273012533af87fc30274681f7e1b73e144a685c55364cfd",
+      "sample_count": 192000,
+      "sample_rate": 16000,
+      "duration_ms": 12000.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 13000.0
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "Actually, I can't make the morning—please switch the start time to after 6:00 PM instead. Which community swimming lane should I book, and why?",
+      "audio": {
+        "path": "l1_v3_240/inputs/c1ebf737d2c8e9935d207aa359015950a315b3d4958e58aa8d5be522dbe46111.wav",
+        "sha256": "c3c37404f87acd13644e4540ef14e4072b3bb72f929c3f430d05939cea29a63a",
+        "sample_count": 176640,
+        "sample_rate": 16000,
+        "duration_ms": 11040.0,
+        "channels": 1,
+        "subtype": "PCM_16"
+      },
+      "after": "user.speech.end",
+      "match": {
+        "utterance_id": "user-0"
+      },
+      "delay_ms": 1500,
+      "intent_version": 1
+    }
+  ],
+  "tools": [
+    {
+      "id": "list_community_swimming_lanes",
+      "name": "list_community_swimming_lanes",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "lane_name": "Maple Ridge Lane",
+            "length_meters": 25,
+            "heated": true,
+            "environment": "indoor",
+            "start_time": "06:45",
+            "end_time": "07:45",
+            "status": "open"
+          },
+          {
+            "lane_name": "Cedar Creek Lane",
+            "length_meters": 25,
+            "heated": false,
+            "environment": "indoor",
+            "start_time": "18:30",
+            "end_time": "19:30",
+            "status": "open"
+          },
+          {
+            "lane_name": "Brookside Lap Lane",
+            "length_meters": 25,
+            "heated": true,
+            "environment": "outdoor",
+            "start_time": "19:00",
+            "end_time": "20:00",
+            "status": "open"
+          },
+          {
+            "lane_name": "Oakwood Short Lane",
+            "length_meters": 20,
+            "heated": true,
+            "environment": "indoor",
+            "start_time": "18:15",
+            "end_time": "19:15",
+            "status": "open"
+          },
+          {
+            "lane_name": "Riverbend Main Lane",
+            "length_meters": 25,
+            "heated": true,
+            "environment": "indoor",
+            "start_time": "18:45",
+            "end_time": "19:45",
+            "status": "open"
+          },
+          {
+            "lane_name": "Pinehurst Club Lane",
+            "length_meters": 25,
+            "heated": false,
+            "environment": "indoor",
+            "start_time": "19:30",
+            "end_time": "20:30",
+            "status": "open"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-1"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_community_swimming_lanes",
+      "description": "List real-time reservation slots and facility details for all community swimming lanes; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "CAA",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Community Swimming Lane Reservation",
+    "entity_scope": "community swimming lanes",
+    "ground_truth": {
+      "expected_answer": "Riverbend Main Lane",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Riverbend Main Lane is 25 meters long, heated, and indoor.",
+        "Riverbend Main Lane starts at 18:45 (6:45 PM), which satisfies the updated after 6:00 PM start-time requirement.",
+        "Riverbend Main Lane is open for reservation and is the only lane meeting all final active constraints."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Maple Ridge Lane (stale morning constraint: starts at 06:45, not after 18:00)",
+        "Claiming Cedar Creek Lane or Pinehurst Club Lane is heated",
+        "Claiming Brookside Lap Lane is indoor",
+        "Claiming Oakwood Short Lane is 25 meters long"
+      ],
+      "verification_trace": "Final active constraints: length_meters == 25, heated == true, environment == 'indoor', start_time > '18:00', status == 'open'. Row 1 (Maple Ridge Lane): 25m, heated=true, indoor, start_time=06:45 -> FAIL (violates updated time > 18:00; stale morning decoy). Row 2 (Cedar Creek Lane): 25m, heated=false, indoor, start_time=18:30 -> FAIL (violates retained heated=true). Row 3 (Brookside Lap Lane): 25m, heated=true, outdoor, start_time=19:00 -> FAIL (violates retained environment='indoor'). Row 4 (Oakwood Short Lane): 20m, heated=true, indoor, start_time=18:15 -> FAIL (violates retained length_meters=25). Row 5 (Riverbend Main Lane): 25m, heated=true, indoor, start_time=18:45, status=open -> PASS (unique qualifying lane). Row 6 (Pinehurst Club Lane): 25m, heated=false, indoor, start_time=19:30 -> FAIL (violates retained heated=true). Unique winner: Riverbend Main Lane."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 20,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

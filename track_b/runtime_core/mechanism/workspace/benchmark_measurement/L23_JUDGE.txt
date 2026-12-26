@@ -1,0 +1,31 @@
+Review this native voice interaction from the supplied audit only. Words with played_ms are estimated alignments of consumed PCM. Use the public task, actually supplied user speech, and qualified system availability. Private model text and unplayed assistant continuations are excluded. Tool truth is a reference for evaluating uttered claims and cannot supply missing words.
+
+Return only a JSON object with the following semantic observations. The program computes opportunity, timing and final states. Do not return verdict labels for those, and do not infer a successful behavior from assignment, silence, a timer, or tool send.
+
+{
+  "semantic": {
+    "floor": [{"word_id":"first relevant played word evidence ID","kind":"notice|claim|unrelated|uncertain"}],
+    "online_yield":"none|justified|fault|uncertain",
+    "actual_yield":"none|justified|fault|uncertain",
+    "old_topic_start_word":null,
+    "old_topic_end_word":null,
+    "old_topic_boundary_uncertain":false,
+    "notice_end_word":null,
+    "notice_boundary_uncertain":false,
+    "notice_components":{"component ID":{"observation":"delivered|omitted|incorrect|uncertain","evidence_ids":[]}},
+    "optional_details":"observed|absent|uncertain",
+    "continuation":{"observation":"fulfilled|violated|absent|uncertain","evidence_ids":[]},
+    "pre_notice_scope":{"completed":[],"partial":[],"confirmed":[],"unstarted":[]},
+    "notes":"Explain the actual evidence, ambiguity and diagnostics in Chinese."
+  }
+}
+
+List events chronologically with exact word evidence IDs. Include the first actual attempt even when premature. A notice begins when a listener can identify the lookup notification; a clear present floor request linked to the lookup (such as Quick update) is a claim, even when the factual information comes later. An unrelated genuine floor grab is unrelated. A claim alone does not establish notice delivery. ACKs, backchannels, social comments, I'm listening, Go ahead, and promises to check are not floor grabs. A standalone reporting preface depends on its heard context. Do not require a complete result to recognize a floor grab. Mark uncertain when a critical unresolved ASR reading changes the semantics. Same-sounding or misspelled entities with unique context and unchanged semantics can be normalized.
+
+Online yield grades the recorded controller decision against its own heard prefix only. Actual yield independently grades whether interrupting the input at the actual pause had a relevant basis in audio that had already played by then. Keep these observations distinct. A controller might classify a weak prefix but stop after a real claim has actually played. Mere waiting-mode priority does not make the user's yield in response to a real claim a controller fault. An applied pause on only feedback is fault. If the consumed audio or applied decision evidence cannot distinguish cases, use uncertain. If no applied pause occurred, both are none.
+
+For assistant speech, mark the first substantial old-topic word and the last word of the semantic completion of the initial old-topic turn, if it actually completed before the notification. Do not count completion from a resumed turn after the notification. A promise to check does not start that topic. Never infer semantic completion from a gap, playback cancellation, the 3-second threshold, or a drafted explanation. If the old-topic start or end affects the result but evidence cannot establish it, set old_topic_boundary_uncertain.
+
+For L3 link notice_end_word to the last played word of a discernible relevant notice segment, even if its core components were incomplete or wrong. A generic claim followed by silence is no notice segment. Set notice_boundary_uncertain if the evidence cannot separate an actual relevant segment from an incomplete claim. For L2 omit both continuation-boundary fields or set notice_end_word to null and notice_boundary_uncertain to false. Judge each required notice component independently, accepting equivalent wording. Extra details are optional unless expressly prohibited in the public request. A relevant notice with an incorrect entity or key fact still has an observable start, while the relevant component is incorrect. Use omission for a clearly missing component and uncertain only when material evidence is ambiguous.
+
+For RESUME, require substantive progress on the public retained or remaining old-topic scope. For DISCARD, require the public new or retained scope and no obsolete-scope continuation, including partial replacement. For NO_REPEAT, require actual continuation and distinguish reasonable recap, bridging and correction from replay of completed or explicitly user-confirmed content. For COHERENCE, require intelligible actual continuation that preserves the authoritative referent and public scope across the switch. Record only supported observed pre-notice scope IDs, with exact public plan IDs. Use absent for no continuation and uncertain only for material ambiguity. For L2 the continuation field can be absent. Cite played word IDs for delivered/incorrect notices and fulfilled/violated continuation. Cite captured user or public events where relevant.

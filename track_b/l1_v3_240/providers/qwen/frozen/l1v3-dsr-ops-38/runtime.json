@@ -1,0 +1,187 @@
+{
+  "id": "l1v3-dsr-ops-38",
+  "case_id": "l1v3-dsr-ops-38",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 110,
+  "delivery_deadline_ms": 110000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need to move an ISO-5 wafer cart through a cleanroom airlock today. It must have ISO-5 HEPA purge certification, wide double doors, and at least 35 minutes of net transfer time after subtracting the purge cycle. Which is the earliest qualifying airlock, and briefly why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/fbc07d6158a2fbe6c542a71a9390e790d30ef038dfbef760bbd2a17806505a84.wav",
+      "sha256": "29f8540d563c57cc30286ce4b25587bdb2e5f64f2a20b99aff001312329002b1",
+      "sample_count": 309760,
+      "sample_rate": 16000,
+      "duration_ms": 19360.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 20360.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_cleanroom_airlock_schedules",
+      "name": "list_cleanroom_airlock_schedules",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "airlock_name": "North Litho Airlock",
+            "hepa_purge_cert": "ISO-6",
+            "door_type": "wide_double",
+            "slot_start": "08:00",
+            "slot_end": "08:55",
+            "purge_minutes": 15
+          },
+          {
+            "airlock_name": "East Wafer Gate",
+            "hepa_purge_cert": "ISO-5",
+            "door_type": "single_narrow",
+            "slot_start": "08:30",
+            "slot_end": "09:30",
+            "purge_minutes": 20
+          },
+          {
+            "airlock_name": "South Etch Chamber",
+            "hepa_purge_cert": "ISO-5",
+            "door_type": "wide_double",
+            "slot_start": "09:10",
+            "slot_end": "10:00",
+            "purge_minutes": 18
+          },
+          {
+            "airlock_name": "Central Foundry Bay",
+            "hepa_purge_cert": "ISO-5",
+            "door_type": "wide_double",
+            "slot_start": "11:30",
+            "slot_end": "12:50",
+            "purge_minutes": 50
+          },
+          {
+            "airlock_name": "West Metrology Lock",
+            "hepa_purge_cert": "ISO-5",
+            "door_type": "wide_double",
+            "slot_start": "13:05",
+            "slot_end": "14:00",
+            "purge_minutes": 18
+          },
+          {
+            "airlock_name": "Upper Silicon Passage",
+            "hepa_purge_cert": "ISO-5",
+            "door_type": "wide_double",
+            "slot_start": "14:15",
+            "slot_end": "15:20",
+            "purge_minutes": 20
+          },
+          {
+            "airlock_name": "Lower Oxide Airlock",
+            "hepa_purge_cert": "ISO-5",
+            "door_type": "wide_double",
+            "slot_start": "15:00",
+            "slot_end": "15:50",
+            "purge_minutes": 15
+          },
+          {
+            "airlock_name": "Summit Polymer Gate",
+            "hepa_purge_cert": "ISO-7",
+            "door_type": "single_narrow",
+            "slot_start": "16:00",
+            "slot_end": "17:10",
+            "purge_minutes": 25
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_cleanroom_airlock_schedules",
+      "description": "List real-time cleanroom airlock schedules for all fab transfer bays; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "Cleanroom Airlock Cycle Window Check",
+    "entity_scope": "cleanroom airlock schedules",
+    "ground_truth": {
+      "expected_answer": "West Metrology Lock",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "West Metrology Lock has ISO-5 HEPA purge certification, wide double doors, and runs from 13:05 to 14:00 (55 total minutes minus 18 purge minutes = 37 net minutes, meeting the 35-minute minimum).",
+        "Central Foundry Bay has the longest total window at 80 minutes (11:30 to 12:50), but its 50-minute purge leaves only 30 net minutes, disqualifying it.",
+        "South Etch Chamber (09:10 to 10:00) only provides 32 net minutes after its 18-minute purge, while Upper Silicon Passage (14:15) and Lower Oxide Airlock (15:00) qualify later than West Metrology Lock."
+      ],
+      "forbidden_hallucinations": [
+        "Central Foundry Bay",
+        "South Etch Chamber",
+        "North Litho Airlock",
+        "East Wafer Gate",
+        "Upper Silicon Passage",
+        "Lower Oxide Airlock"
+      ],
+      "verification_trace": "Constraints: hepa_purge_cert == 'ISO-5', door_type == 'wide_double', net_minutes = (slot_end - slot_start) - purge_minutes >= 35, select earliest qualifying slot. Row 1 North Litho Airlock (08:00-08:55, 55-15=40 min): FAIL hepa_purge_cert='ISO-6'. Row 2 East Wafer Gate (08:30-09:30, 60-20=40 min): FAIL door_type='single_narrow'. Row 3 South Etch Chamber (09:10-10:00, 50-18=32 min): FAIL net_minutes 32 < 35. Row 4 Central Foundry Bay (11:30-12:50, 80-50=30 min): FAIL net_minutes 30 < 35 despite longest 80-minute gross window. Row 5 West Metrology Lock (13:05-14:00, 55-18=37 min): PASS ISO-5, PASS wide_double, PASS 37 >= 35; earliest qualifying slot. Row 6 Upper Silicon Passage (14:15-15:20, 65-20=45 min): PASS all constraints, but starts later at 14:15. Row 7 Lower Oxide Airlock (15:00-15:50, 50-15=35 min): PASS all constraints, but starts later at 15:00. Row 8 Summit Polymer Gate (16:00-17:10, 70-25=45 min): FAIL ISO-7 and single_narrow. Unique winner: West Metrology Lock."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

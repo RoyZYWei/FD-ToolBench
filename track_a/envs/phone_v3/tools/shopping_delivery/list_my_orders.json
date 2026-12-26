@@ -1,0 +1,14 @@
+{
+  "name": "list_my_orders",
+  "domain": "shopping_delivery",
+  "description": "List the user's recent shopping orders with status, delivery date, and return eligibility.",
+  "args": [],
+  "returns": {
+    "status": "success",
+    "orders": "list"
+  },
+  "x_side_effect": "read",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.5,
+  "x_complexity": "simple"
+}

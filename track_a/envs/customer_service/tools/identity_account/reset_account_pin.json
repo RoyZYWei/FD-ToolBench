@@ -1,0 +1,35 @@
+{
+  "name": "reset_account_pin",
+  "domain": "identity_account",
+  "description": "Send a secure account PIN/password reset link to the customer's verified email or phone.",
+  "args": [
+    {
+      "name": "customer_id",
+      "type": "str",
+      "required": true,
+      "doc": "Customer ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "channel",
+      "type": "str",
+      "required": true,
+      "doc": "Delivery channel",
+      "x_enum": [
+        "email",
+        "sms"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "reset_sent": "bool"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 1.0,
+  "x_preconditions": [
+    "caller_verified"
+  ],
+  "x_complexity": "complex"
+}

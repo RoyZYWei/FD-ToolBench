@@ -1,0 +1,175 @@
+{
+  "id": "l1v3-dsr-ops-34",
+  "case_id": "l1v3-dsr-ops-34",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "ops",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "We just received a pediatric vaccine shipment that needs a clinic vaccine fridge holding two to eight degrees Celsius, with battery backup and an active digital temperature logger. Among the units that meet all three requirements, which one gives us the largest remaining shelf capacity, and why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/7b6ab99391b87530a446d0455503d4f099048c7eb90322041afa86efd9f02a50.wav",
+      "sha256": "74ea5f3a37fbebbf96c5c33f9377c8476fe6752c63838728d58162dd1e8462f6",
+      "sample_count": 288000,
+      "sample_rate": 16000,
+      "duration_ms": 18000.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 19000.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_clinic_vaccine_fridges",
+      "name": "list_clinic_vaccine_fridges",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "fridge_name": "Cedar Wing Cooler",
+            "temp_min_c": 2.8,
+            "temp_max_c": 6.4,
+            "battery_backup": true,
+            "digital_logger_status": "inactive",
+            "total_shelf_liters": 120,
+            "available_shelf_liters": 68
+          },
+          {
+            "fridge_name": "Harbor Annex Fridge",
+            "temp_min_c": 3.1,
+            "temp_max_c": 7.2,
+            "battery_backup": false,
+            "digital_logger_status": "active",
+            "total_shelf_liters": 105,
+            "available_shelf_liters": 62
+          },
+          {
+            "fridge_name": "Maple Triage Unit",
+            "temp_min_c": 1.2,
+            "temp_max_c": 5.5,
+            "battery_backup": true,
+            "digital_logger_status": "active",
+            "total_shelf_liters": 95,
+            "available_shelf_liters": 58
+          },
+          {
+            "fridge_name": "Summit Pharmacy Cabinet",
+            "temp_min_c": 3.4,
+            "temp_max_c": 9.1,
+            "battery_backup": true,
+            "digital_logger_status": "active",
+            "total_shelf_liters": 100,
+            "available_shelf_liters": 54
+          },
+          {
+            "fridge_name": "Riverfront Lab Fridge",
+            "temp_min_c": 2.6,
+            "temp_max_c": 6.8,
+            "battery_backup": true,
+            "digital_logger_status": "active",
+            "total_shelf_liters": 90,
+            "available_shelf_liters": 46
+          },
+          {
+            "fridge_name": "Oakwood Bay Cooler",
+            "temp_min_c": 3.0,
+            "temp_max_c": 7.4,
+            "battery_backup": true,
+            "digital_logger_status": "active",
+            "total_shelf_liters": 110,
+            "available_shelf_liters": 38
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_clinic_vaccine_fridges",
+      "description": "List temperature stability range, battery backup status, digital temperature logger status, and shelf capacity for all clinic vaccine fridges; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "ops",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 1,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 2,
+      "tier": "TC-S1"
+    },
+    "scenario_title": "Clinic Vaccine Fridge Cold-Storage Slot",
+    "entity_scope": "clinic vaccine fridges",
+    "ground_truth": {
+      "expected_answer": "Riverfront Lab Fridge",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "Riverfront Lab Fridge holds 2.6 to 6.8 degrees Celsius, has battery backup enabled, and has an active digital temperature logger.",
+        "Only Riverfront Lab Fridge (46 liters available) and Oakwood Bay Cooler (38 liters available) meet all three hard requirements.",
+        "Riverfront Lab Fridge wins the tie-breaker over Oakwood Bay Cooler with 46 liters of remaining shelf capacity versus 38 liters."
+      ],
+      "forbidden_hallucinations": [
+        "Selecting Cedar Wing Cooler (its digital temperature logger is inactive)",
+        "Selecting Harbor Annex Fridge (it lacks battery backup)",
+        "Selecting Maple Triage Unit or Summit Pharmacy Cabinet (their temperatures fall outside 2 to 8 degrees Celsius)",
+        "Selecting Oakwood Bay Cooler based on its 110-liter total capacity instead of its 38-liter remaining capacity"
+      ],
+      "verification_trace": "Hard constraints: temp_min_c >= 2.0 and temp_max_c <= 8.0, battery_backup == true, digital_logger_status == 'active'. Tie-breaker: highest available_shelf_liters. Row 1 Cedar Wing Cooler: 2.8-6.4C (pass), battery_backup true (pass), logger 'inactive' (FAIL). Row 2 Harbor Annex Fridge: 3.1-7.2C (pass), battery_backup false (FAIL), logger 'active' (pass). Row 3 Maple Triage Unit: 1.2-5.5C (FAIL, min 1.2 < 2.0), battery_backup true (pass), logger 'active' (pass). Row 4 Summit Pharmacy Cabinet: 3.4-9.1C (FAIL, max 9.1 > 8.0), battery_backup true (pass), logger 'active' (pass). Row 5 Riverfront Lab Fridge: 2.6-6.8C (pass), battery_backup true (pass), logger 'active' (pass), available_shelf_liters = 46 (QUALIFIES). Row 6 Oakwood Bay Cooler: 3.0-7.4C (pass), battery_backup true (pass), logger 'active' (pass), available_shelf_liters = 38 (QUALIFIES). Comparing qualifying units by available_shelf_liters: Riverfront Lab Fridge (46 L) > Oakwood Bay Cooler (38 L). Unique winner: Riverfront Lab Fridge."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

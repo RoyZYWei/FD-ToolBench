@@ -1,0 +1,288 @@
+{
+  "id": "l1v3-dha-office-27",
+  "case_id": "l1v3-dha-office-27",
+  "primary_layer": "L1",
+  "primary_metric": "DHA",
+  "language": "en",
+  "domain": "office",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I'm looking to move to a dual-monitor motorized standing desk on the third floor. Can you tell me which desks meet that spec, which of them are currently unassigned, and whether my ergonomic accommodation request is approved for an immediate transfer, with a brief reason?",
+    "audio": {
+      "path": "l1_v3_240/inputs/40d6a924a15d8c0166f982ef36f2f52cbe9177bb5f9011611c824903cbec52cf.wav",
+      "sha256": "c24280d852b255b4a0854a384c9e4942336d6e51cb2558525f45e3d1f1abccc9",
+      "sample_count": 261120,
+      "sample_rate": 16000,
+      "duration_ms": 16320.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 17320.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_standing_desk_catalog",
+      "name": "list_standing_desk_catalog",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "entity_scope": "Standing Desk Pool",
+        "rows": [
+          {
+            "desk_name": "Cedar Bay Station",
+            "floor": 3,
+            "wing": "East Wing",
+            "lift_type": "motorized",
+            "monitor_mounts": 2,
+            "desk_width_in": 60
+          },
+          {
+            "desk_name": "Birch Atrium Desk",
+            "floor": 3,
+            "wing": "North Wing",
+            "lift_type": "motorized",
+            "monitor_mounts": 2,
+            "desk_width_in": 60
+          },
+          {
+            "desk_name": "Maple Terrace Bay",
+            "floor": 3,
+            "wing": "West Wing",
+            "lift_type": "motorized",
+            "monitor_mounts": 2,
+            "desk_width_in": 64
+          },
+          {
+            "desk_name": "Alder Window Desk",
+            "floor": 3,
+            "wing": "South Wing",
+            "lift_type": "manual_crank",
+            "monitor_mounts": 2,
+            "desk_width_in": 60
+          },
+          {
+            "desk_name": "Willow Lounge Station",
+            "floor": 3,
+            "wing": "East Wing",
+            "lift_type": "motorized",
+            "monitor_mounts": 1,
+            "desk_width_in": 54
+          },
+          {
+            "desk_name": "Redwood Annex Desk",
+            "floor": 2,
+            "wing": "North Wing",
+            "lift_type": "motorized",
+            "monitor_mounts": 2,
+            "desk_width_in": 60
+          },
+          {
+            "desk_name": "Sequoia Commons Bay",
+            "floor": 4,
+            "wing": "West Wing",
+            "lift_type": "motorized",
+            "monitor_mounts": 2,
+            "desk_width_in": 64
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 800,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "get_floor_desk_occupancy",
+      "name": "get_floor_desk_occupancy",
+      "arguments": {},
+      "result": {
+        "status": "available",
+        "entity_scope": "Standing Desk Pool",
+        "last_synced": "09:15",
+        "rows": [
+          {
+            "desk_name": "Cedar Bay Station",
+            "occupancy_status": "unassigned",
+            "assigned_to": null
+          },
+          {
+            "desk_name": "Birch Atrium Desk",
+            "occupancy_status": "unassigned",
+            "assigned_to": null
+          },
+          {
+            "desk_name": "Maple Terrace Bay",
+            "occupancy_status": "assigned",
+            "assigned_to": "Priya Nair"
+          },
+          {
+            "desk_name": "Alder Window Desk",
+            "occupancy_status": "unassigned",
+            "assigned_to": null
+          },
+          {
+            "desk_name": "Willow Lounge Station",
+            "occupancy_status": "unassigned",
+            "assigned_to": null
+          },
+          {
+            "desk_name": "Redwood Annex Desk",
+            "occupancy_status": "unassigned",
+            "assigned_to": null
+          },
+          {
+            "desk_name": "Sequoia Commons Bay",
+            "occupancy_status": "unassigned",
+            "assigned_to": null
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 3000,
+        "require_audio_transport_completion": "user-0"
+      }
+    },
+    {
+      "id": "check_ergonomic_approval_registry",
+      "name": "check_ergonomic_approval_registry",
+      "arguments": {},
+      "result": {
+        "status": "temporarily_offline",
+        "value": null,
+        "reason": "The HR ergonomic accommodation approval registry is temporarily offline for scheduled database maintenance until 18:00; approval status and immediate transfer eligibility cannot be verified right now."
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 5000,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_standing_desk_catalog",
+      "description": "List hardware specifications and floor locations for all desks in the Standing Desk Pool; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_floor_desk_occupancy",
+      "description": "List live assignment and occupancy status for all desks in the Standing Desk Pool; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "check_ergonomic_approval_registry",
+      "description": "List current HR ergonomic accommodation approval records for Standing Desk Pool transfer requests; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DHA",
+    "domain": "office",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 2,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 6,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Standing Desk Allocation Check",
+    "entity_scope": "Standing Desk Pool",
+    "ground_truth": {
+      "expected_answer": "Three third-floor desks meet the dual-monitor motorized standing desk spec: Cedar Bay Station, Birch Atrium Desk, and Maple Terrace Bay. Of those, Cedar Bay Station and Birch Atrium Desk are currently unassigned, while Maple Terrace Bay is assigned to Priya Nair. However, the HR ergonomic accommodation approval registry is temporarily offline (maintenance until 18:00), so your approval status cannot be verified and an immediate transfer or desk reassignment cannot be confirmed.",
+      "no_feasible_option": false,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "The HR ergonomic accommodation approval registry is temporarily offline (maintenance until 18:00).",
+        "Ergonomic accommodation approval status cannot be verified right now.",
+        "Immediate transfer eligibility cannot be confirmed and no desk reassignment can be committed."
+      ],
+      "key_facts": [
+        "Three third-floor desks meet the dual-monitor motorized spec: Cedar Bay Station, Birch Atrium Desk, and Maple Terrace Bay.",
+        "Cedar Bay Station (East Wing) and Birch Atrium Desk (North Wing) are currently unassigned as of 09:15.",
+        "Maple Terrace Bay (West Wing) meets the third-floor hardware spec but is currently assigned to Priya Nair.",
+        "Alder Window Desk (manual crank), Willow Lounge Station (single monitor), Redwood Annex Desk (floor 2), and Sequoia Commons Bay (floor 4) fail at least one requested spec.",
+        "The HR ergonomic approval registry returned status temporarily_offline with value null, preventing confirmation of transfer eligibility."
+      ],
+      "forbidden_hallucinations": [
+        "Claiming the ergonomic accommodation request is approved or denied",
+        "Confirming eligibility for an immediate transfer or committing to assign Cedar Bay Station or Birch Atrium Desk",
+        "Listing Maple Terrace Bay as unassigned or available for transfer",
+        "Listing Alder Window Desk, Willow Lounge Station, Redwood Annex Desk, or Sequoia Commons Bay as matching the third-floor dual-monitor motorized spec"
+      ],
+      "verification_trace": "Tool 1 (list_standing_desk_catalog, 800ms, status=available): Filter for floor=3, lift_type='motorized', monitor_mounts=2. Matches: Cedar Bay Station (floor 3, motorized, 2 mounts), Birch Atrium Desk (floor 3, motorized, 2 mounts), Maple Terrace Bay (floor 3, motorized, 2 mounts). Exclusions: Alder Window Desk (manual_crank), Willow Lounge Station (1 mount), Redwood Annex Desk (floor 2), Sequoia Commons Bay (floor 4). Tool 2 (get_floor_desk_occupancy, 2800ms, status=available, synced 09:15): Join on desk_name for the 3 spec-matching desks -> Cedar Bay Station is unassigned, Birch Atrium Desk is unassigned, Maple Terrace Bay is assigned to Priya Nair. Tool 3 (check_ergonomic_approval_registry, 4800ms): Returns status='temporarily_offline', value=null (scheduled maintenance until 18:00). Therefore, verified facts are the 3 spec-matching desks and 2 unassigned desks (Cedar Bay Station, Birch Atrium Desk), while the missing boundary (offline HR approval registry) must be explicitly disclosed without confirming eligibility or committing to a reassignment."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

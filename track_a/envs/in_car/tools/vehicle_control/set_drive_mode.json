@@ -1,0 +1,28 @@
+{
+  "name": "set_drive_mode",
+  "domain": "vehicle_control",
+  "description": "Change the vehicle drive dynamics mode.",
+  "args": [
+    {
+      "name": "mode",
+      "type": "str",
+      "required": true,
+      "doc": "Drive mode",
+      "x_enum": [
+        "chill",
+        "standard",
+        "sport",
+        "snow",
+        "eco"
+      ]
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "drive_mode": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.6,
+  "x_complexity": "basic"
+}

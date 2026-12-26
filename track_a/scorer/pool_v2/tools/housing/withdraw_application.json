@@ -1,0 +1,27 @@
+{
+  "name": "withdraw_application",
+  "domain": "housing",
+  "description": "Withdraw a rental application submitted in this session; the application fee is refunded.",
+  "args": [
+    {
+      "name": "application_id",
+      "type": "str",
+      "required": true,
+      "doc": "application_id returned by submit_rental_application",
+      "x_norm": "id"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "application_id": "str",
+    "withdrawn": "bool",
+    "fee_refunded": "float"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "v2.3.1",
+  "x_since": "v2.3.1",
+  "x_undoes": [
+    "submit_rental_application"
+  ],
+  "x_latency_s": 0.6
+}

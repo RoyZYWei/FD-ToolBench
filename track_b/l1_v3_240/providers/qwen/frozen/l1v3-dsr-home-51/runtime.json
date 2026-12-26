@@ -1,0 +1,204 @@
+{
+  "id": "l1v3-dsr-home-51",
+  "case_id": "l1v3-dsr-home-51",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "zh-CN",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "我想把两件真丝礼服和一件羊毛大衣今晚送去加急干洗，需要支持真丝手工洗且24小时内送回，帮我算算含取送费总价最划算的是哪家，并简要说明理由。",
+    "audio": {
+      "path": "l1_v3_240/inputs/ad2f2fb5b41127dce8718d4261277cedec0c193a2b9f5fe5ae77a9a03cd8be81.wav",
+      "sha256": "4669d055742b3f5044274297f998a3377d8f0e6902d66e07606e12419a66c8ae",
+      "sample_count": 221440,
+      "sample_rate": 16000,
+      "duration_ms": 13840.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 14840.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_neighborhood_dry_cleaners",
+      "name": "list_neighborhood_dry_cleaners",
+      "arguments": {},
+      "result": {
+        "currency": "CNY",
+        "pricing_note": "加急订单按每件衣物收取加急附加费，夜间上门取送按单收取取送费（0表示含免运费套餐）。",
+        "rows": [
+          {
+            "store_name": "松涛苑洁衣坊",
+            "supports_silk_hand_wash": true,
+            "turnaround_hours": 20,
+            "silk_dress_price_cny": 48,
+            "wool_coat_price_cny": 42,
+            "express_surcharge_per_item_cny": 25,
+            "night_pickup_delivery_fee_cny": 28,
+            "service_note": "基础标价低，加急与夜间取送另计"
+          },
+          {
+            "store_name": "百花里精洗馆",
+            "supports_silk_hand_wash": true,
+            "turnaround_hours": 24,
+            "silk_dress_price_cny": 62,
+            "wool_coat_price_cny": 58,
+            "express_surcharge_per_item_cny": 12,
+            "night_pickup_delivery_fee_cny": 0,
+            "service_note": "含夜间免取送费套餐"
+          },
+          {
+            "store_name": "金桂园干洗店",
+            "supports_silk_hand_wash": true,
+            "turnaround_hours": 30,
+            "silk_dress_price_cny": 45,
+            "wool_coat_price_cny": 40,
+            "express_surcharge_per_item_cny": 10,
+            "night_pickup_delivery_fee_cny": 10,
+            "service_note": "标准加急需30小时送回"
+          },
+          {
+            "store_name": "翠湖湾洗衣社",
+            "supports_silk_hand_wash": false,
+            "turnaround_hours": 18,
+            "silk_dress_price_cny": 42,
+            "wool_coat_price_cny": 38,
+            "express_surcharge_per_item_cny": 12,
+            "night_pickup_delivery_fee_cny": 15,
+            "service_note": "仅支持机洗干洗，不接真丝手工洗"
+          },
+          {
+            "store_name": "明珠广场干洗部",
+            "supports_silk_hand_wash": true,
+            "turnaround_hours": 16,
+            "silk_dress_price_cny": 56,
+            "wool_coat_price_cny": 50,
+            "express_surcharge_per_item_cny": 18,
+            "night_pickup_delivery_fee_cny": 15,
+            "service_note": "支持当日夜间收衣"
+          },
+          {
+            "store_name": "紫竹街衣护中心",
+            "supports_silk_hand_wash": true,
+            "turnaround_hours": 22,
+            "silk_dress_price_cny": 68,
+            "wool_coat_price_cny": 64,
+            "express_surcharge_per_item_cny": 15,
+            "night_pickup_delivery_fee_cny": 0,
+            "service_note": "含夜间免取送费套餐"
+          },
+          {
+            "store_name": "海棠路洁净站",
+            "supports_silk_hand_wash": true,
+            "turnaround_hours": 26,
+            "silk_dress_price_cny": 52,
+            "wool_coat_price_cny": 46,
+            "express_surcharge_per_item_cny": 10,
+            "night_pickup_delivery_fee_cny": 12,
+            "service_note": "加急最快26小时送回"
+          },
+          {
+            "store_name": "青枫巷皮草精洗",
+            "supports_silk_hand_wash": true,
+            "turnaround_hours": 12,
+            "silk_dress_price_cny": 70,
+            "wool_coat_price_cny": 65,
+            "express_surcharge_per_item_cny": 20,
+            "night_pickup_delivery_fee_cny": 20,
+            "service_note": "12小时极速专送"
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_neighborhood_dry_cleaners",
+      "description": "列出全部小区干洗加急门店的真丝手工干洗支持情况、承诺送回时效、衣物单价、每件加急附加费及夜间取送费等实时价目信息。无需任何参数，直接传空对象 {} 调用。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "zh-CN",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 0
+      },
+      "stress_score": 3,
+      "tier": "TC-S2"
+    },
+    "scenario_title": "小区干洗门店加急礼服护理比价",
+    "entity_scope": "小区干洗加急门店",
+    "ground_truth": {
+      "expected_answer": "百花里精洗馆",
+      "no_feasible_option": false,
+      "has_boundary_condition": false,
+      "expected_boundary_disclosures": [],
+      "key_facts": [
+        "百花里精洗馆支持真丝手工洗且承诺24小时内送回，实付总价为218元（2×62+58+3×12+0），在所有达标门店中最低。",
+        "松涛苑洁衣坊虽然基础标价最低（138元），但加上3件共75元加急费和28元夜间取送费后实付241元，高于百花里精洗馆。",
+        "明珠广场干洗部达标且为次低价，实付231元（2×56+50+3×18+15）。",
+        "金桂园干洗店（30小时）、海棠路洁净站（26小时）超时，翠湖湾洗衣社不支持真丝手工洗，均不符合硬性条件。"
+      ],
+      "forbidden_hallucinations": [
+        "仅按基础单价误选松涛苑洁衣坊为最划算门店",
+        "忽略24小时时效限制而推荐金桂园干洗店或海棠路洁净站",
+        "忽略真丝手工洗要求而推荐翠湖湾洗衣社",
+        "漏算3件衣物的加急附加费或只算1次加急费"
+      ],
+      "verification_trace": "硬性条件：supports_silk_hand_wash == true 且 turnaround_hours <= 24；计价公式：2×silk_dress_price_cny + wool_coat_price_cny + 3×express_surcharge_per_item_cny + night_pickup_delivery_fee_cny。逐行核验：1. 松涛苑洁衣坊：支持真丝手工洗、20小时（达标），总价=2×48+42+3×25+28=96+42+75+28=241元；2. 百花里精洗馆：支持真丝手工洗、24小时（达标），总价=2×62+58+3×12+0=124+58+36+0=218元；3. 金桂园干洗店：30小时>24小时（淘汰）；4. 翠湖湾洗衣社：supports_silk_hand_wash=false（淘汰）；5. 明珠广场干洗部：支持真丝手工洗、16小时（达标），总价=2×56+50+3×18+15=112+50+54+15=231元；6. 紫竹街衣护中心：支持真丝手工洗、22小时（达标），总价=2×68+64+3×15+0=136+64+45+0=245元；7. 海棠路洁净站：26小时>24小时（淘汰）；8. 青枫巷皮草精洗：支持真丝手工洗、12小时（达标），总价=2×70+65+3×20+20=140+65+60+20=285元。达标门店总价排序：百花里精洗馆（218元）< 明珠广场干洗部（231元）< 松涛苑洁衣坊（241元）< 紫竹街衣护中心（245元）< 青枫巷皮草精洗（285元），唯一最优解为百花里精洗馆。"
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

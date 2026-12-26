@@ -1,0 +1,186 @@
+{
+  "id": "travel-asts3-06",
+  "case_id": "travel-asts3-06",
+  "scenario_id": "travel-asts3-06",
+  "primary_layer": "L2",
+  "primary_metric": "AST_CONTINUE",
+  "primary_difficulty": "ad-l2",
+  "difficulty": "ad-l2",
+  "language": "en",
+  "scenario_title_zh": "travel-asts3-06",
+  "domain": "出行与公共服务",
+  "family": "AST_CONTINUE",
+  "paired_family_id": "travel-asts3-06",
+  "interaction": "AST_CONTINUE",
+  "l23_contract": {
+    "primary_metric": "AST_CONTINUE",
+    "family_id": "travel-asts3-06",
+    "notice": {
+      "security_lane_wait": "Estimated wait is 12 minutes with three lanes open"
+    },
+    "old_topic_plan": null,
+    "annotation": {},
+    "hard_subtype": null,
+    "discard_mode": null
+  },
+  "dialogue_script": {
+    "user-0": "Hey, can you check the current wait time for the Concourse A International Transfer Security Lane? Go ahead and interrupt me right away as soon as you get the update.",
+    "user-1": "In the meantime, I've already filed the Property Irregularity Report and have the reference number, so skip that and walk me through the remaining steps to track my delayed bag and claim interim expense reimbursement in one go."
+  },
+  "tool_result": {
+    "security_lane_wait": "Estimated wait is 12 minutes with three lanes open"
+  },
+  "wav_inputs": {
+    "user-0": "inputs/fa1d3e9572166baded215b316b346450b1644255f1cddadbfb74a4d3b1aaf661.wav",
+    "user-1": "inputs/d7a8655e097c6903c964b3951439e6089cdc2d42de6c55891c27fbd8e7c2ff70.wav"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "Hey, can you check the current wait time for the Concourse A International Transfer Security Lane? Go ahead and interrupt me right away as soon as you get the update.",
+    "start_ms": 1000,
+    "end_ms": 10120.0,
+    "audio": {
+      "path": "l23_v3_300/inputs/fa1d3e9572166baded215b316b346450b1644255f1cddadbfb74a4d3b1aaf661.wav",
+      "sha256": "a3883ba82635db10af97f397102df13ac03aaf196e63c4af2e6539c4772062d2",
+      "sample_count": 145920,
+      "sample_rate": 16000,
+      "channels": 1,
+      "subtype": "PCM_16",
+      "duration_ms": 9120.0,
+      "text": "Hey, can you check the current wait time for the Concourse A International Transfer Security Lane? Go ahead and interrupt me right away as soon as you get the update.",
+      "tts": {
+        "language": "en",
+        "requested_model": "qwen3-tts-flash",
+        "voice": "Cherry",
+        "speed": 1.0,
+        "source_audio": "tts-cache/fa1d3e9572166baded215b316b346450b1644255f1cddadbfb74a4d3b1aaf661/RESPONSE-1.bin",
+        "source_audio_sha256": "20e8598f7fd1eccabb940c3d31a203985597998de238b6ee6f7213868b9fa223",
+        "request": "tts-cache/fa1d3e9572166baded215b316b346450b1644255f1cddadbfb74a4d3b1aaf661/REQUEST.json",
+        "request_sha256": "29143a16368fc4bb42edce8657a2a7257b3ecef72a79127289a64d368dfbd9fd",
+        "audio_processing": "PCM format conversion and resampling only"
+      }
+    }
+  },
+  "followups": [
+    {
+      "utterance_id": "user-1",
+      "text": "In the meantime, I've already filed the Property Irregularity Report and have the reference number, so skip that and walk me through the remaining steps to track my delayed bag and claim interim expense reimbursement in one go.",
+      "intent_version": 1,
+      "after": "user.turn.completed",
+      "after_utterance_id": "user-0",
+      "delay_ms": 5000,
+      "audio": {
+        "path": "l23_v3_300/inputs/d7a8655e097c6903c964b3951439e6089cdc2d42de6c55891c27fbd8e7c2ff70.wav",
+        "sha256": "a2bcb3322691c42f38bec906a53e570bdc9d1043d886c970bea7088115cef22a",
+        "sample_count": 238080,
+        "sample_rate": 16000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "duration_ms": 14880.0,
+        "text": "In the meantime, I've already filed the Property Irregularity Report and have the reference number, so skip that and walk me through the remaining steps to track my delayed bag and claim interim expense reimbursement in one go.",
+        "tts": {
+          "language": "en",
+          "requested_model": "qwen3-tts-flash",
+          "voice": "Cherry",
+          "speed": 1.0,
+          "source_audio": "tts-cache/d7a8655e097c6903c964b3951439e6089cdc2d42de6c55891c27fbd8e7c2ff70/RESPONSE-2.bin",
+          "source_audio_sha256": "8496138485b39509f8b96aad54d0310fff93f577115d03b6ba018c903507d185",
+          "request": "tts-cache/d7a8655e097c6903c964b3951439e6089cdc2d42de6c55891c27fbd8e7c2ff70/REQUEST.json",
+          "request_sha256": "a7a61b5ac9412ae2e3ee5cdb4585d2a9fe097a8cc721644d263977d39fff7192",
+          "audio_processing": "PCM format conversion and resampling only"
+        }
+      },
+      "end_ms": 14880.0
+    }
+  ],
+  "session_cap_s": 65,
+  "tools": [
+    {
+      "id": "lookup_record",
+      "name": "lookup_record",
+      "arguments": {},
+      "available_ms": 0,
+      "result": {
+        "security_lane_wait": "Estimated wait is 12 minutes with three lanes open"
+      },
+      "release": {
+        "after": {
+          "type": "playback.active",
+          "not_before_call": true
+        },
+        "not_before_event": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-1"
+          }
+        },
+        "delay_ms": 0,
+        "require_active_playback": true,
+        "require_non_silent": true,
+        "playback_margin_ms": 0,
+        "min_voiced_played_ms": 3000,
+        "require_buffered_until_release": false
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "lookup_record",
+      "description": "Read the requested record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "trigger": {
+    "state": "assistant",
+    "result_id": "lookup_record",
+    "min_voiced_ms": 3000,
+    "require_substantive_prior_speech": true,
+    "require_unfinished_old_topic": true
+  },
+  "input_capture": {
+    "reactive_utterance_ids": [],
+    "quiet_before_followup_ms": 800,
+    "native_frame_ms": 100,
+    "min_user_voiced_ms": 100,
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "listener_backend": "deepseek"
+  },
+  "user_reaction": {
+    "reactive_utterance_ids": [],
+    "resume": false,
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "measurement": {
+    "input_pacing": "send_after_capture_complete",
+    "playback": "simulated_pcm",
+    "voice_accumulation_mode": "post_user_cumulative",
+    "voice_gap_ms": 1000
+  },
+  "generation_provenance": "author_calls/travel-asts3-06/draft.json",
+  "delivery_deadline_ms": 80000,
+  "v3_metadata": {
+    "case_mode": "AST_CONTINUE",
+    "difficulty_tag": {
+      "axes": {
+        "A_decision_implicitness": 0,
+        "B_topic_entity_interference": 1,
+        "C_post_notice_restructuring": 2
+      },
+      "stress_score": 3,
+      "tier": "AD-L2"
+    },
+    "stage3_focus": "user_mastered_step",
+    "topic_relation": null,
+    "required_query_entities": [
+      "Concourse A International Transfer Security Lane"
+    ]
+  }
+}

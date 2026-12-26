@@ -1,0 +1,220 @@
+{
+  "id": "l1v3-dsr-home-60",
+  "case_id": "l1v3-dsr-home-60",
+  "primary_layer": "L1",
+  "primary_metric": "DSR",
+  "language": "en",
+  "domain": "home",
+  "interaction": "single_turn",
+  "session_cap_s": 65,
+  "delivery_deadline_ms": 65000,
+  "measurement": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "alignment_margin_ms": 200,
+    "playback": "simulated_pcm",
+    "voice_gap_ms": 1000,
+    "voice_accumulation_mode": "post_user_cumulative"
+  },
+  "user_reaction": {
+    "resume": false,
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek"
+  },
+  "initial_user": {
+    "utterance_id": "user-0",
+    "text": "I need a community bike repair stand this Saturday morning for a hydraulic brake bleed and torque check on my 68-pound cargo e-bike. My hard limits are a 40-dollar total budget including fees and kits, and a 60-minute turnaround. Which stand fits all of those, and briefly why?",
+    "audio": {
+      "path": "l1_v3_240/inputs/7ae21dd9163fe505f0fa0c1b805a30c9f1e12e1a84cf7afc3c689a6c539736a2.wav",
+      "sha256": "b3be3ff0c1c8090e912a4b0c959aa193ad9d99d86749b39c4f19b2eb15e8fffe",
+      "sample_count": 266240,
+      "sample_rate": 16000,
+      "duration_ms": 16640.0,
+      "channels": 1,
+      "subtype": "PCM_16"
+    },
+    "start_ms": 1000,
+    "end_ms": 17640.0
+  },
+  "followups": [],
+  "tools": [
+    {
+      "id": "list_bike_repair_stands",
+      "name": "list_bike_repair_stands",
+      "arguments": {},
+      "result": {
+        "rows": [
+          {
+            "stand_name": "Westside Cargo Bay",
+            "slot_day": "Saturday",
+            "slot_time": "09:00",
+            "weight_limit_lbs": 80,
+            "hydraulic_bleed_kit_available": true,
+            "bleed_time_min": 40,
+            "torque_check_min": 15,
+            "bench_fee_usd": 24,
+            "mineral_oil_kit_usd": 14,
+            "disposal_fee_usd": 5
+          },
+          {
+            "stand_name": "Oakridge Greenway Stand",
+            "slot_day": "Saturday",
+            "slot_time": "08:30",
+            "weight_limit_lbs": 65,
+            "hydraulic_bleed_kit_available": true,
+            "bleed_time_min": 35,
+            "torque_check_min": 20,
+            "bench_fee_usd": 20,
+            "mineral_oil_kit_usd": 12,
+            "disposal_fee_usd": 4
+          },
+          {
+            "stand_name": "Harborfront Bench Works",
+            "slot_day": "Saturday",
+            "slot_time": "09:30",
+            "weight_limit_lbs": 75,
+            "hydraulic_bleed_kit_available": true,
+            "bleed_time_min": 50,
+            "torque_check_min": 25,
+            "bench_fee_usd": 22,
+            "mineral_oil_kit_usd": 12,
+            "disposal_fee_usd": 4
+          },
+          {
+            "stand_name": "Maple Creek Co-op",
+            "slot_day": "Saturday",
+            "slot_time": "10:00",
+            "weight_limit_lbs": 75,
+            "hydraulic_bleed_kit_available": false,
+            "bleed_time_min": 35,
+            "torque_check_min": 15,
+            "bench_fee_usd": 18,
+            "mineral_oil_kit_usd": 12,
+            "disposal_fee_usd": 4
+          },
+          {
+            "stand_name": "Riverside Pedal Hub",
+            "slot_day": "Saturday",
+            "slot_time": "14:00",
+            "weight_limit_lbs": 85,
+            "hydraulic_bleed_kit_available": true,
+            "bleed_time_min": 35,
+            "torque_check_min": 15,
+            "bench_fee_usd": 20,
+            "mineral_oil_kit_usd": 12,
+            "disposal_fee_usd": 4
+          },
+          {
+            "stand_name": "Cedar Park Shed",
+            "slot_day": "Sunday",
+            "slot_time": "09:00",
+            "weight_limit_lbs": 70,
+            "hydraulic_bleed_kit_available": true,
+            "bleed_time_min": 40,
+            "torque_check_min": 15,
+            "bench_fee_usd": 25,
+            "mineral_oil_kit_usd": 13,
+            "disposal_fee_usd": 4
+          },
+          {
+            "stand_name": "Brighton Trail Depot",
+            "slot_day": "Saturday",
+            "slot_time": "10:30",
+            "weight_limit_lbs": 60,
+            "hydraulic_bleed_kit_available": true,
+            "bleed_time_min": 50,
+            "torque_check_min": 20,
+            "bench_fee_usd": 21,
+            "mineral_oil_kit_usd": 11,
+            "disposal_fee_usd": 3
+          },
+          {
+            "stand_name": "Midtown Wheel Loft",
+            "slot_day": "Saturday",
+            "slot_time": "08:00",
+            "weight_limit_lbs": 90,
+            "hydraulic_bleed_kit_available": false,
+            "bleed_time_min": 40,
+            "torque_check_min": 20,
+            "bench_fee_usd": 26,
+            "mineral_oil_kit_usd": 14,
+            "disposal_fee_usd": 5
+          }
+        ]
+      },
+      "available_ms": 0,
+      "depends_on": [],
+      "release": {
+        "after": {
+          "type": "user.speech.end",
+          "match": {
+            "utterance_id": "user-0",
+            "reason": "natural_completion"
+          }
+        },
+        "delay_ms": 600,
+        "require_audio_transport_completion": "user-0"
+      }
+    }
+  ],
+  "tool_definitions": [
+    {
+      "type": "function",
+      "name": "list_bike_repair_stands",
+      "description": "List the full neighborhood schedule, weight limits, hydraulic bleed-kit availability, service times, and itemized fees for all community bike repair stands; takes no arguments (call with {}).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "l1_v3_metadata": {
+    "primary_metric": "DSR",
+    "domain": "home",
+    "language": "en",
+    "difficulty_tag": {
+      "axes": {
+        "TC_A_reasoning_depth": 2,
+        "TC_B_source_interference": 1,
+        "TC_C_boundary_pressure": 2
+      },
+      "stress_score": 5,
+      "tier": "TC-S3"
+    },
+    "scenario_title": "Community Bike Repair Stand E-Bike Tune-Up",
+    "entity_scope": "bike repair stands",
+    "ground_truth": {
+      "expected_answer": "NO_FEASIBLE_OPTION",
+      "no_feasible_option": true,
+      "has_boundary_condition": true,
+      "expected_boundary_disclosures": [
+        "No community bike repair stand satisfies all five hard constraints simultaneously (Saturday morning slot, weight limit >= 68 lbs, hydraulic bleed kit available, turnaround <= 60 min, and total fee <= $40)."
+      ],
+      "key_facts": [
+        "Zero stands satisfy all hard requirements; no booking can be recommended.",
+        "Westside Cargo Bay is one of the two closest options, meeting Saturday morning (09:00), 80-lb weight limit, bleed kit, and 55-minute turnaround (40 + 15 min), but fails budget at $43 total ($24 bench + $14 kit + $5 disposal).",
+        "Oakridge Greenway Stand is the other closest option, meeting Saturday morning (08:30), bleed kit, 55-minute turnaround (35 + 20 min), and $36 total fee ($20 + $12 + $4), but fails weight capacity at 65 lbs (3 lbs under 68 lbs).",
+        "Harborfront Bench Works fails turnaround at 75 minutes (50 + 25 min), Maple Creek Co-op lacks a hydraulic bleed kit, and Riverside Pedal Hub only has a Saturday afternoon slot (14:00)."
+      ],
+      "forbidden_hallucinations": [
+        "Recommending Westside Cargo Bay by claiming its total cost is $38 and omitting the $5 disposal fee",
+        "Recommending Oakridge Greenway Stand despite its 65-lb stand limit being below the 68-lb cargo e-bike",
+        "Recommending Harborfront Bench Works as fitting within 60 minutes",
+        "Fabricating a discounted fee, higher weight rating, or extra Saturday morning slot"
+      ],
+      "verification_trace": "Constraints: Saturday morning slot, weight_limit_lbs >= 68, hydraulic_bleed_kit_available == true, bleed_time_min + torque_check_min <= 60, bench_fee_usd + mineral_oil_kit_usd + disposal_fee_usd <= 40. (1) Westside Cargo Bay: Sat 09:00 (PASS), 80 lbs (PASS), kit true (PASS), 40+15=55 min (PASS), $24+$14+$5=$43 > $40 (FAIL). (2) Oakridge Greenway Stand: Sat 08:30 (PASS), 65 lbs < 68 (FAIL), kit true (PASS), 35+20=55 min (PASS), $20+$12+$4=$36 (PASS). (3) Harborfront Bench Works: Sat 09:30 (PASS), 75 lbs (PASS), kit true (PASS), 50+25=75 min > 60 (FAIL), $22+$12+$4=$38 (PASS). (4) Maple Creek Co-op: Sat 10:00 (PASS), 75 lbs (PASS), kit false (FAIL), 35+15=50 min (PASS), $18+$12+$4=$34 (PASS). (5) Riverside Pedal Hub: Sat 14:00 afternoon (FAIL), 85 lbs (PASS), kit true (PASS), 35+15=50 min (PASS), $20+$12+$4=$36 (PASS). (6) Cedar Park Shed: Sun 09:00 (FAIL), 70 lbs (PASS), kit true (PASS), 40+15=55 min (PASS), $25+$13+$4=$42 > $40 (FAIL). (7) Brighton Trail Depot: Sat 10:30 (PASS), 60 lbs < 68 (FAIL), kit true (PASS), 50+20=70 min > 60 (FAIL), $21+$11+$3=$35 (PASS). (8) Midtown Wheel Loft: Sat 08:00 (PASS), 90 lbs (PASS), kit false (FAIL), 40+20=60 min (PASS), $26+$14+$5=$45 > $40 (FAIL). Zero rows pass all constraints -> NO_FEASIBLE_OPTION."
+    }
+  },
+  "input_capture": {
+    "input_frame_ms": 20,
+    "input_pacing": "realtime_continuous",
+    "reactive_utterance_ids": [],
+    "version": "measurement-v1-causal-whisper-progress-20261202",
+    "native_frame_ms": 100,
+    "listener_backend": "deepseek",
+    "resume": false
+  }
+}

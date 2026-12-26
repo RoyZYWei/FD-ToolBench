@@ -1,0 +1,37 @@
+{
+  "name": "reschedule_event",
+  "domain": "comms_calendar",
+  "description": "Move an existing calendar event to a new date and/or time. Attendees are notified.",
+  "args": [
+    {
+      "name": "event_id",
+      "type": "str",
+      "required": true,
+      "doc": "event_id from list_events",
+      "x_norm": "id"
+    },
+    {
+      "name": "new_date",
+      "type": "str",
+      "required": false,
+      "doc": "New date, if it changes",
+      "default": null,
+      "x_norm": "date"
+    },
+    {
+      "name": "new_start_time",
+      "type": "str",
+      "required": false,
+      "doc": "New start time, if it changes",
+      "default": null,
+      "x_norm": "time"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "event_id": "str"
+  },
+  "x_side_effect": "reversible",
+  "x_origin": "new",
+  "x_latency_s": 0.8
+}

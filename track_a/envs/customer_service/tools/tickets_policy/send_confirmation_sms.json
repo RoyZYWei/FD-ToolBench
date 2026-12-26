@@ -1,0 +1,29 @@
+{
+  "name": "send_confirmation_sms",
+  "domain": "tickets_policy",
+  "description": "Send an SMS confirmation with a reference number or summary to the customer's phone.",
+  "args": [
+    {
+      "name": "customer_id",
+      "type": "str",
+      "required": true,
+      "doc": "Customer ID",
+      "x_norm": "id"
+    },
+    {
+      "name": "message",
+      "type": "str",
+      "required": true,
+      "doc": "Confirmation message text",
+      "x_norm": "words"
+    }
+  ],
+  "returns": {
+    "status": "success",
+    "sms_id": "str"
+  },
+  "x_side_effect": "irreversible",
+  "x_origin": "trackA_v3",
+  "x_latency_s": 0.9,
+  "x_complexity": "standard"
+}
