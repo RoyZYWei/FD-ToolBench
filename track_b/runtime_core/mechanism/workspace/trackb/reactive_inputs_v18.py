@@ -42,9 +42,9 @@ class ListenerV18Base(ListenerSolLive):
                     asr_lifecycle=self.prefix_process.lifecycle,requests=self.role_requests))
 
     @classmethod
-    async def start(cls,backend='deepseek'):
+    async def start(cls,backend='deepseek',*,language=None):
         if backend!='deepseek':raise ValueError('v16 requires the selected official DeepSeek listener')
-        language=os.environ.get('TRACKB_LISTENER_LANGUAGE','en') or 'zh'
+        language=language or os.environ.get('TRACKB_LISTENER_LANGUAGE','en') or 'zh'
         primary=cls(PrefixProcess(language))
         try:
             await primary.prefix_process.start()

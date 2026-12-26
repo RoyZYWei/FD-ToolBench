@@ -166,11 +166,22 @@ def require_config(level: str, provider: str, action: str, env: dict[str, str], 
         # Both USR_* (ListenerV20 floor-yielding) and AST_* (P4-v2 explanation gate) use listener.private.json.
         files.append(("TRACKB_LISTENER_AUTH_FILE", "listener.private.json"))
     for name, default in files:
-        path = Path(env.get(name, ROOT / "config" / default))
+        if name == "TRACKB_LISTENER_AUTH_FILE" and env.get("DEEPSEEK_API_KEY", "").strip() and not env.get(name):
+            default_path = ROOT / "config" / default
+            if not default_path.is_file():
+                continue
+        raw = env.get(name)
+        if raw:
+            path = Path(raw)
+            if not path.is_absolute() and not path.is_file() and (ROOT / path).is_file():
+                path = ROOT / path
+        else:
+            path = ROOT / "config" / default
         if not path.is_file():
             raise ValueError(f"Configure {name} or create {path} from the matching *.example* template.")
         if path.stat().st_mode & 0o077:
             raise ValueError(f"Set mode 600 on {path} (chmod 600 {path}).")
+        env[name] = str(path.resolve())
 
 
 def main():

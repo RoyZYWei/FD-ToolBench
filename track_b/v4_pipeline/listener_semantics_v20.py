@@ -18,6 +18,7 @@ import os
 import re
 import time
 from pathlib import Path
+from urllib.parse import urlsplit
 
 try:
     from .r11_http import AUTH_ERROR_STATUSES, AuthCircuitBreaker, AuthCircuitOpenError
@@ -136,14 +137,27 @@ def explicit_role(
     return None
 
 
-def _load_deepseek_auth() -> tuple[str, str]:
+def _chat_endpoint_parts(base_url: str) -> tuple[str, str, int | None, str]:
+    parsed = urlsplit(base_url.rstrip("/"))
+    scheme = (parsed.scheme or "https").lower()
+    host = parsed.hostname or "api.deepseek.com"
+    port = parsed.port
+    base_path = parsed.path.rstrip("/")
+    req_path = base_path if base_path.endswith("/chat/completions") else (base_path + "/chat/completions")
+    return scheme, host, port, req_path
+
+
+def _load_deepseek_auth() -> tuple[str, str, str]:
+    env_base = (os.environ.get("TRACKB_LISTENER_BASE_URL") or os.environ.get("DEEPSEEK_BASE_URL") or "").strip().rstrip("/")
+    env_model = os.environ.get("TRACKB_LISTENER_MODEL", "").strip()
     env_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
     if env_key:
-        return BASE_URL, env_key
-    auth = json.loads(AUTH.read_text(encoding="utf-8"))
-    base_url = auth["base_url"].rstrip("/")
-    assert base_url == BASE_URL
-    return base_url, auth["api_key"]
+        return env_base or BASE_URL, env_key, env_model or MODEL
+    auth_path = Path(os.environ.get("TRACKB_LISTENER_AUTH_FILE", str(AUTH)))
+    auth = json.loads(auth_path.read_text(encoding="utf-8"))
+    base_url = (env_base or auth.get("base_url") or BASE_URL).rstrip("/")
+    model = env_model or str(auth.get("model") or MODEL).strip() or MODEL
+    return base_url, auth["api_key"], model
 
 
 def classify(
@@ -189,6 +203,15 @@ def classify(
     active_breaker = breaker if breaker is not None else AUTH_BREAKER
     active_breaker.check()
 
+    try:
+        base_url, api_key, active_model = _load_deepseek_auth()
+    except Exception as exc:
+        r.update(status="error", error_type=type(exc).__name__)
+        if save:
+            save()
+        return dict(role="UNCERTAIN", role_reason_zh="分类鉴权配置读取失败", role_error=type(exc).__name__)
+
+    scheme, host, port, req_path = _chat_endpoint_parts(base_url)
     user_content = json.dumps(
         {
             "heard_prefix": prefix,
@@ -198,25 +221,26 @@ def classify(
         ensure_ascii=False,
     )
     body = dict(
-        model=MODEL,
+        model=active_model,
         messages=[
             dict(role="system", content=PROMPT),
             dict(role="user", content=user_content),
         ],
         temperature=0,
         max_tokens=8,
-        thinking=dict(type="disabled"),
     )
+    if active_model.lower().startswith("deepseek"):
+        body["thinking"] = dict(type="disabled")
     attempt_errors: list[dict] = []
     r.update(
         protocol=VERSION,
-        model=MODEL,
-        thinking="disabled",
+        model=active_model,
+        thinking="disabled" if "thinking" in body else None,
         input_prefix=prefix,
         input_sha256=input_sha,
         prior_assistant_text=prior_str,
         tail_flush=tf,
-        request=dict(endpoint=BASE_URL + "/chat/completions", body=body),
+        request=dict(endpoint=base_url + ("/chat/completions" if not base_url.endswith("/chat/completions") else ""), body=body),
         status="requesting",
         connection_reused=False,
         first_content_ms=None,
@@ -231,7 +255,6 @@ def classify(
     max_attempts = 2
     encoded_body = json.dumps(body, ensure_ascii=False).encode("utf-8")
     try:
-        _, api_key = _load_deepseek_auth()
         headers = {
             "Content-Type": "application/json",
             "Authorization": "Bearer " + api_key,
@@ -244,8 +267,11 @@ def classify(
             t_att = time.monotonic()
             conn = None
             try:
-                conn = http.client.HTTPSConnection("api.deepseek.com", timeout=timeout)
-                conn.request("POST", "/chat/completions", encoded_body, headers)
+                if scheme == "http":
+                    conn = http.client.HTTPConnection(host, port=port, timeout=timeout)
+                else:
+                    conn = http.client.HTTPSConnection(host, port=port, timeout=timeout)
+                conn.request("POST", req_path, encoded_body, headers)
                 resp = conn.getresponse()
                 r["http_status"] = resp.status
                 raw = resp.read()

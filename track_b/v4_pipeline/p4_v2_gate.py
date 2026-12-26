@@ -172,14 +172,23 @@ class FixedWarmupDeepSeekClient:
         self.breaker = breaker if breaker is not None else DEEPSEEK_AUTH_BREAKER
         self._warmed = False
 
-    @property
-    def api_key(self) -> str:
+    def _resolve_auth(self) -> tuple[str, str, str]:
+        env_base = (os.environ.get("TRACKB_LISTENER_BASE_URL") or os.environ.get("DEEPSEEK_BASE_URL") or "").strip().rstrip("/")
+        env_model = os.environ.get("TRACKB_LISTENER_MODEL", "").strip()
         if self._explicit_api_key:
-            return self._explicit_api_key
+            return env_base or "https://api.deepseek.com", self._explicit_api_key, env_model or "deepseek-chat"
         env_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
         if env_key:
-            return env_key
-        return json.loads(DEFAULT_DEEPSEEK_AUTH.read_text(encoding="utf-8"))["api_key"]
+            return env_base or "https://api.deepseek.com", env_key, env_model or "deepseek-chat"
+        auth_path = Path(os.environ.get("TRACKB_LISTENER_AUTH_FILE", str(DEFAULT_DEEPSEEK_AUTH)))
+        auth = json.loads(auth_path.read_text(encoding="utf-8"))
+        base_url = (env_base or auth.get("base_url") or "https://api.deepseek.com").rstrip("/")
+        model = env_model or str(auth.get("model") or "deepseek-chat").strip() or "deepseek-chat"
+        return base_url, auth["api_key"], model
+
+    @property
+    def api_key(self) -> str:
+        return self._resolve_auth()[1]
 
     def warmup_near_u1(self):
         """Compatibility hook; short Connection: close sockets require no idle keep-alive pool."""
@@ -197,28 +206,34 @@ class FixedWarmupDeepSeekClient:
     ) -> tuple[str, float, str | None, dict | None]:
         self.breaker.check()
         t0 = time.monotonic()
-        body = json.dumps(
-            {
-                "model": "deepseek-chat",
-                "temperature": 0,
-                "max_tokens": 8,
-                "thinking": {"type": "disabled"},
-                "messages": [
-                    {"role": "system", "content": P4_V2_SYSTEM_PROMPT},
-                    {
-                        "role": "user",
-                        "content": (
-                            f"Turn 1 request (background lookup still running):\n{u0_text}\n\n"
-                            f"Turn 2 request (foreground walkthrough to start now):\n{u1_text}\n\n"
-                            f"Assistant speech after Turn 2 so far:\n{prefix}"
-                        ),
-                    },
-                ],
-            },
-            ensure_ascii=False,
-        ).encode("utf-8")
+        base_url, api_key, active_model = self._resolve_auth()
+        parsed = urlparse(base_url)
+        scheme = (parsed.scheme or "https").lower()
+        host = parsed.hostname or "api.deepseek.com"
+        port = parsed.port
+        base_path = parsed.path.rstrip("/")
+        req_path = base_path if base_path.endswith("/chat/completions") else (base_path + "/chat/completions")
+        payload_obj = {
+            "model": active_model,
+            "temperature": 0,
+            "max_tokens": 8,
+            "messages": [
+                {"role": "system", "content": P4_V2_SYSTEM_PROMPT},
+                {
+                    "role": "user",
+                    "content": (
+                        f"Turn 1 request (background lookup still running):\n{u0_text}\n\n"
+                        f"Turn 2 request (foreground walkthrough to start now):\n{u1_text}\n\n"
+                        f"Assistant speech after Turn 2 so far:\n{prefix}"
+                    ),
+                },
+            ],
+        }
+        if active_model.lower().startswith("deepseek"):
+            payload_obj["thinking"] = {"type": "disabled"}
+        body = json.dumps(payload_obj, ensure_ascii=False).encode("utf-8")
         headers = {
-            "Authorization": f"Bearer {self.api_key}",
+            "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
             "Connection": "close",
         }
@@ -226,8 +241,11 @@ class FixedWarmupDeepSeekClient:
             self.breaker.check()
             conn = None
             try:
-                conn = http.client.HTTPSConnection("api.deepseek.com", timeout=timeout)
-                conn.request("POST", "/chat/completions", body=body, headers=headers)
+                if scheme == "http":
+                    conn = http.client.HTTPConnection(host, port=port, timeout=timeout)
+                else:
+                    conn = http.client.HTTPSConnection(host, port=port, timeout=timeout)
+                conn.request("POST", req_path, body=body, headers=headers)
                 resp = conn.getresponse()
                 raw = resp.read().decode("utf-8", "replace")
                 if resp.status in AUTH_ERROR_STATUSES:
@@ -329,7 +347,6 @@ class P4V2GateController:
         self._pool = concurrent.futures.ThreadPoolExecutor(max_workers=4)
 
     async def start(self):
-        os.environ["TRACKB_LISTENER_LANGUAGE"] = self.lang_code
         await self.prefix_proc.start()
 
     async def close(self):

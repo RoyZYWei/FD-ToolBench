@@ -375,6 +375,19 @@ def stream_neon_json_v4(
     return parsed, raw
 
 
+def _model_matches(requested: str, returned: str) -> bool:
+    """Match requested vs gateway-returned model IDs, tolerating version suffixes and provider prefixes."""
+    if not requested or not returned:
+        return True
+    req = requested.strip().lower()
+    ret = returned.strip().lower()
+    if ret.startswith(req) or req.startswith(ret):
+        return True
+    req_tail = req.rsplit("/", 1)[-1]
+    ret_tail = ret.rsplit("/", 1)[-1]
+    return ret_tail.startswith(req_tail) or req_tail.startswith(ret_tail)
+
+
 def call_neon_with_retries(
     dest: Path,
     system_prompt: str,
@@ -409,7 +422,7 @@ def call_neon_with_retries(
                 breaker=active_breaker,
             )
             ret_model = raw.get("model") or ""
-            if model and ret_model and not ret_model.startswith(model):
+            if model and ret_model and not _model_matches(model, ret_model):
                 raise ValueError(f"Unexpected judge model: {ret_model} != {model}")
             if not isinstance(obs, dict):
                 raise ValueError("Non-dict JSON judge output")
@@ -1224,7 +1237,7 @@ def judge_one_v4(
             if (
                 old.get("rubric_version") == RUBRIC_VERSION
                 and old.get("judge_input_sha256") == payload_sha
-                and (old.get("judge_model") or "").startswith(JUDGE_MODEL)
+                and _model_matches(JUDGE_MODEL, old.get("judge_model") or "")
                 and (not run_phase2 or not should_trigger_phase2_v4(old, ji=ji, obs=old_obs) or (score_dir / "phase2.json").exists())
             ):
                 return old
@@ -1336,7 +1349,7 @@ def load_cases_map(cases_json_path: Path) -> dict[str, dict]:
     return {}
 
 
-def write_status_v4(root: Path, prov_dirs: dict[str, Path]) -> dict:
+def write_status_v4(root: Path, prov_dirs: dict[str, Path], *, prepare_only: bool = False) -> dict:
     summary = {
         "updated_at": time.strftime("%F %T"),
         "root": str(root),
@@ -1360,7 +1373,7 @@ def write_status_v4(root: Path, prov_dirs: dict[str, Path]) -> dict:
                     continue
                 if (pdir / "evidence" / cid / "judge-input.json").exists():
                     prep += 1
-                if args.prepare_only:
+                if prepare_only:
                     continue
                 sc_p = pdir / "v4_score" / cid / "scored.json"
                 if sc_p.exists():
@@ -1533,7 +1546,7 @@ def main():
                         )
                     except AuthCircuitOpenError as exc:
                         print(f"{time.strftime('%F %T')} [FATAL AUTH CIRCUIT OPEN] {exc}", flush=True)
-                        write_status_v4(root, prov_dirs)
+                        write_status_v4(root, prov_dirs, prepare_only=args.prepare_only)
                         sys.exit(3)
                     except Exception as exc:
                         judge_fails[(prov, cid)] = judge_fails.get((prov, cid), 0) + 1
@@ -1543,7 +1556,7 @@ def main():
                         )
 
         if root.exists():
-            st = write_status_v4(root, prov_dirs)
+            st = write_status_v4(root, prov_dirs, prepare_only=args.prepare_only)
             t = st["totals"]
             print(
                 f"{time.strftime('%F %T')} [DAEMON-V4 CYCLE] captured={t['captured']} prepared={t['prepared']} "

@@ -31,7 +31,8 @@ async def start_listener(scenario):
     if scenario['input_capture']['version'] != VERSION:
         raise ValueError('Unknown v2 capture policy')
     if scenario['input_capture']['reactive_utterance_ids']:
-        return await ListenerV18.start(backend='deepseek')
+        lang = 'en' if scenario.get('language') == 'en' else 'zh'
+        return await ListenerV18.start(backend='deepseek', language=lang)
     return None
 
 

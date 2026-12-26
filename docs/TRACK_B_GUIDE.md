@@ -38,9 +38,9 @@ cp config/local.env.example config/local.env
 
 Edit `track_b/config/local.env` and set:
 1. **Judge LLM:** `TRACKB_LLM_BASE_URL`, `TRACKB_LLM_API_KEY`, and optionally `TRACKB_LLM_MODEL` (default `gemini-4-neon`). Trailing `/v1` is handled automatically.
-2. **ASR Model:** Defaults to Faster-Whisper `large-v3` (and `small.en` / `small` for the causal prefix listener). If a local CTranslate2 directory exists under `track_b/models/` (or is specified via `TRACKB_ASR_MODEL`, `TRACKB_PREFIX_EN_MODEL`, `TRACKB_PREFIX_ZH_MODEL`), it is loaded offline; otherwise Faster-Whisper downloads from Hugging Face automatically. Set `TRACKB_ASR_DEVICE=cuda` (default, with automatic CPU fallback) or `cpu`.
+2. **ASR Model & Audio Tools:** Defaults to Faster-Whisper `large-v3` (and `small.en` / `small` for the causal prefix listener). If a local CTranslate2 directory exists under `track_b/models/` (or is specified via `TRACKB_ASR_MODEL`, `TRACKB_PREFIX_EN_MODEL`, `TRACKB_PREFIX_ZH_MODEL`), it is loaded offline; otherwise Faster-Whisper downloads from Hugging Face automatically. Set `TRACKB_ASR_DEVICE=cuda` (default, with automatic CPU fallback) or `cpu`. Install system `ffmpeg` if running optional Phase 2 blind audio verification (or pass `--no-phase2` to skip Phase 2).
 3. **Provider Credentials:** Copy the matching template in `track_b/config/*.example*` to `*.private.*` and run `chmod 600 track_b/config/*.private.*`.
-   - For `l23` (`v4.0`), configure `track_b/config/listener.private.json` (DeepSeek API key) for both `USR_*` (`ListenerV20` floor-yielding) and `AST_*` (`P4-v2` explanation-aware release gate).
+   - For `l23` (`v4.0`), configure `track_b/config/listener.private.json` (DeepSeek API key, or any OpenAI-compatible `base_url` / `model`) for both `USR_*` (`ListenerV20` floor-yielding) and `AST_*` (`P4-v2` explanation-aware release gate).
    - Note: the built-in `gptlive` adapter targets Azure OpenAI Realtime endpoints (`*.openai.azure.com`); for standard OpenAI Realtime or custom local models, implement a `Port` subclass (Section 5).
 
 ## 4. Running & Scoring Reference Providers (`trackb_eval.py`)

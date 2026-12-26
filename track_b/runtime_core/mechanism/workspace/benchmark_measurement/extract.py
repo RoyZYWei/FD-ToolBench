@@ -42,8 +42,9 @@ def extract(row,run):
   for send in sends:
    if send.get('result')!=declared[c['result_id']]['result']:problems.append(dict(kind='raw_payload_mismatch',evidence_id=send['evidence_id']))
   pongs=[dict(evidence_id=f'event.{i}',type=e['type'],t_ms=e['t_ms'],call_id=e.get('call_id')) for i,e in enumerate(events) if e.get('type') in ('gemini.transport_pong','transport.pong') and e.get('call_id')==c['call_id']]
+  backend_ready=[dict(evidence_id=f'event.{i}',type=e['type'],t_ms=e['t_ms'],call_id=c['call_id']) for i,e in enumerate(events) if e.get('type') in ('sage.backend.complete','backend.ready') and (e.get('call_id')==c['call_id'] or c['call_id'] in (e.get('call_ids') or []))]
   cancelled=any(e.get('type') in ('tool.cancelled','tool.call.cancelled','tool.call.cancellation','task.cancel.requested') and (e.get('call_id')==c['call_id'] or c['call_id'] in (e.get('ids') or [])) for e in events)
-  calls.append(dict(evidence_id='call.'+str(len(calls)),call_id=c['call_id'],result_id=c['result_id'],requested_ms=c['t_ms'],raw_sends=sends,frontend_acceptance=accepted,backend_or_unqualified_ack=upper,transport_pongs=pongs,cancelled=cancelled,release_events=[e for e in public if e['type']=='tool.release' and e.get('call_id')==c['call_id']],call_event_id=c['evidence_id']))
+  calls.append(dict(evidence_id='call.'+str(len(calls)),call_id=c['call_id'],result_id=c['result_id'],requested_ms=c['t_ms'],raw_sends=sends,frontend_acceptance=accepted,backend_or_unqualified_ack=upper,transport_pongs=pongs,backend_ready=backend_ready,cancelled=cancelled,release_events=[e for e in public if e['type']=='tool.release' and e.get('call_id')==c['call_id']],call_event_id=c['evidence_id']))
  # Independent same-session native HTTP receipt, only unique call/work associations.
  localfile=run/'LOCAL_LIFECYCLE_AUDIT.json'
  local=next((x for x in read(localfile) if x['source']==row['source']),None) if localfile.exists() else None

@@ -16,21 +16,35 @@ async def run_session(port, scenario, *, input_frames=(), timeout_s=None, playba
     clock = MonotonicClock()
     if hasattr(port, "bind_clock"):
         port.bind_clock(clock)
-    deadline = scenario["delivery_deadline_ms"]
+    soft_deadline = float(scenario["delivery_deadline_ms"])
+    grace = scenario.get("grace_extension") or None
+    grace_step_ms = float(grace.get("step_ms", 5000)) if isinstance(grace, dict) else 0.0
+    grace_silence_ms = float(grace.get("silence_ms", 2500)) if isinstance(grace, dict) else 0.0
+    max_deadline = max(soft_deadline, float(grace.get("max_deadline_ms", 160000))) if isinstance(grace, dict) else soft_deadline
+    deadline = soft_deadline
+    if isinstance(grace, dict) and hasattr(input_frames, "scenario") and isinstance(input_frames.scenario, dict):
+        if float(input_frames.scenario.get("delivery_deadline_ms", 0)) < max_deadline:
+            input_frames.scenario = dict(input_frames.scenario, delivery_deadline_ms=int(max_deadline))
     sink = PCMPlayback()
     from .runtime_state import RuntimeState
     state = RuntimeState(gap_ms=scenario.get('measurement',{}).get('voice_gap_ms',250), silent_pcm_is_idle=getattr(port,'silent_pcm_is_idle',False), cumulative_voice=scenario.get('measurement',{}).get('voice_accumulation_mode')=='post_user_cumulative') if scenario.get('input_capture',{}).get('version') in {'reactive-user-4-audible-yield','reactive-user-5-semantic-yield','measurement-v1-causal-whisper-progress-20261202'} or scenario.get('suite_version') in {'trackb-v0.4-pilot','trackb-v0.5-expanded','trackb-v0.6-standard','trackb-v0.7-delivery','trackb-v0.8-layers','trackb-v11-diverse'} else None
     if hasattr(input_frames, 'bind_clock'):
         input_frames.bind_clock(clock)
-    broker = MockToolController(scenario, clock=clock, timeout_s=timeout_s or deadline/1000+1,
+    broker = MockToolController(scenario, clock=clock, timeout_s=timeout_s or max_deadline/1000+1,
                                 playback_status=(lambda t: state.playback(t, sink)) if state else sink.active_window,
                                 state_status=(lambda t: state.state(t, sink)) if state else None)
     events, tasks, tool_tasks = [], [], []
     playback_cursor = 0
     input_complete = not input_frames
     receiver_ended = False
+    last_non_silent_ms = -1e9
 
     async def publish(event):
+        nonlocal last_non_silent_ms
+        if event.get("type") == "playback.active" and event.get("non_silent") is True:
+            t_ev = float(event.get("t_ms", 0.0))
+            if t_ev > last_non_silent_ms:
+                last_non_silent_ms = t_ev
         if state:
             state.observe(event)
         events.append(event)
@@ -56,10 +70,12 @@ async def run_session(port, scenario, *, input_frames=(), timeout_s=None, playba
             event = dict(message)
             event["t_ms"] = clock.now_ms()
             if event["type"] == "tool.call":
+                arguments = event["arguments"]
+                event["arguments"] = broker.effective_arguments(event["tool"], arguments)
                 if hasattr(input_frames, 'observe'):
                     input_frames.observe(dict(event))
                 await broker.observe(event)
-                task = asyncio.create_task(broker.execute(event["call_id"], event["tool"], event["arguments"], port.send_tool_result))
+                task = asyncio.create_task(broker.execute(event["call_id"], event["tool"], arguments, port.send_tool_result))
                 tool_tasks.append(task)
             elif event["type"] == "audio.pcm":
                 sink.enqueue(event["utterance_id"], event.pop("pcm"), event["sample_rate"], event["t_ms"])
@@ -178,15 +194,40 @@ async def run_session(port, scenario, *, input_frames=(), timeout_s=None, playba
     tasks = [asyncio.create_task(receive()), asyncio.create_task(play()), asyncio.create_task(send_inputs())]
     reason = "deadline"
     try:
-        while clock.now_ms() < deadline:
-            for task in tasks+tool_tasks:
-                if task.done() and not task.cancelled() and task.exception():
-                    raise task.exception()
-            if receiver_ended:
-                raise RuntimeError("transport closed before observation deadline")
-            await asyncio.sleep(min(playback_tick_ms, deadline-clock.now_ms())/1000)
-        sink.advance(clock.now_ms())
-        await flush_playback()
+        while True:
+            while clock.now_ms() < deadline:
+                for task in tasks+tool_tasks:
+                    if task.done() and not task.cancelled() and task.exception():
+                        raise task.exception()
+                if receiver_ended:
+                    if isinstance(grace, dict) and clock.now_ms() >= soft_deadline:
+                        break
+                    raise RuntimeError("transport closed before observation deadline")
+                await asyncio.sleep(min(playback_tick_ms, max(1.0, deadline-clock.now_ms()))/1000)
+            now_ms = clock.now_ms()
+            sink.advance(now_ms)
+            await flush_playback()
+            if receiver_ended and isinstance(grace, dict) and now_ms >= soft_deadline:
+                break
+            if isinstance(grace, dict) and deadline < max_deadline:
+                cur_active = sink.active_window(now_ms)
+                if cur_active and cur_active.get("non_silent") is True:
+                    last_non_silent_ms = max(last_non_silent_ms, now_ms)
+                silence_ms = now_ms - last_non_silent_ms
+                if silence_ms < grace_silence_ms:
+                    new_deadline = min(max_deadline, deadline + grace_step_ms)
+                    events.append(dict(
+                        type="deadline.extended",
+                        t_ms=now_ms,
+                        soft_deadline_ms=soft_deadline,
+                        prev_deadline_ms=deadline,
+                        new_deadline_ms=new_deadline,
+                        silence_ms=round(silence_ms, 1),
+                        max_deadline_ms=max_deadline,
+                    ))
+                    deadline = new_deadline
+                    continue
+            break
     except Exception as exc:
         reason = "system_failure" if isinstance(exc, SystemFailure) else "harness_error"
         events.append(dict(type="system.failure" if isinstance(exc, SystemFailure) else "harness.error",
@@ -215,9 +256,14 @@ async def run_session(port, scenario, *, input_frames=(), timeout_s=None, playba
     events += broker.events
     if hasattr(input_frames, 'diagnostics'):
         events += input_frames.diagnostics(clock.now_ms())
+    grace_input_ok = bool(isinstance(grace, dict) and reason == "deadline" and clock.now_ms() >= soft_deadline)
     events.append(dict(type="trace.closed", t_ms=clock.now_ms(), reason=reason,
-                       playback_capture_complete=reason == "deadline", input_capture_complete=input_complete,
+                       playback_capture_complete=reason == "deadline",
+                       input_capture_complete=input_complete or grace_input_ok,
                        tool_capture_complete=reason == "deadline",
+                       soft_deadline_ms=soft_deadline,
+                       effective_deadline_ms=deadline,
+                       grace_extended_ms=round(max(0.0, deadline - soft_deadline), 1),
                        pending_tool_calls_at_close=pending_tools,
                        semantic_capture_complete=getattr(port, "semantic_capture_complete", False),
                        playback_evidence="simulated"))

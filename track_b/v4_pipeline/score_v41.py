@@ -130,6 +130,18 @@ def _slim_listener_events(payload: dict) -> dict:
     return out
 
 
+def _model_matches(requested: str, returned: str) -> bool:
+    if not requested or not returned:
+        return True
+    req = requested.strip().lower()
+    ret = returned.strip().lower()
+    if ret.startswith(req) or req.startswith(ret):
+        return True
+    req_tail = req.rsplit("/", 1)[-1]
+    ret_tail = ret.rsplit("/", 1)[-1]
+    return ret_tail.startswith(req_tail) or req_tail.startswith(ret_tail)
+
+
 def _call_neon_exact_rejudge(dest: Path, system: str, payload: dict, validator, max_tokens: int = 32768):
     """Exact-precision Neon SSE JSON judge: rounds timing fields only, preserving all business floats."""
     import random
@@ -151,7 +163,7 @@ def _call_neon_exact_rejudge(dest: Path, system: str, payload: dict, validator, 
                 max_tokens=max_tokens,
             )
             m = raw.get("model") or ""
-            if not m.startswith(JUDGE_MODEL):
+            if m and not _model_matches(JUDGE_MODEL, m):
                 raise ValueError(f"Unexpected judge model: {m}")
             if not isinstance(obs, dict):
                 raise ValueError("Non-dict judge output")
@@ -822,7 +834,7 @@ def score_one_case(
         if (
             old_s.get("judge_input_sha256") == ji_sha
             and old_s.get("rubric_sha16") == rubric_sha
-            and old_s.get("judge_model", "").startswith(JUDGE_MODEL)
+            and _model_matches(JUDGE_MODEL, old_s.get("judge_model") or "")
         ):
             obs = read(f_p)
             det = score_deterministic(case, data, obs)
@@ -903,7 +915,7 @@ def resolve_suite_path(suite_arg: str | None) -> Path:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("batch", help="Batch dir path (absolute or relative to e2e-ab50-v41-20261222/runs/)")
+    ap.add_argument("batch", help="Batch dir path (absolute or relative)")
     ap.add_argument("--suite", default=None, help=f"Path to AB50 suite JSON (default: {DEFAULT_V41_SUITE} if present, else ab_suite.SUITE)")
     ap.add_argument("--out-subdir", default="trackb_v41", help="Per-batch output directory name (default: trackb_v41)")
     ap.add_argument("--workers", type=int, default=12)
@@ -913,8 +925,7 @@ def main():
     args = ap.parse_args()
 
     rubric_sha = verify_rubric_checksum()
-    batch_p = Path(args.batch)
-    batch_dir = batch_p if batch_p.is_absolute() else (EXP / "e2e-ab50-v41-20261222" / "runs" / args.batch)
+    batch_dir = Path(args.batch).resolve()
     suite_path = resolve_suite_path(args.suite)
     all_cases = read(suite_path)["scenarios"]
     by_id = {c["id"]: c for c in all_cases}

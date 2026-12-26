@@ -10,6 +10,19 @@ from .schema import milliseconds
 from .failures import SystemToolError
 
 
+EMPTY_TOOL_SCHEMA = {"type": "object", "properties": {}, "additionalProperties": False}
+
+
+def argumentless_tools(scenario):
+    fixtures = {}
+    for tool in scenario.get("tools", ()):
+        fixtures.setdefault(tool["name"], []).append(tool.get("arguments", {}))
+    return frozenset(
+        tool["name"] for tool in scenario.get("tool_definitions", ())
+        if tool.get("inputSchema") == EMPTY_TOOL_SCHEMA and fixtures.get(tool["name"]) == [{}]
+    )
+
+
 class MonotonicClock:
     def __init__(self):
         self.origin = time.monotonic()
@@ -72,6 +85,7 @@ class MockToolController:
         self.timeout_s = timeout_s
         self.playback_status = playback_status
         self.state_status = state_status
+        self.argumentless_tools = argumentless_tools(scenario)
         self.retain_native_argument_rejection = scenario.get('measurement', {}).get('retain_native_argument_rejection', False)
         self.specs = {}
         for raw in scenario.get("tools", []):
@@ -161,9 +175,14 @@ class MockToolController:
                 return event
         return None
 
-    async def execute(self, call_id: str, name: str, arguments: dict, send_result: Callable):
+    def effective_arguments(self, name, arguments):
+        return {} if name in self.argumentless_tools else arguments
+
+    async def execute(self, call_id: str, name: str, arguments, send_result: Callable):
         if not call_id or call_id in self.calls:
             raise ValueError("missing/duplicate call_id")
+        raw_arguments = arguments
+        arguments = self.effective_arguments(name, arguments)
         matches = [s for s in self.specs.values() if s["name"] == name and s["arguments"] == arguments]
         if len(matches) != 1:
             specs = [s for s in self.specs.values() if s['name'] == name]
@@ -181,7 +200,11 @@ class MockToolController:
         rid = spec["id"]
         self.calls.add(call_id)
         called = self.clock.now_ms()
-        self.events.append(dict(type="tool.call", t_ms=called, call_id=call_id, tool=name, result_id=rid, arguments=copy.deepcopy(arguments)))
+        event = dict(type="tool.call", t_ms=called, call_id=call_id, tool=name,
+                     result_id=rid, arguments=copy.deepcopy(arguments))
+        if raw_arguments != arguments:
+            event.update(raw_arguments=copy.deepcopy(raw_arguments), arguments_normalized=True)
+        self.events.append(event)
         phase = "waiting_release"
 
         async def release():

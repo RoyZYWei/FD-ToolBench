@@ -350,7 +350,6 @@ def capture_one_case(
         save_json_atomic(rc_path, rc)
         listener = None
         try:
-            os.environ["TRACKB_LISTENER_LANGUAGE"] = "en" if scenario["language"] == "en" else "zh"
             listener = await entry.start_listener(scenario)
             if provider == "gptlive":
                 with patch.object(gptlive_adapter, "run_session", patched_rs):
