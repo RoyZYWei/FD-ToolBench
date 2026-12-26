@@ -222,25 +222,34 @@ Track B evaluates what happens **after** an agent launches a tool call while the
 
 #### Option 1: Run Built-In Reference Providers (`gptlive`, `seed`, `qwen`)
 
+All Track B commands run directly from the repository root via the same unified `fd_toolbench.py` CLI as Track A:
+
 ```bash
-cd track_b
-cp config/local.env.example config/local.env
-# Fill in your judge endpoint and provider credentials (chmod 600 on *.private.* files)
-source config/local.env
+# 1. Configure judge endpoint & provider credentials (keep chmod 600 on *.private.*)
+cp track_b/config/local.env.example track_b/config/local.env
+cp track_b/config/gptlive.example.json track_b/config/gptlive.private.json      # or qwen / seed
+cp track_b/config/listener.example.json track_b/config/listener.private.json    # causal simulator for L2/L3
+chmod 600 track_b/config/*.private.*
+# Edit track_b/config/local.env (TRACKB_LLM_BASE_URL / TRACKB_LLM_API_KEY) and the *.private.* files, then:
+source track_b/config/local.env
 
-# Verify all 540 v4.0 cases (and 874 downloaded WAVs)
-python3 trackb_eval.py verify
+# 2. Verify all 540 v4.0 cases and 874 downloaded input WAVs
+python3 fd_toolbench.py verify --track b
 
-# List scenario IDs (l1: 240; l23 v4.0: gptlive=300, qwen=156, seed=96)
-python3 trackb_eval.py list --level l1 --provider gptlive
-python3 trackb_eval.py list --level l23 --provider gptlive
+# 3. List scenario IDs (l1: 240; l23 v4.0: gptlive=300, qwen=156, seed=96)
+python3 fd_toolbench.py track-b list --level l1  --provider gptlive
+python3 fd_toolbench.py track-b list --level l23 --provider gptlive
 
-# Run live capture -> Faster-Whisper word alignment -> deterministic Rubric v4.0 judging (+ Phase 2 audio audit)
-python3 trackb_eval.py eval --level l1  --provider gptlive --workers 4 --judge-workers 4
-python3 trackb_eval.py eval --level l23 --provider gptlive --workers 2 --judge-workers 4
+# 4. Low-cost smoke test (1 L1 + 2 concurrent L2/L3 cases: 1 USR + 1 AST)
+python3 fd_toolbench.py track-b eval --level l1  --provider gptlive --workers 1 --judge-workers 1 --cases l1v3-dsr-travel-01
+python3 fd_toolbench.py track-b eval --level l23 --provider gptlive --workers 2 --judge-workers 2 --cases travel-usr-05-int travel-astp-06-int
 
-# Aggregate L1 + L2/L3 v4.0 into a single leaderboard-ready JSON report (fixed-540 denominator + matched pairs)
-python3 trackb_eval.py report --provider gptlive --out ../results/gptlive_track_b_report.json
+# 5. Full benchmark evaluation: capture -> Faster-Whisper word alignment -> Rubric v4.0 (+ Phase 2 audio audit)
+python3 fd_toolbench.py track-b eval --level l1  --provider gptlive --workers 4 --judge-workers 4
+python3 fd_toolbench.py track-b eval --level l23 --provider gptlive --workers 2 --judge-workers 4
+
+# 6. Aggregate L1 + L2/L3 v4.0 into a leaderboard-ready JSON report (fixed-540 denominator + matched pairs)
+python3 fd_toolbench.py track-b report --provider gptlive --out results/gptlive_track_b_report.json
 ```
 
 #### Option 2: Plug In Your Own Agent (`Port` Interface)

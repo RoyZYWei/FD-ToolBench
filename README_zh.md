@@ -187,25 +187,34 @@ Track B 考察工具发起之后、对话持续进行期间的异步结果交付
 
 #### 方式 1：直接运行内置参考模型（`gptlive` / `seed` / `qwen`）
 
+与 Track A 一致，全部 Track B 命令均可直接在仓库根目录通过统一入口 `fd_toolbench.py` 执行：
+
 ```bash
-cd track_b
-cp config/local.env.example config/local.env
-# 填写裁判模型端点及待测模型凭据（*.private.* 需设置 chmod 600）
-source config/local.env
+# 1. 配置裁判模型与待测模型凭据（*.private.* 必须设置 chmod 600）
+cp track_b/config/local.env.example track_b/config/local.env
+cp track_b/config/gptlive.example.json track_b/config/gptlive.private.json      # 或改为 qwen / seed
+cp track_b/config/listener.example.json track_b/config/listener.private.json    # L2/L3 因果模拟器凭据
+chmod 600 track_b/config/*.private.*
+# 编辑 track_b/config/local.env（填写 TRACKB_LLM_BASE_URL / TRACKB_LLM_API_KEY）与 *.private.* 文件后加载：
+source track_b/config/local.env
 
-# 校验全部 540 道 v4.0 题目与 874 条音频清单
-python3 trackb_eval.py verify
+# 2. 校验全部 540 道 v4.0 题目与 874 条输入 WAV 的 SHA-256
+python3 fd_toolbench.py verify --track b
 
-# 查看可用题目列表（l1: 240；l23 v4.0: gptlive=300, qwen=156, seed=96）
-python3 trackb_eval.py list --level l1 --provider gptlive
-python3 trackb_eval.py list --level l23 --provider gptlive
+# 3. 查看可用题目列表（l1: 240；l23 v4.0: gptlive=300, qwen=156, seed=96）
+python3 fd_toolbench.py track-b list --level l1  --provider gptlive
+python3 fd_toolbench.py track-b list --level l23 --provider gptlive
 
-# 一键运行：实时录制 -> Faster-Whisper 词级对齐 -> 两段式确定性 Rubric v4.0 评分（含 Phase 2 盲听复核）
-python3 trackb_eval.py eval --level l1  --provider gptlive --workers 4 --judge-workers 4
-python3 trackb_eval.py eval --level l23 --provider gptlive --workers 2 --judge-workers 4
+# 4. 低成本 3 题冒烟验证（1 题 L1 + 2 题并发 L2/L3：1 USR + 1 AST）
+python3 fd_toolbench.py track-b eval --level l1  --provider gptlive --workers 1 --judge-workers 1 --cases l1v3-dsr-travel-01
+python3 fd_toolbench.py track-b eval --level l23 --provider gptlive --workers 2 --judge-workers 2 --cases travel-usr-05-int travel-astp-06-int
 
-# 一键汇总 L1 + L2/L3 v4.0 生成榜单级 JSON 报告（固定 540 分母 + 配对指标）
-python3 trackb_eval.py report --provider gptlive --out ../results/gptlive_track_b_report.json
+# 5. 运行全量评测：实时录制 -> Faster-Whisper 词级对齐 -> 两段式确定性 Rubric v4.0 评分（含 Phase 2 盲听复核）
+python3 fd_toolbench.py track-b eval --level l1  --provider gptlive --workers 4 --judge-workers 4
+python3 fd_toolbench.py track-b eval --level l23 --provider gptlive --workers 2 --judge-workers 4
+
+# 6. 一键汇总 L1 + L2/L3 v4.0 生成榜单级 JSON 报告（固定 540 分母 + 配对指标）
+python3 fd_toolbench.py track-b report --provider gptlive --out results/gptlive_track_b_report.json
 ```
 
 #### 方式 2：接入任意自定义全双工语音模型（`Port` 接口）
@@ -225,7 +234,7 @@ class MyCustomDuplexPort:
 
 > **公平评测与因果协议规范**：严格仅对**实际播放给用户的音频**做词级对齐与评分（绝不读取未播服务端文本）；因果用户模拟器隔离一切场景标签与参考答案；采用 `track_b/prompts/` 下的共享中性中英提示词（仅对原生控制标记模型保留官方控制头，见论文 Table 16）；`Track B 总分 (540)` 统一按固定 540 题作分母（不支持的双流子集标 `--`，总分中计 0）。
 
-论文附录 H（Table 16）对应的完整中英提示词与开源委派模型官方控制头见 [`track_b/prompts/`](track_b/prompts/)；详细协议、评判标准与 51 项回归测试（`python3 -m unittest discover -s track_b/v4_pipeline/tests -v`）见 [docs/TRACK_B_GUIDE.md](docs/TRACK_B_GUIDE.md) 及中文标准文档 [docs/TRACK_B_EVALUATION_STANDARDS_zh.md](docs/TRACK_B_EVALUATION_STANDARDS_zh.md)。
+论文附录 H（Table 16）对应的完整中英提示词与开源委派模型官方控制头见 [`track_b/prompts/`](track_b/prompts/)；详细协议、评判标准与 52 项回归测试（`python3 -m unittest discover -s track_b/v4_pipeline/tests -v`）见 [docs/TRACK_B_GUIDE.md](docs/TRACK_B_GUIDE.md) 及中文标准文档 [docs/TRACK_B_EVALUATION_STANDARDS_zh.md](docs/TRACK_B_EVALUATION_STANDARDS_zh.md)。
 
 ---
 

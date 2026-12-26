@@ -532,7 +532,7 @@ async def run_mock_demo() -> None:
     print("\nAll Track B offline positive checks PASSED (8/8 positive scenarios + 2/2 negative guards)!")
     print("Next steps:")
     print("  - Implement MyCustomDuplexPort (send_audio / send_tool_result / receive) for your agent.")
-    print("  - For built-in providers on full v4.0 audio: cd track_b && python3 trackb_eval.py eval --level l23 --provider gptlive")
+    print("  - For built-in providers on full v4.0 audio: python3 fd_toolbench.py track-b eval --level l23 --provider gptlive")
 
 
 async def _smoke_check_import() -> None:

@@ -44,10 +44,13 @@ Four subtasks (60 independent scenarios each: 40 EN + 20 zh-CN across 4 domains:
 Run the zero-API-key offline positive demo and full v4.0 regression suite right after cloning:
 
 ```bash
+# Verify bundled Track B demo clips + 540 scenario definitions (zero API calls)
+python3 fd_toolbench.py verify --track b --demo-only
+
 # Live run_session() + MockToolController + v20 hooks on bundled demo WAVs + all 6 v4.0 modes + negative guards
 python3 examples/track_b_custom_port.py --mock-demo
 
-# 51 unit & offline end-to-end tests (rubric invariants, concurrency isolation, grace extension, mocked L1/L2-L3/E2E)
+# 52 unit & offline end-to-end tests (rubric invariants, concurrency isolation, grace extension, mocked L1/L2-L3/E2E & report)
 python3 -m unittest discover -s track_b/v4_pipeline/tests -v
 ```
 
@@ -122,52 +125,61 @@ python3 fd_toolbench.py track-b report --provider gptlive --agent-name "MyVoiceA
 
 ---
 
-## 6. Environment Setup & Running Reference Providers (`trackb_eval.py`)
+## 6. Environment Setup & Running Reference Providers (`fd_toolbench.py track-b`)
 
 > **Python Requirement:** Track B requires **Python 3.11+** (native on Python 3.11–3.12; Python 3.13+ installs `audioop-lts` automatically via `requirements-track-b.txt`).
 
+All commands below run from the repository root (consistent with Track A; invoking `python3 trackb_eval.py ...` inside `track_b/` is also supported):
+
 ```bash
 pip install -r requirements-track-b.txt
-cd track_b
-cp config/local.env.example config/local.env
+
+cp track_b/config/local.env.example track_b/config/local.env
+cp track_b/config/gptlive.example.json track_b/config/gptlive.private.json      # or qwen / seed
+cp track_b/config/listener.example.json track_b/config/listener.private.json    # causal simulator for L2/L3
+chmod 600 track_b/config/*.private.*
 ```
 
 Edit `track_b/config/local.env` and set:
 1. **Judge LLM:** `TRACKB_LLM_BASE_URL`, `TRACKB_LLM_API_KEY`, and optionally `TRACKB_LLM_MODEL` (default `gemini-4-neon`). Trailing `/v1` and gateway-prefixed returned model IDs are handled automatically.
 2. **ASR Model & Audio Tools:** Defaults to Faster-Whisper `large-v3` (and `small.en` / `small` for the causal prefix listener). Local CTranslate2 directories under `track_b/models/` (or `TRACKB_ASR_MODEL`, `TRACKB_PREFIX_EN_MODEL`, `TRACKB_PREFIX_ZH_MODEL`) load offline; otherwise Faster-Whisper downloads from Hugging Face automatically. Set `TRACKB_ASR_DEVICE=cuda` (default, with automatic CPU fallback) or `cpu`. Install system `ffmpeg` for optional Phase 2 blind audio verification (or pass `--no-phase2`).
-3. **Provider Credentials:** Copy the matching template in `track_b/config/*.example*` to `*.private.*` and run `chmod 600 track_b/config/*.private.*`.
+3. **Provider Credentials:** Fill in the matching `track_b/config/*.private.*` template copied above (`chmod 600`).
    - For `l23` (`v4.0`), configure `track_b/config/listener.private.json` (DeepSeek API key, or any OpenAI-compatible `base_url` / `model`; `DEEPSEEK_API_KEY` env var is also accepted).
    - Built-in `gptlive` targets Azure OpenAI Realtime (`*.openai.azure.com`); for standard OpenAI Realtime or local/custom models, implement a `Port` subclass (Section 7).
 
-`trackb_eval.py` dispatches `--level l1` to `l1_v3_240` (240 cases) and `--level l23` to official **`l23_v4_300` + `v4_pipeline`** (`gptlive`: 300, `qwen`: 156, `seed`: 96):
+`fd_toolbench.py track-b` (forwarding to `track_b/trackb_eval.py`) dispatches `--level l1` to `l1_v3_240` (240 cases) and `--level l23` to official **`l23_v4_300` + `v4_pipeline`** (`gptlive`: 300, `qwen`: 156, `seed`: 96):
+
+```bash
+source track_b/config/local.env
+
+# 1. Verify all 540 v4.0 cases and 874 downloaded input WAVs
+python3 fd_toolbench.py verify --track b
+
+# 2. List scenario IDs (l1: 240; l23 v4.0: gptlive=300, qwen=156, seed=96)
+python3 fd_toolbench.py track-b list --level l1  --provider gptlive
+python3 fd_toolbench.py track-b list --level l23 --provider gptlive
+
+# 3. Low-cost smoke test (1 L1 + 2 concurrent L2/L3 cases: 1 USR + 1 AST)
+python3 fd_toolbench.py track-b eval --level l1  --provider gptlive --workers 1 --judge-workers 1 --cases l1v3-dsr-travel-01
+python3 fd_toolbench.py track-b eval --level l23 --provider gptlive --workers 2 --judge-workers 2 --cases travel-usr-05-int travel-astp-06-int
+
+# 4. Or run the three resumable stages separately (capture -> prepare -> judge):
+python3 fd_toolbench.py track-b run     --level l1  --provider gptlive --workers 4 --cases l1v3-dsr-travel-01
+python3 fd_toolbench.py track-b prepare --level l1  --provider gptlive --cases l1v3-dsr-travel-01
+python3 fd_toolbench.py track-b judge   --level l1  --provider gptlive --judge-workers 4 --cases l1v3-dsr-travel-01
+
+python3 fd_toolbench.py track-b run     --level l23 --provider gptlive --workers 2 --cases travel-usr-05-int
+python3 fd_toolbench.py track-b prepare --level l23 --provider gptlive --cases travel-usr-05-int
+python3 fd_toolbench.py track-b judge   --level l23 --provider gptlive --judge-workers 4 --cases travel-usr-05-int
+
+# 5. Aggregate L1 + L2/L3 v4.0 into a leaderboard-ready JSON report
+python3 fd_toolbench.py track-b report --provider gptlive --out results/gptlive_track_b_report.json
+```
+
+You can also invoke the v4.0 dual-stream runner and streaming judge daemon directly from `track_b/`:
 
 ```bash
 cd track_b
-source config/local.env
-
-# 1. Verify all 540 v4.0 cases and 874 downloaded input WAVs
-python3 trackb_eval.py verify
-
-# 2. List scenario IDs (l1: 240; l23 v4.0: gptlive=300, qwen=156, seed=96)
-python3 trackb_eval.py list --level l1 --provider gptlive
-python3 trackb_eval.py list --level l23 --provider gptlive
-
-# 3. Three resumable stages (or run all at once with `eval`):
-python3 trackb_eval.py run     --level l1  --provider gptlive --workers 4 --cases l1v3-dsr-travel-01
-python3 trackb_eval.py prepare --level l1  --provider gptlive --cases l1v3-dsr-travel-01
-python3 trackb_eval.py judge   --level l1  --provider gptlive --judge-workers 4 --cases l1v3-dsr-travel-01
-
-python3 trackb_eval.py run     --level l23 --provider gptlive --workers 2 --cases travel-usr-05-int
-python3 trackb_eval.py prepare --level l23 --provider gptlive --cases travel-usr-05-int
-python3 trackb_eval.py judge   --level l23 --provider gptlive --judge-workers 4 --cases travel-usr-05-int
-
-# 4. Aggregate L1 + L2/L3 v4.0 into a leaderboard-ready JSON report
-python3 trackb_eval.py report --provider gptlive --out ../results/gptlive_track_b_report.json
-```
-
-You can also invoke the v4.0 dual-stream runner and streaming judge daemon directly:
-
-```bash
 python3 v4_pipeline/run_l23_v4.py run --provider gptlive --workers 2 --cases travel-usr-05-int
 python3 v4_pipeline/score_v4_daemon.py --root l23_v4_300 --providers gptlive --workers 4 --once --cases travel-usr-05-int
 ```
