@@ -156,8 +156,10 @@ def _model_matches(requested: str, returned: str, *, allow_empty: bool = False) 
     if req_tail == ret_tail:
         return True
     for base, full in ((req_tail, ret_tail), (ret_tail, req_tail)):
-        if full.startswith(base + "-") and full[len(base) + 1 : len(base) + 2].isdigit():
-            return True
+        if full.startswith(base + "-"):
+            suf = full[len(base) + 1 :]
+            if suf[:1].isdigit() or suf in ("preview", "latest", "exp") or suf.startswith(("preview-", "exp-")):
+                return True
         if full.startswith(base + "@") or full.startswith(base + ":"):
             return True
     if {req_tail, ret_tail}.issubset({"deepseek-chat", "deepseek-flash", "deepseek-v3"}):
