@@ -36,12 +36,15 @@
   }
 
   /* ---------------------------------------------------------------- navigation */
-  /* the bar stays clear over the dark hero and turns white just before it reaches the stats card */
+  /* the bar stays clear at top of hero, gets a frosted navy backdrop while scrolling over hero, and turns white before the stats card */
   var nav = document.querySelector(".nav");
   var hero = document.getElementById("hero");
   function onScroll() {
+    var y = window.scrollY;
     var edge = hero ? hero.offsetHeight - 160 : 8;
-    nav.classList.toggle("solid", window.scrollY > edge);
+    var solid = y > edge;
+    nav.classList.toggle("solid", solid);
+    nav.classList.toggle("scrolled", !solid && y > 12);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);

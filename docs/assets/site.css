@@ -64,7 +64,7 @@ code, kbd, pre { font-family: var(--mono); }
 .nw { white-space: nowrap; }
 
 /* ------------------------------------------------------------------ navigation: clear over the hero, white below it */
-.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; color: #fff; transition: background-color .2s ease, box-shadow .2s ease, color .2s ease; }
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; color: #fff; transition: background-color .2s ease, box-shadow .2s ease, color .2s ease, backdrop-filter .2s ease; }
 .nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 700; font-size: 17px; letter-spacing: -0.012em; }
 .brand svg { width: 23px; height: 20px; flex: none; }
@@ -74,7 +74,8 @@ code, kbd, pre { font-family: var(--mono); }
 .nav-git { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 15px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px; color: inherit; text-decoration: none; font-size: 14px; font-weight: 600; transition: border-color .15s; }
 .nav-git:hover { border-color: rgba(255, 255, 255, .65); }
 .nav-git svg { width: 16px; height: 16px; }
-.nav.solid { background: #fff; color: var(--ink); box-shadow: 0 1px 0 var(--line), 0 8px 24px -18px rgba(29, 33, 66, .35); }
+.nav.scrolled { background: rgba(26, 30, 60, .88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(255, 255, 255, .10); }
+.nav.solid { background: rgba(255, 255, 255, .96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: var(--ink); box-shadow: 0 1px 0 var(--line), 0 8px 24px -18px rgba(29, 33, 66, .35); }
 .nav.solid .nav-links a { color: var(--text-2); }
 .nav.solid .nav-links a:hover, .nav.solid .nav-links a.on { color: var(--ink); }
 .nav.solid .nav-git { border-color: var(--line-2); }
@@ -377,16 +378,16 @@ table.lb { width: 100%; min-width: 860px; border-collapse: separate; border-spac
 .gs h3 { margin-top: 4px; font-size: 18px; line-height: 1.35; letter-spacing: -0.01em; }
 .gs-text p { margin-top: 6px; font-size: 15.5px; line-height: 1.6; color: var(--text-2); }
 .code { position: relative; min-width: 0; }
-.code pre { margin: 0; padding: 18px 20px; border-radius: 12px; background: var(--navy); color: #E4E7F5; font-size: 13.5px; line-height: 1.7; overflow-x: auto; white-space: pre; }
+.code pre { margin: 0; padding: 18px 82px 18px 20px; border-radius: 12px; background: var(--navy); color: #E4E7F5; font-size: 13.5px; line-height: 1.7; overflow-x: auto; white-space: pre; }
 .code pre .ph { color: #F5A8CC; }
-.copy { position: absolute; right: 10px; top: 10px; height: 28px; padding: 0 11px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 7px; background: #2A2F57; color: #E4E7F5; font-size: 12.5px; font-weight: 600; cursor: pointer; opacity: 0; transition: opacity .15s, border-color .15s; }
+.copy { position: absolute; right: 12px; top: 12px; height: 28px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 7px; background: rgba(46, 52, 98, .92); color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; opacity: .92; transition: opacity .15s, border-color .15s, background-color .15s, color .15s; }
 .code:hover .copy, .copy:focus-visible, .copy.done { opacity: 1; }
-.copy:hover { border-color: rgba(255, 255, 255, .45); }
-@media (hover: none) { .copy { opacity: 1; } }
+.copy:hover, .copy:focus-visible { background: #3B4380; border-color: rgba(255, 255, 255, .6); }
+.copy.done { background: #1F5C4D; border-color: rgba(134, 239, 172, .55); color: #DCFCE7; }
 .more { margin-top: 22px; font-size: 16px; color: var(--text-2); }
 .more a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
 .more a:hover { text-decoration-color: var(--ink); }
-.cite pre { padding: 22px 24px; }
+.cite pre { padding: 22px 86px 22px 24px; }
 
 /* ------------------------------------------------------------------ footer */
 footer { background: var(--navy); color: rgba(255, 255, 255, .62); font-size: 14.5px; }
