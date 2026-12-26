@@ -975,7 +975,9 @@ def main():
         "judge_effort": JUDGE_EFFORT,
         "rubric_version": RUBRIC_VERSION,
         "rubric_sha16": rubric_sha,
+        "selected": len(selected),
         "scored": sum(1 for r in all_rows.values() if r["status"] == "ok"),
+        "missing_evidence": sum(1 for r in all_rows.values() if r["status"] == "missing_evidence"),
         "primary_passed": sum(1 for r in all_rows.values() if r.get("primary_pass") is True),
         "verified_passed": sum(1 for r in all_rows.values() if r.get("verified_pass") is True),
         "phase2_triggered": sum(1 for r in all_rows.values() if r.get("phase2_triggered")),
@@ -985,9 +987,17 @@ def main():
     write(batch_dir / f"{args.out_subdir}_summary.json", summary)
     print(
         f"SCORE_V41 DONE: {summary['verified_passed']}/{summary['scored']} verified "
-        f"(primary={summary['primary_passed']}, p2_trig={summary['phase2_triggered']}, p2_flip={summary['phase2_flipped']})",
+        f"(missing_evidence={summary['missing_evidence']}, primary={summary['primary_passed']}, "
+        f"p2_trig={summary['phase2_triggered']}, p2_flip={summary['phase2_flipped']})",
         flush=True,
     )
+    if summary["scored"] == 0 and summary["missing_evidence"] > 0:
+        print(
+            f"WARNING: No prepared evidence/<CASE_ID>/public.json files found under {batch_dir}. "
+            "Pass a directory containing captured E2E evidence artifacts.",
+            file=sys.stderr,
+            flush=True,
+        )
 
 
 if __name__ == "__main__":

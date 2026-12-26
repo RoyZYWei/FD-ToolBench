@@ -30,6 +30,8 @@ python3 -m unittest discover -s track_b/v4_pipeline/tests -v
 
 ## 3. Environment Setup (Live Capture & Judging)
 
+> **Python Requirement:** Track B requires **Python 3.11+** (native on Python 3.11–3.12; Python 3.13+ installs `audioop-lts` automatically via `requirements-track-b.txt`).
+
 ```bash
 pip install -r requirements-track-b.txt
 cd track_b

@@ -31,10 +31,10 @@ python3 fd_toolbench.py download-audio --track e2e50 --source github --repo <OWN
 python3 fd_toolbench.py verify --track e2e50
 ```
 
-Score captured Coupled E2E-50 batch outputs with the Track B v4 scorer:
+Score Stage 2 asynchronous result delivery (`Delivery`) on captured Coupled E2E-50 evidence (`evidence/<CASE_ID>/public.json`) with the Track B v4 scorer:
 
 ```bash
 python3 track_b/v4_pipeline/score_v41.py /path/to/e2e_batch_dir --suite coupled_e2e_50/e2e_suite_50_v42.json --workers 4
 ```
 
-Complete Coupled E2E-50 bridging and unified backend prompts are included in [`track_b/prompts/stage2_and_e2e_prompts.json`](../track_b/prompts/stage2_and_e2e_prompts.json).
+> **Scope note:** `score_v41.py` evaluates Stage 2 **Delivery** (`joint_rubric_v4.py`). Stage 1 **Live call** uses the Track A stateful environments (`track_a/envs/` + `fd_toolbench.py score-a`), while full live coupled capture and end-to-end **Truth** auditing require connecting your agent across both stages using the scenario specs in `e2e_suite_50_v42.json` and the bundled prompts in [`track_b/prompts/stage2_and_e2e_prompts.json`](../track_b/prompts/stage2_and_e2e_prompts.json).

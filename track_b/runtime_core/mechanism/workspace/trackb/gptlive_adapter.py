@@ -211,7 +211,7 @@ class GPTLivePort:
   write_json(self.directory/'wire-input-frames.json',self.wire_frames)
 
 
-async def record(scenario,root,auth_file=AUTH,*,run_id=None,listener=None,prompt=None):
+async def record(scenario,root,auth_file=AUTH,*,run_id=None,listener=None,prompt=None,run_session_fn=None):
  from websockets.asyncio.client import connect
  class NoRedirect(connect):
   def process_redirect(self,exc):return exc
@@ -261,7 +261,8 @@ async def record(scenario,root,auth_file=AUTH,*,run_id=None,listener=None,prompt
    inputs=input_class(port,scenario,listener)
   else:inputs=ReactiveAudioInputs(port,scenario)
   try:
-   events=await run_session(port,scenario,input_frames=inputs,playback_tick_ms=10)
+   session_runner=run_session_fn or run_session
+   events=await session_runner(port,scenario,input_frames=inputs,playback_tick_ms=10)
    # Observation may end early on a provider/transport failure. Persist that
    # evidence before best-effort shutdown, preserving its original close reason.
    trace=dict(run_id=directory.name,scenario_id=scenario['id'],model=auth['live_deployment'],provider='gptlive',

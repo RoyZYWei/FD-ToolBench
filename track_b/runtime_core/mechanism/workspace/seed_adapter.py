@@ -321,7 +321,7 @@ class SeedPort:
         write_json(self.directory/'audio.json', clips)
 
 
-async def record(scenario, root, run_id, auth_file, listener=None, *, prompt=None):
+async def record(scenario, root, run_id, auth_file, listener=None, *, prompt=None, run_session_fn=None):
     from websockets.asyncio.client import connect
     class NoRedirect(connect):
         def process_redirect(self, exc):
@@ -375,7 +375,8 @@ async def record(scenario, root, run_id, auth_file, listener=None, *, prompt=Non
             else:
                 inputs = ReactiveAudioInputsV14(port, actual)
             try:
-                events = await run_session(port, actual, input_frames=inputs, playback_tick_ms=10)
+                session_runner = run_session_fn or run_session
+                events = await session_runner(port, actual, input_frames=inputs, playback_tick_ms=10)
                 events = sorted(events + port.extra_events, key=lambda e: e['t_ms'])
                 trace = dict(run_id=run_id, scenario_id=scenario['id'], model='seed-realtime-'+MODEL,
                              provider='seed', events=events)

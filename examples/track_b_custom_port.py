@@ -122,25 +122,30 @@ class MockGoldDuplexPort(MyCustomDuplexPort):
                     }
                 )
 
+    async def _emit_final_answer(self) -> None:
+        # Realistic brief synthesis delay so send_tool_result() finishes returning before audio playback starts
+        await asyncio.sleep(0.02)
+        await self._incoming.put(
+            {
+                "type": "audio.pcm",
+                "utterance_id": "assistant-final-0",
+                "pcm": _synth_voice_pcm(320, sample_rate=24000),
+                "sample_rate": 24000,
+            }
+        )
+        await self._incoming.put(
+            {
+                "type": "assistant.transcript",
+                "utterance_id": "assistant-final-0",
+                "text": self.answer_text,
+            }
+        )
+
     async def send_tool_result(self, result: Any) -> None:
         self.received_results.append(result)
         # Wait until all expected tools have returned, then emit spoken playback strictly post-result
         if len(self.received_results) >= len(self.scenario.get("tools", [])):
-            await self._incoming.put(
-                {
-                    "type": "audio.pcm",
-                    "utterance_id": "assistant-final-0",
-                    "pcm": _synth_voice_pcm(320, sample_rate=24000),
-                    "sample_rate": 24000,
-                }
-            )
-            await self._incoming.put(
-                {
-                    "type": "assistant.transcript",
-                    "utterance_id": "assistant-final-0",
-                    "text": self.answer_text,
-                }
-            )
+            asyncio.create_task(self._emit_final_answer())
 
 
 def _load_demo_wav_frames(wav_path: Path, max_ms: int = 300, frame_ms: int = 100) -> List[Dict[str, Any]]:

@@ -281,11 +281,25 @@ def prepare_one(provider: str, key: str, force: bool = False):
     return "prepared"
 
 
+def _model_matches(requested: str, returned: str) -> bool:
+    if not requested or not returned:
+        return True
+    req = requested.strip().lower()
+    ret = returned.strip().lower()
+    if ret.startswith(req) or req.startswith(ret):
+        return True
+    req_tail = req.rsplit("/", 1)[-1]
+    ret_tail = ret.rsplit("/", 1)[-1]
+    return ret_tail.startswith(req_tail) or req_tail.startswith(ret_tail)
+
+
 def judge_one(provider: str, key: str, case_row: dict, force: bool = False):
     proot = prov_root(provider)
     scored_p = proot / "judge_calls" / key / "scored.json"
     if scored_p.exists() and not force:
-        return llm_client.read_json(scored_p)
+        old = llm_client.read_json(scored_p)
+        if _model_matches(llm_client.MODEL, old.get("judge_model") or ""):
+            return old
 
     ji_p = proot / "evidence" / key / "judge-input.json"
     if not ji_p.exists():
@@ -357,6 +371,7 @@ def judge_one(provider: str, key: str, case_row: dict, force: bool = False):
 
     scored = score_l1_case(case_row, ji["trace_meta"], obs, clips=ji.get("clips"))
     scored["provider"] = provider
+    scored["judge_model"] = llm_client.MODEL
     scored["obs"] = obs
     llm_client.save_json(scored_p, scored)
     return scored

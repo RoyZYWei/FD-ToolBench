@@ -79,7 +79,9 @@ def read_key():
     return auth['api_key']
 
 
-async def record(scenario, root, *, run_id, prompt, listener=None):
+async def record(scenario, root, *, run_id, prompt, listener=None, run_session_fn=None, model=None, api_key=None):
+    active_model = model or MODEL
+    active_profile = dict(PROFILE, model=active_model)
     capture = scenario['input_capture']
     if capture['version'] != CAPTURE_VERSION or (capture['reactive_utterance_ids'] and listener is None):
         raise ValueError('Unsupported Qwen input capture')
@@ -88,13 +90,14 @@ async def record(scenario, root, *, run_id, prompt, listener=None):
     directory = assert_writable(Path(root) / run_id)
     directory.mkdir(parents=True, exist_ok=False)
     write_json(directory / 'scenario.json', scenario)
-    write_json(directory / 'profile.json', PROFILE)
-    async with NoRedirect(ENDPOINT + '?' + urlencode({'model': MODEL}),
-                          additional_headers={'Authorization': 'Bearer ' + read_key()},
+    write_json(directory / 'profile.json', active_profile)
+    key_val = api_key if api_key is not None else read_key()
+    async with NoRedirect(ENDPOINT + '?' + urlencode({'model': active_model}),
+                          additional_headers={'Authorization': 'Bearer ' + key_val},
                           proxy=None, open_timeout=25, close_timeout=5, max_size=16*1024*1024) as ws:
-        write_json(directory / 'NATIVE_OPEN.json', dict(endpoint=ENDPOINT, model=MODEL))
+        write_json(directory / 'NATIVE_OPEN.json', dict(endpoint=ENDPOINT, model=active_model))
         created = json.loads(await asyncio.wait_for(ws.recv(), 25))
-        if created.get('type') != 'session.created' or created.get('session', {}).get('model') != MODEL:
+        if created.get('type') != 'session.created' or created.get('session', {}).get('model') != active_model:
             raise ValueError('Requested Qwen model session was not created')
         request = dict(event_id='client_session_update', type='session.update', session=configuration)
         await ws.send(json.dumps(request, ensure_ascii=False))
@@ -102,15 +105,16 @@ async def record(scenario, root, *, run_id, prompt, listener=None):
         write_json(directory / 'ready.json', dict(created=created, update_request=configuration, response=ready))
         if ready.get('type') != 'session.updated':
             raise ValueError('Qwen configuration rejected')
-        validate_session(ready['session'], configuration)
+        validate_session(ready['session'], configuration, expected_model=active_model)
         if ready['session']['id'] != created['session']['id']:
             raise ValueError('Qwen session identity changed')
         port = QwenV13Port(ws, directory)
         inputs = GateAudioInputs(port, scenario, listener)
         try:
-            events = await run_session(port, scenario, input_frames=inputs, playback_tick_ms=10)
-            trace = dict(run_id=directory.name, scenario_id=scenario['id'], model=MODEL, provider='qwen',
-                         backend=dict(provider='qwen_native', model=MODEL, adapter=VERSION),
+            session_runner = run_session_fn or run_session
+            events = await session_runner(port, scenario, input_frames=inputs, playback_tick_ms=10)
+            trace = dict(run_id=directory.name, scenario_id=scenario['id'], model=active_model, provider='qwen',
+                         backend=dict(provider='qwen_native', model=active_model, adapter=VERSION),
                          session_id=ready['session']['id'],
                          events=sorted(events + port.extra_events, key=lambda e: e['t_ms']))
             write_json(directory / 'trace.json', trace)

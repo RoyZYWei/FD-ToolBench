@@ -2,21 +2,32 @@
 track_a/audio/
 track_b/l1_v3_240/inputs/
 track_b/l23_v3_300/inputs/
+track_b/l23_v4_300/inputs/
+coupled_e2e_50/inputs/
 
 # Live evaluation outputs & logs
 results/
 outputs/
 track_b/.runtime/
+track_b/l23_v4_300/providers/
 track_b/**/live/
 track_b/**/evidence/
 track_b/**/judge_calls/
+track_b/**/v4_score/
+track_b/**/attempts/
 track_b/**/LIVE_PROGRESS.json
 track_b/**/BATCH_SUMMARY*.json
+track_b/**/STATUS_V4.json
+track_b/**/score_v4_daemon.pid
 
 # Private credentials & local env files (NEVER commit)
 *.private.*
+*.pem
+*.key
 .env
+.env.*
 track_b/config/local.env
+!track_b/config/*.example*
 track_a/scorer/llm_judge/judge_config.json
 track_a/scorer/llm_judge/cache/
 track_a/scorer/llm_judge/runs/

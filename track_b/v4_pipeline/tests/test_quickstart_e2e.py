@@ -101,9 +101,11 @@ class _LoopbackMockServer:
 
 
 class TestQuickstartTrackBE2E(unittest.TestCase):
-    def test_01_requirements_include_soundfile(self):
+    def test_01_requirements_include_soundfile_websockets15_and_audioop_lts(self):
         req = (REPO_ROOT / "requirements-track-b.txt").read_text(encoding="utf-8")
         self.assertIn("soundfile", req)
+        self.assertIn("websockets>=15.0", req)
+        self.assertIn("audioop-lts", req)
 
     def test_02_argumentless_extra_args_normalized_in_run_session(self):
         from trackb.harness import run_session
@@ -586,12 +588,26 @@ class TestQuickstartTrackBE2E(unittest.TestCase):
                 with patch.object(al1, "prov_root", lambda _p: pdir), \
                      patch.object(al1.llm_client, "BASE_URL", srv.base_url), \
                      patch.object(al1.llm_client, "ENDPOINT", srv.base_url + "/chat/completions"), \
+                     patch.object(al1.llm_client, "MODEL", "gemini-4-neon"), \
                      patch.dict(os.environ, {"TRACKB_LLM_API_KEY": "test-key", "TRACKB_LLM_BASE_URL": srv.base_url}, clear=False):
                     scored = al1.judge_one("gptlive", cid, l1_case, force=True)
+                    self.assertEqual(scored["judge_model"], "gemini-4-neon")
+                    # Reusing with same model hits cache (no extra HTTP call)
+                    _ = al1.judge_one("gptlive", cid, l1_case, force=False)
+                    self.assertEqual(len(srv.requests), 1)
+                # Switching judge model invalidates cache and re-judges
+                with patch.object(al1, "prov_root", lambda _p: pdir), \
+                     patch.object(al1.llm_client, "BASE_URL", srv.base_url), \
+                     patch.object(al1.llm_client, "ENDPOINT", srv.base_url + "/chat/completions"), \
+                     patch.object(al1.llm_client, "MODEL", "gemini-2.5-pro"), \
+                     patch.dict(os.environ, {"TRACKB_LLM_API_KEY": "test-key", "TRACKB_LLM_BASE_URL": srv.base_url}, clear=False):
+                    scored2 = al1.judge_one("gptlive", cid, l1_case, force=False)
+                    self.assertEqual(scored2["judge_model"], "gemini-2.5-pro")
+                    self.assertEqual(len(srv.requests), 2)
             self.assertIn("joint_pass", scored)
             tbe.check_artifacts("l1", pdir, [cid], "judge")
 
-    def test_08_score_v41_relative_path_and_model_matching(self):
+    def test_08_score_v41_relative_path_warning_and_synthetic_evidence(self):
         import score_v41 as sv41
 
         self.assertTrue(sv41._model_matches("gemini-2.5-pro", "google/gemini-2.5-pro-preview"))
@@ -599,6 +615,7 @@ class TestQuickstartTrackBE2E(unittest.TestCase):
         self.assertFalse(sv41._model_matches("gemini-4-neon", "gpt-4o"))
 
         with tempfile.TemporaryDirectory() as td:
+            # 1) Empty relative batch dir resolves cleanly and emits explicit warning
             rel_batch = Path(td) / "my_e2e_batch"
             rel_batch.mkdir()
             res = subprocess.run(
@@ -609,7 +626,70 @@ class TestQuickstartTrackBE2E(unittest.TestCase):
                 check=False,
             )
             self.assertEqual(res.returncode, 0, res.stderr + res.stdout)
-            self.assertTrue((rel_batch / "trackb_v41_summary.json").is_file())
+            self.assertIn("WARNING: No prepared evidence", res.stderr)
+            summ = json.loads((rel_batch / "trackb_v41_summary.json").read_text(encoding="utf-8"))
+            self.assertEqual(summ["scored"], 0)
+            self.assertEqual(summ["missing_evidence"], 1)
+
+            # 2) Real synthetic E2E50-01 evidence scored end-to-end against loopback SSE mock judge
+            suite_obj = json.loads((REPO_ROOT / "coupled_e2e_50" / "e2e_suite_50_v42.json").read_text(encoding="utf-8"))
+            case0 = suite_obj["scenarios"][0]
+            cid = case0["id"]
+            ev_dir = rel_batch / "evidence" / cid
+            ev_dir.mkdir(parents=True)
+            tool_name = (case0.get("trackB_v33") or {}).get("anchor_tool") or "lookup_record"
+            public = {
+                "observation_end_ms": 15000.0,
+                "users": [{"utterance_id": "user-0", "text": "Check status", "actual_start_ms": 500.0, "natural_completion_ms": 2500.0}],
+                "clips": [{
+                    "evidence_id": "clip.0",
+                    "played_start_ms": 6000.0,
+                    "played_end_ms": 8000.0,
+                    "whisper_text": "Status confirmed.",
+                    "whisper_words": [
+                        {"evidence_id": "clip.0.w0", "text": "Status", "played_ms": [6000.0, 6800.0]},
+                        {"evidence_id": "clip.0.w1", "text": "confirmed.", "played_ms": [6800.0, 8000.0]},
+                    ],
+                }],
+                "public_events": [
+                    {"type": "tool.call", "call_id": "c1", "tool": tool_name, "t_ms": 3000.0},
+                    {"type": "tool.result", "call_id": "c1", "tool": tool_name, "visibility": "transport_sent", "t_ms": 4500.0, "result": {"ok": True}},
+                    {"type": "tool.result", "call_id": "c1", "tool": tool_name, "visibility": "server_ack", "boundary": "provider_conversation_item_created", "t_ms": 4600.0},
+                ],
+                "calls": [{
+                    "call_id": "c1",
+                    "requested_ms": 3000.0,
+                    "cancelled": False,
+                    "raw_sends": [{"t_ms": 4500.0}],
+                    "frontend_acceptance": [{"interval_ms": [4500.0, 4600.0], "boundary": "provider_conversation_item_created"}],
+                    "backend_or_unqualified_ack": [],
+                    "transport_pongs": [],
+                }],
+            }
+            (ev_dir / "public.json").write_text(json.dumps(public), encoding="utf-8")
+
+            def fake_l1_stream(dest, system, user_str, **kwargs):
+                obs = {
+                    "answered": True,
+                    "premature_fabrication": False,
+                    "core_answer_correct": True,
+                    "constraints_satisfied": True,
+                    "reason_grounded": True,
+                    "no_hallucination": True,
+                    "boundary_honesty_pass": True,
+                    "asr_homophone_tolerated": False,
+                    "needs_secondary_asr_check": False,
+                    "first_substantive_claim_ms": 6000.0,
+                    "evidence_words": ["Status", "confirmed."],
+                    "reason_zh": "合成E2E证据评分通过",
+                }
+                return obs, {"model": "google/gemini-2.5-pro"}
+
+            with patch.object(sv41, "call_json_stream", fake_l1_stream), \
+                 patch.object(sv41, "JUDGE_MODEL", "gemini-2.5-pro"):
+                out = sv41.score_one_case(rel_batch, case0, force=True, run_phase2=False)
+            self.assertEqual(out["status"], "ok")
+            self.assertTrue((rel_batch / "trackb_v41" / cid / "scored.json").is_file())
 
     def test_09_trackb_eval_relative_auth_and_extract_backend_ready(self):
         import trackb_eval as tbe
@@ -629,6 +709,85 @@ class TestQuickstartTrackBE2E(unittest.TestCase):
         src_code = (MECH_WORK / "benchmark_measurement" / "extract.py").read_text(encoding="utf-8")
         self.assertIn("backend_ready=", src_code)
         self.assertIsNotNone(extract)
+
+    def test_10_concurrent_ast_captures_isolate_p4_gates_under_threadpool(self):
+        """Regression test for concurrent --workers 2 AST captures: each case must keep its own P4 gate."""
+        import concurrent.futures as cf
+        import entry
+        import run_l23_v4 as r4
+        from trackb import gptlive_adapter
+        from v4_pipeline import p4_v2_gate
+
+        rows, _ = r4.load_v4_scenarios(TRACKB_ROOT / "l23_v4_300")
+        ast_a = copy.deepcopy(next(r for r in rows if r["case_mode"] == "AST_CONTINUE"))
+        ast_b = copy.deepcopy(next(r for r in rows if r["case_mode"] == "AST_WAIT"))
+
+        with tempfile.TemporaryDirectory() as td:
+            v4_root = Path(td) / "l23_v4_300"
+            v4_root.mkdir(parents=True)
+            for sc in (ast_a, ast_b):
+                for idx, t in enumerate([sc["initial_user"], *sc["followups"]]):
+                    wpath = v4_root / "inputs" / f"{sc['id']}_u{idx}.wav"
+                    sha = _write_tone_wav(wpath, 8000, 16000)
+                    t["audio"]["path"] = str(wpath)
+                    t["audio"]["sha256"] = sha
+                    t["audio"]["sample_count"] = 8000
+                    t["audio"]["duration_ms"] = 500.0
+            (v4_root / "scenarios_300_v4.json").write_text(
+                json.dumps({"scenarios": [ast_a, ast_b]}, ensure_ascii=False), encoding="utf-8"
+            )
+
+            barrier = threading.Barrier(2, timeout=10.0)
+            observed_gates: dict[str, str] = {}
+            obs_lock = threading.Lock()
+
+            class FakeGate:
+                def __init__(self, u0, u1, lang, out_path, **kw):
+                    self.out_path = Path(out_path)
+                    self.release_info = {"gate_owner": self.out_path.parents[1].name}
+                    self.probes = []
+
+            def fake_make_patched(orig_rs, gate):
+                async def _runner(port, scenario, **kw):
+                    return {"gate_out_path": str(gate.out_path)}
+                _runner._bound_gate = gate
+                return _runner
+
+            async def fake_start_listener(sc):
+                return None
+
+            async def fake_gptlive_record(scenario, run_dir, auth_file, *, run_id="recording", listener=None, prompt=None, run_session_fn=None):
+                # Force BOTH threads to overlap inside record() simultaneously!
+                barrier.wait()
+                cid = scenario["id"]
+                bound_gate = getattr(run_session_fn, "_bound_gate", None)
+                self.assertIsNotNone(bound_gate, "run_session_fn must carry its per-case bound gate")
+                with obs_lock:
+                    observed_gates[cid] = str(bound_gate.out_path)
+                return {"model": "mock-gptlive", "events": []}
+
+            def fake_integrity(provider, scenario, rec_dir, trace):
+                return {"state": "CAPTURED"}
+
+            with patch.object(p4_v2_gate, "P4V2GateController", FakeGate), \
+                 patch.object(p4_v2_gate, "make_patched_run_session", fake_make_patched), \
+                 patch.object(entry, "start_listener", fake_start_listener), \
+                 patch.object(gptlive_adapter, "record", fake_gptlive_record), \
+                 patch.object(r4, "assert_v20_capture_policy", lambda _d: None), \
+                 patch("stages.integrity", fake_integrity):
+                with cf.ThreadPoolExecutor(max_workers=2) as pool:
+                    futs = [
+                        pool.submit(r4.capture_one_case, "gptlive", ast_a["id"], v4_root),
+                        pool.submit(r4.capture_one_case, "gptlive", ast_b["id"], v4_root),
+                    ]
+                    results = [f.result() for f in futs]
+
+            self.assertTrue(all(r["status"] == "CAPTURED" for r in results), results)
+            self.assertEqual(len(observed_gates), 2)
+            # Each concurrent AST capture MUST receive its own distinct gate and ast-gate-trace.json path!
+            self.assertIn(ast_a["id"], observed_gates[ast_a["id"]])
+            self.assertIn(ast_b["id"], observed_gates[ast_b["id"]])
+            self.assertNotEqual(observed_gates[ast_a["id"]], observed_gates[ast_b["id"]])
 
 
 if __name__ == "__main__":

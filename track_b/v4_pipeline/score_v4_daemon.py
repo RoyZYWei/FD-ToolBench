@@ -1499,7 +1499,10 @@ def main():
                 if not args.force and not score_stale and sc_p.exists():
                     try:
                         old = json.loads(sc_p.read_text(encoding="utf-8"))
-                        if old.get("rubric_version") == RUBRIC_VERSION:
+                        if (
+                            old.get("rubric_version") == RUBRIC_VERSION
+                            and _model_matches(JUDGE_MODEL, old.get("judge_model") or "")
+                        ):
                             if args.no_phase2:
                                 continue
                             if p2_p.exists() and old.get("phase2_triggered"):

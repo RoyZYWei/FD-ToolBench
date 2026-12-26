@@ -37,8 +37,8 @@ def session_configuration(definitions):
                             parameters=copy.deepcopy(t['inputSchema'])) for t in definitions])
 
 
-def validate_session(session, configuration):
-    if session.get('model') != MODEL:
+def validate_session(session, configuration, *, expected_model=None):
+    if session.get('model') != (expected_model or MODEL):
         raise ValueError('Provider returned another model')
     for key in ['modalities', 'instructions', 'audio']:
         if session.get(key) != configuration[key]:

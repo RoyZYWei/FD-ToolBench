@@ -25,9 +25,9 @@ import math
 import os
 from pathlib import Path
 import sys
+import threading
 import time
 import traceback
-from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 TRACKB_ROOT = HERE.parent
@@ -105,39 +105,43 @@ def ensure_runtime_paths() -> None:
         sys.path.insert(0, p)
 
 
+_V20_HOOKS_LOCK = threading.Lock()
+
+
 def install_v20_hooks(*, gpu: str | None = None):
     """Install ReactiveAudioInputsV20 + ListenerV20 BEFORE importing v2_gate_inputs or adapters."""
-    ensure_runtime_paths()
-    from trackb import prefix_process as pp_mod
-    from trackb import reactive_inputs_v18
-    from v4_pipeline.reactive_inputs_v20 import ListenerV20, ReactiveAudioInputsV20
+    with _V20_HOOKS_LOCK:
+        ensure_runtime_paths()
+        from trackb import prefix_process as pp_mod
+        from trackb import reactive_inputs_v18
+        from v4_pipeline.reactive_inputs_v20 import ListenerV20, ReactiveAudioInputsV20
 
-    orig_pp = getattr(pp_mod, "_orig_v4_PrefixProcess", pp_mod.PrefixProcess)
-    pp_mod._orig_v4_PrefixProcess = orig_pp
-    prefix_py = os.environ.get("TRACKB_PREFIX_PYTHON", sys.executable)
-    worker_path = os.environ.get("TRACKB_V19_WORKER", str(PREFIX_WORKER))
+        orig_pp = getattr(pp_mod, "_orig_v4_PrefixProcess", pp_mod.PrefixProcess)
+        pp_mod._orig_v4_PrefixProcess = orig_pp
+        prefix_py = os.environ.get("TRACKB_PREFIX_PYTHON", sys.executable)
+        worker_path = os.environ.get("TRACKB_V19_WORKER", str(PREFIX_WORKER))
 
-    def v20_prefix_process(language, command=None, **kwargs):
-        _ = command
-        cmd = [prefix_py, "-B", worker_path]
-        if gpu is not None:
-            cmd = ["/usr/bin/env", f"CUDA_VISIBLE_DEVICES={gpu}", *cmd]
-        return orig_pp(language, command=tuple(cmd), **kwargs)
+        def v20_prefix_process(language, command=None, **kwargs):
+            _ = command
+            cmd = [prefix_py, "-B", worker_path]
+            if gpu is not None:
+                cmd = ["/usr/bin/env", f"CUDA_VISIBLE_DEVICES={gpu}", *cmd]
+            return orig_pp(language, command=tuple(cmd), **kwargs)
 
-    pp_mod.PrefixProcess = v20_prefix_process
-    reactive_inputs_v18.PrefixProcess = v20_prefix_process
-    reactive_inputs_v18.ListenerV18 = ListenerV20
-    reactive_inputs_v18.ReactiveAudioInputsV18 = ReactiveAudioInputsV20
+        pp_mod.PrefixProcess = v20_prefix_process
+        reactive_inputs_v18.PrefixProcess = v20_prefix_process
+        reactive_inputs_v18.ListenerV18 = ListenerV20
+        reactive_inputs_v18.ReactiveAudioInputsV18 = ReactiveAudioInputsV20
 
-    if "trackb.v2_gate_inputs" in sys.modules:
-        import trackb.v2_gate_inputs as v2g
-        if not issubclass(v2g.GateAudioInputs, ReactiveAudioInputsV20):
-            importlib.reload(v2g)
-    from trackb.v2_gate_inputs import GateAudioInputs
-    assert issubclass(GateAudioInputs, ReactiveAudioInputsV20), (
-        f"GateAudioInputs failed to bind ReactiveAudioInputsV20 (MRO={GateAudioInputs.__mro__})"
-    )
-    return v20_prefix_process
+        if "trackb.v2_gate_inputs" in sys.modules:
+            import trackb.v2_gate_inputs as v2g
+            if not issubclass(v2g.GateAudioInputs, ReactiveAudioInputsV20):
+                importlib.reload(v2g)
+        from trackb.v2_gate_inputs import GateAudioInputs
+        assert issubclass(GateAudioInputs, ReactiveAudioInputsV20), (
+            f"GateAudioInputs failed to bind ReactiveAudioInputsV20 (MRO={GateAudioInputs.__mro__})"
+        )
+        return v20_prefix_process
 
 
 def resolve_audio_path(raw_path: str, v4_root: Path) -> Path:
@@ -280,7 +284,8 @@ def bind_provider_case(provider: str, cid: str, base_sc: dict, v4_root: Path = D
         if not p.is_file():
             raise FileNotFoundError(
                 f"Missing Track B v4.0 input WAV: {p}. "
-                "Download Track B audio first: python3 fd_toolbench.py download-audio --track b"
+                "Download Track B audio first: "
+                "python3 fd_toolbench.py download-audio --track b --source github --repo <OWNER>/FD-ToolBench --tag v1.0.0"
             )
         if file_sha256(p) != turn["audio"]["sha256"]:
             raise ValueError(f"SHA-256 mismatch for Track B v4.0 WAV: {p}")
@@ -352,29 +357,41 @@ def capture_one_case(
         try:
             listener = await entry.start_listener(scenario)
             if provider == "gptlive":
-                with patch.object(gptlive_adapter, "run_session", patched_rs):
-                    trace = await gptlive_adapter.record(
-                        scenario, run_dir, entry.AUTH["gptlive"], run_id="recording", listener=listener, prompt=prompt_cfg
-                    )
+                trace = await gptlive_adapter.record(
+                    scenario,
+                    run_dir,
+                    entry.AUTH["gptlive"],
+                    run_id="recording",
+                    listener=listener,
+                    prompt=prompt_cfg,
+                    run_session_fn=patched_rs,
+                )
                 rc.update(integrity("gptlive", scenario, rec_dir, trace))
             elif provider == "qwen":
                 import qwen_adapter
-                import qwen_live_v09
                 key_val = qwen_adapter.read_key()
                 model = PROVIDER_SPECS["qwen"]["model"]
-                profile = dict(qwen_adapter.PROFILE, model=model)
-                with (
-                    patch.multiple(qwen_adapter, MODEL=model, PROFILE=profile, read_key=lambda: key_val, run_session=patched_rs),
-                    patch.object(qwen_live_v09, "MODEL", model),
-                ):
-                    trace = await qwen_adapter.record(
-                        scenario, run_dir, run_id="recording", listener=listener, prompt=prompt_cfg
-                    )
+                trace = await qwen_adapter.record(
+                    scenario,
+                    run_dir,
+                    run_id="recording",
+                    listener=listener,
+                    prompt=prompt_cfg,
+                    run_session_fn=patched_rs,
+                    model=model,
+                    api_key=key_val,
+                )
                 rc.update(integrity("qwen", scenario, rec_dir, trace))
             elif provider == "seed":
                 import seed_adapter
                 trace = await seed_adapter.record(
-                    scenario, run_dir, "recording", entry.AUTH["seed"], listener, prompt=prompt_cfg
+                    scenario,
+                    run_dir,
+                    "recording",
+                    entry.AUTH["seed"],
+                    listener,
+                    prompt=prompt_cfg,
+                    run_session_fn=patched_rs,
                 )
                 rc.update(integrity("seed", scenario, rec_dir, trace))
             else:
@@ -445,6 +462,7 @@ def main() -> None:
         return
 
     workers = args.workers or PROVIDER_SPECS[args.provider]["default_workers"]
+    install_v20_hooks(gpu=args.gpu)
     print(f"[{args.provider}] Track B v4.0 dual-stream run: {len(selected)} cases (workers={workers})", flush=True)
     t0 = time.time()
     done = 0
