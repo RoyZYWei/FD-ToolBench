@@ -42,12 +42,10 @@ import urllib.request
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
-EXP = BASE / "experiments"
-DEFAULT_ROOT = EXP / "trackb-v4-20261222"
-V19_DIR = EXP / "trackb-v19-usr624-20261215"
-V20_API = EXP / "trackb-v20-ast-p4v2-20261219"
-P2_LIB = EXP / "trackb-neon-rescore-v33-20261218"
-PROD300 = EXP / "trackb-v3-prod300-20261208"
+DEFAULT_ROOT = BASE / "l23_v4_300"
+MECH_WORK = BASE / "runtime_core" / "mechanism" / "workspace"
+L23_HELPER_DIR = BASE / "l23_v3_300"
+L23_PIPE_DIR = BASE / "pipelines" / "l23_v3"
 
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
@@ -591,28 +589,40 @@ def _ensure_asr_modules(gpu: int = 0):
     if _ASR_ENV_READY:
         return _A_L23, _V19_RUN
     os.environ.setdefault("CUDA_VISIBLE_DEVICES", str(gpu))
-    for p in (V19_DIR, PROD300, BASE / "v3_pipeline"):
-        if str(p) not in sys.path:
+    for p in (MECH_WORK, L23_PIPE_DIR, L23_HELPER_DIR):
+        if p.exists() and str(p) not in sys.path:
             sys.path.append(str(p))
-    import run_api_case as v19_run
-    v19_run.set_paths()
     import assess_provider as a_l23
     _pin_v4_first()
     if getattr(a_l23.asr, "_model", None) is None:
         try:
             from faster_whisper import WhisperModel as _WM
-            a_l23.asr._model = _WM(
-                a_l23.asr.MODEL_PATH,
-                device="cuda",
-                device_index=0,
-                compute_type="float16",
-                local_files_only=True,
+            dev = os.environ.get("TRACKB_ASR_DEVICE", "cuda")
+            ct = os.environ.get("TRACKB_ASR_COMPUTE", "float16" if dev == "cuda" else "int8")
+            local_only = (
+                a_l23.asr.use_local_files_only(a_l23.asr.MODEL_PATH)
+                if hasattr(a_l23.asr, "use_local_files_only")
+                else Path(a_l23.asr.MODEL_PATH).exists()
             )
-            print(f"[score_v4_daemon] Loaded faster-whisper-large-v3 on cuda:0 (CUDA_VISIBLE_DEVICES={os.environ.get('CUDA_VISIBLE_DEVICES')})", flush=True)
+            kwargs = {"device": dev, "compute_type": ct, "local_files_only": local_only}
+            if dev == "cuda":
+                kwargs["device_index"] = 0
+            a_l23.asr._model = _WM(a_l23.asr.MODEL_PATH, **kwargs)
+            print(f"[score_v4_daemon] Loaded faster-whisper ({a_l23.asr.MODEL_PATH}) on {dev}", flush=True)
         except Exception as exc:
-            print(f"[score_v4_daemon] GPU Whisper init fallback to default ({type(exc).__name__}: {str(exc)[:120]})", flush=True)
+            print(f"[score_v4_daemon] Whisper init fallback to CPU ({type(exc).__name__}: {str(exc)[:120]})", flush=True)
+            try:
+                from faster_whisper import WhisperModel as _WM
+                local_only = (
+                    a_l23.asr.use_local_files_only(a_l23.asr.MODEL_PATH)
+                    if hasattr(a_l23.asr, "use_local_files_only")
+                    else Path(a_l23.asr.MODEL_PATH).exists()
+                )
+                a_l23.asr._model = _WM(a_l23.asr.MODEL_PATH, device="cpu", compute_type="int8", local_files_only=local_only)
+            except Exception:
+                pass
     _A_L23 = a_l23
-    _V19_RUN = v19_run
+    _V19_RUN = None
     _ASR_ENV_READY = True
     return _A_L23, _V19_RUN
 
@@ -621,16 +631,22 @@ def _ensure_phase2_helpers():
     global _P2_FUNCS
     if _P2_FUNCS is not None:
         return _P2_FUNCS
-    for p in (P2_LIB, V20_API):
-        if str(p) not in sys.path:
-            sys.path.append(str(p))
-    from phase2_audio_verify import (
-        BLIND_ASR_SYSTEM,
-        BLIND_REJUDGE_ADDENDUM,
-        DIFF_GATE_SYSTEM,
-        slice_played_audio,
-        wav_to_mp3_chunks,
-    )
+    try:
+        from .phase2_audio_verify import (
+            BLIND_ASR_SYSTEM,
+            BLIND_REJUDGE_ADDENDUM,
+            DIFF_GATE_SYSTEM,
+            slice_played_audio,
+            wav_to_mp3_chunks,
+        )
+    except ImportError:
+        from phase2_audio_verify import (
+            BLIND_ASR_SYSTEM,
+            BLIND_REJUDGE_ADDENDUM,
+            DIFF_GATE_SYSTEM,
+            slice_played_audio,
+            wav_to_mp3_chunks,
+        )
     _pin_v4_first()
     _P2_FUNCS = {
         "BLIND_ASR_SYSTEM": BLIND_ASR_SYSTEM,
@@ -703,7 +719,7 @@ def prepare_evidence_one(prov_dir: Path, prov: str, cid: str, *, gpu: int = 0, f
         except RuntimeError as exc:
             err_s = str(exc)
             recovered_by_frozen = False
-            if "ASRPaddingBoundaryError" in err_s:
+            if "ASRPaddingBoundaryError" in err_s and v19_run is not None and getattr(v19_run, "FROZEN_ASR", None):
                 try:
                     spec = spec_from_file_location("frozen_asr_fallback", v19_run.FROZEN_ASR)
                     m = module_from_spec(spec)
@@ -738,11 +754,16 @@ def prepare_evidence_one(prov_dir: Path, prov: str, cid: str, *, gpu: int = 0, f
                 def _get_cpu_wm():
                     global _CPU_FALLBACK_WM
                     if _CPU_FALLBACK_WM is None:
+                        local_only = (
+                            a_l23.asr.use_local_files_only(a_l23.asr.MODEL_PATH)
+                            if hasattr(a_l23.asr, "use_local_files_only")
+                            else Path(a_l23.asr.MODEL_PATH).exists()
+                        )
                         _CPU_FALLBACK_WM = _WM(
                             a_l23.asr.MODEL_PATH,
                             device="cpu",
                             compute_type="int8",
-                            local_files_only=True,
+                            local_files_only=local_only,
                         )
                     return _CPU_FALLBACK_WM
 
@@ -1339,6 +1360,8 @@ def write_status_v4(root: Path, prov_dirs: dict[str, Path]) -> dict:
                     continue
                 if (pdir / "evidence" / cid / "judge-input.json").exists():
                     prep += 1
+                if args.prepare_only:
+                    continue
                 sc_p = pdir / "v4_score" / cid / "scored.json"
                 if sc_p.exists():
                     try:
@@ -1387,6 +1410,7 @@ def main():
     ap.add_argument("--workers", type=int, default=16, help="Concurrent Neon Judge workers (default: 16)")
     ap.add_argument("--gpu", type=int, default=0, help="GPU index for Whisper ASR preparation (default: 0)")
     ap.add_argument("--once", action="store_true", help="Run a single prepare+judge sweep and exit")
+    ap.add_argument("--prepare-only", action="store_true", help="Run Whisper ASR evidence preparation only (skip LLM judging)")
     ap.add_argument("--daemon", action="store_true", help="Continuously watch and score newly CAPTURED runs")
     ap.add_argument("--poll-s", type=float, default=15.0, help="Polling interval in seconds for daemon mode (default: 15)")
     ap.add_argument("--force", action="store_true", help="Force re-prepare / re-judge even if scored.json exists")
@@ -1447,6 +1471,8 @@ def main():
                         )
                         continue
 
+                if args.prepare_only:
+                    continue
                 sc_p = pdir / "v4_score" / cid / "scored.json"
                 obs_p = pdir / "v4_score" / cid / "findings.json"
                 p2_p = pdir / "v4_score" / cid / "phase2.json"

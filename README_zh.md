@@ -171,7 +171,14 @@ python3 fd_toolbench.py score-a results/my_agent.jsonl --require-all --llm-judge
 
 ### Track B：异步结果播报（540 题，v4.0）
 
-Track B 考察工具发起之后、对话持续进行期间的异步结果交付能力，涵盖 **240 道 L1 单流题**（`l1_v3_240`：`DSR` / `FA` / `CAA` / `DHA`）与 **300 道 L2/L3 双流题**（`l23_v4_300`：`USR_INTERRUPT` / `USR_WAIT` / `AST_WAIT` / `AST_CONTINUE` 恢复续讲 / `AST_DISCARD_FULL` 切换方案 / `AST_DISCARD_PARTIAL` 丢弃受阻分支），支持中英双语，由 `track_b/v4_pipeline/` 提供最新版 `P4-v2` 门控、`ListenerV20` 与 `Rubric v4.0-20261222` 裁判流水线。
+Track B 考察工具发起之后、对话持续进行期间的异步结果交付能力，涵盖 **240 道 L1 单流题**（`l1_v3_240`：`DSR` / `FA` / `CAA` / `DHA`）与 **300 道 L2/L3 双流题**（`l23_v4_300`：`USR_INTERRUPT` / `USR_WAIT` / `AST_WAIT` / `AST_CONTINUE` 恢复续讲 / `AST_DISCARD_FULL` 切换方案 / `AST_DISCARD_PARTIAL` 丢弃受阻分支），支持中英双语，由 `track_b/v4_pipeline/` 提供最新版 v4.0 采集入口（`run_l23_v4.py`）、`P4-v2` 门控、`ListenerV20`、`score_v4_daemon.py` 与 `Rubric v4.0-20261222` 裁判流水线。
+
+#### 离线正例冒烟（无需 API Key、无需下载全量音频）
+
+```bash
+# 在内置示例音频上实跑 run_session() + MockToolController，并验证 L1（中英）+ 全部 6 种 v4.0 双流模式正例与反漏洞守卫
+python3 examples/track_b_custom_port.py --mock-demo
+```
 
 #### 方式 1：直接运行内置参考模型（`gptlive` / `seed` / `qwen`）
 
@@ -181,11 +188,12 @@ cp config/local.env.example config/local.env
 # 填写裁判模型端点及待测模型凭据（*.private.* 需设置 chmod 600）
 source config/local.env
 
-# 校验全部 540 道 v4.0 题目与音频清单
+# 校验全部 540 道 v4.0 题目与 874 条音频清单
 python3 trackb_eval.py verify
 
-# 查看可用题目列表
+# 查看可用题目列表（l1: 240；l23 v4.0: gptlive=300, qwen=156, seed=96）
 python3 trackb_eval.py list --level l1 --provider gptlive
+python3 trackb_eval.py list --level l23 --provider gptlive
 
 # 一键运行：实时录制 -> Faster-Whisper 词级对齐与证据构建 -> 结构化裁判评分
 python3 trackb_eval.py eval --level l1 --provider gptlive --workers 4 --judge-workers 4
@@ -194,9 +202,9 @@ python3 trackb_eval.py eval --level l23 --provider gptlive --workers 2 --judge-w
 
 #### 方式 2：接入任意自定义全双工语音模型（`Port` 接口）
 
-参考 [`examples/track_b_custom_port.py`](examples/track_b_custom_port.py)，只需实现 3 个异步方法（`send_audio`、`send_tool_result`、`receive`）即可无缝接入 `trackb.harness.run_session()`，自动复用 Track B 的因果工具释放代理、播放队列模拟、`ListenerV20` 因果用户模拟器与全套自动评分流水线。
+参考 [`examples/track_b_custom_port.py`](examples/track_b_custom_port.py)，只需实现 3 个异步方法（`send_audio`、`send_tool_result`、`receive`）即可无缝接入 `trackb.harness.run_session()`，自动复用 Track B 的因果工具释放代理、播放队列模拟、`ListenerV20` 因果用户模拟器、`P4-v2` 讲解门控与全套自动评分流水线。
 
-详细协议与评判标准见 [docs/TRACK_B_GUIDE.md](docs/TRACK_B_GUIDE.md) 及中文标准文档 [docs/TRACK_B_EVALUATION_STANDARDS_zh.md](docs/TRACK_B_EVALUATION_STANDARDS_zh.md)。
+论文附录 H（Table 16）对应的完整中英提示词与开源委派模型官方控制头见 [`track_b/prompts/`](track_b/prompts/)；详细协议与评判标准见 [docs/TRACK_B_GUIDE.md](docs/TRACK_B_GUIDE.md) 及中文标准文档 [docs/TRACK_B_EVALUATION_STANDARDS_zh.md](docs/TRACK_B_EVALUATION_STANDARDS_zh.md)。
 
 ---
 

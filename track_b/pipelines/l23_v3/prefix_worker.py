@@ -17,13 +17,30 @@ worker.LANGUAGE = os.environ["TRACKB_LISTENER_LANGUAGE"]
 english = worker.LANGUAGE == "en"
 worker.MODEL_NAME = "faster-whisper-small.en" if english else "faster-whisper-small"
 model_var = "TRACKB_PREFIX_EN_MODEL" if english else "TRACKB_PREFIX_ZH_MODEL"
-model_path = os.environ.get(model_var, str(root / "models" / worker.MODEL_NAME))
-worker.MODEL = WhisperModel(
-    model_path,
-    device="cuda",
-    compute_type="float16",
-    local_files_only=True,
-)
+_local_dir = root / "models" / worker.MODEL_NAME
+_hf_default = "small.en" if english else "small"
+model_path = os.environ.get(model_var) or (str(_local_dir) if _local_dir.exists() else _hf_default)
+_local_flag = os.environ.get("TRACKB_ASR_LOCAL_ONLY", "").strip().lower()
+_local_only = (_local_flag in ("1", "true", "yes")) if _local_flag else Path(model_path).exists()
+_dev = os.environ.get("TRACKB_PREFIX_DEVICE", os.environ.get("TRACKB_ASR_DEVICE", "cuda"))
+_ct = os.environ.get("TRACKB_PREFIX_COMPUTE", "float16" if _dev == "cuda" else "int8")
+try:
+    worker.MODEL = WhisperModel(
+        model_path,
+        device=_dev,
+        compute_type=_ct,
+        local_files_only=_local_only,
+    )
+except Exception:
+    if _dev == "cuda":
+        worker.MODEL = WhisperModel(
+            model_path,
+            device="cpu",
+            compute_type="int8",
+            local_files_only=_local_only,
+        )
+    else:
+        raise
 
 
 def _transcribe_v19(pcm):

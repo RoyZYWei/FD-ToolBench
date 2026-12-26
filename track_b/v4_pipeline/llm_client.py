@@ -15,8 +15,8 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent
 BASE_URL = os.environ.get("TRACKB_LLM_BASE_URL", "https://api.openai.com").rstrip("/")
-ENDPOINT = BASE_URL + "/v1/chat/completions"
-MODEL = os.environ.get("TRACKB_LLM_MODEL", "gemini-4-neon")
+ENDPOINT = (BASE_URL if BASE_URL.endswith("/v1") else BASE_URL + "/v1") + "/chat/completions"
+MODEL = os.environ.get("TRACKB_LLM_MODEL", "gemini-4-neon").strip() or "gemini-4-neon"
 DEFAULT_EFFORT = os.environ.get("TRACKB_LLM_EFFORT", "high")
 KEY_FILE = Path(os.environ.get("TRACKB_LLM_KEY_FILE", Path(__file__).resolve().parents[1] / "config/judge.private.key"))
 
@@ -37,7 +37,14 @@ def save_json(path, obj):
 
 def _api_key():
     env = os.environ.get("TRACKB_LLM_API_KEY", "").strip()
-    return env if env else KEY_FILE.read_text(encoding="utf-8").strip()
+    if env:
+        return env
+    if KEY_FILE.is_file():
+        return KEY_FILE.read_text(encoding="utf-8").strip()
+    raise ValueError(
+        "Set TRACKB_LLM_API_KEY (e.g. in track_b/config/local.env) or provide "
+        f"TRACKB_LLM_KEY_FILE ({KEY_FILE}) for Track B rubric judging."
+    )
 
 
 def _extract_json(text):

@@ -212,7 +212,8 @@ def main():
 
     if args.gpu is not None and args.action in ("prepare", "all"):
         from faster_whisper import WhisperModel
-        asr._model = WhisperModel(asr.MODEL_PATH, device="cuda", device_index=args.gpu, compute_type="float16", local_files_only=True)
+        local_only = asr.use_local_files_only(asr.MODEL_PATH) if hasattr(asr, "use_local_files_only") else Path(asr.MODEL_PATH).exists()
+        asr._model = WhisperModel(asr.MODEL_PATH, device="cuda", device_index=args.gpu, compute_type="float16", local_files_only=local_only)
         print(f"[gpt] Loaded faster-whisper-large-v3 on cuda:{args.gpu} (float16)", flush=True)
 
     if args.action in ("prepare", "all"):

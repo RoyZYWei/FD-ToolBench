@@ -2,13 +2,22 @@
 import argparse, concurrent.futures, hashlib, json, multiprocessing, os, signal, socket, socketserver, time
 from pathlib import Path
 
-MODEL_PATH = os.environ.get("TRACKB_ASR_MODEL", str(Path(__file__).resolve().parents[4] / "models/faster-whisper-large-v3"))
+_LOCAL_MODEL_DIR = Path(__file__).resolve().parents[4] / "models/faster-whisper-large-v3"
+MODEL_PATH = os.environ.get("TRACKB_ASR_MODEL") or (str(_LOCAL_MODEL_DIR) if _LOCAL_MODEL_DIR.exists() else "large-v3")
 MODEL = 'faster-whisper-large-v3'
 RUN = Path(__file__).resolve().parents[3]
 SOCKET = str(Path(os.environ.get('XDG_RUNTIME_DIR', '/run/user/'+str(os.getuid()))) / 'trackb-l23primary720-r5-asr.sock')
 _model = None
 _jobs = 0
 _loaded_at = None
+
+def use_local_files_only(model_path=MODEL_PATH):
+    flag = os.environ.get("TRACKB_ASR_LOCAL_ONLY", "").strip().lower()
+    if flag in ("1", "true", "yes"):
+        return True
+    if flag in ("0", "false", "no"):
+        return False
+    return Path(str(model_path)).exists()
 
 def initialize(ready=None, cpus=None):
     global _model, _loaded_at
@@ -18,7 +27,7 @@ def initialize(ready=None, cpus=None):
     started=time.monotonic()
     dev=os.environ.get('TRACKB_ASR_DEVICE','cpu')
     ct=os.environ.get('TRACKB_ASR_COMPUTE', 'float16' if dev=='cuda' else 'int8')
-    _model=WhisperModel(MODEL_PATH, device=dev, compute_type=ct, cpu_threads=2, local_files_only=True)
+    _model=WhisperModel(MODEL_PATH, device=dev, compute_type=ct, cpu_threads=2, local_files_only=use_local_files_only(MODEL_PATH))
     _loaded_at=time.time()
     if ready is not None:ready.put(dict(pid=os.getpid(),load_seconds=time.monotonic()-started,loaded_at=_loaded_at))
 

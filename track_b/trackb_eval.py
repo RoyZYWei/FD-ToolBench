@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run and verify FD-ToolBench Track B (540 asynchronous result delivery scenarios)."""
+"""Run and verify FD-ToolBench Track B (540 asynchronous result delivery scenarios: L1 v3.0 + L2/L3 v4.0)."""
 from __future__ import annotations
 
 import argparse
@@ -12,8 +12,14 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-SUITES = {"l1": ROOT / "l1_v3_240", "l23": ROOT / "l23_v3_300"}
+SUITES = {"l1": ROOT / "l1_v3_240", "l23": ROOT / "l23_v4_300"}
 PROVIDERS = ("gptlive", "seed", "qwen")
+
+L23_PROVIDER_MODES = {
+    "gptlive": {"USR_INTERRUPT", "USR_WAIT", "AST_WAIT", "AST_CONTINUE", "AST_DISCARD_FULL", "AST_DISCARD_PARTIAL"},
+    "qwen": {"USR_INTERRUPT", "USR_WAIT", "AST_WAIT"},
+    "seed": {"USR_INTERRUPT", "USR_WAIT"},
+}
 
 
 def read(path: Path):
@@ -21,19 +27,23 @@ def read(path: Path):
 
 
 def plan_dir(level: str, provider: str) -> Path:
-    suite = SUITES[level]
-    if level == "l23" and provider == "gptlive":
-        return suite
-    return suite / "providers" / provider
+    return SUITES[level] / "providers" / provider
+
+
+def available_case_ids(level: str, provider: str) -> list[str]:
+    if level == "l1":
+        return list(read(plan_dir("l1", provider) / "freeze.json")["cases"])
+    allowed = L23_PROVIDER_MODES[provider]
+    cases = read(SUITES["l23"] / "cases_300_v4.json")
+    return [c["id"] for c in cases if c.get("case_mode") in allowed]
 
 
 def verify(check_audio: bool = True):
-    """Verify Track B scenario files (240 L1 v3 + 300 L2/L3 v4.0) and optionally all input WAVs."""
+    """Verify Track B scenario files (240 L1 v3.0 + 300 L2/L3 v4.0) and optionally all 874 input WAVs."""
     manifest_path = ROOT / "audio_manifest_540_v4.json"
     if not manifest_path.is_file():
         manifest_path = ROOT / "audio_manifest_540.json"
     manifest = read(manifest_path)
-    # Verify core scenario files exist (official v4 dual-stream + L1 v3)
     for rel in (
         "l1_v3_240/cases_l1_240.json",
         "l1_v3_240/scenarios_l1_240.json",
@@ -76,36 +86,50 @@ def execute(python: str, script: Path, args: list[str], env: dict[str, str]):
 
 
 def capture(level: str, provider: str, args, env: dict[str, str]):
-    suite = SUITES[level]
     flags = ["--cases", *args.cases] if args.cases else []
     if level == "l1":
-        script = suite / "run_l1_provider.py"
-        command = ["run", "--provider", provider]
-    elif provider == "gptlive":
-        script = suite / "live_300.py"
-        command = ["run"]
+        script = SUITES["l1"] / "run_l1_provider.py"
+        command = ["run", "--provider", provider, "--workers", str(args.workers), *flags]
     else:
-        script = suite / "run_provider.py"
-        command = ["all", "--provider", provider]
-    execute(sys.executable, script, [*command, "--workers", str(args.workers), *flags], env)
+        script = ROOT / "v4_pipeline" / "run_l23_v4.py"
+        command = [
+            "run",
+            "--provider",
+            provider,
+            "--root",
+            str(SUITES["l23"]),
+            "--workers",
+            str(args.workers),
+            *flags,
+        ]
+    execute(sys.executable, script, command, env)
 
 
 def assess(level: str, provider: str, action: str, args, env: dict[str, str]):
-    suite = SUITES[level]
     flags = ["--cases", *args.cases] if args.cases else []
     if level == "l1":
-        script = suite / "assess_l1_provider.py"
-        selectors = ["--provider", provider]
-    elif provider == "gptlive":
-        script = suite / "assess_300.py"
-        selectors = []
+        script = SUITES["l1"] / "assess_l1_provider.py"
+        command = [action, "--provider", provider, "--judge-workers", str(args.judge_workers), *flags]
     else:
-        script = suite / "assess_provider.py"
-        selectors = ["--provider", provider]
-    execute(sys.executable, script, [action, *selectors, "--judge-workers", str(args.judge_workers), *flags], env)
+        script = ROOT / "v4_pipeline" / "score_v4_daemon.py"
+        command = [
+            "--root",
+            str(SUITES["l23"]),
+            "--providers",
+            provider,
+            "--workers",
+            str(args.judge_workers),
+            "--once",
+            *flags,
+        ]
+        if action == "prepare":
+            command.append("--prepare-only")
+        if args.no_phase2:
+            command.append("--no-phase2")
+    execute(sys.executable, script, command, env)
 
 
-def check_artifacts(directory: Path, ids: list[str], action: str):
+def check_artifacts(level: str, directory: Path, ids: list[str], action: str):
     if action == "run":
         paths = [directory / "live" / key / "receipt.json" for key in ids]
         missing = [
@@ -115,7 +139,8 @@ def check_artifacts(directory: Path, ids: list[str], action: str):
     elif action == "prepare":
         missing = [key for key in ids if not (directory / "evidence" / key / "judge-input.json").is_file()]
     else:
-        missing = [key for key in ids if not (directory / "judge_calls" / key / "scored.json").is_file()]
+        score_subdir = "judge_calls" if level == "l1" else "v4_score"
+        missing = [key for key in ids if not (directory / score_subdir / key / "scored.json").is_file()]
     if missing:
         raise ValueError(
             f"{action} incomplete for {len(missing)}/{len(ids)} cases: "
@@ -137,7 +162,8 @@ def require_config(level: str, provider: str, action: str, env: dict[str, str], 
         "seed": ("TRACKB_SEED_KEY_FILE", "seed.private.key"),
     }
     files = [auth_files[provider]] if provider in auth_files else []
-    if level == "l23" and any("-usr-" in key for key in ids):
+    if level == "l23" and ids:
+        # Both USR_* (ListenerV20 floor-yielding) and AST_* (P4-v2 explanation gate) use listener.private.json.
         files.append(("TRACKB_LISTENER_AUTH_FILE", "listener.private.json"))
     for name, default in files:
         path = Path(env.get(name, ROOT / "config" / default))
@@ -156,6 +182,7 @@ def main():
     parser.add_argument("--workers", type=int, default=1, help="Concurrent capture sessions")
     parser.add_argument("--judge-workers", type=int, default=4)
     parser.add_argument("--skip-audio", action="store_true", help="Skip WAV verification during verify")
+    parser.add_argument("--no-phase2", action="store_true", help="Skip Phase 2 blind audio verification (l23 v4.0)")
     args = parser.parse_args()
 
     if args.action == "verify":
@@ -166,16 +193,17 @@ def main():
     if args.workers < 1 or args.judge_workers < 1:
         parser.error("Worker counts must be positive.")
 
-    directory = plan_dir(args.level, args.provider)
-    available = read(directory / "freeze.json")["cases"]
-    ids = args.cases or list(available)
-    unknown = set(ids) - available.keys()
+    available = available_case_ids(args.level, args.provider)
+    available_set = set(available)
+    ids = args.cases or available
+    unknown = set(ids) - available_set
     if unknown:
         parser.error("Outside the published provider scope: " + ", ".join(sorted(unknown)))
     if args.action == "list":
         print("\n".join(ids))
         return
 
+    directory = plan_dir(args.level, args.provider)
     env = dict(os.environ)
     env.setdefault("TRACKB_ASR_DEVICE", "cuda")
     require_config(args.level, args.provider, args.action, env, ids)
@@ -185,15 +213,15 @@ def main():
         fcntl.flock(guard, fcntl.LOCK_EX)
         if args.action in ("run", "eval"):
             capture(args.level, args.provider, args, env)
-            check_artifacts(directory, ids, "run")
+            check_artifacts(args.level, directory, ids, "run")
         if args.action in ("prepare", "eval"):
-            check_artifacts(directory, ids, "run")
+            check_artifacts(args.level, directory, ids, "run")
             assess(args.level, args.provider, "prepare", args, env)
-            check_artifacts(directory, ids, "prepare")
+            check_artifacts(args.level, directory, ids, "prepare")
         if args.action in ("judge", "eval"):
-            check_artifacts(directory, ids, "prepare")
+            check_artifacts(args.level, directory, ids, "prepare")
             assess(args.level, args.provider, "judge", args, env)
-            check_artifacts(directory, ids, "judge")
+            check_artifacts(args.level, directory, ids, "judge")
     print(f"{args.action} complete for {len(ids)} cases in {directory.relative_to(ROOT)}")
 
 

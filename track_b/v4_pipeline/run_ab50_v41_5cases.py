@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Isolated AB50 v4.1 Orchestrator: 5-Case Recapture + Score + 45-Case Offline Merge & Summary.
 
-Strictly isolated under `<benchmark_root>/e2e-ab50-v41-20261222`:
-- NEVER modifies `<benchmark_root>/e2e-ab50-v4-20261220` or `v3_pipeline/`.
+Strictly isolated per-batch under `e2e-ab50-v41`:
+- NEVER modifies legacy suite directories or `v3_pipeline/`.
 - `--action capture`: captures ONLY the 5 revised cases (`E2E50-25, E2E50-27, E2E50-29, E2E50-33, E2E50-35`)
   using `e2e_suite_50_v41.json`, enforcing v4 dual-brain non-thinking params (`thinking={"type":"disabled"}`,
   `max_tokens >= 4096`, `temperature=0.0`) + `r11_http` short connections & 3-strike 401/402/403 circuit breaker
@@ -467,9 +467,11 @@ def run_capture_action(
                     else:
                         if prov == "venus" and not os.environ.get("VENUS_CLIENT_CONFIG"):
                             import subprocess
-                            venus_py = "<benchmark_root>/python"
-                            venus_cfg = "<benchmark_root>/harness-fdb-v3.json"
-                            ds_auth = json.loads(Path("<benchmark_root>/deepseek-auth.json").read_text(encoding="utf-8"))
+                            venus_root = Path(os.environ.get("VENUS_REPO_ROOT", "Realtime-Venus"))
+                            venus_py = os.environ.get("VENUS_PYTHON", sys.executable)
+                            venus_cfg = os.environ.get("VENUS_BENCHMARK_HARNESS_CONFIG", str(venus_root / "benchmarks/harness-fdb-v3.json"))
+                            ds_auth_path = Path(os.environ.get("TRACKB_LISTENER_AUTH_FILE", str(BASE / "config/listener.private.json")))
+                            ds_auth = json.loads(ds_auth_path.read_text(encoding="utf-8"))
                             ds_key = ds_auth["api_key"].strip()
                             overlay_dir = v41_root / "_venus_r11_overlay"
                             overlay_dir.mkdir(parents=True, exist_ok=True)
@@ -577,14 +579,15 @@ if os.environ.get("VENUS_R11_HARDEN") == "1":
                                 "endpoint": f"ws://127.0.0.1:{bridge_port}/ws/benchmark",
                                 "expected_backend_config_sha256": orig_cfg["expected_backend_config_sha256"],
                             })
+                            ds_base_override = os.environ.get("VENUS_DEEPSEEK_BASE_URL_OVERRIDE", "https://api.deepseek.com/v1")
                             srv_env = dict(
                                 os.environ,
                                 CUDA_VISIBLE_DEVICES=str(gpu),
                                 VENUS_BENCHMARK_HARNESS_CONFIG=venus_cfg,
                                 DEEPSEEK_API_KEY=ds_key,
-                                VENUS_DEEPSEEK_BASE_URL_OVERRIDE="https://<api-endpoint>/v1",
+                                VENUS_DEEPSEEK_BASE_URL_OVERRIDE=ds_base_override,
                                 VENUS_R11_HARDEN="1",
-                                PYTHONPATH=f"{r11_overlay}:<benchmark_root>/Realtime-Venus:{os.environ.get('PYTHONPATH', '')}",
+                                PYTHONPATH=f"{r11_overlay}:{venus_root}:{os.environ.get('PYTHONPATH', '')}",
                             )
                             br_env = dict(
                                 os.environ,
@@ -595,9 +598,9 @@ if os.environ.get("VENUS_R11_HARDEN") == "1":
                                 VENUS_BRIDGE_PORT=str(bridge_port),
                                 VENUS_BENCHMARK_HARNESS_CONFIG=venus_cfg,
                                 DEEPSEEK_API_KEY=ds_key,
-                                VENUS_DEEPSEEK_BASE_URL_OVERRIDE="https://<api-endpoint>/v1",
+                                VENUS_DEEPSEEK_BASE_URL_OVERRIDE=ds_base_override,
                                 VENUS_R11_HARDEN="1",
-                                PYTHONPATH=f"{r11_overlay}:<benchmark_root>/Realtime-Venus:{bridge_dir}:{os.environ.get('PYTHONPATH', '')}",
+                                PYTHONPATH=f"{r11_overlay}:{venus_root}:{bridge_dir}:{os.environ.get('PYTHONPATH', '')}",
                             )
                             srv_log = (v41_root / f"venus_server_gpu{gpu}.log").open("ab")
                             br_log = (v41_root / f"venus_bridge_gpu{gpu}.log").open("ab")
@@ -605,11 +608,11 @@ if os.environ.get("VENUS_R11_HARDEN") == "1":
                                 [
                                     venus_py, "-u", "-m", "demos.model.server",
                                     "--model-type", "omni",
-                                    "--model-path", "<benchmark_root>/Realtime-Venus-Omni",
-                                    "--ref-audio", "<benchmark_root>/HT_ref_audio.wav",
+                                    "--model-path", os.environ.get("VENUS_MODEL_PATH", str(venus_root / "Realtime-Venus-Omni")),
+                                    "--ref-audio", os.environ.get("VENUS_REF_AUDIO", str(venus_root / "ref_audio.wav")),
                                     "--memory-minutes", "40", "--host", "127.0.0.1", "--port", str(native_port),
                                 ],
-                                cwd="<benchmark_root>/Realtime-Venus", env=srv_env, stdout=srv_log, stderr=srv_log,
+                                cwd=str(venus_root), env=srv_env, stdout=srv_log, stderr=srv_log,
                             )
                             br_p = None
                             try:

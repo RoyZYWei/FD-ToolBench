@@ -67,7 +67,8 @@ def cmd_demo() -> int:
 
     print("\nAll offline checks PASSED! Next steps:")
     print("  1. Try the Track A quickstart template:  python3 examples/track_a_quickstart.py --mock-gold")
-    print("  2. Download full audio (1,938 WAVs):     python3 fd_toolbench.py download-audio --track all --help")
+    print("  2. Try the Track B positive mock demo:   python3 examples/track_b_custom_port.py --mock-demo")
+    print("  3. Download full audio (1,938 WAVs):     python3 fd_toolbench.py download-audio --track all --help")
     return 0
 
 

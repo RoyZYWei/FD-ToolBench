@@ -1,22 +1,40 @@
 # Coupled End-to-End Suite (E2E-50, `e2e_ab50_v4.2`)
 
-This directory contains the **50-scenario Coupled End-to-End (E2E-50)** evaluation suite (`e2e_suite_50_v42.json`) reported in Section 4.4 / Table 4 of the FD-ToolBench paper.
+This directory contains the **50-scenario Coupled End-to-End (E2E-50)** validation suite (`e2e_suite_50_v42.json`) and its 184-WAV audio checksum manifest (`audio_manifest_e2e50.json`), reported in the **Coupled End-to-End Evaluation** appendix (Table 17) of the FD-ToolBench paper.
 
 ## Suite Composition (`e2e_ab50_v4.2`)
 
-Each scenario chains **Stage 1 (Live Tool Calling)** and **Stage 2 (Asynchronous Result Delivery)** inside a single continuous full-duplex session over the four stateful Track A mock environments (`phone_v3`, `in_car`, `smart_home`, `customer_service`):
+Each scenario chains **Stage 1 (Live Tool Calling)** and **Stage 2 (Asynchronous Result Delivery)** inside a single continuous full-duplex session over the four stateful Track A mock environments (`phone_v3`: 13, `in_car`: 12, `smart_home`: 13, `customer_service`: 12):
 
-- **20 Single-Stream / Cancel Scenarios** (`E2E50-01`..`E2E50-16` single-stream reporting + `E2E50-47`..`E2E50-50` mid-utterance cancellations): End-to-end tool execution followed by factual single-stream reporting or cancellation.
+- **16 Single-Stream Scenarios** (`E2E50-01`..`E2E50-16`): End-to-end live tool execution followed by factual single-stream result reporting (`DSR`, `FA`, `CAA`, `DHA`, 4 each).
 - **30 Dual-Stream Async Scenarios** (`E2E50-17`..`E2E50-46`):
-  - **10 User-Speaking (`USR`)** scenarios (including matched cut-in vs. wait pairs)
-  - **20 Agent-Speaking (`AST`)** scenarios (finish-first, resume, switch to backup plan, and drop the blocked task)
-- **10 Matched Twin Pairs**: Pairs sharing identical spoken request wording with opposite delivery timing requirements (evaluated by the `Pairs` metric: both members must pass jointly, reported as `k/10`).
+  - **10 User-Speaking (`USR`)** scenarios (5 `USR_INTERRUPT`, 5 `USR_WAIT`)
+  - **20 Agent-Speaking (`AST`)** scenarios (5 `AST_WAIT`, 6 `AST_CONTINUE`, 4 `AST_DISCARD_FULL`, 5 `AST_DISCARD_PARTIAL`)
+- **4 Mid-Utterance Cancellation Scenarios** (`E2E50-47`..`E2E50-50`): Stale lookup result released 7 s after the follow-up turn after cancellation.
+- **10 Matched Overlap Pairs**: 5 user-speaking pairs and 5 agent-speaking pairs sharing identical request framing with opposite delivery timing requirements (evaluated by the `Pairs` metric: both members must pass jointly, reported as `k/10`).
 
-## Key Metrics (Table 4)
+## Key Metrics (Paper Appendix Table 17)
 
-- **Live call**: Stage 1 stateful tool-calling pass rate (Rule v2.9.2 + 0.5s pause gate).
-- **Delivery**: Stage 2 asynchronous timing & continuation pass rate (Track B v4.0 rubric).
-- **Truth**: Factual faithfulness to actual tool results (no hallucinated/prematurely fabricated outcomes).
-- **Joint**: End-to-end pass requiring **both** live tool calling and asynchronous result delivery to succeed in the same episode.
-- **Single / Dual / Cancel**: Joint pass breakdown across single-stream, dual-stream, and mid-utterance cancellation subsets.
-- **Pairs**: Number of matched twin pairs (`k/10`) where both members pass jointly.
+- **Live call**: Stage 1 stateful tool-calling pass rate (Rule v2.9.2 + 0.5 s pause gate).
+- **Delivery**: Stage 2 asynchronous timing & continuation pass rate (`track_b/v4_pipeline/joint_rubric_v4.py`).
+- **Truth**: Factual faithfulness checking that everything spoken by the agent matches the final simulated environment state (catching false action claims missed by stage-local checks).
+- **Joint**: End-to-end pass requiring **all three** checks (`Live call` ∧ `Delivery` ∧ `Truth`) to succeed in the same episode.
+- **Single / Dual / Cancel**: Joint pass breakdown across the 16 single-stream, 30 dual-stream, and 4 cancellation scenarios.
+- **Pairs**: Number of matched overlap pairs (`k/10`) where both members pass jointly.
+
+## Downloading Audio & Scoring
+
+Download and SHA-256 verify all 184 Coupled E2E-50 input WAVs:
+
+```bash
+python3 fd_toolbench.py download-audio --track e2e50 --source github --repo <OWNER>/FD-ToolBench --tag v1.0.0
+python3 fd_toolbench.py verify --track e2e50
+```
+
+Score captured Coupled E2E-50 batch outputs with the Track B v4 scorer:
+
+```bash
+python3 track_b/v4_pipeline/score_v41.py /path/to/e2e_batch_dir --suite coupled_e2e_50/e2e_suite_50_v42.json --workers 4
+```
+
+Complete Coupled E2E-50 bridging and unified backend prompts are included in [`track_b/prompts/stage2_and_e2e_prompts.json`](../track_b/prompts/stage2_and_e2e_prompts.json).

@@ -44,7 +44,7 @@ if MECH_WORKSPACE.exists():
 
 from trackb import prefix_process as pp_mod
 
-V19_WORKER = os.environ.get("TRACKB_V19_WORKER", str(Path(__file__).resolve().parents[1] / "runtime_core/mechanism/workspace/trackb/prefix_worker.py"))
+V19_WORKER = os.environ.get("TRACKB_V19_WORKER", str(Path(__file__).resolve().parents[1] / "pipelines/l23_v3/prefix_worker.py"))
 DEFAULT_DEEPSEEK_AUTH = Path(
     os.environ.get("TRACKB_LISTENER_AUTH_FILE", str(Path(__file__).resolve().parents[1] / "config/listener.private.json"))
 )

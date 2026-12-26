@@ -206,7 +206,15 @@ See [docs/TRACK_A_GUIDE.md](docs/TRACK_A_GUIDE.md) and [track_a/scorer/llm_judge
 
 ### Track B: Asynchronous Result Delivery (540 Scenarios, v4.0)
 
-Track B evaluates what happens **after** an agent launches a tool call while the conversation continues across **240 L1 single-stream scenarios** (`l1_v3_240`: `DSR`, `FA`, `CAA`, `DHA`) and **300 L2/L3 dual-stream scenarios** (`l23_v4_300`: `USR_INTERRUPT`, `USR_WAIT`, `AST_WAIT`, `AST_CONTINUE` / Resume, `AST_DISCARD_FULL` / Switch, `AST_DISCARD_PARTIAL` / Drop) in English and Mandarin Chinese, scored by `track_b/v4_pipeline/` (`P4-v2` causal gate, `ListenerV20`, and `Rubric v4.0-20261222`).
+Track B evaluates what happens **after** an agent launches a tool call while the conversation continues across **240 L1 single-stream scenarios** (`l1_v3_240`: `DSR`, `FA`, `CAA`, `DHA`) and **300 L2/L3 dual-stream scenarios** (`l23_v4_300`: `USR_INTERRUPT`, `USR_WAIT`, `AST_WAIT`, `AST_CONTINUE` / Resume, `AST_DISCARD_FULL` / Switch, `AST_DISCARD_PARTIAL` / Drop) in English and Mandarin Chinese, powered by `track_b/v4_pipeline/` (`run_l23_v4.py`, `P4-v2` causal gate, `ListenerV20`, `score_v4_daemon.py`, and `Rubric v4.0-20261222`).
+
+#### Offline Positive Smoke Test (Zero API Keys, Zero Full Audio Needed)
+
+```bash
+# Runs MockGoldDuplexPort through run_session() + MockToolController on bundled demo WAVs,
+# verifies L1 (EN/ZH) + all 6 v4.0 dual-stream modes + anti-loophole negative guards + E2E-50 contracts
+python3 examples/track_b_custom_port.py --mock-demo
+```
 
 #### Option 1: Run Built-In Reference Providers (`gptlive`, `seed`, `qwen`)
 
@@ -216,11 +224,12 @@ cp config/local.env.example config/local.env
 # Fill in your judge endpoint and provider credentials (chmod 600 on *.private.* files)
 source config/local.env
 
-# Verify all 540 v4.0 cases (and downloaded WAVs)
+# Verify all 540 v4.0 cases (and 874 downloaded WAVs)
 python3 trackb_eval.py verify
 
-# List scenario IDs for a suite/provider
+# List scenario IDs (l1: 240; l23 v4.0: gptlive=300, qwen=156, seed=96)
 python3 trackb_eval.py list --level l1 --provider gptlive
+python3 trackb_eval.py list --level l23 --provider gptlive
 
 # Run live capture -> ASR/evidence preparation -> structured rubric judging
 python3 trackb_eval.py eval --level l1 --provider gptlive --workers 4 --judge-workers 4
@@ -229,9 +238,9 @@ python3 trackb_eval.py eval --level l23 --provider gptlive --workers 2 --judge-w
 
 #### Option 2: Plug In Your Own Agent (`Port` Interface)
 
-Implement the 3-method async `Port` interface in [`examples/track_b_custom_port.py`](examples/track_b_custom_port.py) (`send_audio`, `send_tool_result`, `receive`) and pass it to `trackb.harness.run_session()`. Track B's causal `MockToolController` handles all delayed/conditional tool result releases, playback accounting, and causal user reactions (`ListenerV20`) automatically.
+Implement the 3-method async `Port` interface in [`examples/track_b_custom_port.py`](examples/track_b_custom_port.py) (`send_audio`, `send_tool_result`, `receive`) and pass it to `trackb.harness.run_session()`. Track B's causal `MockToolController` handles all delayed/conditional tool result releases, playback accounting, and causal user reactions (`ListenerV20` + `P4-v2` gate) automatically.
 
-See [docs/TRACK_B_GUIDE.md](docs/TRACK_B_GUIDE.md) and [docs/TRACK_B_EVALUATION_STANDARDS_zh.md](docs/TRACK_B_EVALUATION_STANDARDS_zh.md) for full Track B specifications.
+Complete Stage 2 (single-stream & dual-stream EN/ZH), Coupled E2E-50, and open-model official control headers (Paper Appendix H, Table 16) are archived in [`track_b/prompts/`](track_b/prompts/). See [docs/TRACK_B_GUIDE.md](docs/TRACK_B_GUIDE.md) and [docs/TRACK_B_EVALUATION_STANDARDS_zh.md](docs/TRACK_B_EVALUATION_STANDARDS_zh.md) for full Track B specifications.
 
 ---
 
@@ -301,18 +310,20 @@ FD-ToolBench/
 │   ├── a7r/                            # A7R scenario DSL, generator, and unit tests
 │   └── baselines/                      # Official public leaderboard JSON & demo sample trace JSONL
 ├── track_b/
-│   ├── trackb_eval.py                  # Track B CLI (verify, list, run, prepare, judge, eval)
+│   ├── trackb_eval.py                  # Track B CLI (verify, list, run, prepare, judge, eval; L1 v3.0 + L2/L3 v4.0)
 │   ├── audio_manifest_540_v4.json      # SHA-256 manifest for all 874 official Track B v4.0 input WAVs
 │   ├── l1_v3_240/                      # 240 L1 single-stream scenarios (v3.0), frozen plans & scripts
 │   ├── l23_v4_300/                     # 300 L2/L3 dual-stream scenarios (official v4.0 paper suite)
-│   ├── v4_pipeline/                    # Official v4.0 rubric, P4-v2 gate, ListenerV20 & scoring daemon
+│   ├── v4_pipeline/                    # Official v4.0 runner (run_l23_v4.py), P4-v2 gate, ListenerV20, Phase-2 verify & scorer
+│   ├── prompts/                        # Complete Stage 2 (EN/ZH), E2E-50 & open-model official control headers (Paper Table 16)
 │   ├── l23_v3_300/                     # Legacy v3.0 L2/L3 archive (backward compatibility)
-│   ├── pipelines/                      # L1 & legacy L2/L3 rubrics, prompt builders & prefix ASR worker
+│   ├── pipelines/                      # L1 rubric, prompt builders & prefix ASR worker
 │   ├── runtime_core/                   # Causal MockToolController, Playback sink, provider adapters
 │   └── config/                         # Credential & env templates (*.example*)
 ├── coupled_e2e_50/
 │   ├── e2e_suite_50_v42.json           # 50 Coupled End-to-End scenarios (e2e_ab50_v4.2)
-│   └── README.md                       # Suite composition & Table 4 metric definitions
+│   ├── audio_manifest_e2e50.json       # SHA-256 manifest for all 184 Coupled E2E-50 input WAVs
+│   └── README.md                       # Suite composition & Coupled E2E-50 metric definitions
 └── docs/
     ├── index.html                      # Interactive Project Page (playable audio demos + sortable 11-agent leaderboard)
     ├── demo_assets/                    # 9 compact playable M4A showcase clips (< 0.9 MB total)

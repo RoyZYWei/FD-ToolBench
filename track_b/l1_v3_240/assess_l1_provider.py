@@ -65,7 +65,14 @@ def _ensure_gpu_whisper():
         from faster_whisper import WhisperModel
         device = os.environ.get("TRACKB_ASR_DEVICE", "cuda")
         compute = os.environ.get("TRACKB_ASR_COMPUTE", "float16" if device == "cuda" else "int8")
-        asr._model = WhisperModel(asr.MODEL_PATH, device=device, compute_type=compute, local_files_only=True)
+        local_only = asr.use_local_files_only(asr.MODEL_PATH) if hasattr(asr, "use_local_files_only") else Path(asr.MODEL_PATH).exists()
+        try:
+            asr._model = WhisperModel(asr.MODEL_PATH, device=device, compute_type=compute, local_files_only=local_only)
+        except Exception:
+            if device == "cuda":
+                asr._model = WhisperModel(asr.MODEL_PATH, device="cpu", compute_type="int8", local_files_only=local_only)
+            else:
+                raise
         asr._loaded_at = time.time()
 
 

@@ -65,8 +65,11 @@ def initialize():
     english = LANGUAGE=='en'
     directory = ROOT/'models' if english else Path(__file__).resolve().parents[2]/'models'
     MODEL_NAME='faster-whisper-small.en' if english else 'faster-whisper-small'
-    MODEL = WhisperModel(str(directory/MODEL_NAME),device='cpu',compute_type='int8',
-                         cpu_threads=2 if english else 4,local_files_only=True)
+    local_dir = directory / MODEL_NAME
+    env_var = 'TRACKB_PREFIX_EN_MODEL' if english else 'TRACKB_PREFIX_ZH_MODEL'
+    model_ref = os.environ.get(env_var) or (str(local_dir) if local_dir.exists() else ('small.en' if english else 'small'))
+    MODEL = WhisperModel(model_ref,device='cpu',compute_type='int8',
+                         cpu_threads=2 if english else 4,local_files_only=Path(model_ref).exists())
 
 
 def main():

@@ -13,26 +13,19 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
-EXP = BASE / "experiments"
-V33 = EXP / "e2e-ab50-v33"
-PROD = EXP / "trackb-v3-prod300-20261208"
-V20_API = EXP / "trackb-v20-ast-p4v2-20261219"
-P2_LIB = EXP / "trackb-neon-rescore-v33-20261218"
-DEFAULT_V41_SUITE = EXP / "e2e-ab50-v41-20261222" / "e2e_suite_50_v41.json"
+REPO_ROOT = BASE.parent
+DEFAULT_V41_SUITE = REPO_ROOT / "coupled_e2e_50" / "e2e_suite_50_v42.json"
 
 sys.path[:0] = [
     str(HERE),
-    str(V33),
-    str(PROD),
-    str(BASE / "v3_pipeline"),
-    str(BASE / "l1_v3_pipeline"),
-    str(V20_API),
-    str(P2_LIB),
+    str(BASE / "runtime_core" / "mechanism" / "workspace"),
+    str(BASE / "l23_v3_300"),
+    str(BASE / "pipelines" / "l23_v3"),
+    str(BASE / "pipelines" / "l1_v3"),
 ]
 
 os.environ.setdefault("FDB_LLM_JUDGE", "0")
 os.environ.setdefault("TRACKA_POOL", "v2")
-sys.path.insert(0, str(BASE.parent / "Full-Duplex-Bench/e2e_ab_pilot"))
 import base64
 try:
     from . import joint_rubric_v4 as joint
@@ -58,20 +51,29 @@ try:
 except ImportError:
     l1 = None
 try:
-    from phase2_audio_verify import (
+    from .phase2_audio_verify import (
         BLIND_ASR_SYSTEM,
         BLIND_REJUDGE_ADDENDUM,
         DIFF_GATE_SYSTEM,
+        blind_transcribe_chunks,
+        call_json_stream,
         slice_played_audio,
         wav_to_mp3_chunks,
     )
-    from phase2_audio_verify_v20_ast import (
-        blind_transcribe_chunks,
-        call_json_stream,
-    )
 except ImportError:
-    BLIND_ASR_SYSTEM = BLIND_REJUDGE_ADDENDUM = DIFF_GATE_SYSTEM = None
-    slice_played_audio = wav_to_mp3_chunks = blind_transcribe_chunks = call_json_stream = None
+    try:
+        from phase2_audio_verify import (
+            BLIND_ASR_SYSTEM,
+            BLIND_REJUDGE_ADDENDUM,
+            DIFF_GATE_SYSTEM,
+            blind_transcribe_chunks,
+            call_json_stream,
+            slice_played_audio,
+            wav_to_mp3_chunks,
+        )
+    except ImportError:
+        BLIND_ASR_SYSTEM = BLIND_REJUDGE_ADDENDUM = DIFF_GATE_SYSTEM = None
+        slice_played_audio = wav_to_mp3_chunks = blind_transcribe_chunks = call_json_stream = None
 try:
     from benchmark_measurement.io import read, write
 except ImportError:

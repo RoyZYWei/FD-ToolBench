@@ -138,9 +138,10 @@ def prepare_one(provider: str, key: str, force: bool = False):
     ]
     avail_ms, avail_boundary = extract_availability(public)
     s = llm_client.read_json(proot / "frozen" / key / "runtime.json")
+    meta = s.get("v4_metadata") or s.get("v3_metadata") or {}
     data = {
         "provider": provider,
-        "case_mode": s["v3_metadata"]["case_mode"],
+        "case_mode": meta.get("case_mode") or s.get("family"),
         "user_turns": public["users"],
         "reference_core": s["tool_result"],
         "backend_available": avail_ms,
@@ -245,7 +246,8 @@ def main():
 
     if args.gpu is not None and args.action in ("prepare", "all"):
         from faster_whisper import WhisperModel
-        asr._model = WhisperModel(asr.MODEL_PATH, device="cuda", device_index=args.gpu, compute_type="float16", local_files_only=True)
+        local_only = asr.use_local_files_only(asr.MODEL_PATH) if hasattr(asr, "use_local_files_only") else Path(asr.MODEL_PATH).exists()
+        asr._model = WhisperModel(asr.MODEL_PATH, device="cuda", device_index=args.gpu, compute_type="float16", local_files_only=local_only)
         print(f"[{args.provider}] Loaded faster-whisper-large-v3 on cuda:{args.gpu} (float16)", flush=True)
     if args.action in ("prepare", "all"):
         t0 = time.time()

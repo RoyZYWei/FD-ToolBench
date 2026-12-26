@@ -8,7 +8,8 @@ import base64,json,re,sys
 VERSION='causal-listener-small-en-2-feedback-aliases'
 from pathlib import Path
 
-MODEL=__import__("os").environ.get("TRACKB_PREFIX_EN_MODEL", str(Path(__file__).resolve().parents[4] / "models/faster-whisper-small.en"))
+_LOCAL_MODEL = Path(__file__).resolve().parents[4] / "models/faster-whisper-small.en"
+MODEL=__import__("os").environ.get("TRACKB_PREFIX_EN_MODEL") or (str(_LOCAL_MODEL) if _LOCAL_MODEL.exists() else "small.en")
 
 def role(text):
     words=re.findall(r"[a-z]+(?:'[a-z]+)?",text.lower());s=' '.join(words)
@@ -24,7 +25,7 @@ def role(text):
 def main(role_classifier=role, version=VERSION):
     import numpy as np
     from faster_whisper import WhisperModel
-    model=WhisperModel(MODEL,device='cpu',compute_type='int8',cpu_threads=2,num_workers=1,local_files_only=True)
+    model=WhisperModel(MODEL,device='cpu',compute_type='int8',cpu_threads=2,num_workers=1,local_files_only=Path(MODEL).exists())
     print(json.dumps(dict(ready=True,version=version,model=MODEL)),flush=True)
     for line in sys.stdin:
         request=json.loads(line);pcm=base64.b64decode(request['pcm']);signal=np.frombuffer(pcm,dtype='<i2').astype(np.float32)/32768
