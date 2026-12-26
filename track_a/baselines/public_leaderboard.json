@@ -1,14 +1,14 @@
 {
   "benchmark": "FD-ToolBench",
-  "release_version": "2026.12.25-final",
+  "release_version": "v1.0.0",
   "versions": {
     "track_a": {
-      "dataset": "v3.2 (880 scenarios, Round-4 audited A7R 166)",
+      "dataset": "v3.2 (880 scenarios, EN)",
       "scorer": "Rule v2.9.2 + 0.5s pause gate (optional guarded LLM slot judge: slot-v5)"
     },
     "track_b": {
-      "l1_single_stream": "v3.0 (240 scenarios: DSR/FA/CAA/DHA)",
-      "l23_dual_stream": "v4.0 (300 scenarios: P4-v2 causal gate + ListenerV20 + Rubric v4.0-20261222)"
+      "l1_single_stream": "v3.0 (240 scenarios, EN/zh-CN)",
+      "l23_dual_stream": "v4.0 (300 scenarios, EN/zh-CN)"
     },
     "coupled_e2e_50": {
       "dataset": "e2e_ab50_v4.2 (50 scenarios: 16 single-stream + 30 dual-stream + 4 cancel, 10 twin pairs)"

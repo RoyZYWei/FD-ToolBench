@@ -50,7 +50,7 @@ Write one JSON object per evaluated scenario:
       "result": {"status": "success"}
     }
   ],
-  "assistant_text": "I've sent the message to Maya."
+  "assistant_text": "I've sent the message to Claire Blake."
 }
 ```
 

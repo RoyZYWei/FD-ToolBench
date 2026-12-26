@@ -35,7 +35,7 @@ configs:
     path: data/coupled_e2e_50/test-*.parquet
 ---
 
-# FD-ToolBench Dataset (`2026.12.25-final`)
+# FD-ToolBench Dataset (`v1.0.0`)
 
 **FD-ToolBench** benchmarks full-duplex voice agents across **Live Tool Calling (Stage 1: 880 scenarios)**, **Asynchronous Result Delivery (Stage 2: 540 bilingual EN/ZH scenarios)**, and **Coupled End-to-End Execution (E2E-50: 50 scenarios)**.
 
@@ -70,7 +70,8 @@ ds_e2e = load_dataset("<ORG>/FD-ToolBench", "coupled_e2e_50", split="test")
 
 To run the official deterministic Track A scorer (**Rule v2.9.2 + 0.5s pause gate**, zero external dependencies) or the full Track B v4.0 causal harness, clone the GitHub repository and see `README.md`.
 
-## License
+## Audio Provenance & License
 
-- **Benchmark Scenarios, Metadata & Audio:** CC BY 4.0
+- All speech is synthetically generated (`qwen-audio-3.1-tts-flash` for Stage 1 and Coupled E2E-50; `Qwen3-TTS-Flash` for Stage 2), with no human recordings or PII. All background noise beds, music, and multi-talker babble are synthesized programmatically in Python with no third-party copyrighted audio libraries.
+- **Benchmark Scenarios, Metadata & Synthetic Audio:** CC BY 4.0 (research and evaluation, subject to upstream TTS service terms)
 - **Evaluation Code & Mock Environments (GitHub):** Apache License 2.0

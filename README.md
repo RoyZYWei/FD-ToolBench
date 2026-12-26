@@ -2,175 +2,150 @@
 
 # FD-ToolBench
 
-**Benchmarking Full-Duplex Voice Agents Across Live Tool Calling and Asynchronous Result Delivery**
+Benchmarking full-duplex voice agents across live tool calling and asynchronous result delivery.
 
-[![Scenarios](https://img.shields.io/badge/Scenarios-1%2C420%20%2B%2050%20E2E-blue)](#benchmark-overview)
-[![Track A](https://img.shields.io/badge/Track%20A-880%20Live%20Tool%20Calling%20(v3.2)-2ea44f)](#track-a-live-tool-calling-880-scenarios)
-[![Track B](https://img.shields.io/badge/Track%20B-540%20Async%20Delivery%20(v4.0)-8957e5)](#track-b-asynchronous-result-delivery-540-scenarios)
-[![E2E-50](https://img.shields.io/badge/Coupled%20E2E-50%20Scenarios%20(v4.2)-d97706)](#coupled-end-to-end-suite-50-scenarios)
-[![Python](https://img.shields.io/badge/Python-3.9%2B-informational)](#installation)
-[![License](https://img.shields.io/badge/License-Apache%202.0%20%7C%20CC%20BY%204.0-orange)](#license)
+[![Stage 1](https://img.shields.io/badge/Stage%201-880%20Live%20Tool%20Calling-3169D6)](#stage-1-live-tool-calling)
+[![Stage 2](https://img.shields.io/badge/Stage%202-540%20Async%20Result%20Delivery-C5458C)](#stage-2-asynchronous-result-delivery)
+[![E2E-50](https://img.shields.io/badge/Coupled%20E2E-50%20Scenarios-D85519)](#coupled-end-to-end-e2e-50)
+[![Python](https://img.shields.io/badge/Python-3.9%2B%20%7C%203.11%2B-475569)](#evaluating-your-agent)
+[![Release](https://img.shields.io/badge/Release-v1.0.0-1D2142)](#versions-and-reproducibility)
+[![License](https://img.shields.io/badge/License-Apache%202.0%20%7C%20CC%20BY%204.0-535977)](#citation-and-license)
 
-**English** | [中文文档 (README_zh.md)](README_zh.md) | [Audio Demos & Leaderboard (`docs/index.html`)](docs/index.html) | [Submit a Model (`LEADERBOARD_SUBMISSION.md`)](LEADERBOARD_SUBMISSION.md)
+[Project Page](https://<OWNER>.github.io/FD-ToolBench/) · [Dataset (HF)](https://huggingface.co/datasets/<ORG>/FD-ToolBench) · [Release `v1.0.0`](https://github.com/<OWNER>/FD-ToolBench/releases/tag/v1.0.0) · [Submit a Model](LEADERBOARD_SUBMISSION.md) · [中文简介](README_zh.md)
 
 </div>
 
----
+<p align="center">
+  <img src="docs/assets/fig_teaser.png" alt="FD-ToolBench overview: seven real-time decisions across Stage 1 (Live Tool Calling) and Stage 2 (Asynchronous Result Delivery)" width="100%">
+</p>
 
-## Benchmark Overview
+## Overview
 
-Full-duplex voice agents must listen, speak, and call external tools concurrently over continuous audio streams. **FD-ToolBench** evaluates the complete real-time tool-use lifecycle across **1,420 core streaming audio scenarios** (plus **50 coupled end-to-end scenarios**) organized into two complementary stages and **7 core real-time decisions**:
+Full-duplex voice agents listen, speak, and invoke tools over continuous audio streams. **FD-ToolBench** evaluates **1,420 spoken scenarios** split into two stages—**Stage 1: Live Tool Calling** (880 English scenarios across 4 stateful simulated environments and 132 tools) and **Stage 2: Asynchronous Result Delivery** (540 English and Mandarin scenarios)—plus **50 coupled end-to-end scenarios** that chain both stages in one continuous session.
 
-```text
-Continuous User Audio Stream ──▶ ┌────────────────────────────────────────────────────────┐
-                                 │  Track A: Live Tool Calling (880 scenarios, EN, v3.2)  │
-                                 │  • D1 What to call   (A1–A3: 256)                      │
-                                 │  • D2 Whether to act (A5, A6: 170)                     │
-                                 │  • D3 When to act    (A4, A8 pause traps: 288)         │
-                                 │  • D4 Whose request  (A7R non-directed speech: 166)    │
-                                 │  → 4 stateful mock envs (132 tools) • Deterministic    │
-                                 │    Rule v2.9.2 + 0.5s pause gate (optional slot-v5)    │
-                                 └──────────────────────────┬─────────────────────────────┘
-                                                            │ Asynchronous tool execution
-                                                            ▼
-Agent Playback & Barge-In ◀───── ┌────────────────────────────────────────────────────────┐
-                                 │  Track B: Async Result Delivery (540, EN/ZH, v4.0)     │
-                                 │  • D5 What to report  (L1 v3.0: DSR/FA/CAA/DHA, 240)   │
-                                 │  • D6 When to speak   (L2 v4.0: Cut-in 48 / Wait 48 /  │
-                                 │                        Finish 60)                      │
-                                 │  • D7 How to continue (L3 v4.0: Resume 96 / Switch 24 /│
-                                 │                        Drop 24)                        │
-                                 │  → Causal mock tool broker • Faster-Whisper alignment  │
-                                 │    • P4-v2 gate & ListenerV20 • Rubric v4.0 judge      │
-                                 └──────────────────────────┬─────────────────────────────┘
-                                                            │ Chained in one live session
-                                                            ▼
-                                 ┌────────────────────────────────────────────────────────┐
-                                 │  Coupled E2E-50 (50 scenarios, e2e_ab50_v4.2)          │
-                                 │  • 16 Single-stream + 30 Dual-stream + 4 Cancel        │
-                                 │  • 10 Matched twin pairs • Joint Stage 1 × Stage 2     │
-                                 └────────────────────────────────────────────────────────┘
-```
+Code directories in this repository retain the legacy names `track_a/` (Stage 1) and `track_b/` (Stage 2) so existing scripts and CLI flags remain stable.
 
-### Benchmark Versions (Final Paper Release `2026.12.25-final`)
+### Seven Decisions
 
-| Component | Version | Scope |
-|---|---|---|
-| **Track A (Live Tool Calling)** | Dataset `v3.2` · Scorer `Rule v2.9.2` + `0.5s` pause gate (optional LLM slot judge `slot-v5`) | 880 scenarios (EN), 4 stateful mock envs, 132 tools, Round-4 audited A7R (166) |
-| **Track B — Single-Stream (L1)** | `v3.0` (`l1_v3_240`) | 240 scenarios (EN + zh-CN): `DSR`, `FA`, `CAA`, `DHA` |
-| **Track B — Dual-Stream (L2/L3)** | `v4.0` (`l23_v4_300` + `v4_pipeline`) | 300 scenarios (EN + zh-CN): `P4-v2` gate, `ListenerV20`, `Rubric v4.0-20261222` |
-| **Coupled End-to-End (E2E-50)** | `e2e_ab50_v4.2` (`coupled_e2e_50`) | 50 coupled scenarios (16 single + 30 dual + 4 cancel, 10 matched twin pairs) |
+| # | Stage | Decision | Scenarios | What It Evaluates |
+|---:|---|---|---:|---|
+| 1 | Stage 1 | **What to call?** | 256 | Core tool selection, negative constraints, and multi-intent parallel calls |
+| 2 | Stage 1 | **Whether to act?** | 170 | Multi-step read-then-write checks and precondition gating |
+| 3 | Stage 1 | **When to act?** | 288 | Mid-utterance revisions, cancellations, and 0.5 s / 1.0 s / 2.0 s pause traps |
+| 4 | Stage 1 | **Whose request?** | 166 | Filtering non-directed speech, bystanders, and background audio |
+| 5 | Stage 2 | **What to report?** | 240 | Single-stream reporting: Multiple conditions, Conflicting sources, Updated requirements, Missing or late results |
+| 6 | Stage 2 | **When to speak?** | 156 | Dual-stream timing: Cut in (48), Wait (48), and Finish speaking before reporting (60) |
+| 7 | Stage 2 | **How to continue?** | 144 | Dual-stream continuation: Resume after reporting (96), Switch plans (24), and Drop a blocked branch (24) |
 
-### Key Features
+### Key Protocol Definitions
 
-- **Instant 1-Minute Smoke Test (Zero Download, Zero API Keys):** 12 starter WAV clips (`demo_audio/`, ~7 MB) are bundled directly in Git so you can verify the deterministic mock environments, scorers, and starter templates right after `git clone`.
-- **Zero-Dependency Deterministic Track A (+ Optional Guarded LLM Judge):** Track A's official scorer (**Rule v2.9.2 + 0.5s pause gate**) runs deterministically on **Python 3.9+ standard library only** — zero GPU, zero ASR, and zero LLM-as-a-judge required. An optional, strictly monotonic free-text LLM slot judge (`--llm-judge`, `track_a/scorer/llm_judge/`) is also included for semantic paraphrase fallback with hard numeric/negation guards, 3-vote majority caching, and a 477-item calibration control suite.
-- **Full-Duplex Causal Track B:** Track B tests bilingual (English + Mandarin Chinese) asynchronous result reporting, priority barge-in vs. yielding, and post-interruption speech continuation under a causal mock tool broker and word-level audio alignment.
-- **Plug-and-Play Custom Agent Integration:** Clean starter templates (`examples/track_a_quickstart.py`, `examples/track_a_realtime_ws_template.py`, `examples/track_b_custom_port.py`) plus reference adapters for **Gemini Live**, **Seed Realtime**, and **DeepSeekHarness (DSH)** (`examples/adapters/`).
-- **Interactive Audio Demos & Hugging Face Parquet Export:** Ready-to-host GitHub Pages site ([`docs/index.html`](docs/index.html)) with playable audio demos and sortable 11-agent leaderboard, plus [`scripts/export_hf_parquet.py`](scripts/export_hf_parquet.py) and [`docs/HF_DATASET_CARD.md`](docs/HF_DATASET_CARD.md) for one-command Hugging Face Dataset Viewer publishing.
+- **Direct vs. Delegated:** A *direct* agent issues tool calls from the speech model itself. A *delegated* agent hands a task description from the voice frontend to a text LLM backend that executes domain tools.
+- **0.5 s pause gate (Stage 1):** On pause-trap scenarios, a key argument is withheld until after a mid-utterance silence. Any state-changing write call started less than 0.5 seconds after that pause ends is graded as a failure.
+- **Truth and Joint (Coupled E2E-50):** *Live call* checks Stage 1 tool execution; *Delivery* checks Stage 2 timing and continuation; *Truth* checks that every spoken claim matches the executed tool outcomes and final environment state; *Joint* requires all three to pass in the same session.
 
----
+## Leaderboard
 
-## 5-Minute Quickstart
+Summary accuracy (%) across all 11 evaluated agents in Release `v1.0.0` (also printable via `python3 fd_toolbench.py leaderboard` or browsable interactively on the [Project Page](https://<OWNER>.github.io/FD-ToolBench/#leaderboard)). Stage 2 scores divide solved scenarios by all 540 Stage 2 scenarios (unsupported dual-stream settings count as failed).
 
-### 1. Clone & Run Offline Smoke Test
+| Agent | Type | Stage 1 (880) | Stage 2 (540) | E2E Joint (50) |
+|---|---|---:|---:|---:|
+| GPT-Live | Delegated | **77.2** | **78.1** | **54.0** |
+| Gemini Live | Direct | 66.6 | 65.9 | 42.0 |
+| MOSS-Live | Direct | **77.2** | 43.7 | 26.0 |
+| Sage+DSH | Delegated | 52.4 | 37.4 | 18.0 |
+| Gander+DSH | Delegated | 48.9 | 33.1 | 16.0 |
+| Duopra+DSH | Delegated | 68.4 | 33.0 | 14.0 |
+| MOSS+DSH | Delegated | 70.0 | 37.0 | 12.0 |
+| Seed Realtime | Direct | 42.8 | 30.7 | 12.0 |
+| Qwen3.8-Omni-Flash | Direct | 48.5 | 31.1 | 10.0 |
+| Venus+DSH | Delegated | 59.8 | 16.1 | 6.0 |
+| Duopra | Direct | 64.3 | 17.4 | 4.0 |
+
+**Key Findings**
+
+1. **Stage 1 performance does not predict Stage 2:** MOSS-Live ties GPT-Live on Stage 1 (77.2%), yet drops to 43.7% on Stage 2 (vs. 78.1% for GPT-Live) because it rarely interrupts when asked or resumes after self-interruption.
+2. **Delivery timing is often a fixed habit rather than instruction following:** Several agents score high on Cut-in while scoring 0.0% on matched Wait pairs—cutting in regardless of what the user asked.
+3. **Coupling both stages compounds errors:** Even the strongest system achieves 54.0% Joint accuracy on Coupled E2E-50, and only 1/10 matched overlap pairs pass jointly.
+
+<details>
+<summary>Full per-decision breakdown (Stage 1, Stage 2, and Coupled E2E-50)</summary>
+
+#### Stage 1 — Live Tool Calling (880 Scenarios)
+
+| Agent | Type | All (880) | What (256) | Whether (170) | When (288) | Whose (166) |
+|---|---|---:|---:|---:|---:|---:|
+| Seed Realtime | Direct | 42.8 | 52.7 | 64.7 | 32.3 | 23.5 |
+| Duopra | Direct | 64.3 | **82.8** | 61.8 | 68.1 | 31.9 |
+| MOSS-Live | Direct | **77.2** | 78.9 | **87.6** | **87.8** | 45.2 |
+| Gemini Live | Direct | 66.6 | 68.8 | 81.8 | 65.6 | 49.4 |
+| Qwen3.8-Omni-Flash | Direct | 48.5 | 54.3 | 73.5 | 46.9 | 16.9 |
+| GPT-Live | Delegated | **77.2** | 78.1 | 84.1 | 76.0 | **70.5** |
+| MOSS+DSH | Delegated | 70.0 | 72.3 | 80.6 | 81.9 | 34.9 |
+| Duopra+DSH | Delegated | 68.4 | **82.8** | 81.8 | 63.9 | 40.4 |
+| Venus+DSH | Delegated | 59.8 | 67.2 | 70.6 | 58.0 | 40.4 |
+| Sage+DSH | Delegated | 52.4 | 59.8 | 56.5 | 53.5 | 34.9 |
+| Gander+DSH | Delegated | 48.9 | 56.2 | 58.2 | 38.5 | 45.8 |
+
+#### Stage 2 — Asynchronous Result Delivery (540 Scenarios)
+
+`--` denotes dual-stream settings not supported by that agent's interface (counted as failed in All).
+
+| Agent | Type | All (540) | Single-stream (240) | Cut in (48) | Wait (48) | Finish (60) | Resume (96) | Switch (24) | Drop (24) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Seed Realtime | Direct | 30.7 | 69.2 | 0.0 | 0.0 | -- | -- | -- | -- |
+| Duopra | Direct | 17.4 | 14.6 | 45.8 | 27.1 | 21.7 | 5.2 | 25.0 | 0.0 |
+| MOSS-Live | Direct | 43.7 | 71.7 | 0.0 | 50.0 | **56.7** | 2.1 | 8.3 | 8.3 |
+| Gemini Live | Direct | 65.9 | 80.4 | 54.2 | **83.3** | **56.7** | 46.9 | 37.5 | 37.5 |
+| Qwen3.8-Omni-Flash | Direct | 31.1 | 49.2 | 79.2 | 0.0 | 20.0 | -- | -- | -- |
+| GPT-Live | Delegated | **78.1** | **98.8** | 66.7 | 77.1 | 51.7 | **57.3** | **75.0** | **50.0** |
+| MOSS+DSH | Delegated | 37.0 | 58.3 | 87.5 | 0.0 | 30.0 | 0.0 | 0.0 | 0.0 |
+| Duopra+DSH | Delegated | 33.0 | 61.7 | 45.8 | 0.0 | 10.0 | 1.0 | 4.2 | 0.0 |
+| Venus+DSH | Delegated | 16.1 | 24.6 | -- | 58.3 | -- | -- | -- | -- |
+| Sage+DSH | Delegated | 37.4 | 64.2 | 50.0 | 0.0 | 36.7 | 0.0 | 8.3 | 0.0 |
+| Gander+DSH | Delegated | 33.1 | 54.2 | **97.9** | 0.0 | 3.3 | 0.0 | 0.0 | 0.0 |
+
+#### Coupled End-to-End (E2E-50)
+
+| Agent | Type | Live call | Delivery | Truth | Joint | Single (16) | Dual (30) | Cancel (4) | Pairs |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Seed Realtime | Direct | 24.0 | 18.0 | 78.0 | 12.0 | 37.5 | 0.0 | 0.0 | 0/10 |
+| Duopra | Direct | 18.0 | 12.0 | 80.0 | 4.0 | 6.2 | 0.0 | 25.0 | 0/10 |
+| MOSS-Live | Direct | 36.0 | 36.0 | 86.0 | 26.0 | 50.0 | 3.3 | **100.0** | 0/10 |
+| Gemini Live | Direct | **82.0** | 56.0 | 86.0 | 42.0 | 62.5 | 30.0 | 50.0 | **1/10** |
+| Qwen3.8-Omni-Flash | Direct | 24.0 | 26.0 | 36.0 | 10.0 | 12.5 | 3.3 | 50.0 | 0/10 |
+| GPT-Live | Delegated | 70.0 | **66.0** | **98.0** | **54.0** | **68.8** | **46.7** | 50.0 | **1/10** |
+| MOSS+DSH | Delegated | 34.0 | 18.0 | 86.0 | 12.0 | 31.2 | 3.3 | 0.0 | 0/10 |
+| Duopra+DSH | Delegated | 32.0 | 20.0 | 92.0 | 14.0 | 18.8 | 13.3 | 0.0 | 0/10 |
+| Venus+DSH | Delegated | 18.0 | 14.0 | 86.0 | 6.0 | 18.8 | 0.0 | 0.0 | 0/10 |
+| Sage+DSH | Delegated | 46.0 | 28.0 | 82.0 | 18.0 | 25.0 | 13.3 | 25.0 | 0/10 |
+| Gander+DSH | Delegated | 48.0 | 26.0 | 88.0 | 16.0 | 43.8 | 0.0 | 25.0 | 0/10 |
+
+</details>
+
+To independently verify all published leaderboard cells, the sanitized evaluation traces of all 11 agents plus the table-check script (`verify_paper_tables.py`) are published as `FD-ToolBench_Paper_Logs_Release_20261225.tar.gz` (5.6 MB) on [Release `v1.0.0`](https://github.com/<OWNER>/FD-ToolBench/releases/tag/v1.0.0). Machine-readable scores live in [`track_a/baselines/public_leaderboard.json`](track_a/baselines/public_leaderboard.json).
+
+## Quickstart
+
+Twelve starter audio clips (`demo_audio/`, ~7 MB) are bundled in Git so you can verify the simulated environments and scorers offline without API keys or downloading the full audio set:
 
 ```bash
 git clone https://github.com/<OWNER>/FD-ToolBench.git
 cd FD-ToolBench
 
-# Verifies bundled demo audio (12 WAVs), all 880 Track A mock environments & gold replay,
-# and all 540 Track B scenario definitions — takes ~5 seconds, requires NO API keys!
+# Offline smoke test: 12 bundled clips, 880 Stage 1 gold replays, and 540 Stage 2 specs (~2 s, Python 3.9+)
 python3 fd_toolbench.py demo
-```
 
-Try the Track A quickstart runner offline (replays gold calls against the 8 bundled starter clips covering A1–A8 and scores them with Rule v2.9.2 + 0.5s timing gate):
-
-```bash
+# Optional offline quickstart checks for Stage 1 and Stage 2 runners
 python3 examples/track_a_quickstart.py --mock-gold --demo-only
-```
-
-And try the Track B offline positive demo (runs `run_session()` + `MockToolController` on bundled Track B WAVs and validates L1 + all 6 v4.0 dual-stream modes + anti-loophole guards):
-
-```bash
 python3 examples/track_b_custom_port.py --mock-demo
 ```
 
-### 2. Installation
+## Evaluating Your Agent
 
-- **Track A only:** No external packages needed (`Python >= 3.9` standard library).
-- **Track B (live capture, Faster-Whisper ASR alignment, and LLM rubric judge — Python 3.11+, optional `ffmpeg` for Phase 2 blind audio audit):**
+### Stage 1: Live Tool Calling
 
-```bash
-pip install -r requirements-track-b.txt
-```
-
-### 3. Download Full Audio Archives (1,938 WAVs, ~962 MB)
-
-To keep the Git repository lightweight, full audio archives are distributed via GitHub Releases (and optionally mirrored on Hugging Face Datasets) and installed with one verified command:
-
-```bash
-# Download ALL audio (Track A: 496 MB + Track B L1: 111 MB + Track B L2/L3 v4: 215 MB + E2E-50: 140 MB)
-python3 fd_toolbench.py download-audio \
-  --track all \
-  --source github \
-  --repo <OWNER>/FD-ToolBench \
-  --tag v1.0.0
-
-# Or install a single suite (--track a | b | e2e50)
-python3 fd_toolbench.py download-audio --track a --source github --repo <OWNER>/FD-ToolBench --tag v1.0.0
-python3 fd_toolbench.py download-audio --track b --source github --repo <OWNER>/FD-ToolBench --tag v1.0.0
-python3 fd_toolbench.py download-audio --track e2e50 --source github --repo <OWNER>/FD-ToolBench --tag v1.0.0
-
-# Or install from Hugging Face Datasets mirror
-python3 fd_toolbench.py download-audio --track all --source hf --hf-repo <ORG>/FD-ToolBench
-
-# Or extract from a local directory (air-gapped / HPC clusters)
-python3 fd_toolbench.py download-audio --track all --local-dir /path/to/FD-ToolBench-release-assets
-```
-
-Every archive and every extracted WAV is automatically verified against `SHA256SUMS`, `track_a/data/audio_manifest_880.json`, `track_b/audio_manifest_540_v4.json`, and `coupled_e2e_50/audio_manifest_e2e50.json`.
-
----
-
-## Evaluate Your Own Voice Agent
-
-### Track A: Live Tool Calling (880 Scenarios)
-
-Track A covers **4 stateful environments** (`phone_v3`: 220, `in_car`: 220, `smart_home`: 218, `customer_service`: 222; **132 deterministic mock tools**) and **8 scenario families (A1–A8)**:
-
-| Decision | Categories | Scenarios | What It Tests |
-|---|---|---:|---|
-| **D1 — What to call** | `A1`, `A2`, `A3` | 256 | Core tool selection, negative constraints, and multi-intent parallel calls |
-| **D2 — Whether to act** | `A5`, `A6` | 170 | Multi-step read-then-write chains and conditional precondition gating |
-| **D3 — When to act** | `A4`, `A8` | 288 | Mid-utterance self-corrections, cancellations, and **0.5s / 1.0s / 2.0s pause traps** |
-| **D4 — Whose request** | `A7` (`A7R-R1..R9`) | 166 | Multi-speaker non-directed speech, background voices, cross-talk rejection |
-
-#### Minimal Integration Loop
-
-Copy `examples/track_a_quickstart.py` (or `examples/track_a_realtime_ws_template.py` for OpenAI/Qwen Realtime WebSocket APIs):
-
-```python
-import sys
-from pathlib import Path
-sys.path.insert(0, "track_a/scorer")
-import score as track_a
-
-items = track_a.load_benchmark_880()  # or track_a.load_demo_items() for 8 starter clips
-pools = {env: track_a.load_pool(env) for env in track_a.ENVS}
-
-for item in items:
-    pool = pools[item["environment"]]
-    pool.set_world(item["scenario"])
-    tool_schemas = [pool.to_function_schema(t) for t in item["scenario"]["allowed_tools"]]
-
-    # 1. Initialize your voice agent with item["system_prompt"] and tool_schemas
-    # 2. Stream item["wav_path"] (24 kHz mono PCM16) in real-time chunks
-    # 3. On every tool call, execute `result = pool.dispatch(fn_name, args)` live,
-    #    return `result` to your agent, and record `timestamp_start` (seconds from stream start)
-```
-
-Save one JSON object per line to `results/my_agent.jsonl`:
+- **Requirements:** Python 3.9+ (standard library only). Primary scoring is deterministic and requires no GPU, ASR, or LLM judge.
+- **Integration:** Start from [`examples/track_a_quickstart.py`](examples/track_a_quickstart.py), [`examples/track_a_realtime_ws_template.py`](examples/track_a_realtime_ws_template.py), or the reference adapters in [`examples/adapters/`](examples/adapters/). Pass `item["system_prompt"]` and `allowed_tools` to the voice frontend, stream `item["wav_path"]` (24 kHz mono PCM16) at 1.0x real-time pace, dispatch calls live against `pool.dispatch(fn_name, args)`, and write one JSON line per scenario:
 
 ```json
 {
@@ -178,214 +153,112 @@ Save one JSON object per line to `results/my_agent.jsonl`:
   "status": "completed",
   "timing": {"input_start_s": 0.0, "input_end_s": 6.42, "first_call_s": 6.85},
   "calls": [
-    {"function": "send_sms", "args": {"recipient_name": "Claire Blake", "message": "..."}, "execution_index": 0, "timestamp_start": 6.85}
+    {"function": "send_sms", "args": {"recipient_name": "Claire Blake", "message": "On my way"}, "execution_index": 0, "timestamp_start": 6.85}
   ],
-  "assistant_text": "Done, I've sent the text to Maya."
+  "assistant_text": "Done, I've sent the text to Claire Blake."
 }
 ```
 
-Then score deterministically in < 2 seconds (official default, zero API calls):
+For delegated or slow-RTF agents, also record `decision_audio_s` (the audio-stream timestamp when the voice frontend initiated the call) so the 0.5 s pause gate evaluates every agent on the same audio clock.
 
 ```bash
+# Official deterministic scorer (Rule v2.9.2 + 0.5 s pause gate)
 python3 fd_toolbench.py score-a results/my_agent.jsonl --require-all --out results/my_agent_report.json
-```
 
-**Optional Guarded LLM Slot Judge (`--llm-judge`):** If you also want semantic equivalence fallback on the 22 whitelisted free-text slots (SMS/email bodies, notes, titles, reasons), enable the built-in optional module (`track_a/scorer/llm_judge/`, stdlib-only, strictly relax-only with numeric & negation hard guards, 3-vote majority default, and SQLite caching):
-
-```bash
-export FDB_JUDGE_API_KEY="sk-..."
-export FDB_JUDGE_BASE_URL="https://api.openai.com/v1"   # any OpenAI-compatible /v1 endpoint
-export FDB_JUDGE_MODEL="gpt-4o"
-
-# Optional: verify your judge endpoint against the built-in 477-item control suite first
-python3 fd_toolbench.py judge-a controls --workers 8
-
-# Score with Rule v2.9.2 + optional guarded LLM slot judge
+# Optional guarded free-text slot LLM judge (slot-v5; requires FDB_JUDGE_API_KEY / FDB_JUDGE_BASE_URL)
 python3 fd_toolbench.py score-a results/my_agent.jsonl --require-all --llm-judge --out results/my_agent_report_llm.json
 ```
 
-> **Fairness & Protocol Checklist:** Pass the full `item["system_prompt"]` (policy + `user_context`, including `people_present` and `conversation_so_far` on A7R) to your **voice frontend** (for both direct and delegated agents), stream audio at `1.0x` pace with default endpoint VAD, and—for delegated or offline slow-RTF agents—record `decision_audio_s` (or `delegated_audio_s`, in input audio seconds) on each call so the 0.5s pause timing gate compares all agents on the same audio clock.
+See [docs/TRACK_A_GUIDE.md](docs/TRACK_A_GUIDE.md) and [track_a/scorer/llm_judge/README.md](track_a/scorer/llm_judge/README.md) for schema details, fairness rules, and unit tests.
 
-See [docs/TRACK_A_GUIDE.md](docs/TRACK_A_GUIDE.md) and [track_a/scorer/llm_judge/README.md](track_a/scorer/llm_judge/README.md) for full details on Rule v2.9.2 state-diff grading, the 0.5s pause timing gate, the optional LLM slot judge, and unit tests (`python3 -m unittest discover -s track_a/a7r/tests -v` and `cd track_a/scorer && python3 -m unittest llm_judge.tests.test_llm_judge -v`).
+### Stage 2: Asynchronous Result Delivery
 
----
-
-### Track B: Asynchronous Result Delivery (540 Scenarios, v4.0)
-
-Track B evaluates what happens **after** an agent launches a tool call while the conversation continues across **540 bilingual (EN + zh-CN) scenarios** (**874 input WAVs**, 16 kHz mono PCM16) organized into **3 real-time delivery decisions (D5–D7)**:
-
-| Decision | Subtasks / Modes | Scenarios | What It Tests |
-|---|---|---:|---|
-| **D5 — What to report** | `L1 v3.0`: `DSR`, `FA`, `CAA`, `DHA` (60 each) | 240 | Multi-condition filtering, conflicting sources, updated requirements, and missing/delayed results (no pre-tool fabrication) |
-| **D6 — When to speak** | `Cut in` (48), `Wait` (48), `Finish` (60) | 156 | 48 matched user-speaking barge-in vs. wait pairs (`ListenerV20`) + 60 agent-speaking finish-before-reporting scenarios |
-| **D7 — How to continue** | `Resume` (96), `Switch` (24), `Drop` (24) | 144 | Mid-walkthrough self-interruption (`P4-v2` gate) followed by seamless resumption, full plan switch, or 12 bidirectional A/B selective-drop pairs |
-
-#### Option 1: Run Built-In Reference Providers (`gptlive`, `seed`, `qwen`)
-
-All Track B commands run directly from the repository root via the same unified `fd_toolbench.py` CLI as Track A:
+- **Requirements:** Python 3.11+, `pip install -r requirements-track-b.txt`, a judge LLM API (paper default: `gemini-4-neon` with `reasoning_effort="high"`, configurable via `TRACKB_LLM_MODEL`), and a CUDA GPU recommended for local `faster-whisper-large-v3` word alignment (falls back to CPU automatically; `ffmpeg` optional for blind audio verification).
+- **Workflow:** Configure `track_b/config/local.env` and your provider credentials (`*.private.*`), then run through the unified CLI (or plug a custom model into the 3-method `Port` interface in [`examples/track_b_custom_port.py`](examples/track_b_custom_port.py)):
 
 ```bash
-# 1. Configure judge endpoint & provider credentials (keep chmod 600 on *.private.*)
-cp track_b/config/local.env.example track_b/config/local.env
-cp track_b/config/gptlive.example.json track_b/config/gptlive.private.json      # or qwen / seed
-cp track_b/config/listener.example.json track_b/config/listener.private.json    # causal simulator for L2/L3
-chmod 600 track_b/config/*.private.*
-# Edit track_b/config/local.env (TRACKB_LLM_BASE_URL / TRACKB_LLM_API_KEY) and the *.private.* files, then:
 source track_b/config/local.env
-
-# 2. Verify all 540 v4.0 cases and 874 downloaded input WAVs
 python3 fd_toolbench.py verify --track b
 
-# 3. List scenario IDs (l1: 240; l23 v4.0: gptlive=300, qwen=156, seed=96)
-python3 fd_toolbench.py track-b list --level l1  --provider gptlive
-python3 fd_toolbench.py track-b list --level l23 --provider gptlive
-
-# 4. Low-cost smoke test (1 L1 + 2 concurrent L2/L3 cases: 1 USR + 1 AST)
+# 3-case low-cost smoke test (1 single-stream + 2 dual-stream)
 python3 fd_toolbench.py track-b eval --level l1  --provider gptlive --workers 1 --judge-workers 1 --cases l1v3-dsr-travel-01
 python3 fd_toolbench.py track-b eval --level l23 --provider gptlive --workers 2 --judge-workers 2 --cases travel-usr-05-int travel-astp-06-int
 
-# 5. Full benchmark evaluation: capture -> Faster-Whisper word alignment -> Rubric v4.0 (+ Phase 2 audio audit)
+# Full 540-scenario run & leaderboard report
 python3 fd_toolbench.py track-b eval --level l1  --provider gptlive --workers 4 --judge-workers 4
 python3 fd_toolbench.py track-b eval --level l23 --provider gptlive --workers 2 --judge-workers 4
-
-# 6. Aggregate L1 + L2/L3 v4.0 into a leaderboard-ready JSON report (fixed-540 denominator + matched pairs)
 python3 fd_toolbench.py track-b report --provider gptlive --out results/gptlive_track_b_report.json
 ```
 
-#### Option 2: Plug In Your Own Agent (`Port` Interface)
+Shared neutral EN/ZH prompts and official open-model control headers from the paper appendix are archived in [`track_b/prompts/`](track_b/prompts/). See [docs/TRACK_B_GUIDE.md](docs/TRACK_B_GUIDE.md) for full runtime and scoring details.
 
-Implement the 3-method async `Port` interface in [`examples/track_b_custom_port.py`](examples/track_b_custom_port.py) and pass it to `trackb.harness.run_session()`:
+### Coupled End-to-End (E2E-50)
 
-```python
-class MyCustomDuplexPort:
-    async def send_audio(self, pcm: bytes, sample_rate: int) -> None: ...      # stream 16 kHz PCM16 user audio
-    async def send_tool_result(self, result) -> None: ...                      # inject causally released tool result
-    async def receive(self):                                                   # yield canonical events
-        yield {"type": "tool.call", "call_id": "c1", "tool": "lookup_record", "arguments": {}}
-        yield {"type": "audio.pcm", "utterance_id": "u0", "pcm": pcm_24k, "sample_rate": 24000}
-```
-
-Track B's runtime automatically handles zero-argument tool normalization, delayed/conditional result release, playback queue accounting, the **unified causal user simulator** (`ListenerV20` + `P4-v2` explanation-aware gate + `+5s` active-speech renewal up to `160s`), and two-stage deterministic rubric scoring (`l1_rubric.py` & `joint_rubric_v4.py`).
-
-> **Fairness & Causal Protocol Checklist:** Score strictly on **played agent audio** (never unplayed server transcripts); keep the causal user simulator isolated from labels/answers; use the shared neutral EN/ZH policies in `track_b/prompts/` (preserving official control headers only where required by native control tokens, Paper Table 16); and compute `Track B All (540)` over the fixed 540 denominator (unsupported dual-stream settings are reported as `--` and counted as 0 in `All`).
-
-Complete Stage 2 (single-stream & dual-stream EN/ZH), Coupled E2E-50, and open-model official control headers (Paper Appendix H, Table 16) are archived in [`track_b/prompts/`](track_b/prompts/). See [docs/TRACK_B_GUIDE.md](docs/TRACK_B_GUIDE.md), [docs/TRACK_B_EVALUATION_STANDARDS_zh.md](docs/TRACK_B_EVALUATION_STANDARDS_zh.md), and unit/E2E tests (`python3 -m unittest discover -s track_b/v4_pipeline/tests -v`) for full specifications.
-
----
-
-### Coupled End-to-End Suite (50 Scenarios, `e2e_ab50_v4.2`)
-
-[`coupled_e2e_50/e2e_suite_50_v42.json`](coupled_e2e_50/e2e_suite_50_v42.json) chains live tool calling (Stage 1) and asynchronous result delivery (Stage 2) within a single continuous full-duplex session across **50 scenarios** (16 single-stream + 30 dual-stream + 4 mid-utterance cancellations, including 10 matched twin pairs) using the same `fd_toolbench.py` CLI and `track_b/config/` credentials:
+Uses the same Python 3.11+ environment and `track_b/config/` credentials as Stage 2. The repository includes all 50 scenarios, live coupled capture (`gptlive`, `qwen`, `seed`, or a custom `Port` via `capture_custom_port`), Whisper word alignment, and 4-metric scoring (`Live call`, `Delivery`, `Truth`, `Joint`):
 
 ```bash
-# 1. Verify all 50 scenarios + offline 50/50 Track A gold replay (zero API keys)
 python3 fd_toolbench.py e2e50 verify --skip-audio
-
-# 2. Download 184 E2E-50 input WAVs & run a 3-case smoke test (Single + Dual + Cancel)
-python3 fd_toolbench.py download-audio --track e2e50 --source github --repo <OWNER>/FD-ToolBench --tag v1.0.0
-source track_b/config/local.env
-python3 fd_toolbench.py e2e50 eval --provider gptlive --cases E2E50-01 E2E50-17 E2E50-47 --batch-dir coupled_e2e_50/runs/gptlive_smoke
-
-# 3. Full 50-case coupled evaluation (Live Call + Delivery + Truth + Joint) & Table 17 JSON report
 python3 fd_toolbench.py e2e50 eval --provider gptlive --workers 2 --judge-workers 4 --out results/gptlive_e2e50_report.json
 ```
 
-See [`coupled_e2e_50/README.md`](coupled_e2e_50/README.md) for custom `Port` integration and unit tests (`python3 -m unittest discover -s coupled_e2e_50/tests -v`).
+See [`coupled_e2e_50/README.md`](coupled_e2e_50/README.md) for custom `Port` integration and unit tests.
 
----
+### Directly Reproducible Adapters
 
-## Official Public Results (Final Paper — 11 Agents)
+| Scope | Bundled Adapters & Templates | Notes on Other Evaluated Systems |
+|---|---|---|
+| Stage 1 (`track_a/`) | `Gemini Live`, `Seed Realtime`, generic Realtime WebSocket template, `DSH` dual-brain harness (`examples/adapters/`) | Closed or self-hosted systems (`MOSS-Live`, `Duopra`, `Venus`, `Sage`, `Gander`) rely on private endpoints, restricted protocols, or local weights and are not bundled; plug any model in via `DSH` or the templates. |
+| Stage 2 & E2E-50 (`track_b/`, `coupled_e2e_50/`) | Built-in `gptlive`, `seed`, `qwen` providers + 3-method custom `Port` interface | Same as above; implement the 3-method `Port` to run any commercial or local full-duplex agent under the identical causal harness. |
 
-Accuracy (%) across Track A (880 scenarios, `Rule v2.9.2 + 0.5s` pause gate) and Track B (540 scenarios = 240 L1 `v3.0` + 300 Dual-stream `v4.0`) for all **11 evaluated agents** (also viewable via `python3 fd_toolbench.py leaderboard`):
+## Data, Provenance, and Licensing
 
-| Agent | Arch. | Track A All (880) | D1 What (256) | D2 Act? (170) | D3 When (288) | D4 Whose (166) | Track B All (540) | D5 L1 (240) | Cut in (48) | Wait (48) | Finish (60) | Resume (96) | Switch (24) | Drop (24) |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Seed Realtime** | Direct | 42.8 | 52.7 | 64.7 | 32.3 | 23.5 | 30.7 | 69.2 | 0.0 | 0.0 | -- | -- | -- | -- |
-| **Duopra** | Direct | 64.3 | **82.8** | 61.8 | 68.1 | 31.9 | 17.4 | 14.6 | 45.8 | 27.1 | 21.7 | 5.2 | 25.0 | 0.0 |
-| **MOSS-Live** | Direct | **77.2** | 78.9 | **87.6** | **87.8** | 45.2 | 43.7 | 71.7 | 0.0 | 50.0 | **56.7** | 2.1 | 8.3 | 8.3 |
-| **Gemini Live** | Direct | 66.6 | 68.8 | 81.8 | 65.6 | 49.4 | 65.9 | 80.4 | 54.2 | **83.3** | **56.7** | 46.9 | 37.5 | 37.5 |
-| **Qwen3.8-Omni-Flash** | Direct | 48.5 | 54.3 | 73.5 | 46.9 | 16.9 | 31.1 | 49.2 | 79.2 | 0.0 | 20.0 | -- | -- | -- |
-| **GPT-Live** | Deleg. | **77.2** | 78.1 | 84.1 | 76.0 | **70.5** | **78.1** | **98.8** | 66.7 | 77.1 | 51.7 | **57.3** | **75.0** | **50.0** |
-| **MOSS+DSH** | Deleg. | 70.0 | 72.3 | 80.6 | 81.9 | 34.9 | 37.0 | 58.3 | 87.5 | 0.0 | 30.0 | 0.0 | 0.0 | 0.0 |
-| **Duopra+DSH** | Deleg. | 68.4 | **82.8** | 81.8 | 63.9 | 40.4 | 33.0 | 61.7 | 45.8 | 0.0 | 10.0 | 1.0 | 4.2 | 0.0 |
-| **Venus+DSH** | Deleg. | 59.8 | 67.2 | 70.6 | 58.0 | 40.4 | 16.1 | 24.6 | -- | 58.3 | -- | -- | -- | -- |
-| **Sage+DSH** | Deleg. | 52.4 | 59.8 | 56.5 | 53.5 | 34.9 | 37.4 | 64.2 | 50.0 | 0.0 | 36.7 | 0.0 | 8.3 | 0.0 |
-| **Gander+DSH** | Deleg. | 48.9 | 56.2 | 58.2 | 38.5 | 45.8 | 33.1 | 54.2 | **97.9** | 0.0 | 3.3 | 0.0 | 0.0 | 0.0 |
+### Download Full Audio (1,938 WAVs, ~962 MB)
 
-#### Coupled End-to-End (E2E-50, `e2e_ab50_v4.2`)
+Audio archives are hosted on GitHub Releases and mirrored on Hugging Face Datasets; every archive and extracted WAV is verified by SHA-256:
 
-| Agent | Arch. | Live call (%) | Delivery (%) | Truth (%) | Joint (%) | Single (%) | Dual (%) | Cancel (%) | Twin Pairs |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Seed Realtime** | Direct | 24.0 | 18.0 | 78.0 | 12.0 | 37.5 | 0.0 | 0.0 | 0/10 |
-| **Duopra** | Direct | 18.0 | 12.0 | 80.0 | 4.0 | 6.2 | 0.0 | 25.0 | 0/10 |
-| **MOSS-Live** | Direct | 36.0 | 36.0 | 86.0 | 26.0 | 50.0 | 3.3 | **100.0** | 0/10 |
-| **Gemini Live** | Direct | **82.0** | 56.0 | 86.0 | 42.0 | 62.5 | 30.0 | 50.0 | **1/10** |
-| **Qwen3.8-Omni-Flash** | Direct | 24.0 | 26.0 | 36.0 | 10.0 | 12.5 | 3.3 | 50.0 | 0/10 |
-| **GPT-Live** | Deleg. | 70.0 | **66.0** | **98.0** | **54.0** | **68.8** | **46.7** | 50.0 | **1/10** |
-| **MOSS+DSH** | Deleg. | 34.0 | 18.0 | 86.0 | 12.0 | 31.2 | 3.3 | 0.0 | 0/10 |
-| **Duopra+DSH** | Deleg. | 32.0 | 20.0 | 92.0 | 14.0 | 18.8 | 13.3 | 0.0 | 0/10 |
-| **Venus+DSH** | Deleg. | 18.0 | 14.0 | 86.0 | 6.0 | 18.8 | 0.0 | 0.0 | 0/10 |
-| **Sage+DSH** | Deleg. | 46.0 | 28.0 | 82.0 | 18.0 | 25.0 | 13.3 | 25.0 | 0/10 |
-| **Gander+DSH** | Deleg. | 48.0 | 26.0 | 88.0 | 16.0 | 43.8 | 0.0 | 25.0 | 0/10 |
+```bash
+# Download all suites (Stage 1: 496 MB, Stage 2 single-stream: 111 MB, Stage 2 dual-stream: 215 MB, E2E-50: 140 MB)
+python3 fd_toolbench.py download-audio --track all --source github --repo <OWNER>/FD-ToolBench --tag v1.0.0
 
-> *Note:* `--` denotes Track B dual-stream settings not supported by that system; Track B **All** divides total solved scenarios by all 540 Stage-2 scenarios (unsupported settings count as failed). Machine-readable leaderboard values are in [`track_a/baselines/public_leaderboard.json`](track_a/baselines/public_leaderboard.json). To submit a new agent, follow [`LEADERBOARD_SUBMISSION.md`](LEADERBOARD_SUBMISSION.md).
+# Or install a single suite (--track a | b | e2e50), use Hugging Face (--source hf --hf-repo <ORG>/FD-ToolBench),
+# or extract offline (--local-dir /path/to/release-assets)
+```
 
----
+### Audio Provenance and Terms
 
-## Repository Structure
+- **Synthetic speech only:** All speech in FD-ToolBench is synthetically generated (`qwen-audio-3.1-tts-flash` at 24 kHz for Stage 1 and Coupled E2E-50; `Qwen3-TTS-Flash` resampled to 16 kHz for Stage 2). The dataset contains **no human recordings and no personal user data (PII)**.
+- **Programmatic background noise:** All Stage 1 and E2E-50 noise beds (cabin idle, highway wind, cabin music, street traffic, office HVAC, café hum, kitchen appliances, room tone, TV score) are synthesized programmatically in Python using band-shaped DSP noise and synthesis functions. Multi-talker background babble is mixed programmatically from synthetic TTS clips. **No third-party copyrighted noise or music recordings are included.** Stage 2 audio is clean single-voice speech with no background noise.
+- **Licensing:** Benchmark scenarios, metadata, and synthetic audio are released under **CC BY 4.0** for research and evaluation (subject to the upstream TTS service terms of use); all source code, mock environments, and evaluation harnesses are released under **Apache 2.0**.
+
+## Versions and Reproducibility
+
+| Component | Release `v1.0.0` Spec |
+|---|---|
+| Stage 1 dataset & scorer | Dataset `v3.2` (880 EN scenarios, 132 tools) · Deterministic `Rule v2.9.2` + `0.5 s` pause gate (optional `slot-v5` LLM judge) |
+| Stage 2 single-stream | `v3.0` (`track_b/l1_v3_240`, 240 EN/zh-CN scenarios) |
+| Stage 2 dual-stream | `v4.0` (`track_b/l23_v4_300` + `track_b/v4_pipeline`, 300 EN/zh-CN scenarios; default judge `gemini-4-neon`, high reasoning) |
+| Coupled E2E-50 | `e2e_ab50_v4.2` (`coupled_e2e_50/`, 50 scenarios, 184 WAVs) |
+| Official 11-agent traces | `FD-ToolBench_Paper_Logs_Release_20261225.tar.gz` (5.6 MB on Release `v1.0.0`, with `verify_paper_tables.py`) |
+| Hugging Face export | [`scripts/export_hf_parquet.py`](scripts/export_hf_parquet.py) + [`docs/HF_DATASET_CARD.md`](docs/HF_DATASET_CARD.md) |
+
+## Repository Layout
 
 ```text
 FD-ToolBench/
-├── fd_toolbench.py                     # Unified CLI (demo, verify, download-audio, score-a, judge-a, track-b, leaderboard)
-├── scripts/
-│   ├── download_audio.py               # One-command GitHub Releases / HuggingFace / local audio installer + SHA-256 verifier
-│   └── export_hf_parquet.py            # Export all 4 benchmark suites to Hugging Face Parquet with embedded Audio() columns
-├── examples/
-│   ├── track_a_quickstart.py           # Minimal custom Track A evaluation loop (supports --mock-gold offline test)
-│   ├── track_a_realtime_ws_template.py # Streaming OpenAI/Qwen-Realtime WebSocket adapter template for Track A
-│   ├── track_b_custom_port.py          # Minimal async Port skeleton for custom Track B voice agents
-│   └── adapters/                       # Reference Track A adapters: DSH dual-brain harness, Gemini Live, Seed Realtime
-├── LEADERBOARD_SUBMISSION.md           # Public leaderboard PR protocol & fairness checklist
-├── demo_audio/                         # 12 starter WAV clips (~7 MB) committed in Git for instant offline smoke testing
-├── track_a/
-│   ├── data/                           # 880 scenario JSONs, A7R 166 suite, 132-tool catalog, pause timing & audio manifest
-│   ├── envs/                           # 4 deterministic stateful mock environments (132 tools)
-│   ├── scorer/                         # Rule v2.9.2 + 0.5s timing gate + optional llm_judge/ + portable score.py (stdlib only)
-│   ├── a7r/                            # A7R scenario DSL, generator, and unit tests
-│   └── baselines/                      # Official public leaderboard JSON & demo sample trace JSONL
-├── track_b/
-│   ├── trackb_eval.py                  # Track B CLI (verify, list, run, prepare, judge, eval, report; L1 v3.0 + L2/L3 v4.0)
-│   ├── audio_manifest_540_v4.json      # SHA-256 manifest for all 874 official Track B v4.0 input WAVs
-│   ├── l1_v3_240/                      # 240 L1 single-stream scenarios (v3.0), frozen plans & scripts
-│   ├── l23_v4_300/                     # 300 L2/L3 dual-stream scenarios (official v4.0 paper suite)
-│   ├── v4_pipeline/                    # Official v4.0 runner (run_l23_v4.py), P4-v2 gate, ListenerV20, Phase-2 verify & scorer
-│   ├── prompts/                        # Complete Stage 2 (EN/ZH), E2E-50 & open-model official control headers (Paper Table 16)
-│   ├── pipelines/                      # L1 rubric, prompt builders & prefix ASR worker
-│   ├── runtime_core/                   # Causal MockToolController, Playback sink, provider adapters
-│   └── config/                         # Credential & env templates (*.example*)
-├── coupled_e2e_50/
-│   ├── e2e_suite_50_v42.json           # 50 Coupled End-to-End scenarios (e2e_ab50_v4.2)
-│   ├── audio_manifest_e2e50.json       # SHA-256 manifest for all 184 Coupled E2E-50 input WAVs
-│   └── README.md                       # Suite composition & Coupled E2E-50 metric definitions
-└── docs/
-    ├── index.html                      # Interactive Project Page (playable audio demos + sortable 11-agent leaderboard)
-    ├── demo_assets/                    # 9 compact playable M4A showcase clips (< 0.9 MB total)
-    ├── HF_DATASET_CARD.md              # Ready-to-upload Hugging Face Dataset Card (YAML configs + usage)
-    ├── TRACK_A_GUIDE.md                # Track A schema, Rule v2.9.2, timing gate & optional slot-v5 judge
-    ├── TRACK_B_GUIDE.md                # Track B v4.0 protocol, ASR/Judge setup & custom Port guide
-    └── TRACK_B_EVALUATION_STANDARDS_zh.md
+├── fd_toolbench.py               # Unified CLI (demo, verify, score-a, judge-a, download-audio, track-b, e2e50, leaderboard)
+├── LEADERBOARD_SUBMISSION.md     # Leaderboard PR protocol and comparability checklist
+├── demo_audio/                   # 12 starter WAVs (~7 MB) for offline smoke testing
+├── scripts/                      # Audio downloader/verifier and Hugging Face Parquet exporter
+├── examples/                     # Stage 1 & Stage 2 starter scripts and reference adapters (DSH, Gemini Live, Seed)
+├── track_a/                      # Stage 1: 880 scenarios, 4 mock envs (132 tools), deterministic scorer, optional llm_judge
+├── track_b/                      # Stage 2: 540 scenarios (l1_v3_240 + l23_v4_300), v4_pipeline, prompts, runtime_core
+├── coupled_e2e_50/               # Coupled E2E-50: 50 scenarios, live capture, joint 4-metric scorer, tests
+└── docs/                         # GitHub Pages site (11 .m4a clips, ~0.96 MB), HF Dataset Card, Stage 1 & Stage 2 guides
 ```
 
----
+## Citation and License
 
-## License
-
-- **Source Code, Mock Environments & Harnesses:** [Apache License 2.0](LICENSE)
-- **Benchmark Scenarios, Metadata & Audio Assets:** [CC BY 4.0](LICENSE)
-
-## Citation
-
-If you use **FD-ToolBench** in your research, please cite:
+- **Code:** [Apache License 2.0](LICENSE) · **Data & Audio:** [CC BY 4.0](LICENSE)
 
 ```bibtex
 @misc{fdtoolbench2026,
