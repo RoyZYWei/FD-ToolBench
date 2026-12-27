@@ -626,8 +626,19 @@ async def capture_one_case_async(
     rc_p = run_dir / "receipt.json"
     if not force and rc_p.is_file():
         old_rc = read_json(rc_p)
-        expected_qwen_model = os.environ.get("TRACKB_QWEN_MODEL", PROVIDER_SPECS["qwen"]["model"]) if provider == "qwen" else None
-        model_ok = (expected_qwen_model is None) or (old_rc.get("model") == expected_qwen_model)
+        model_ok = True
+        if provider == "qwen":
+            expected_qwen_model = os.environ.get("TRACKB_QWEN_MODEL", PROVIDER_SPECS["qwen"]["model"])
+            model_ok = old_rc.get("model") == expected_qwen_model
+        elif provider == "gptlive":
+            auth_file = _resolve_auth_path("TRACKB_GPTLIVE_AUTH_FILE", "gptlive.private.json")
+            if auth_file.is_file():
+                auth_cfg = read_json(auth_file)
+                exp_live = auth_cfg.get("live_deployment")
+                exp_be = auth_cfg.get("backend_deployment")
+                model_ok = (old_rc.get("model") == exp_live) and (
+                    (not exp_be) or (old_rc.get("backend_model") == exp_be)
+                )
         if (
             old_rc.get("state") == "CAPTURED"
             and old_rc.get("provider") == provider
@@ -744,6 +755,7 @@ async def capture_one_case_async(
                 "id": cid,
                 "provider": provider,
                 "model": trace.get("model"),
+                "backend_model": (trace.get("backend") or {}).get("model"),
                 "ab50_version": AB50_V42_VERSION,
                 "mode": case["trackB_contract"]["mode"],
                 "v20_policy_version": pol.get("version"),

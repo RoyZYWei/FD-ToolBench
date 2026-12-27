@@ -241,6 +241,13 @@ def main() -> None:
             sys.exit(1)
         return
 
+    if args.action in ("judge", "eval") and not args.no_phase2:
+        if str(TRACK_B / "v4_pipeline") not in sys.path:
+            sys.path.insert(0, str(TRACK_B / "v4_pipeline"))
+        from phase2_audio_verify import require_ffmpeg_for_phase2
+
+        require_ffmpeg_for_phase2()
+
     if args.action in ("run", "eval"):
         _run_capture_batch(
             args.provider, cids, batch_dir, workers=args.workers, force=args.force, gpu=args.gpu, env=env
@@ -257,9 +264,6 @@ def main() -> None:
 
     if args.action in ("judge", "eval"):
         import e2e_joint_scorer
-        if not args.no_phase2:
-            from phase2_audio_verify import require_ffmpeg_for_phase2
-            require_ffmpeg_for_phase2()
 
         rep = e2e_joint_scorer.judge_batch(
             batch_dir,

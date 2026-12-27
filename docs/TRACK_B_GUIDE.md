@@ -13,7 +13,7 @@ Track B evaluates full-duplex voice agents **after** a tool call is dispatched o
 
 ### D5 — What to Report (L1 Single-Stream, 240 Scenarios)
 
-Four subtasks (60 independent scenarios each: 40 EN + 20 zh-CN across 4 domains: *travel*, *home*, *office*, *operations*), stratified into 3 complexity tiers (`L1` / `L2` / `L3`, 80 each) along 3 axes (`TC-A` constraint depth, `TC-B` source/distractor density, `TC-C` boundary/anti-hallucination stress):
+Four subtasks (60 independent scenarios each: 40 EN + 20 zh-CN across 4 domains: *travel*, *home*, *office*, *operations*), stratified into 3 complexity tiers (`TC-S1` / `TC-S2` / `TC-S3`, 80 each) along 3 axes (`TC-A` constraint depth, `TC-B` source/distractor density, `TC-C` boundary/anti-hallucination stress):
 
 - **`DSR` (Multiple conditions, 60):** 6–8 candidates with 3–4 hard constraints, numeric/time-window reasoning, near-miss distractors, and unsolvable boundary cases requiring honest abstention.
 - **`FA` (Conflicting sources, 60):** 2–3 independent tools where live status or maintenance logs override static catalogs.

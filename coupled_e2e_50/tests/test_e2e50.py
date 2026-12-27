@@ -356,13 +356,16 @@ class TestCoupledE2E50(unittest.TestCase):
             self.assertEqual(rep_mix["providers_seen"], ["gptlive", "qwen"])
 
     def test_07_judge_cache_strict_model_matching_and_truth_phase2_upgrade(self):
-        # Strict model matching: gpt-4o must NEVER match gpt-4o-mini or empty cache field
+        # Strict model matching: block -mini, -8b, -32b, and empty cache field; allow dated/channel/alias
         for fn in (sv41._model_matches, e2e_joint_scorer._model_matches):
             self.assertFalse(fn("gpt-4o", "gpt-4o-mini"))
             self.assertFalse(fn("gpt-4o-mini", "gpt-4o"))
+            self.assertFalse(fn("qwen3", "qwen3-32b"))
+            self.assertFalse(fn("gemini-2.5-flash", "gemini-2.5-flash-8b"))
             self.assertFalse(fn("gemini-4-neon", ""))
             self.assertTrue(fn("gpt-4o", "gpt-4o-2024-11-20"))
             self.assertTrue(fn("gemini-4-neon", "google/gemini-4-neon"))
+            self.assertTrue(fn("gemini-2.5-pro", "google/gemini-2.5-pro-preview"))
             self.assertTrue(fn("deepseek-chat", "deepseek-flash"))
 
         # Truth cache created with run_phase2=False must upgrade into Phase 2 when run_phase2=True
@@ -440,6 +443,50 @@ class TestCoupledE2E50(unittest.TestCase):
             fp2 = e2e_joint_scorer._recording_fingerprint(rec_dir)
             self.assertIn("wav:output-000.wav", fp1)
             self.assertNotEqual(fp1, fp2)
+
+        # Standalone aggregate_joint_report must NOT restore stale scored.json/truth.json if evidence/public.json is missing
+        by_id = e2e_suite.load_suite_by_id()
+        sc1 = by_id["E2E50-01"]
+        with tempfile.TemporaryDirectory() as td:
+            bdir = Path(td)
+            e2e_capture.atomic_write_json(
+                bdir / "tracka_v41" / "E2E50-01.json",
+                {"id": "E2E50-01", "status": "completed", "a_passed": True, "a_errors": [], "provider": "gptlive", "model": "gpt-live"},
+            )
+            e2e_capture.atomic_write_json(
+                bdir / "trackb_v41" / "E2E50-01" / "scored.json",
+                {"b_pass": True, "verified_pass": True},
+            )
+            e2e_capture.atomic_write_json(
+                bdir / "joint_truth" / "E2E50-01" / "truth.json",
+                {"truth_consistent": True, "violation_type": "none"},
+            )
+            rep_no_ev = e2e_joint_scorer.aggregate_joint_report(bdir, [sc1])
+            self.assertFalse(rep_no_ev["cases"][0]["trackb_scored"])
+            self.assertFalse(rep_no_ev["cases"][0]["truth_scored"])
+            self.assertFalse(rep_no_ev["cases"][0]["b_passed"])
+            self.assertFalse(rep_no_ev["cases"][0]["truth_consistent"])
+            self.assertFalse(rep_no_ev["cases"][0]["joint_ab_pass"])
+
+        # GPT-Live SKIP_CAPTURED must reject changed live_deployment or backend_deployment
+        import asyncio
+        with tempfile.TemporaryDirectory() as td:
+            bdir = Path(td)
+            cid = "E2E50-01"
+            (bdir / cid / "recording").mkdir(parents=True)
+            e2e_capture.atomic_write_json(bdir / cid / "recording" / "trace.json", {"events": []})
+            e2e_capture.atomic_write_json(bdir / cid / "after.json", {})
+            e2e_capture.atomic_write_json(
+                bdir / cid / "receipt.json",
+                {"id": cid, "provider": "gptlive", "model": "old-live", "backend_model": "old-be", "state": "CAPTURED"},
+            )
+            auth_p = bdir / "gptlive.private.json"
+            e2e_capture.atomic_write_json(auth_p, {"live_deployment": "new-live", "backend_deployment": "old-be"})
+            with patch.dict(os.environ, {"TRACKB_GPTLIVE_AUTH_FILE": str(auth_p)}), patch.object(
+                e2e_capture, "prepare_case_v42", side_effect=RuntimeError("RECAPTURE_TRIGGERED")
+            ):
+                with self.assertRaisesRegex(RuntimeError, "RECAPTURE_TRIGGERED"):
+                    asyncio.run(e2e_capture.capture_one_case_async("gptlive", sc1, bdir, retries=1))
 
         # Missing ffmpeg fails fast via require_ffmpeg_for_phase2
         import phase2_audio_verify as p2v

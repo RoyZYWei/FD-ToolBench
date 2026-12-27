@@ -38,8 +38,8 @@ python3 fd_toolbench.py score-a results/my_agent_880.jsonl --require-all --llm-j
 python3 fd_toolbench.py track-b eval --level l1  --provider gptlive --workers 4 --judge-workers 4
 python3 fd_toolbench.py track-b eval --level l23 --provider gptlive --workers 2 --judge-workers 4
 
-# Generate leaderboard-ready Track B summary JSON (works for built-in or custom Port provider directories)
-python3 fd_toolbench.py track-b report --provider my_agent --agent-name "MyVoiceAgent-v1" --out results/my_agent_track_b_report.json
+# Generate leaderboard-ready Track B summary JSON (use --provider gptlive above, or your custom Port directory name)
+python3 fd_toolbench.py track-b report --provider gptlive --agent-name "MyVoiceAgent-v1" --out results/my_agent_track_b_report.json
 ```
 
 - If an interface constraint prevents running a dual-stream subset (e.g., no barge-in or no agent self-interruption), leave that subset as `null` (`--`) and document the exact interface constraint; `All (540)` is always computed over the fixed 540 denominator (unsupported settings count as failed).
@@ -75,7 +75,7 @@ python3 fd_toolbench.py e2e50 report --batch-dir coupled_e2e_50/runs/my_agent --
 // Track B (track_b_async_result_delivery — generated directly by `fd_toolbench.py track-b report`)
 {
   "agent": "MyVoiceAgent-v1",
-  "overall": 68.5,
+  "overall": 69.8,
   "D5_L1": 85.0,
   "D6_cut_in": 62.5,
   "D6_wait": 75.0,

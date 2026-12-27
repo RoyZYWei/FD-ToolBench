@@ -18,6 +18,7 @@ import json
 import math
 import os
 import random
+import re
 import shutil
 import sys
 import time
@@ -145,8 +146,13 @@ def _active_judge_effort() -> str:
     return os.environ.get("TRACKB_LLM_EFFORT", JUDGE_EFFORT)
 
 
+_SNAPSHOT_SUFFIX_RE = re.compile(
+    r"^(?:\d{4}(?:-\d{2}){1,2}|\d{3,4}|v\d+(?:\.\d+)*|(?:preview|exp)(?:-\d{2,4}(?:-\d{2}){0,2})?|latest)$"
+)
+
+
 def _model_matches(requested: str, returned: str, *, allow_empty: bool = False) -> bool:
-    """Strictly match requested vs returned/cached judge model IDs (prevents gpt-4o matching gpt-4o-mini)."""
+    """Strictly match requested vs returned/cached judge model IDs (blocks -mini/-8b/-32b tier mismatches)."""
     req = (requested or "").strip().lower()
     ret = (returned or "").strip().lower()
     if not req or not ret:
@@ -160,7 +166,7 @@ def _model_matches(requested: str, returned: str, *, allow_empty: bool = False) 
     for base, full in ((req_tail, ret_tail), (ret_tail, req_tail)):
         if full.startswith(base + "-"):
             suf = full[len(base) + 1 :]
-            if suf[:1].isdigit() or suf in ("preview", "latest", "exp") or suf.startswith(("preview-", "exp-")):
+            if _SNAPSHOT_SUFFIX_RE.match(suf):
                 return True
         if full.startswith(base + "@") or full.startswith(base + ":"):
             return True
@@ -875,9 +881,13 @@ def aggregate_joint_report(
             ta_p = batch_dir / "tracka_v41" / f"{cid}.json"
             ta = read_json(ta_p) if ta_p.is_file() else eval_track_a_one(sc, batch_dir / cid)
 
+        has_evidence = (batch_dir / "evidence" / cid / "public.json").is_file()
         if tb_map is not None and cid in tb_map:
             tb = tb_map[cid]
             tb_scored = tb.get("failure_category") not in ("missing_evidence", "missing_trackb_score")
+        elif not has_evidence:
+            tb_scored = False
+            tb = {"b_pass": False, "verified_pass": False, "failure_category": "missing_evidence"}
         else:
             sp = batch_dir / out_subdir / cid / "scored.json"
             if not sp.is_file():
@@ -888,6 +898,9 @@ def aggregate_joint_report(
         if truth_map is not None and cid in truth_map:
             tr = truth_map[cid]
             tr_scored = tr.get("violation_type") not in ("missing_truth", "incomplete")
+        elif not has_evidence:
+            tr_scored = False
+            tr = {"truth_consistent": False, "violation_type": "incomplete"}
         else:
             tp = batch_dir / "joint_truth" / cid / "truth.json"
             tr_scored = tp.is_file()

@@ -173,7 +173,7 @@ See [docs/TRACK_A_GUIDE.md](docs/TRACK_A_GUIDE.md) and [track_a/scorer/llm_judge
 
 ### Stage 2: Asynchronous Result Delivery
 
-- **Requirements:** Python 3.11+, `pip install -r requirements-track-b.txt`, a judge LLM API (paper default: `gemini-4-neon` with `reasoning_effort="high"`, configurable via `TRACKB_LLM_MODEL`), and a CUDA GPU recommended for local `faster-whisper-large-v3` word alignment (falls back to CPU automatically; `ffmpeg` optional for blind audio verification).
+- **Requirements:** Python 3.11+, `pip install -r requirements-track-b.txt`, a judge LLM API (paper default: `gemini-4-neon` with `reasoning_effort="high"`, configurable via `TRACKB_LLM_MODEL`), and a CUDA GPU recommended for local `faster-whisper-large-v3` word alignment (falls back to CPU automatically; system `ffmpeg` in PATH is required when default Phase 2 blind audio verification is enabled, or pass `--no-phase2` to skip Phase 2).
 - **Workflow:** Configure `track_b/config/local.env` and your provider credentials (`*.private.*`), then run through the unified CLI (or plug a custom model into the 3-method `Port` interface in [`examples/track_b_custom_port.py`](examples/track_b_custom_port.py)):
 
 ```bash

@@ -33,6 +33,7 @@ import json
 import os
 from pathlib import Path
 import random
+import re
 import sys
 import time
 import traceback
@@ -375,8 +376,13 @@ def stream_neon_json_v4(
     return parsed, raw
 
 
+_SNAPSHOT_SUFFIX_RE = re.compile(
+    r"^(?:\d{4}(?:-\d{2}){1,2}|\d{3,4}|v\d+(?:\.\d+)*|(?:preview|exp)(?:-\d{2,4}(?:-\d{2}){0,2})?|latest)$"
+)
+
+
 def _model_matches(requested: str, returned: str, *, allow_empty: bool = False) -> bool:
-    """Strictly match requested vs gateway-returned/cached judge model IDs (prevents gpt-4o matching gpt-4o-mini)."""
+    """Strictly match requested vs gateway-returned/cached judge model IDs (blocks -mini/-8b/-32b tier mismatches)."""
     req = (requested or "").strip().lower()
     ret = (returned or "").strip().lower()
     if not req or not ret:
@@ -390,7 +396,7 @@ def _model_matches(requested: str, returned: str, *, allow_empty: bool = False) 
     for base, full in ((req_tail, ret_tail), (ret_tail, req_tail)):
         if full.startswith(base + "-"):
             suf = full[len(base) + 1 :]
-            if suf[:1].isdigit() or suf in ("preview", "latest", "exp") or suf.startswith(("preview-", "exp-")):
+            if _SNAPSHOT_SUFFIX_RE.match(suf):
                 return True
         if full.startswith(base + "@") or full.startswith(base + ":"):
             return True

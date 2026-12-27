@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -281,6 +282,11 @@ def prepare_one(provider: str, key: str, force: bool = False):
     return "prepared"
 
 
+_SNAPSHOT_SUFFIX_RE = re.compile(
+    r"^(?:\d{4}(?:-\d{2}){1,2}|\d{3,4}|v\d+(?:\.\d+)*|(?:preview|exp)(?:-\d{2,4}(?:-\d{2}){0,2})?|latest)$"
+)
+
+
 def _model_matches(requested: str, returned: str, *, allow_empty: bool = False) -> bool:
     req = (requested or "").strip().lower()
     ret = (returned or "").strip().lower()
@@ -295,7 +301,7 @@ def _model_matches(requested: str, returned: str, *, allow_empty: bool = False) 
     for base, full in ((req_tail, ret_tail), (ret_tail, req_tail)):
         if full.startswith(base + "-"):
             suf = full[len(base) + 1 :]
-            if suf[:1].isdigit() or suf in ("preview", "latest", "exp") or suf.startswith(("preview-", "exp-")):
+            if _SNAPSHOT_SUFFIX_RE.match(suf):
                 return True
         if full.startswith(base + "@") or full.startswith(base + ":"):
             return True
