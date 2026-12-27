@@ -1,6 +1,6 @@
 # Track B & Coupled E2E-50 Prompts and Official Control Headers
 
-This directory accompanies **Appendix H (Table 16)** of the FD-ToolBench paper and provides the complete, machine-readable archive of:
+This directory accompanies the **prompt-alignment appendix** of the FD-ToolBench paper and provides the complete, machine-readable archive of:
 
 1. **Stage 2 Dual-Stream Shared Policies (`v4.0`, EN & zh-CN)** — direct and delegated frontend prompts plus backend instructions (from `track_b/v4_pipeline/prompts_v4.py`).
 2. **Stage 2 Single-Stream Shared Policies (`L1 v3.0`, EN & zh-CN)** — semantically equivalent single-stream prompts used across the 240 L1 scenarios (from `track_b/pipelines/l23_v3/prompts_v3.py`).
@@ -13,7 +13,7 @@ This directory accompanies **Appendix H (Table 16)** of the FD-ToolBench paper a
 
 All prompts are stored in [`stage2_and_e2e_prompts.json`](stage2_and_e2e_prompts.json).
 
-## Alignment Summary (Matching Paper Appendix H, Table 16)
+## Alignment Summary (Matching the Paper Prompt Appendix)
 
 | Agent | Stage 2 Single-Stream (`L1`, 240) | Stage 2 Dual-Stream (`L2/L3`, 300) | Coupled E2E (`50`) |
 |---|---|---|---|

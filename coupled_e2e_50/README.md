@@ -1,6 +1,6 @@
 # Coupled End-to-End Suite (E2E-50, `e2e_ab50_v4.2`)
 
-This directory contains the complete, self-contained **50-scenario Coupled End-to-End (E2E-50)** benchmark suite (`e2e_suite_50_v42.json`), its 184-WAV audio checksum manifest (`audio_manifest_e2e50.json`), and the full capture, Whisper alignment, 4-metric joint scoring (`Live call` / `Delivery` / `Truth` / `Joint`), and Paper Table 17 reporting pipeline.
+This directory contains the complete, self-contained **50-scenario Coupled End-to-End (E2E-50)** benchmark suite (`e2e_suite_50_v42.json`), its 184-WAV audio checksum manifest (`audio_manifest_e2e50.json`), and the full capture, Whisper alignment, 4-metric joint scoring (`Live call` / `Delivery` / `Truth` / `Joint`), and leaderboard reporting pipeline.
 
 ## Suite Composition (`e2e_ab50_v4.2`)
 
@@ -13,7 +13,7 @@ Each scenario chains **Stage 1 (Live Tool Calling)** and **Stage 2 (Asynchronous
 - **4 Mid-Utterance Cancellation Scenarios** (`E2E50-47`..`E2E50-50`): Stale lookup result released 7 s after the follow-up turn after cancellation.
 - **10 Matched Overlap Pairs**: 5 user-speaking pairs and 5 agent-speaking pairs sharing identical request framing with opposite delivery timing requirements (evaluated by the `Pairs` metric: both members must pass jointly, reported as `k/10`).
 
-## Key Metrics (Paper Appendix Table 17)
+## Key Metrics (Coupled E2E-50)
 
 - **Live call**: Stage 1 stateful tool-calling pass rate (`track_a/scorer/rule_new_v2.py` Rule v2.9.2 + forbidden write guard + pause-trap timing gate).
 - **Delivery**: Stage 2 asynchronous timing & continuation pass rate (`track_b/v4_pipeline/score_v41.py` / `joint_rubric_v4.py`, with optional Phase 2 blind audio audit).
@@ -59,7 +59,7 @@ python3 fd_toolbench.py e2e50 eval \
   --workers 1 --judge-workers 2
 ```
 
-### 4. Full 50-Case Evaluation & Table 17 Report
+### 4. Full 50-Case Evaluation & Leaderboard Report
 
 ```bash
 # Run all 50 Coupled E2E-50 scenarios end-to-end (isolated subprocess capture when --workers > 1)
@@ -69,7 +69,7 @@ python3 fd_toolbench.py e2e50 eval \
   --workers 2 --judge-workers 4 \
   --out results/gptlive_e2e50_report.json
 
-# Or re-aggregate any completed batch directory into Table 17 JSON + Markdown
+# Or re-aggregate any completed batch directory into E2E-50 JSON + Markdown
 python3 fd_toolbench.py e2e50 report \
   --batch-dir coupled_e2e_50/runs/gptlive_e2e50 \
   --agent-name "GPT-Live" \
@@ -89,5 +89,5 @@ python3 fd_toolbench.py e2e50 judge   --batch-dir coupled_e2e_50/runs/my_agent -
 
 - `e2e_suite.py`: Read-only Track A stateful environment bridge (`track_a/envs/`) + Rule v2.9.2 `score_track_a` + 50/50 gold replay verifier.
 - `e2e_capture.py`: Live capture runner (`BrokerV42` + `InputsV42` + `ListenerV20` + `P4V2GateController`) for `gptlive`, `qwen`, `seed`, and `capture_custom_port`.
-- `e2e_joint_scorer.py`: Faster-Whisper alignment (`local_asr_pool` with automatic CUDA→CPU fallback), Stage 1 Live Call, Stage 2 Delivery (`score_v41.py`), Stage 3 Truth (with bidirectional Phase 2 blind audio audit), 4-layer Waterfall, and Table 17 report generator.
+- `e2e_joint_scorer.py`: Faster-Whisper alignment (`local_asr_pool` with automatic CUDA→CPU fallback), Stage 1 Live Call, Stage 2 Delivery (`score_v41.py`), Stage 3 Truth (with bidirectional Phase 2 blind audio audit), 4-layer Waterfall, and E2E-50 leaderboard report generator.
 - `e2e_eval.py`: Unified CLI invoked via `python3 fd_toolbench.py e2e50 ...`.

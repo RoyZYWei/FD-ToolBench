@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unified CLI for FD-ToolBench Coupled End-to-End Suite (E2E-50, `e2e_ab50_v4.2`, Paper Table 17).
+"""Unified CLI for FD-ToolBench Coupled End-to-End Suite (E2E-50, `e2e_ab50_v4.2`).
 
 Examples:
     python3 fd_toolbench.py e2e50 verify --skip-audio
@@ -196,7 +196,7 @@ def main() -> None:
     ap.add_argument("--force", action="store_true", help="Force re-capture / re-prepare / re-judge")
     ap.add_argument("--out-subdir", default="trackb_v41", help="Per-batch Stage 2 score subdir (default: trackb_v41)")
     ap.add_argument("--agent-name", help="Display name in leaderboard_entry for judge/report")
-    ap.add_argument("--out", type=Path, help="Write Table 17 JSON report to this path")
+    ap.add_argument("--out", type=Path, help="Write E2E-50 JSON report to this path")
     ap.add_argument("--verbose", action="store_true", help="Verbose listing for action=list")
     args = ap.parse_args()
 

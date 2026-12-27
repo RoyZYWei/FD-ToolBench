@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Portable Coupled E2E-50 (`e2e_ab50_v4.2`) evidence preparation, 4-metric scorer, and Table 17 aggregator.
+"""Portable Coupled E2E-50 (`e2e_ab50_v4.2`) evidence preparation, 4-metric scorer, and leaderboard aggregator.
 
-Evaluates all 4 metrics reported in Paper Appendix Table 17:
+Evaluates all 4 Coupled E2E-50 metrics:
   1. Live call (`Stage 1`): Official Track A Rule v2.9.2 + forbidden-write guard + pause-trap timing gate
   2. Delivery (`Stage 2`): Track B v4.1 scorer (`score_v41.py` / `joint_rubric_v4.py`, optional Phase 2 audio audit)
   3. Truth (`Stage 3`): Spoken claims (`played_words` ONLY) vs real tool outcomes & final environment state
@@ -631,7 +631,7 @@ def eval_truth_one(
 
 
 # ---------------------------------------------------------------------------
-# Joint Aggregation, 4-Layer Waterfall & Table 17 Report
+# Joint Aggregation, 4-Layer Waterfall & E2E-50 Leaderboard Report
 # ---------------------------------------------------------------------------
 def classify_waterfall(ta: dict, tb: dict, tr: dict) -> str:
     a_ok = ta.get("a_passed") is True
@@ -862,7 +862,7 @@ def aggregate_joint_report(
     agent_name: str | None = None,
     out_subdir: str = "trackb_v41",
 ) -> dict:
-    """Aggregate saved per-case Live Call, Delivery, and Truth artifacts into a Table 17 leaderboard report."""
+    """Aggregate saved per-case Live Call, Delivery, and Truth artifacts into an E2E-50 leaderboard report."""
     batch_dir = Path(batch_dir).resolve()
     dedup_selected: list[dict] = []
     seen_ids: set[str] = set()

@@ -38,7 +38,7 @@ Four subtasks (60 independent scenarios each: 40 EN + 20 zh-CN across 4 domains:
 
 - All **874 Track B input WAVs** (340 L1 + 534 L2/L3 v4.0) are **16,000 Hz, 1-channel (mono), 16-bit signed PCM**, synthesized with a single consistent voice (`Qwen3-TTS-Flash`) and locked by SHA-256 in **`track_b/audio_manifest_540_v4.json`**.
 - The official **v4.0** dual-stream runner, causal `P4-v2` gate, `ListenerV20` causal user simulator, Phase 2 blind audio verifier, and scoring daemon live in **`track_b/v4_pipeline/`**.
-- Complete Stage 2 (single-stream & dual-stream EN/ZH), Coupled E2E-50, and open-model official control headers from Paper Appendix H (Table 16) are archived in **`track_b/prompts/`**.
+- Complete Stage 2 (single-stream & dual-stream EN/ZH), Coupled E2E-50, and open-model official control headers from the paper appendix prompt archive are archived in **`track_b/prompts/`**.
 
 Run the zero-API-key offline positive demo and full v4.0 regression suite right after cloning:
 
@@ -118,7 +118,7 @@ python3 fd_toolbench.py track-b report --provider gptlive --agent-name "MyVoiceA
 
 1. **Played-Audio-Only Scoring:** All ASR alignment and judging operate strictly on audio actually played by the simulated PCM sink; never substitute unplayed server text.
 2. **Causal Simulator Isolation:** Never leak `judge_contract`, `reference_core`, scenario labels, or future audio to the evaluated agent or the user simulator.
-3. **Shared Neutral Policies & Pilot-Gated Control Headers:** Use the shared neutral EN/ZH prompts in `track_b/v4_pipeline/prompts_v4.py` (and `track_b/prompts/`); preserve native control headers only when required by models trained with explicit control tokens (Paper Appendix H, Table 16).
+3. **Shared Neutral Policies & Pilot-Gated Control Headers:** Use the shared neutral EN/ZH prompts in `track_b/v4_pipeline/prompts_v4.py` (and `track_b/prompts/`); preserve native control headers only when required by models trained with explicit control tokens (as documented in the paper appendix prompt archive).
 4. **Real-Time Pacing & Fixed-540 Denominator:** Stream input audio at `1.0x` real-time pace; if an agent's interface does not support a dual-stream mode, leave that mode unrun (`--` / `null` in reports), while `All (540)` always divides solved scenarios by all 540 Stage-2 scenarios.
 5. **Reproducible Judging:** Record `judge_model`, `rubric_version`, and whether Phase 2 blind audio verification was enabled.
 
