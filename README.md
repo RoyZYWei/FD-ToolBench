@@ -13,7 +13,7 @@ Yewei Zhou<sup>1*</sup>, Xinru Wang<sup>1*</sup>, Yihua Teng<sup>2†</sup>, Xud
 [![E2E-50](https://img.shields.io/badge/Coupled%20E2E-50%20Scenarios-D85519)](#coupled-end-to-end-e2e-50)
 [![Python](https://img.shields.io/badge/Python-3.9%2B%20%7C%203.11%2B-475569)](#evaluating-your-agent)
 [![Release](https://img.shields.io/badge/Release-v1.0.0-1D2142)](#versions-and-reproducibility)
-[![License](https://img.shields.io/badge/License-Apache%202.0%20%7C%20CC%20BY%204.0-535977)](#citation-and-license)
+[![License](https://img.shields.io/badge/License-Apache%202.0%20%7C%20CC%20BY%204.0-535977)](#license)
 
 [Project Page](https://royzywei.github.io/FD-ToolBench/) · [Dataset (HF)](https://huggingface.co/datasets/<ORG>/FD-ToolBench) · [Release `v1.0.0`](https://github.com/RoyZYWei/FD-ToolBench/releases/tag/v1.0.0) · [Submit a Model](LEADERBOARD_SUBMISSION.md) · [中文简介](README_zh.md)
 
@@ -264,16 +264,7 @@ FD-ToolBench/
 └── docs/                         # GitHub Pages site (11 .m4a clips, ~0.96 MB), HF Dataset Card, Stage 1 & Stage 2 guides
 ```
 
-## Citation and License
+## License
 
 - **Code:** [Apache License 2.0](LICENSE) · **Data & Audio:** [CC BY 4.0](LICENSE)
 - **Acknowledgments:** This work was supported by Huawei Inc.
-
-```bibtex
-@misc{zhou2026fdtoolbench,
-  title  = {FD-ToolBench: Benchmarking Full-Duplex Voice Agents Across Live Tool Calling and Asynchronous Result Delivery},
-  author = {Yewei Zhou and Xinru Wang and Yihua Teng and Xudong Xie and Linpeng Chen and Hao Chen and Shaojun Zhang and Guoliang Fan and Bin Zhang and Zhiwei Xu and Pengjie Ren},
-  year   = {2026},
-  url    = {https://github.com/RoyZYWei/FD-ToolBench}
-}
-```

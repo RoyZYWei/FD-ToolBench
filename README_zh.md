@@ -78,5 +78,5 @@ python3 fd_toolbench.py e2e50   eval --provider gptlive --workers 2 --judge-work
 ## 数据来源、文档与许可
 
 - **数据来源**：全部语音均为合成语音（Stage 1 与 E2E-50 使用 `qwen-audio-3.1-tts-flash`，Stage 2 使用 `Qwen3-TTS-Flash`），不含真实人类录音或个人隐私；全部背景噪声、音乐与多轨背景人声均为程序化合成，不含第三方版权音频素材。
-- **详细文档**：完整英文说明、适配表、版本清单与引用见 [README.md](README.md)；开发细节见 [docs/TRACK_A_GUIDE.md](docs/TRACK_A_GUIDE.md)、[docs/TRACK_B_GUIDE.md](docs/TRACK_B_GUIDE.md)、[docs/TRACK_B_EVALUATION_STANDARDS_zh.md](docs/TRACK_B_EVALUATION_STANDARDS_zh.md) 与 [coupled_e2e_50/README.md](coupled_e2e_50/README.md)。
+- **详细文档**：完整英文说明、适配表与版本清单见 [README.md](README.md)；开发细节见 [docs/TRACK_A_GUIDE.md](docs/TRACK_A_GUIDE.md)、[docs/TRACK_B_GUIDE.md](docs/TRACK_B_GUIDE.md)、[docs/TRACK_B_EVALUATION_STANDARDS_zh.md](docs/TRACK_B_EVALUATION_STANDARDS_zh.md) 与 [coupled_e2e_50/README.md](coupled_e2e_50/README.md)。
 - **开源许可**：代码与环境为 [Apache 2.0](LICENSE)，数据与合成音频为 [CC BY 4.0](LICENSE)（受上游 TTS 服务条款约束）。
