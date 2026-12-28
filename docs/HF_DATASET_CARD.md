@@ -39,8 +39,8 @@ configs:
 
 **FD-ToolBench** benchmarks full-duplex voice agents across **Live Tool Calling (Stage 1: 880 scenarios)**, **Asynchronous Result Delivery (Stage 2: 540 bilingual EN/ZH scenarios)**, and **Coupled End-to-End Execution (E2E-50: 50 scenarios)**.
 
-- **Code, Mock Environments & Deterministic Scorers:** `https://github.com/<OWNER>/FD-ToolBench`
-- **Project Page & Playable Audio Demos:** `https://<OWNER>.github.io/FD-ToolBench/`
+- **Code, Mock Environments & Deterministic Scorers:** `https://github.com/RoyZYWei/FD-ToolBench`
+- **Project Page & Playable Audio Demos:** `https://royzywei.github.io/FD-ToolBench/`
 
 ## Dataset Configurations
 

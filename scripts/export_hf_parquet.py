@@ -91,7 +91,7 @@ def build_track_b_l1_rows(demo_only: bool = False) -> List[Dict[str, Any]]:
             if not wav.is_file():
                 raise FileNotFoundError(
                     f"Missing Track B L1 WAV for {cid} ({wav}). "
-                    "Run `python3 fd_toolbench.py download-audio --track b --source github --repo <OWNER>/FD-ToolBench --tag v1.0.0`."
+                    "Run `python3 fd_toolbench.py download-audio --track b --source github --repo RoyZYWei/FD-ToolBench --tag v1.0.0`."
                 )
             fu_wavs = []
             for fu in (sc.get("followups") or [])[:2]:
@@ -100,7 +100,7 @@ def build_track_b_l1_rows(demo_only: bool = False) -> List[Dict[str, Any]]:
                 if not w_fu.is_file():
                     raise FileNotFoundError(
                         f"Missing Track B L1 followup WAV for {cid} ({w_fu}). "
-                        "Run `python3 fd_toolbench.py download-audio --track b --source github --repo <OWNER>/FD-ToolBench --tag v1.0.0`."
+                        "Run `python3 fd_toolbench.py download-audio --track b --source github --repo RoyZYWei/FD-ToolBench --tag v1.0.0`."
                     )
                 fu_wavs.append(w_fu)
             while len(fu_wavs) < 2:

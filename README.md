@@ -4,6 +4,10 @@
 
 Benchmarking full-duplex voice agents across live tool calling and asynchronous result delivery.
 
+Yewei Zhou<sup>1*</sup>, Xinru Wang<sup>1*</sup>, Yihua Teng<sup>2†</sup>, Xudong Xie<sup>2†</sup>, Linpeng Chen<sup>3</sup>, Hao Chen<sup>3</sup>, Shaojun Zhang<sup>1</sup>, Guoliang Fan<sup>3</sup>, Bin Zhang<sup>3†</sup>, Zhiwei Xu<sup>1†‡</sup>, Pengjie Ren<sup>1</sup><br>
+<sup>1</sup>Shandong University · <sup>2</sup>Huawei Inc. · <sup>3</sup>Institute of Automation, Chinese Academy of Sciences<br>
+<sub><sup>*</sup>Equal contribution · <sup>†</sup>Project lead · <sup>‡</sup>Corresponding author</sub>
+
 [![Stage 1](https://img.shields.io/badge/Stage%201-880%20Live%20Tool%20Calling-3169D6)](#stage-1-live-tool-calling)
 [![Stage 2](https://img.shields.io/badge/Stage%202-540%20Async%20Result%20Delivery-C5458C)](#stage-2-asynchronous-result-delivery)
 [![E2E-50](https://img.shields.io/badge/Coupled%20E2E-50%20Scenarios-D85519)](#coupled-end-to-end-e2e-50)
@@ -11,7 +15,7 @@ Benchmarking full-duplex voice agents across live tool calling and asynchronous 
 [![Release](https://img.shields.io/badge/Release-v1.0.0-1D2142)](#versions-and-reproducibility)
 [![License](https://img.shields.io/badge/License-Apache%202.0%20%7C%20CC%20BY%204.0-535977)](#citation-and-license)
 
-[Project Page](https://<OWNER>.github.io/FD-ToolBench/) · [Dataset (HF)](https://huggingface.co/datasets/<ORG>/FD-ToolBench) · [Release `v1.0.0`](https://github.com/<OWNER>/FD-ToolBench/releases/tag/v1.0.0) · [Submit a Model](LEADERBOARD_SUBMISSION.md) · [中文简介](README_zh.md)
+[Project Page](https://royzywei.github.io/FD-ToolBench/) · [Dataset (HF)](https://huggingface.co/datasets/<ORG>/FD-ToolBench) · [Release `v1.0.0`](https://github.com/RoyZYWei/FD-ToolBench/releases/tag/v1.0.0) · [Submit a Model](LEADERBOARD_SUBMISSION.md) · [中文简介](README_zh.md)
 
 </div>
 
@@ -45,7 +49,7 @@ Code directories in this repository retain the legacy names `track_a/` (Stage 1)
 
 ## Leaderboard
 
-Summary accuracy (%) across all 11 evaluated agents in Release `v1.0.0` (also printable via `python3 fd_toolbench.py leaderboard` or browsable interactively on the [Project Page](https://<OWNER>.github.io/FD-ToolBench/#leaderboard)). Stage 2 scores divide solved scenarios by all 540 Stage 2 scenarios (unsupported dual-stream settings count as failed).
+Summary accuracy (%) across all 11 evaluated agents in Release `v1.0.0` (also printable via `python3 fd_toolbench.py leaderboard` or browsable interactively on the [Project Page](https://royzywei.github.io/FD-ToolBench/#leaderboard)). Stage 2 scores divide solved scenarios by all 540 Stage 2 scenarios (unsupported dual-stream settings count as failed).
 
 | Agent | Type | Stage 1 (880) | Stage 2 (540) | E2E Joint (50) |
 |---|---|---:|---:|---:|
@@ -122,14 +126,14 @@ Summary accuracy (%) across all 11 evaluated agents in Release `v1.0.0` (also pr
 
 </details>
 
-To independently verify all published leaderboard cells, the sanitized evaluation traces of all 11 agents plus the table-check script (`verify_paper_tables.py`) are published as `FD-ToolBench_Paper_Logs_Release_20261225.tar.gz` (5.6 MB) on [Release `v1.0.0`](https://github.com/<OWNER>/FD-ToolBench/releases/tag/v1.0.0). Machine-readable scores live in [`track_a/baselines/public_leaderboard.json`](track_a/baselines/public_leaderboard.json).
+To independently verify all published leaderboard cells, the sanitized evaluation traces of all 11 agents plus the table-check script (`verify_paper_tables.py`) are published as `FD-ToolBench_Paper_Logs_Release_20261225.tar.gz` (5.6 MB) on [Release `v1.0.0`](https://github.com/RoyZYWei/FD-ToolBench/releases/tag/v1.0.0). Machine-readable scores live in [`track_a/baselines/public_leaderboard.json`](track_a/baselines/public_leaderboard.json).
 
 ## Quickstart
 
 Twelve starter audio clips (`demo_audio/`, ~7 MB) are bundled in Git so you can verify the simulated environments and scorers offline without API keys or downloading the full audio set:
 
 ```bash
-git clone https://github.com/<OWNER>/FD-ToolBench.git
+git clone https://github.com/RoyZYWei/FD-ToolBench.git
 cd FD-ToolBench
 
 # Offline smoke test: 12 bundled clips, 880 Stage 1 gold replays, and 540 Stage 2 specs (~2 s, Python 3.9+)
@@ -218,7 +222,7 @@ Audio archives are hosted on GitHub Releases and mirrored on Hugging Face Datase
 
 ```bash
 # Download all suites (Stage 1: 496 MB, Stage 2 single-stream: 111 MB, Stage 2 dual-stream: 215 MB, E2E-50: 140 MB)
-python3 fd_toolbench.py download-audio --track all --source github --repo <OWNER>/FD-ToolBench --tag v1.0.0
+python3 fd_toolbench.py download-audio --track all --source github --repo RoyZYWei/FD-ToolBench --tag v1.0.0
 
 # Or install a single suite (--track a | b | e2e50), use Hugging Face (--source hf --hf-repo <ORG>/FD-ToolBench),
 # or extract offline (--local-dir /path/to/release-assets)
@@ -259,12 +263,13 @@ FD-ToolBench/
 ## Citation and License
 
 - **Code:** [Apache License 2.0](LICENSE) · **Data & Audio:** [CC BY 4.0](LICENSE)
+- **Acknowledgments:** This work was supported by Huawei Inc.
 
 ```bibtex
-@misc{fdtoolbench2026,
+@misc{zhou2026fdtoolbench,
   title  = {FD-ToolBench: Benchmarking Full-Duplex Voice Agents Across Live Tool Calling and Asynchronous Result Delivery},
-  author = {FD-ToolBench Authors},
+  author = {Yewei Zhou and Xinru Wang and Yihua Teng and Xudong Xie and Linpeng Chen and Hao Chen and Shaojun Zhang and Guoliang Fan and Bin Zhang and Zhiwei Xu and Pengjie Ren},
   year   = {2026},
-  url    = {https://github.com/<OWNER>/FD-ToolBench}
+  url    = {https://github.com/RoyZYWei/FD-ToolBench}
 }
 ```

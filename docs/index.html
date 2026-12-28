@@ -15,11 +15,9 @@
 <body>
 
 <!--
-  Before release, replace the placeholders:
-    <OWNER>      GitHub owner of the FD-ToolBench repository
+  Remaining placeholders to update once published:
     <ORG>        Hugging Face organization of the dataset
-    <PAPER_URL>  link to the paper
-  and add the author list where the comment in the hero says so.
+    <PAPER_URL>  arXiv link to the paper
 -->
 
 <header class="nav" id="nav">
@@ -37,7 +35,7 @@
       <a href="#start">Get started</a>
       <a href="#cite">Citation</a>
     </nav>
-    <a class="nav-git" href="https://github.com/<OWNER>/FD-ToolBench" rel="noopener">
+    <a class="nav-git" href="https://github.com/RoyZYWei/FD-ToolBench" rel="noopener">
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5.5L2.5 10 7 14.5M13 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Code
     </a>
@@ -48,19 +46,18 @@
 
 <section class="hero" id="hero" aria-labelledby="title">
   <div class="wrap">
-    <p class="venue">Anonymous ACL submission</p>
+    <p class="venue">arXiv Preprint · 2026</p>
     <h1 id="title">FD-ToolBench</h1>
     <p class="sub">Benchmarking Full-Duplex Voice Agents Across Live Tool Calling and Asynchronous Result Delivery</p>
-    <!-- Authors: after the review period, add a line here such as
-         <p class="authors">Name One, Name Two, Name Three</p>
-         <p class="affil">Affiliation One, Affiliation Two</p> -->
+    <p class="authors">Yewei Zhou<sup>1*</sup>, Xinru Wang<sup>1*</sup>, Yihua Teng<sup>2†</sup>, Xudong Xie<sup>2†</sup>, Linpeng Chen<sup>3</sup>, Hao Chen<sup>3</sup>, Shaojun Zhang<sup>1</sup>, Guoliang Fan<sup>3</sup>, Bin Zhang<sup>3†</sup>, Zhiwei Xu<sup>1†‡</sup>, Pengjie Ren<sup>1</sup></p>
+    <p class="affil"><sup>1</sup>Shandong University &nbsp;·&nbsp; <sup>2</sup>Huawei Inc. &nbsp;·&nbsp; <sup>3</sup>Institute of Automation, Chinese Academy of Sciences<br><span style="font-size:13px;opacity:.82"><sup>*</sup>Equal contribution &nbsp;·&nbsp; <sup>†</sup>Project lead &nbsp;·&nbsp; <sup>‡</sup>Corresponding author</span></p>
 
     <div class="actions">
       <a class="btn solid" href="<PAPER_URL>" rel="noopener">
         <svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2.5h6.5l4 4V17c0 .3-.2.5-.5.5H5c-.3 0-.5-.2-.5-.5V3c0-.3.2-.5.5-.5z"/><path d="M11.5 2.5v4h4M7.5 10.5h5M7.5 13.5h5"/></g></svg>
         Paper
       </a>
-      <a class="btn solid" href="https://github.com/<OWNER>/FD-ToolBench" rel="noopener">
+      <a class="btn solid" href="https://github.com/RoyZYWei/FD-ToolBench" rel="noopener">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5.5L2.5 10 7 14.5M13 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Code
       </a>
@@ -305,7 +302,7 @@
             <p>Checks the 12 bundled clips, all 880 Stage 1 environments with their gold replays and all 540 Stage 2 scenario definitions. No API keys needed.</p>
           </div>
         </div>
-        <div class="code"><pre><code>git clone https://github.com/<span class="ph">&lt;OWNER&gt;</span>/FD-ToolBench.git
+        <div class="code"><pre><code>git clone https://github.com/RoyZYWei/FD-ToolBench.git
 cd FD-ToolBench
 python3 fd_toolbench.py demo</code></pre><button class="copy" type="button">Copy</button></div>
       </li>
@@ -318,7 +315,7 @@ python3 fd_toolbench.py demo</code></pre><button class="copy" type="button">Copy
           </div>
         </div>
         <div class="code"><pre><code>python3 fd_toolbench.py download-audio --track all \
-  --source github --repo <span class="ph">&lt;OWNER&gt;</span>/FD-ToolBench --tag v1.0.0</code></pre><button class="copy" type="button">Copy</button></div>
+  --source github --repo RoyZYWei/FD-ToolBench --tag v1.0.0</code></pre><button class="copy" type="button">Copy</button></div>
       </li>
       <li class="gs">
         <div class="gs-text">
@@ -332,7 +329,7 @@ python3 fd_toolbench.py demo</code></pre><button class="copy" type="button">Copy
   --require-all --out results/my_agent_report.json</code></pre><button class="copy" type="button">Copy</button></div>
       </li>
     </ol>
-    <p class="more">Stage 2 runs through a three-method Port interface. The <a href="https://github.com/<OWNER>/FD-ToolBench#readme" rel="noopener">README</a> covers both stages and the adapters, and the <a href="https://github.com/<OWNER>/FD-ToolBench/blob/main/LEADERBOARD_SUBMISSION.md" rel="noopener">submission guide</a> explains how to join the leaderboard.</p>
+    <p class="more">Stage 2 runs through a three-method Port interface. The <a href="https://github.com/RoyZYWei/FD-ToolBench#readme" rel="noopener">README</a> covers both stages and the adapters, and the <a href="https://github.com/RoyZYWei/FD-ToolBench/blob/main/LEADERBOARD_SUBMISSION.md" rel="noopener">submission guide</a> explains how to join the leaderboard.</p>
   </div>
 </section>
 
@@ -342,11 +339,11 @@ python3 fd_toolbench.py demo</code></pre><button class="copy" type="button">Copy
       <h2 id="h-cite">Citation</h2>
       <p class="lede">If FD-ToolBench helps your research, please cite the paper.</p>
     </header>
-    <div class="code cite"><pre><code>@misc{fdtoolbench2026,
+    <div class="code cite"><pre><code>@misc{zhou2026fdtoolbench,
   title  = {FD-ToolBench: Benchmarking Full-Duplex Voice Agents Across Live Tool Calling and Asynchronous Result Delivery},
-  author = {FD-ToolBench Authors},
+  author = {Yewei Zhou and Xinru Wang and Yihua Teng and Xudong Xie and Linpeng Chen and Hao Chen and Shaojun Zhang and Guoliang Fan and Bin Zhang and Zhiwei Xu and Pengjie Ren},
   year   = {2026},
-  url    = {https://github.com/<span class="ph">&lt;OWNER&gt;</span>/FD-ToolBench}
+  url    = {https://github.com/RoyZYWei/FD-ToolBench}
 }</code></pre><button class="copy" type="button">Copy</button></div>
   </div>
 </section>
@@ -360,7 +357,7 @@ python3 fd_toolbench.py demo</code></pre><button class="copy" type="button">Copy
       FD-ToolBench
     </a>
     <a href="<PAPER_URL>" rel="noopener">Paper</a>
-    <a href="https://github.com/<OWNER>/FD-ToolBench" rel="noopener">Code</a>
+    <a href="https://github.com/RoyZYWei/FD-ToolBench" rel="noopener">Code</a>
     <a href="https://huggingface.co/datasets/<ORG>/FD-ToolBench" rel="noopener">Dataset</a>
     <span class="lic">Code under Apache 2.0. Data and audio under CC BY 4.0.</span>
   </div>

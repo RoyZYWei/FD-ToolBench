@@ -83,7 +83,7 @@ def verify(check_audio: bool = True):
         raise ValueError(
             f"Missing {len(missing)}/{len(manifest['files'])} Track B input WAVs "
             f"(first: {missing[0]}). Download them with: "
-            "python3 fd_toolbench.py download-audio --track b --source github --repo <OWNER>/FD-ToolBench --tag v1.0.0"
+            "python3 fd_toolbench.py download-audio --track b --source github --repo RoyZYWei/FD-ToolBench --tag v1.0.0"
         )
     if mismatched:
         raise ValueError(f"SHA-256 mismatch on {len(mismatched)} Track B WAVs: {', '.join(mismatched[:5])}")

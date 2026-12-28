@@ -299,7 +299,7 @@ def _prepare_turn_wav(run_dir: Path, uid: str, audio: dict, text: str, audio_roo
         raise FileNotFoundError(
             f"Missing Coupled E2E-50 input WAV for {uid}: {src}. "
             "Download E2E-50 audio first: "
-            "python3 fd_toolbench.py download-audio --track e2e50 --source github --repo <OWNER>/FD-ToolBench --tag v1.0.0"
+            "python3 fd_toolbench.py download-audio --track e2e50 --source github --repo RoyZYWei/FD-ToolBench --tag v1.0.0"
         )
     if audio.get("sha256"):
         actual_sha = file_sha256(src)

@@ -285,7 +285,7 @@ def bind_provider_case(provider: str, cid: str, base_sc: dict, v4_root: Path = D
             raise FileNotFoundError(
                 f"Missing Track B v4.0 input WAV: {p}. "
                 "Download Track B audio first: "
-                "python3 fd_toolbench.py download-audio --track b --source github --repo <OWNER>/FD-ToolBench --tag v1.0.0"
+                "python3 fd_toolbench.py download-audio --track b --source github --repo RoyZYWei/FD-ToolBench --tag v1.0.0"
             )
         if file_sha256(p) != turn["audio"]["sha256"]:
             raise ValueError(f"SHA-256 mismatch for Track B v4.0 WAV: {p}")

@@ -4,7 +4,10 @@
 
 面向全双工语音智能体的实时工具调用与异步结果播报基准。
 
-[English README](README.md) · [项目主页](https://<OWNER>.github.io/FD-ToolBench/) · [Release `v1.0.0`](https://github.com/<OWNER>/FD-ToolBench/releases/tag/v1.0.0) · [提交打榜](LEADERBOARD_SUBMISSION.md)
+Yewei Zhou<sup>1*</sup>, Xinru Wang<sup>1*</sup>, Yihua Teng<sup>2†</sup>, Xudong Xie<sup>2†</sup>, Linpeng Chen<sup>3</sup>, Hao Chen<sup>3</sup>, Shaojun Zhang<sup>1</sup>, Guoliang Fan<sup>3</sup>, Bin Zhang<sup>3†</sup>, Zhiwei Xu<sup>1†‡</sup>, Pengjie Ren<sup>1</sup><br>
+<sup>1</sup>山东大学 · <sup>2</sup>华为 · <sup>3</sup>中国科学院自动化研究所
+
+[English README](README.md) · [项目主页](https://royzywei.github.io/FD-ToolBench/) · [Release `v1.0.0`](https://github.com/RoyZYWei/FD-ToolBench/releases/tag/v1.0.0) · [提交打榜](LEADERBOARD_SUBMISSION.md)
 
 </div>
 
@@ -32,7 +35,7 @@
 
 ## 官方排行榜（Release `v1.0.0`，11 个 Agent）
 
-完整分项指标见 [英文 README](README.md#leaderboard) 或交互式 [项目主页](https://<OWNER>.github.io/FD-ToolBench/#leaderboard)；11 个模型的脱敏日志与一键核验脚本（`FD-ToolBench_Paper_Logs_Release_20261225.tar.gz`，5.6 MB）随 Release `v1.0.0` 一同提供。
+完整分项指标见 [英文 README](README.md#leaderboard) 或交互式 [项目主页](https://royzywei.github.io/FD-ToolBench/#leaderboard)；11 个模型的脱敏日志与一键核验脚本（`FD-ToolBench_Paper_Logs_Release_20261225.tar.gz`，5.6 MB）随 Release `v1.0.0` 一同提供。
 
 | Agent | 类型 | Stage 1 (880) | Stage 2 (540) | E2E Joint (50) |
 |---|---|---:|---:|---:|
@@ -53,14 +56,14 @@
 ## 快速开始
 
 ```bash
-git clone https://github.com/<OWNER>/FD-ToolBench.git
+git clone https://github.com/RoyZYWei/FD-ToolBench.git
 cd FD-ToolBench
 
 # 1. 离线冒烟测试（使用内置 12 段样例音频，无需 API Key，Python 3.9+）
 python3 fd_toolbench.py demo
 
 # 2. 下载并校验全量音频（1,938 条 WAV，约 962 MB）
-python3 fd_toolbench.py download-audio --track all --source github --repo <OWNER>/FD-ToolBench --tag v1.0.0
+python3 fd_toolbench.py download-audio --track all --source github --repo RoyZYWei/FD-ToolBench --tag v1.0.0
 
 # 3. 评测入口（Stage 1 需 Python 3.9+；Stage 2 与 E2E-50 需 Python 3.11+ 与 requirements-track-b.txt）
 python3 fd_toolbench.py score-a results/my_agent.jsonl --require-all --out results/my_agent_report.json

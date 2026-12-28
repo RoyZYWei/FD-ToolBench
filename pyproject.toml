@@ -7,6 +7,19 @@ name = "fd-toolbench"
 version = "1.0.0"
 description = "FD-ToolBench: Benchmarking Full-Duplex Voice Agents Across Live Tool Calling and Asynchronous Result Delivery"
 readme = "README.md"
+authors = [
+    {name = "Yewei Zhou", email = "yeweizhou@mail.sdu.edu.cn"},
+    {name = "Xinru Wang", email = "ray_xr_wang@mail.sdu.edu.cn"},
+    {name = "Yihua Teng", email = "tengyihua@huawei.com"},
+    {name = "Xudong Xie", email = "xiexudong6@huawei.com"},
+    {name = "Linpeng Chen"},
+    {name = "Hao Chen"},
+    {name = "Shaojun Zhang"},
+    {name = "Guoliang Fan"},
+    {name = "Bin Zhang"},
+    {name = "Zhiwei Xu", email = "zhiwei_xu@sdu.edu.cn"},
+    {name = "Pengjie Ren"},
+]
 requires-python = ">=3.9"
 license = {text = "Apache-2.0 AND CC-BY-4.0"}
 dependencies = []

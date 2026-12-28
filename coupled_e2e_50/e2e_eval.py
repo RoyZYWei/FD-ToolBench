@@ -65,7 +65,7 @@ def verify(check_audio: bool = True) -> None:
         raise ValueError(
             f"Missing {len(missing)}/{len(files)} Coupled E2E-50 input WAVs (first: {missing[0]}). "
             "Download them with: "
-            "python3 fd_toolbench.py download-audio --track e2e50 --source github --repo <OWNER>/FD-ToolBench --tag v1.0.0"
+            "python3 fd_toolbench.py download-audio --track e2e50 --source github --repo RoyZYWei/FD-ToolBench --tag v1.0.0"
         )
     if mismatched:
         raise ValueError(f"SHA-256 mismatch on {len(mismatched)} Coupled E2E-50 WAVs: {', '.join(mismatched[:5])}")

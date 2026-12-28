@@ -37,7 +37,7 @@ python3 -m unittest discover -s coupled_e2e_50/tests -v
 
 ```bash
 pip install -r requirements-track-b.txt
-python3 fd_toolbench.py download-audio --track e2e50 --source github --repo <OWNER>/FD-ToolBench --tag v1.0.0
+python3 fd_toolbench.py download-audio --track e2e50 --source github --repo RoyZYWei/FD-ToolBench --tag v1.0.0
 python3 fd_toolbench.py verify --track e2e50
 ```
 
