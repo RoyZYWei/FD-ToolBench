@@ -33,6 +33,10 @@ Yewei Zhou<sup>1*</sup>, Xinru Wang<sup>1*</sup>, Yihua Teng<sup>2†</sup>, Xud
 | 6 | Stage 2 | **When to speak?** | 156 | 双流时机：插话报告 (48)、等用户说完 (48)、讲完当前回复再报 (60) |
 | 7 | Stage 2 | **How to continue?** | 144 | 双流接续：报告后恢复原话题 (96)、切换计划 (24)、丢弃阻塞分支 (24) |
 
+<p align="center">
+  <img src="docs/assets/fig_benchmark.png" alt="FD-ToolBench 场景全景：两阶段、七个实时决策与 21 类细分场景" width="100%">
+</p>
+
 ## 官方排行榜（Release `v1.0.0`，11 个 Agent）
 
 完整分项指标见 [英文 README](README.md#leaderboard) 或交互式 [项目主页](https://royzywei.github.io/FD-ToolBench/#leaderboard)；11 个模型的脱敏日志与一键核验脚本（`FD-ToolBench_Paper_Logs_Release_20261225.tar.gz`，5.6 MB）随 Release `v1.0.0` 一同提供。

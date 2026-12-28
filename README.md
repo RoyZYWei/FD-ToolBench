@@ -41,6 +41,10 @@ Code directories in this repository retain the legacy names `track_a/` (Stage 1)
 | 6 | Stage 2 | **When to speak?** | 156 | Dual-stream timing: Cut in (48), Wait (48), and Finish speaking before reporting (60) |
 | 7 | Stage 2 | **How to continue?** | 144 | Dual-stream continuation: Resume after reporting (96), Switch plans (24), and Drop a blocked branch (24) |
 
+<p align="center">
+  <img src="docs/assets/fig_benchmark.png" alt="FD-ToolBench taxonomy: 7 real-time decisions and 21 scenario subcategories across Stage 1 and Stage 2" width="100%">
+</p>
+
 ### Key Protocol Definitions
 
 - **Direct vs. Delegated:** A *direct* agent issues tool calls from the speech model itself. A *delegated* agent hands a task description from the voice frontend to a text LLM backend that executes domain tools.
